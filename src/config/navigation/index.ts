@@ -1,3 +1,4 @@
+import { ORGANIZATION_ADMIN_NAV_CONFIG } from "./organization-admin";
 import { ORGANIZATION_OWNER_NAV_CONFIG } from "./organization-owner";
 import { SUPER_ADMIN_NAV_CONFIG } from "./super-admin";
 import type { PlatformRole, RoleSidebarConfig } from "./types";
@@ -14,6 +15,7 @@ export const ROLE_NAVIGATION_REGISTRY: Partial<
 > = {
   SUPER_ADMIN: SUPER_ADMIN_NAV_CONFIG,
   ORGANIZATION_OWNER: ORGANIZATION_OWNER_NAV_CONFIG,
+  ORGANIZATION_ADMIN: ORGANIZATION_ADMIN_NAV_CONFIG,
 };
 
 export function getNavigationForRole(role: PlatformRole): RoleSidebarConfig {

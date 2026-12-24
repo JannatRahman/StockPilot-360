@@ -10,7 +10,8 @@ export function DashboardSidebar() {
   const pathname = usePathname();
   if (
     pathname?.startsWith("/dashboard/super-admin") ||
-    pathname?.startsWith("/dashboard/owner")
+    pathname?.startsWith("/dashboard/owner") ||
+    pathname?.startsWith("/dashboard/admin")
   ) {
     return null;
   }
