@@ -9,9 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.5.3",
+    "@stripe/stripe-js": "^10.5.1",
+    "better-auth": "^1.7.32",
+    "next": "^16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
