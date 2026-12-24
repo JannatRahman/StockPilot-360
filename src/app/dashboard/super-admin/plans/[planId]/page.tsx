@@ -1,1 +1,10 @@
-﻿export default function Page() { return <main><h1>[Planid]</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+import { PlanDetailsView } from "@/components/dashboards/super-admin/PlanDetailsView";
+
+export default async function PlanDetailsPage({
+  params,
+}: {
+  params: Promise<{ planId: string }>;
+}) {
+  const { planId } = await params;
+  return <PlanDetailsView planId={planId} />;
+}

@@ -1,9 +1,17 @@
+"use client";
+
 import type {ComponentType, SVGProps} from "react";
+import {usePathname} from "next/navigation";
 
 import {LayoutSideContentLeft, Bell, Envelope, Gear, House, Magnifier, Person} from "@gravity-ui/icons";
 import {Button, Drawer} from "@heroui/react";
 
 export function DashboardSidebar() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/dashboard/super-admin")) {
+    return null;
+  }
+
   const navItems: {icon: ComponentType<SVGProps<SVGSVGElement>>; label: string}[] = [
     {icon: House, label: "Home"},
     {icon: Magnifier, label: "Search"},

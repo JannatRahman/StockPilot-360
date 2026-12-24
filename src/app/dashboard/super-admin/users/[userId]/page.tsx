@@ -1,1 +1,10 @@
-﻿export default function Page() { return <main><h1>[Userid]</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+import { UserDetailsView } from "@/components/dashboards/super-admin/UserDetailsView";
+
+export default async function UserDetailsPage({
+  params,
+}: {
+  params: Promise<{ userId: string }>;
+}) {
+  const { userId } = await params;
+  return <UserDetailsView userId={userId} />;
+}

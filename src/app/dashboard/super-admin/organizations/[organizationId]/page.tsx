@@ -1,1 +1,10 @@
-﻿export default function Page() { return <main><h1>[Organizationid]</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+import { OrganizationDetailsView } from "@/components/dashboards/super-admin/OrganizationDetailsView";
+
+export default async function OrganizationDetailsPage({
+  params,
+}: {
+  params: Promise<{ organizationId: string }>;
+}) {
+  const { organizationId } = await params;
+  return <OrganizationDetailsView organizationId={organizationId} />;
+}
