@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
-import { prismaAdapter } from "better-auth/adapters/prisma";
-import { prisma } from "@/lib/prisma"; 
+// import { prismaAdapter } from "better-auth/adapters/prisma";
+ 
 
 export const auth = betterAuth({
   emailAndPassword: { 
@@ -13,7 +13,7 @@ export const auth = betterAuth({
     }, 
   }, 
 });
-    database: prismaAdapter(prisma, {
-        provider: "postgresql", // or "mysql", "sqlite", ...etc
-    })
+    // database: prismaAdapter(prisma, {
+    //     provider: "postgresql", // or "mysql", "sqlite", ...etc
+    // })
 

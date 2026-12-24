@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Mail, Lock, Loader2 } from "lucide-react";
-import { authClient } from "@/lib/auth-client";
+import { authClient, signIn } from "@/lib/auth-client";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -28,7 +28,7 @@ export default function SignInPage() {
     try {
       setLoading(true);
 
-      const { error: signInError } = await authClient.signIn.email({
+      const { error: signInError } = await signIn.email({
         email: email.trim(),
         password,
         callbackURL: "/dashboard",

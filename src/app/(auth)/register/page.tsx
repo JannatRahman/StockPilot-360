@@ -15,7 +15,7 @@ import {
   AlertCircle,
 } from 'lucide-react'
 
-import { authClient } from '@/lib/auth-client'
+import { authClient, signUp } from '@/lib/auth-client'
 
 export default function SignupPage() {
   const router = useRouter()
@@ -53,7 +53,7 @@ export default function SignupPage() {
     setLoading(true)
 
     try {
-      const { error: signupError } = await authClient.signUp.email({
+      const { error: signupError } = await signUp.email({
         name: name.trim(),
         email: email.trim(),
         password,
