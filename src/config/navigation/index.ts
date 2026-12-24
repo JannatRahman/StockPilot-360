@@ -1,3 +1,4 @@
+import { ORGANIZATION_OWNER_NAV_CONFIG } from "./organization-owner";
 import { SUPER_ADMIN_NAV_CONFIG } from "./super-admin";
 import type { PlatformRole, RoleSidebarConfig } from "./types";
 
@@ -5,13 +6,14 @@ export type { PlatformRole, RoleSidebarConfig, SidebarNavItem } from "./types";
 
 /**
  * Role-to-navigation registry.
- * Additional roles (ORGANIZATION_OWNER, ORGANIZATION_ADMIN, etc.) can register
- * their own flat module configs here as their dashboards are implemented.
+ * Additional roles can register their own flat module configs here as their
+ * dashboards are implemented.
  */
 export const ROLE_NAVIGATION_REGISTRY: Partial<
   Record<PlatformRole, RoleSidebarConfig>
 > = {
   SUPER_ADMIN: SUPER_ADMIN_NAV_CONFIG,
+  ORGANIZATION_OWNER: ORGANIZATION_OWNER_NAV_CONFIG,
 };
 
 export function getNavigationForRole(role: PlatformRole): RoleSidebarConfig {

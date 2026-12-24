@@ -8,7 +8,10 @@ import {Button, Drawer} from "@heroui/react";
 
 export function DashboardSidebar() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/dashboard/super-admin")) {
+  if (
+    pathname?.startsWith("/dashboard/super-admin") ||
+    pathname?.startsWith("/dashboard/owner")
+  ) {
     return null;
   }
 
