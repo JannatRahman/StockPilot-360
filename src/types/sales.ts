@@ -1,0 +1,1 @@
+﻿// sales.ts scaffold placeholder.

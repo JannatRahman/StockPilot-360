@@ -1,0 +1,1 @@
+﻿// authenticate.ts scaffold placeholder.

@@ -1,0 +1,1 @@
+﻿// procurement.ts scaffold placeholder.

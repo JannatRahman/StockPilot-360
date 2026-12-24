@@ -1,0 +1,1 @@
+﻿// permission.ts scaffold placeholder.

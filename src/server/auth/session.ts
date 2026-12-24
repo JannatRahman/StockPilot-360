@@ -1,0 +1,1 @@
+﻿// session.ts scaffold placeholder.

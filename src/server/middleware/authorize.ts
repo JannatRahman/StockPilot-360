@@ -1,0 +1,1 @@
+﻿// authorize.ts scaffold placeholder.

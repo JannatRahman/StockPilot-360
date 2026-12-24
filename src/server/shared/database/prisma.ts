@@ -1,0 +1,1 @@
+﻿// prisma.ts scaffold placeholder.
