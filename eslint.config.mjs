@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     "coverage/**",
     "node_modules/**",
     "next-env.d.ts",
+    "**/.antigravity/**",
   ]),
 ]);
 

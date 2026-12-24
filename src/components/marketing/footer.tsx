@@ -154,7 +154,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-blue-100/50">
-            © {new Date().getFullYear()} StockPilot 360. All rights reserved.
+            © 2026 StockPilot 360. All rights reserved.
           </p>
 
           <p className="text-xs text-blue-100/50">
