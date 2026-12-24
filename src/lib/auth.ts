@@ -6,6 +6,15 @@ export const auth = betterAuth({
   emailAndPassword: { 
     enabled: true, 
   }, 
+  additionalFields: { 
+    role: { 
+      type: "string", 
+      defaultValue: "viwer", 
+    },
+    name: { 
+      type: "string",
+    }, 
+  },
   socialProviders: { 
     github: { 
       clientId: process.env.GOOGLE_CLIENT_ID as string, 

@@ -31,7 +31,7 @@ export default function SignInPage() {
       const { error: signInError } = await signIn.email({
         email: email.trim(),
         password,
-        callbackURL: "/dashboard",
+        callbackURL: "/",
       });
 
       if (signInError) {
@@ -39,7 +39,7 @@ export default function SignInPage() {
         return;
       }
 
-      router.push("/dashboard");
+      router.push("/");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");
