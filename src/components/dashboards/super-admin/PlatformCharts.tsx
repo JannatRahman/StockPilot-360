@@ -21,16 +21,16 @@ import {
 import type { MonthlyMetricPoint } from "@/types/super-admin";
 
 const CHART_COLORS = {
-  navy: "#112D4E",
-  blue: "#3F72AF",
-  lightBlue: "#8DB7EB",
-  paleBlue: "#DBE2EF",
+  navy: "#1A120B",
+  blue: "#3C2A21",
+  lightBlue: "#8A735D",
+  paleBlue: "#D5CEA3",
   emerald: "#10B981",
   rose: "#F43F5E",
   amber: "#F59E0B",
 };
 
-const PIE_COLORS = ["#94A3B8", "#8DB7EB", "#3F72AF", "#112D4E"];
+const PIE_COLORS = ["#BDB5AA", "#D5CEA3", "#8A735D", "#3C2A21"];
 
 export function ChartCard({
   title,
@@ -42,11 +42,11 @@ export function ChartCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+    <div className="sp-card-surface rounded-2xl border border-[#D5CEA3]/75 bg-gradient-to-b from-white to-[#FAF8F2] p-5 dark:border-[#4A382C] dark:from-[#2B2019] dark:to-[#241A14]">
       <div className="mb-4">
-        <h3 className="text-sm font-semibold text-[#112D4E]">{title}</h3>
+        <h3 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">{title}</h3>
         {subtitle ? (
-          <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+          <p className="mt-0.5 text-xs text-[#6E5D53] dark:text-[#BDB5AA]">{subtitle}</p>
         ) : null}
       </div>
       <div className="h-64 w-full">{children}</div>

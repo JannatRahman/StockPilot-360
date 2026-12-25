@@ -30,7 +30,7 @@ export function AppSidebar({
   return (
     <>
       {/* Desktop persistent sidebar */}
-      <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-[#DBE2EF] bg-white lg:flex">
+      <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-[#D5CEA3]/70 bg-[#FAF8F2] dark:border-[#4A382C] dark:bg-[#211813] lg:flex">
         <SidebarHeader roleLabel={config.roleLabel} homeHref={config.homeHref} />
         <SidebarNavigation items={config.items} />
         <SidebarFooter
@@ -42,17 +42,17 @@ export function AppSidebar({
       </aside>
 
       {/* Mobile trigger button */}
-      <div className="flex items-center border-b border-[#DBE2EF] bg-white px-4 py-2.5 lg:hidden">
+      <div className="flex items-center border-b border-[#D5CEA3]/70 bg-[#FAF8F2] px-4 py-2.5 dark:border-[#4A382C] dark:bg-[#211813] lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation menu"
-          className="inline-flex items-center gap-2 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-1.5 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#D5CEA3] bg-[#E5E5CB]/60 px-3 py-1.5 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50 dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#E5E5CB]"
         >
           <Menu className="h-4 w-4" />
           Menu
         </button>
-        <span className="ml-3 text-sm font-semibold text-[#112D4E]">
+        <span className="ml-3 text-sm font-semibold tracking-tight text-[#1A120B] dark:text-[#E5E5CB]">
           StockPilot 360
         </span>
       </div>
@@ -66,10 +66,10 @@ export function AppSidebar({
           aria-label="Navigation drawer"
         >
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#1A120B]/50 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-[#DBE2EF] bg-white shadow-xl">
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-[#D5CEA3]/70 bg-[#FAF8F2] shadow-xl dark:border-[#4A382C] dark:bg-[#211813]">
             <SidebarHeader
               roleLabel={config.roleLabel}
               homeHref={config.homeHref}

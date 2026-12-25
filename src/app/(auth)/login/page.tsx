@@ -31,7 +31,7 @@ export default function SignInPage() {
       const { error: signInError } = await signIn.email({
         email: email.trim(),
         password,
-        callbackURL: "/",
+        callbackURL: "/dashboard",
       });
 
       if (signInError) {
@@ -39,7 +39,7 @@ export default function SignInPage() {
         return;
       }
 
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");
@@ -54,7 +54,7 @@ export default function SignInPage() {
         {/* Logo */}
         <Link href="/" className="mb-8 inline-flex items-center gap-2">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#112D4E] text-lg font-bold text-white">
-            S
+            
           </div>
           <span className="text-xl font-bold text-[#112D4E]">
             StockPilot <span className="text-[#3F72AF]">360</span>
