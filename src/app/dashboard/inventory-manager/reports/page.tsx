@@ -44,10 +44,12 @@ type ReportTab =
   | "summary"
   | "valuation"
   | "warehouse"
+  | "product"
   | "movements"
   | "low-stock"
   | "expiry"
-  | "aging";
+  | "aging"
+  | "velocity";
 
 export default function InventoryReportsPage() {
   const {
@@ -331,10 +333,12 @@ export default function InventoryReportsPage() {
             { id: "summary", label: "Inventory Summary" },
             { id: "valuation", label: "Stock Valuation" },
             { id: "warehouse", label: "Warehouse Stock" },
+            { id: "product", label: "Product Stock" },
             { id: "movements", label: "Stock Movement" },
             { id: "low-stock", label: "Low Stock" },
             { id: "expiry", label: "Expiry" },
             { id: "aging", label: "Stock Aging" },
+            { id: "velocity", label: "Fast/Slow-Moving" },
           ] as const
         ).map((t) => (
           <button
@@ -367,7 +371,108 @@ export default function InventoryReportsPage() {
 
       {/* Active Report Table */}
       <section className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-        {tab === "aging" ? (
+        {tab === "velocity" ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Product</th>
+                  <th className="px-3 py-3 font-medium">SKU</th>
+                  <th className="px-3 py-3 font-medium">Movements</th>
+                  <th className="px-4 py-3 font-medium">Classification</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DBE2EF]/70">
+                {products
+                  .filter((p) => p.status === "Active")
+                  .map((p) => {
+                    const count = movements.filter(
+                      (m) => m.productId === p.id
+                    ).length;
+                    const tier =
+                      count >= 2
+                        ? "Fast-Moving"
+                        : count === 1
+                        ? "Slow-Moving"
+                        : "Dead Stock";
+                    return (
+                      <tr key={p.id} className="hover:bg-[#F8FAFD]">
+                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                          {p.name}
+                        </td>
+                        <td className="px-3 py-3 font-mono text-slate-500">
+                          {p.sku}
+                        </td>
+                        <td className="px-3 py-3 font-medium text-[#112D4E]">
+                          {count}
+                        </td>
+                        <td className="px-4 py-3">
+                          <StatusBadge
+                            status={
+                              tier === "Fast-Moving"
+                                ? "active"
+                                : tier === "Slow-Moving"
+                                ? "trial"
+                                : "suspended"
+                            }
+                            label={tier}
+                          />
+                        </td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+        ) : tab === "product" ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Product</th>
+                  <th className="px-3 py-3 font-medium">SKU</th>
+                  <th className="px-3 py-3 font-medium">Total On-Hand</th>
+                  <th className="px-3 py-3 font-medium">Total Eligible</th>
+                  <th className="px-4 py-3 font-medium">Total Valuation</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DBE2EF]/70">
+                {products
+                  .filter(
+                    (p) =>
+                      categoryFilter === "all" || p.categoryId === categoryFilter
+                  )
+                  .map((p) => {
+                    const pBal = scopedBalances.filter(
+                      (b) => b.productId === p.id
+                    );
+                    const onHand = pBal.reduce((s, b) => s + b.onHandQty, 0);
+                    const eligible = pBal.reduce(
+                      (s, b) => s + calculateEligibleAvailableStock(b),
+                      0
+                    );
+                    return (
+                      <tr key={p.id} className="hover:bg-[#F8FAFD]">
+                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                          {p.name}
+                        </td>
+                        <td className="px-3 py-3 font-mono text-slate-500">
+                          {p.sku}
+                        </td>
+                        <td className="px-3 py-3">{onHand}</td>
+                        <td className="px-3 py-3 font-medium text-[#112D4E]">
+                          {eligible}
+                        </td>
+                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                          {formatCents(onHand * p.costPriceCents)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+        ) : tab === "aging" ? (
           <div className="p-5">
             <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
               Stock Aging Distribution

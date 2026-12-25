@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { Suspense, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   Boxes,
@@ -39,15 +40,25 @@ type StockTab = "balances" | "movements" | "batches" | "intelligence";
 
 const PAGE_SIZE = 8;
 
-export default function InventoryStockPage() {
+function InventoryStockContent() {
+  const searchParams = useSearchParams();
   const { warehouses, categories, products, balances, movements, batches } =
     useInventory();
 
-  const [tab, setTab] = useState<StockTab>("balances");
+  const initialTab = searchParams.get("tab");
+  const validTab: StockTab =
+    initialTab === "movements" ||
+    initialTab === "batches" ||
+    initialTab === "intelligence"
+      ? initialTab
+      : "balances";
+  const initialStatus = searchParams.get("status") ?? "all";
+
+  const [tab, setTab] = useState<StockTab>(validTab);
   const [search, setSearch] = useState("");
   const [warehouseFilter, setWarehouseFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState(initialStatus);
   const [movementTypeFilter, setMovementTypeFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [detailProduct, setDetailProduct] = useState<Product | null>(null);
@@ -696,5 +707,13 @@ export default function InventoryStockPage() {
         onClose={() => setDetailProduct(null)}
       />
     </div>
+  );
+}
+
+export default function InventoryStockPage() {
+  return (
+    <Suspense fallback={null}>
+      <InventoryStockContent />
+    </Suspense>
   );
 }
