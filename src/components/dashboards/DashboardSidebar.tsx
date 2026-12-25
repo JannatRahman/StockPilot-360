@@ -12,7 +12,8 @@ export function DashboardSidebar() {
     pathname?.startsWith("/dashboard/super-admin") ||
     pathname?.startsWith("/dashboard/owner") ||
     pathname?.startsWith("/dashboard/admin") ||
-    pathname?.startsWith("/dashboard/inventory-manager")
+    pathname?.startsWith("/dashboard/inventory-manager") ||
+    pathname?.startsWith("/dashboard/warehouse-manager")
   ) {
     return null;
   }
