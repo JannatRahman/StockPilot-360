@@ -200,7 +200,7 @@ export default function InventoryDashboardPage() {
       {
         status: "Overstocked",
         count: balanceStatuses.filter((r) => r.status === "Overstocked").length,
-        fill: "#3F72AF",
+        fill: "#3C2A21",
       },
     ],
     [balanceStatuses, outOfStockCount]
@@ -221,8 +221,8 @@ export default function InventoryDashboardPage() {
       else dead += 1;
     }
     return [
-      { label: "Fast-Moving (2+)", count: fast, fill: "#112D4E" },
-      { label: "Slow-Moving (1)", count: slow, fill: "#3F72AF" },
+      { label: "Fast-Moving (2+)", count: fast, fill: "#1A120B" },
+      { label: "Slow-Moving (1)", count: slow, fill: "#3C2A21" },
       { label: "Dead Stock (0)", count: dead, fill: "#94A3B8" },
     ];
   }, [activeProducts, filteredMovements]);
@@ -246,7 +246,7 @@ export default function InventoryDashboardPage() {
               aria-label="Filter by date range"
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value as "3m" | "6m")}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="6m">Last 6 Months</option>
               <option value="3m">Last 3 Months</option>
@@ -255,7 +255,7 @@ export default function InventoryDashboardPage() {
               aria-label="Filter by warehouse"
               value={warehouseFilter}
               onChange={(e) => setWarehouseFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="all">All Warehouses</option>
               {warehouses.map((w) => (
@@ -270,7 +270,7 @@ export default function InventoryDashboardPage() {
                 setWarehouseFilter("all");
                 setDateRange("6m");
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#D5CEA3] bg-white px-2.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -280,10 +280,10 @@ export default function InventoryDashboardPage() {
       />
 
       {/* Quick Actions */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#112D4E]">Quick Actions</h2>
+            <h2 className="text-sm font-semibold text-[#1A120B]">Quick Actions</h2>
             <p className="text-xs text-slate-500">
               Jump directly to catalog, stock balances, or discrepancy requests.
             </p>
@@ -291,23 +291,23 @@ export default function InventoryDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/dashboard/inventory-manager/products"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Product
             </Link>
             <Link
               href="/dashboard/inventory-manager/stock"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <Boxes className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Boxes className="h-3.5 w-3.5 text-[#3C2A21]" />
               View Stock
             </Link>
             <Link
               href="/dashboard/inventory-manager/adjustments"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <ClipboardCheck className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <ClipboardCheck className="h-3.5 w-3.5 text-[#3C2A21]" />
               Request Adjustment
             </Link>
           </div>
@@ -317,17 +317,17 @@ export default function InventoryDashboardPage() {
       {/* 8 Clickable KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Link href="/dashboard/inventory-manager/products" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Total Products
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {activeProducts.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <Package className="h-5 w-5" />
               </div>
             </div>
@@ -336,17 +336,17 @@ export default function InventoryDashboardPage() {
         </Link>
 
         <Link href="/dashboard/inventory-manager/stock" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Total Stock Units
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {formatNumber(totalOnHandUnits)}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <Boxes className="h-5 w-5" />
               </div>
             </div>
@@ -357,17 +357,17 @@ export default function InventoryDashboardPage() {
         </Link>
 
         <Link href="/dashboard/inventory-manager/reports" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Total Inventory Value
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {formatCentsCompact(totalInventoryValueCents)}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <DollarSign className="h-5 w-5" />
               </div>
             </div>
@@ -376,7 +376,7 @@ export default function InventoryDashboardPage() {
         </Link>
 
         <Link href="/dashboard/inventory-manager/stock?status=Low+Stock" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
@@ -397,7 +397,7 @@ export default function InventoryDashboardPage() {
         </Link>
 
         <Link href="/dashboard/inventory-manager/stock?status=Out+of+Stock" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
@@ -418,17 +418,17 @@ export default function InventoryDashboardPage() {
         </Link>
 
         <Link href="/dashboard/inventory-manager/adjustments" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Pending Adjustments
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {pendingAdjustments.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <ClipboardCheck className="h-5 w-5" />
               </div>
             </div>
@@ -437,7 +437,7 @@ export default function InventoryDashboardPage() {
         </Link>
 
         <Link href="/dashboard/inventory-manager/stock?tab=batches" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
@@ -456,17 +456,17 @@ export default function InventoryDashboardPage() {
         </Link>
 
         <Link href="/dashboard/inventory-manager/stock?tab=movements" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Stock Movements
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {filteredMovements.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <Activity className="h-5 w-5" />
               </div>
             </div>
@@ -499,21 +499,21 @@ export default function InventoryDashboardPage() {
 
       {/* Low Stock Products + Near-Expiry Products */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Low Stock & Out-of-Stock Products
             </h2>
             <Link
               href="/dashboard/inventory-manager/stock"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#3F72AF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Stock Management <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-3 py-3 font-medium">Warehouse</th>
@@ -523,7 +523,7 @@ export default function InventoryDashboardPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {lowStockRows.slice(0, 5).map((r) => {
                   const wh = warehouses.find((w) => w.id === r.balance.warehouseId);
                   const reorder = calculateSuggestedReorderQty(
@@ -531,21 +531,21 @@ export default function InventoryDashboardPage() {
                     r.product.maxStockLevel
                   );
                   return (
-                    <tr key={r.balance.id} className="hover:bg-[#F8FAFD]">
+                    <tr key={r.balance.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#112D4E]">
+                        <p className="font-semibold text-[#1A120B]">
                           {r.product.name}
                         </p>
                         <p className="text-[11px] text-slate-500">{r.product.sku}</p>
                       </td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 font-semibold text-[#112D4E]">
+                      <td className="px-3 py-3 font-semibold text-[#1A120B]">
                         {r.eligible}
                       </td>
                       <td className="px-3 py-3 text-slate-500">
                         {r.product.minStockLevel}
                       </td>
-                      <td className="px-3 py-3 font-medium text-[#3F72AF]">
+                      <td className="px-3 py-3 font-medium text-[#3C2A21]">
                         +{reorder}
                       </td>
                       <td className="px-4 py-3">
@@ -562,21 +562,21 @@ export default function InventoryDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Near-Expiry & Expired Batches
             </h2>
             <Link
               href="/dashboard/inventory-manager/stock?tab=batches"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#3F72AF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#3C2A21] hover:underline"
             >
               View Batches <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Product / Batch</th>
                   <th className="px-3 py-3 font-medium">Warehouse</th>
@@ -585,14 +585,14 @@ export default function InventoryDashboardPage() {
                   <th className="px-4 py-3 font-medium">Days Left</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {nearExpiryBatches.slice(0, 5).map(({ batch, days, status }) => {
                   const prod = products.find((p) => p.id === batch.productId);
                   const wh = warehouses.find((w) => w.id === batch.warehouseId);
                   return (
-                    <tr key={batch.id} className="hover:bg-[#F8FAFD]">
+                    <tr key={batch.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#112D4E]">
+                        <p className="font-semibold text-[#1A120B]">
                           {prod?.name}
                         </p>
                         <p className="font-mono text-[11px] text-slate-500">
@@ -600,7 +600,7 @@ export default function InventoryDashboardPage() {
                         </p>
                       </td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {batch.quantity}
                       </td>
                       <td className="px-3 py-3 text-slate-500">
@@ -623,21 +623,21 @@ export default function InventoryDashboardPage() {
 
       {/* Recent Stock Movements + Pending Adjustments + Recently Updated Products */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="lg:col-span-2 rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Recent Stock Movements (Read-Only)
             </h2>
             <Link
               href="/dashboard/inventory-manager/stock?tab=movements"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               All Movements
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-3 py-3 font-medium">Warehouse</th>
@@ -646,13 +646,13 @@ export default function InventoryDashboardPage() {
                   <th className="px-4 py-3 font-medium">Reference / Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredMovements.slice(0, 5).map((m) => {
                   const prod = products.find((p) => p.id === m.productId);
                   const wh = warehouses.find((w) => w.id === m.warehouseId);
                   return (
-                    <tr key={m.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-medium text-[#112D4E]">
+                    <tr key={m.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-medium text-[#1A120B]">
                         {prod?.name}
                       </td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
@@ -678,14 +678,14 @@ export default function InventoryDashboardPage() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Pending Adjustments
               </h2>
               <Link
                 href="/dashboard/inventory-manager/adjustments"
-                className="text-xs font-medium text-[#3F72AF] hover:underline"
+                className="text-xs font-medium text-[#3C2A21] hover:underline"
               >
                 View all
               </Link>
@@ -696,9 +696,9 @@ export default function InventoryDashboardPage() {
                 return (
                   <div
                     key={adj.id}
-                    className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-2.5 text-xs"
+                    className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-2.5 text-xs"
                   >
-                    <div className="flex justify-between font-semibold text-[#112D4E]">
+                    <div className="flex justify-between font-semibold text-[#1A120B]">
                       <span>{adj.id}</span>
                       <span
                         className={
@@ -719,14 +719,14 @@ export default function InventoryDashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Recently Updated Products
               </h2>
               <Link
                 href="/dashboard/inventory-manager/products"
-                className="text-xs font-medium text-[#3F72AF] hover:underline"
+                className="text-xs font-medium text-[#3C2A21] hover:underline"
               >
                 Catalog
               </Link>
@@ -737,7 +737,7 @@ export default function InventoryDashboardPage() {
                   key={p.id}
                   className="flex items-center justify-between text-xs"
                 >
-                  <span className="truncate font-medium text-[#112D4E]">
+                  <span className="truncate font-medium text-[#1A120B]">
                     {p.name}
                   </span>
                   <span className="shrink-0 text-[11px] text-slate-500">

@@ -104,7 +104,7 @@ export default function InventoryCategoriesPage() {
               setEditingCat(null);
               setFormOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
           >
             <Plus className="h-4 w-4" />
             Add Category
@@ -152,7 +152,7 @@ export default function InventoryCategoriesPage() {
       </section>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="relative sm:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -161,14 +161,14 @@ export default function InventoryCategoriesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search categories or descriptions..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
           <select
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Statuses</option>
             <option value="Active">Active</option>
@@ -184,10 +184,10 @@ export default function InventoryCategoriesPage() {
           description="Try clearing your search or status filter."
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">
                     <button
@@ -195,7 +195,7 @@ export default function InventoryCategoriesPage() {
                       onClick={() =>
                         setSortDir((d) => (d === "asc" ? "desc" : "asc"))
                       }
-                      className="inline-flex items-center gap-1 hover:text-[#112D4E]"
+                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
                     >
                       Category Name <ArrowUpDown className="h-3 w-3" />
                     </button>
@@ -208,14 +208,14 @@ export default function InventoryCategoriesPage() {
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filtered.map((cat) => {
                   const parentName = cat.parentId
                     ? categories.find((p) => p.id === cat.parentId)?.name ?? "—"
                     : "Top-Level";
                   return (
-                    <tr key={cat.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-5 py-3.5 font-semibold text-[#112D4E]">
+                    <tr key={cat.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-5 py-3.5 font-semibold text-[#1A120B]">
                         {cat.name}
                       </td>
                       <td className="px-4 py-3.5 text-slate-600">
@@ -224,7 +224,7 @@ export default function InventoryCategoriesPage() {
                       <td className="px-4 py-3.5 text-slate-700">
                         {parentName}
                       </td>
-                      <td className="px-4 py-3.5 font-semibold text-[#112D4E]">
+                      <td className="px-4 py-3.5 font-semibold text-[#1A120B]">
                         {productCountByCat.get(cat.id) ?? 0}
                       </td>
                       <td className="px-4 py-3.5">
@@ -246,7 +246,7 @@ export default function InventoryCategoriesPage() {
                               setEditingCat(cat);
                               setFormOpen(true);
                             }}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                           >
                             <Edit3 className="h-3 w-3" />
                             Edit

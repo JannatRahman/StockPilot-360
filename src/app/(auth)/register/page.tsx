@@ -1,9 +1,9 @@
 ﻿
-'use client'
+"use client";
 
-import { useState, type FormEvent } from 'react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Eye,
   EyeOff,
@@ -13,80 +13,118 @@ import {
   ArrowRight,
   Loader2,
   AlertCircle,
-} from 'lucide-react'
+} from "lucide-react";
 
-import { authClient, signUp } from '@/lib/auth-client'
+import { authClient, signUp } from "@/lib/auth-client";
+
+const ROLE_DASHBOARDS: Record<string, string> = {
+  "super-admin": "/dashboard/super-admin",
+  "organization-owner": "/dashboard/organization-owner",
+  "inventory-manager": "/dashboard/inventory-manager",
+  "warehouse-manager": "/dashboard/warehouse-manager",
+  "procurement-officer": "/dashboard/procurement-officer",
+  "sales-manager": "/dashboard/sales-manager",
+  "finance-officer": "/dashboard/finance-officer",
+};
+
+async function redirectUserByRole(router: ReturnType<typeof useRouter>) {
+  const response = await fetch("/api/auth/get-session", {
+    method: "GET",
+    credentials: "include",
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error("Unable to retrieve your account information.");
+  }
+
+  const session = await response.json();
+  const role = session?.user?.role;
+
+  const dashboardPath =
+    typeof role === "string" ? ROLE_DASHBOARDS[role] : undefined;
+
+  if (!dashboardPath) {
+    router.replace("/unauthorized");
+    router.refresh();
+    return;
+  }
+
+  router.replace(dashboardPath);
+  router.refresh();
+}
 
 export default function SignupPage() {
-  const router = useRouter()
+  const router = useRouter();
 
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSignup = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setError('')
+    e.preventDefault();
+    setError("");
 
     if (!name.trim() || !email.trim() || !password || !confirmPassword) {
-      setError('Please fill in all fields.')
-      return
+      setError("Please fill in all fields.");
+      return;
     }
 
     if (password.length < 8) {
-      setError('Password must contain at least 8 characters.')
-      return
+      setError("Password must contain at least 8 characters.");
+      return;
     }
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match.')
-      return
+      setError("Passwords do not match.");
+      return;
     }
 
-    setLoading(true)
+    setLoading(true);
 
     try {
       const { error: signupError } = await signUp.email({
         name: name.trim(),
         email: email.trim(),
         password,
-      })
+      });
 
       if (signupError) {
-        setError(signupError.message || 'Unable to create your account.')
-        return
+        setError(signupError.message || "Unable to create your account.");
+        return;
       }
 
-      router.push('/dashboard')
-      router.refresh()
-    } catch {
-      setError('Something went wrong. Please try again.')
+      await redirectUserByRole(router);
+    } catch (err) {
+      console.error("Registration error:", err);
+      setError("Something went wrong. Please try again.");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleGoogleSignup = async () => {
-    setError('')
-    setLoading(true)
+    setError("");
+    setLoading(true);
 
     try {
       await authClient.signIn.social({
-        provider: 'google',
-        callbackURL: '/dashboard',
-      })
-    } catch {
-      setError('Google sign-up failed. Please try again.')
-      setLoading(false)
+        provider: "google",
+        callbackURL: "/auth/redirect",
+      });
+    } catch (err) {
+      console.error("Google signup error:", err);
+      setError("Google sign-up failed. Please try again.");
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
@@ -198,7 +236,7 @@ export default function SignupPage() {
 
                 <input
                   id="password"
-                  type={showPassword ? 'text' : 'password'}
+                  type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   placeholder="Create a password"
                   value={password}
@@ -212,7 +250,7 @@ export default function SignupPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
                 >
                   {showPassword ? (
@@ -242,7 +280,7 @@ export default function SignupPage() {
 
                 <input
                   id="confirmPassword"
-                  type={showConfirmPassword ? 'text' : 'password'}
+                  type={showConfirmPassword ? "text" : "password"}
                   autoComplete="new-password"
                   placeholder="Confirm your password"
                   value={confirmPassword}
@@ -254,13 +292,11 @@ export default function SignupPage() {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowConfirmPassword(!showConfirmPassword)
-                  }
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={
                     showConfirmPassword
-                      ? 'Hide confirm password'
-                      : 'Show confirm password'
+                      ? "Hide confirm password"
+                      : "Show confirm password"
                   }
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
                 >
@@ -318,7 +354,7 @@ export default function SignupPage() {
 
           {/* Sign In Link */}
           <p className="mt-7 text-center text-sm text-slate-500">
-            Already have an account?{' '}
+            Already have an account?{" "}
             <Link
               href="/login"
               className="font-semibold text-blue-600 hover:text-blue-700"
@@ -328,17 +364,19 @@ export default function SignupPage() {
           </p>
         </div>
 
+        {/* Terms */}
         <p className="mt-6 text-center text-xs text-slate-400">
-          By creating an account, you agree to our{' '}
+          By creating an account, you agree to our{" "}
           <Link href="/terms" className="underline hover:text-slate-600">
             Terms of Service
-          </Link>{' '}
-          and{' '}
+          </Link>{" "}
+          and{" "}
           <Link href="/privacy" className="underline hover:text-slate-600">
             Privacy Policy
           </Link>.
         </p>
 
+        {/* Back to Home */}
         <div className="mt-5 text-center">
           <Link
             href="/"
@@ -349,5 +387,5 @@ export default function SignupPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }

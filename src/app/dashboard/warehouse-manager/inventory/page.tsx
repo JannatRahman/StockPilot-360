@@ -186,7 +186,7 @@ export default function WarehouseInventoryPage() {
         <KpiCard title="In-Transit" value={formatNumber(overview.inTransit)} icon={Truck} />
       </section>
 
-      <div className="flex flex-wrap gap-2 border-b border-[#DBE2EF] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#D5CEA3] pb-3">
         {(
           [
             { id: "levels", label: "Stock Levels" },
@@ -203,8 +203,8 @@ export default function WarehouseInventoryPage() {
             }}
             className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
               tab === t.id
-                ? "bg-[#112D4E] text-white"
-                : "border border-[#DBE2EF] bg-white text-[#112D4E]"
+                ? "bg-[#1A120B] text-white"
+                : "border border-[#D5CEA3] bg-white text-[#1A120B]"
             }`}
           >
             {t.label}
@@ -213,7 +213,7 @@ export default function WarehouseInventoryPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -225,7 +225,7 @@ export default function WarehouseInventoryPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search product, SKU, barcode, or reference..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
 
@@ -236,7 +236,7 @@ export default function WarehouseInventoryPage() {
               setWarehouseFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Assigned Warehouses</option>
             {warehouses.map((w) => (
@@ -254,7 +254,7 @@ export default function WarehouseInventoryPage() {
                 setCategoryFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
             >
               <option value="all">All Categories</option>
               {categories
@@ -278,7 +278,7 @@ export default function WarehouseInventoryPage() {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
               >
                 <option value="all">All Statuses</option>
                 <option value="In Stock">In Stock</option>
@@ -290,7 +290,7 @@ export default function WarehouseInventoryPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs text-[#112D4E]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs text-[#1A120B]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -304,10 +304,10 @@ export default function WarehouseInventoryPage() {
           description="Try clearing your active search or warehouse filters."
         />
       ) : tab === "levels" ? (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3.5 font-medium">Product</th>
                   <th className="px-3 py-3.5 font-medium">Warehouse</th>
@@ -318,7 +318,7 @@ export default function WarehouseInventoryPage() {
                   <th className="px-4 py-3.5 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredBalances
                   .slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
                   .map(({ balance, product, eligible, status }) => {
@@ -326,9 +326,9 @@ export default function WarehouseInventoryPage() {
                       (w) => w.id === balance.warehouseId
                     );
                     return (
-                      <tr key={balance.id} className="hover:bg-[#F8FAFD]">
+                      <tr key={balance.id} className="hover:bg-[#FAF8F2]">
                         <td className="px-4 py-3">
-                          <p className="font-semibold text-[#112D4E]">
+                          <p className="font-semibold text-[#1A120B]">
                             {product.name}
                           </p>
                           <p className="font-mono text-[10px] text-slate-500">
@@ -336,13 +336,13 @@ export default function WarehouseInventoryPage() {
                           </p>
                         </td>
                         <td className="px-3 py-3 text-slate-700">{wh?.name}</td>
-                        <td className="px-3 py-3 font-medium text-[#112D4E]">
+                        <td className="px-3 py-3 font-medium text-[#1A120B]">
                           {balance.onHandQty}
                         </td>
                         <td className="px-3 py-3 text-slate-600">
                           {balance.reservedQty}
                         </td>
-                        <td className="px-3 py-3 font-bold text-[#112D4E]">
+                        <td className="px-3 py-3 font-bold text-[#1A120B]">
                           {eligible}
                         </td>
                         <td className="px-3 py-3 text-slate-500">
@@ -377,19 +377,19 @@ export default function WarehouseInventoryPage() {
           />
         </div>
       ) : tab === "movements" ? (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-3 text-xs">
-            <span className="font-semibold text-[#112D4E]">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-3 text-xs">
+            <span className="font-semibold text-[#1A120B]">
               Warehouse Stock Movements
             </span>
             <span className="inline-flex items-center gap-1 text-slate-500">
-              <Lock className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Lock className="h-3.5 w-3.5 text-[#3C2A21]" />
               Read-Only
             </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Movement ID</th>
                   <th className="px-3 py-3 font-medium">Product</th>
@@ -400,15 +400,15 @@ export default function WarehouseInventoryPage() {
                   <th className="px-4 py-3 font-medium">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredMovements
                   .slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
                   .map((m) => (
-                    <tr key={m.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={m.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {m.id}
                       </td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {productMap.get(m.productId)?.name}
                       </td>
                       <td className="px-3 py-3 text-slate-700">{m.movementType}</td>
@@ -442,10 +442,10 @@ export default function WarehouseInventoryPage() {
           />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Batch</th>
                   <th className="px-3 py-3 font-medium">Product</th>
@@ -455,19 +455,19 @@ export default function WarehouseInventoryPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredBatches.map(({ batch, product, days, status }) => (
-                  <tr key={batch.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                  <tr key={batch.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                       {batch.batchNumber}
                     </td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {product?.name}
                     </td>
                     <td className="px-3 py-3 text-slate-600">
                       {warehouses.find((w) => w.id === batch.warehouseId)?.code}
                     </td>
-                    <td className="px-3 py-3 font-semibold text-[#112D4E]">
+                    <td className="px-3 py-3 font-semibold text-[#1A120B]">
                       {batch.quantity}
                     </td>
                     <td className="px-3 py-3 text-slate-500">

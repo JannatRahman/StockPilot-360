@@ -22,8 +22,8 @@ import type { AdminAssignableRole } from "@/types/admin";
 import type { RoleDefinition } from "@/types/owner";
 
 const ACCESS_BADGE: Record<string, string> = {
-  Manage: "bg-[#112D4E] text-white",
-  Write: "bg-[#DBE2EF] text-[#112D4E]",
+  Manage: "bg-[#1A120B] text-white",
+  Write: "bg-[#D5CEA3] text-[#1A120B]",
   Read: "bg-sky-50 text-sky-700 border border-sky-200",
   None: "bg-slate-100 text-slate-400",
 };
@@ -90,9 +90,9 @@ export default function AdminRolesPage() {
         actions={
           <Link
             href="/dashboard/admin/users"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
           >
-            <Users className="h-3.5 w-3.5 text-[#3F72AF]" />
+            <Users className="h-3.5 w-3.5 text-[#3C2A21]" />
             Manage Users
           </Link>
         }
@@ -131,8 +131,8 @@ export default function AdminRolesPage() {
                 onClick={() => setSelectedRole(role)}
                 className={`w-full rounded-xl border p-4 text-left transition-all ${
                   active
-                    ? "border-[#112D4E] bg-[#112D4E] text-white shadow-sm"
-                    : "border-[#DBE2EF] bg-white text-[#112D4E] hover:bg-[#F8FAFD]"
+                    ? "border-[#1A120B] bg-[#1A120B] text-white shadow-sm"
+                    : "border-[#D5CEA3] bg-white text-[#1A120B] hover:bg-[#FAF8F2]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -141,7 +141,7 @@ export default function AdminRolesPage() {
                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                       active
                         ? "bg-white/15 text-white"
-                        : "bg-[#DBE2EF]/70 text-[#112D4E]"
+                        : "bg-[#D5CEA3]/70 text-[#1A120B]"
                     }`}
                   >
                     {roleCounts[role.name] ?? 0} members
@@ -161,12 +161,12 @@ export default function AdminRolesPage() {
 
         {/* Role Details + Operational Role Assignment */}
         <section className="space-y-6 lg:col-span-2">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DBE2EF] pb-4">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#D5CEA3] pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-[#3F72AF]" />
-                  <h2 className="text-base font-semibold text-[#112D4E]">
+                  <Shield className="h-4 w-4 text-[#3C2A21]" />
+                  <h2 className="text-base font-semibold text-[#1A120B]">
                     {selectedRole.name}
                   </h2>
                 </div>
@@ -201,9 +201,9 @@ export default function AdminRolesPage() {
               {selectedRole.permissions.map((perm) => (
                 <div
                   key={perm.module}
-                  className="flex items-center justify-between rounded-lg border border-[#DBE2EF]/80 bg-[#F8FAFD] px-3 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-[#D5CEA3]/80 bg-[#FAF8F2] px-3 py-2.5 text-xs"
                 >
-                  <span className="font-medium text-[#112D4E]">{perm.module}</span>
+                  <span className="font-medium text-[#1A120B]">{perm.module}</span>
                   <span
                     className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                       ACCESS_BADGE[perm.access]
@@ -227,9 +227,9 @@ export default function AdminRolesPage() {
                 {assignedMembers.map((m) => (
                   <span
                     key={m.id}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-1.5 text-xs font-medium text-[#112D4E]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-1.5 text-xs font-medium text-[#1A120B]"
                   >
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#112D4E] text-[10px] text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1A120B] text-[10px] text-white">
                       {m.avatarInitials}
                     </span>
                     {m.name}
@@ -241,9 +241,9 @@ export default function AdminRolesPage() {
 
           <form
             onSubmit={handleAssignSubmit}
-            className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs"
+            className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
           >
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Assign Operational Role
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -256,7 +256,7 @@ export default function AdminRolesPage() {
                 aria-label="Select operational member"
                 value={assignMemberId}
                 onChange={(e) => setAssignMemberId(e.target.value)}
-                className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 {operationalMembers.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -270,7 +270,7 @@ export default function AdminRolesPage() {
                 onChange={(e) =>
                   setAssignRole(e.target.value as AdminAssignableRole)
                 }
-                className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 {ADMIN_ASSIGNABLE_ROLES.map((r) => (
                   <option key={r} value={r}>
@@ -280,7 +280,7 @@ export default function AdminRolesPage() {
               </select>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
               >
                 Assign Role
               </button>

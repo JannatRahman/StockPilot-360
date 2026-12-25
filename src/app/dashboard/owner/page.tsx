@@ -139,10 +139,10 @@ export default function OwnerDashboardPage() {
       </section>
 
       {/* Quick Actions */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#112D4E]">Quick Actions</h2>
+            <h2 className="text-sm font-semibold text-[#1A120B]">Quick Actions</h2>
             <p className="text-xs text-slate-500">
               Navigate directly to key organization management workflows.
             </p>
@@ -150,37 +150,37 @@ export default function OwnerDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/dashboard/owner/members"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
             >
               <UserPlus className="h-3.5 w-3.5" />
               Invite a Member
             </Link>
             <Link
               href="/dashboard/owner/approvals"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <CheckSquare className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <CheckSquare className="h-3.5 w-3.5 text-[#3C2A21]" />
               Pending Approvals ({metrics.pendingApprovals})
             </Link>
             <Link
               href="/dashboard/owner/organization"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <Building2 className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Building2 className="h-3.5 w-3.5 text-[#3C2A21]" />
               Organization Settings
             </Link>
             <Link
               href="/dashboard/owner/subscription"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <CreditCard className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <CreditCard className="h-3.5 w-3.5 text-[#3C2A21]" />
               Subscription
             </Link>
             <Link
               href="/dashboard/owner/reports"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <BarChart3 className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <BarChart3 className="h-3.5 w-3.5 text-[#3C2A21]" />
               View Reports
             </Link>
           </div>
@@ -211,10 +211,10 @@ export default function OwnerDashboardPage() {
 
       {/* Low Stock Alerts + Pending Approvals + Subscription Status */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Low-Stock Alerts
               </h2>
               <p className="text-xs text-slate-500">SKUs requiring replenishment</p>
@@ -225,10 +225,10 @@ export default function OwnerDashboardPage() {
             {OWNER_LOW_STOCK_ALERTS.map((item) => (
               <div
                 key={item.id}
-                className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3 text-xs"
+                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#112D4E]">
+                  <span className="font-semibold text-[#1A120B]">
                     {item.productName}
                   </span>
                   <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
@@ -243,10 +243,10 @@ export default function OwnerDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Pending Approval Summary
               </h2>
               <p className="text-xs text-slate-500">
@@ -255,7 +255,7 @@ export default function OwnerDashboardPage() {
             </div>
             <Link
               href="/dashboard/owner/approvals"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#3F72AF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Review <ArrowRight className="h-3 w-3" />
             </Link>
@@ -269,10 +269,10 @@ export default function OwnerDashboardPage() {
               {pendingApprovalItems.map((req) => (
                 <div
                   key={req.id}
-                  className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3 text-xs"
+                  className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#112D4E]">
+                    <span className="font-semibold text-[#1A120B]">
                       {req.id}
                     </span>
                     <StatusBadge status={req.status} />
@@ -287,11 +287,11 @@ export default function OwnerDashboardPage() {
           )}
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="flex flex-col justify-between rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-[#112D4E]">
+                <h2 className="text-sm font-semibold text-[#1A120B]">
                   Subscription Status
                 </h2>
                 <p className="text-xs text-slate-500">Current organization plan</p>
@@ -301,40 +301,40 @@ export default function OwnerDashboardPage() {
             <dl className="space-y-2.5 text-xs">
               <div className="flex justify-between">
                 <dt className="text-slate-500">Active Plan</dt>
-                <dd className="font-semibold text-[#112D4E]">
+                <dd className="font-semibold text-[#1A120B]">
                   {subscription.planName}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Billing Cycle</dt>
-                <dd className="capitalize text-[#112D4E]">
+                <dd className="capitalize text-[#1A120B]">
                   {subscription.billingCycle}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Renewal Date</dt>
-                <dd className="text-[#112D4E]">
+                <dd className="text-[#1A120B]">
                   {formatDate(subscription.renewalDate)}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Users Capacity</dt>
-                <dd className="font-medium text-[#112D4E]">
+                <dd className="font-medium text-[#1A120B]">
                   {usage.usersUsed} / {currentPlan.maxUsers}
                 </dd>
               </div>
             </dl>
           </div>
-          <div className="mt-4 flex gap-2 border-t border-[#DBE2EF] pt-4">
+          <div className="mt-4 flex gap-2 border-t border-[#D5CEA3] pt-4">
             <Link
               href="/dashboard/owner/usage"
-              className="flex-1 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-center text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="flex-1 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-center text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
               Usage & Limits
             </Link>
             <Link
               href="/dashboard/owner/subscription"
-              className="flex-1 rounded-lg bg-[#112D4E] px-3 py-2 text-center text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="flex-1 rounded-lg bg-[#1A120B] px-3 py-2 text-center text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Manage Plan
             </Link>
@@ -344,10 +344,10 @@ export default function OwnerDashboardPage() {
 
       {/* Warehouse Overview + Recent Member & Organization Activity */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Warehouse Overview
               </h2>
               <p className="text-xs text-slate-500">
@@ -356,14 +356,14 @@ export default function OwnerDashboardPage() {
             </div>
             <Link
               href="/dashboard/owner/reports"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Full Report
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Warehouse</th>
                   <th className="px-4 py-3 font-medium">SKUs</th>
@@ -371,20 +371,20 @@ export default function OwnerDashboardPage() {
                   <th className="px-5 py-3 font-medium">Utilization</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {OWNER_WAREHOUSE_SUMMARIES.map((wh) => (
-                  <tr key={wh.id} className="hover:bg-[#F8FAFD]">
+                  <tr key={wh.id} className="hover:bg-[#FAF8F2]">
                     <td className="px-5 py-3">
-                      <p className="font-semibold text-[#112D4E]">{wh.name}</p>
+                      <p className="font-semibold text-[#1A120B]">{wh.name}</p>
                       <p className="text-[11px] text-slate-500">{wh.location}</p>
                     </td>
                     <td className="px-4 py-3 text-slate-700">
                       {formatNumber(wh.skuCount)}
                     </td>
-                    <td className="px-4 py-3 font-medium text-[#112D4E]">
+                    <td className="px-4 py-3 font-medium text-[#1A120B]">
                       {formatCurrency(wh.stockValue)}
                     </td>
-                    <td className="px-5 py-3 font-medium text-[#3F72AF]">
+                    <td className="px-5 py-3 font-medium text-[#3C2A21]">
                       {wh.utilizationPct}%
                     </td>
                   </tr>
@@ -394,10 +394,10 @@ export default function OwnerDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Recent Organization & Member Activity
               </h2>
               <p className="text-xs text-slate-500">
@@ -406,7 +406,7 @@ export default function OwnerDashboardPage() {
             </div>
             <Link
               href="/dashboard/owner/audit-logs"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Audit Logs
             </Link>
@@ -415,14 +415,14 @@ export default function OwnerDashboardPage() {
             {auditLogs.slice(0, 5).map((log) => (
               <div
                 key={log.id}
-                className="flex items-start gap-3 rounded-lg border border-[#DBE2EF]/70 bg-[#F8FAFD] p-3"
+                className="flex items-start gap-3 rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3"
               >
-                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#3F72AF] shadow-2xs">
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#3C2A21] shadow-2xs">
                   <Activity className="h-3.5 w-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#112D4E]">
+                    <p className="text-xs font-semibold text-[#1A120B]">
                       {log.activity}
                     </p>
                     <span className="shrink-0 text-[11px] text-slate-400">

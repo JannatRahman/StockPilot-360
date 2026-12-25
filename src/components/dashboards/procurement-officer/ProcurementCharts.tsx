@@ -21,7 +21,7 @@ import {
 import { ChartCard } from "@/components/dashboards/super-admin/PlatformCharts";
 import { formatCentsCompact } from "@/lib/procurement-officer/calculations";
 
-const PALETTE = ["#112D4E", "#3F72AF", "#8DB7EB", "#10B981", "#F59E0B", "#EF4444"];
+const PALETTE = ["#1A120B", "#3C2A21", "#D5CEA3", "#10B981", "#F59E0B", "#EF4444"];
 
 export function MonthlySpendTrendChart({
   data,
@@ -38,8 +38,8 @@ export function MonthlySpendTrendChart({
           <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="poSpendGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#3F72AF" stopOpacity={0.28} />
-                <stop offset="95%" stopColor="#3F72AF" stopOpacity={0.02} />
+                <stop offset="5%" stopColor="#3C2A21" stopOpacity={0.28} />
+                <stop offset="95%" stopColor="#3C2A21" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
@@ -52,13 +52,13 @@ export function MonthlySpendTrendChart({
             />
             <Tooltip
               formatter={(value) => [formatCentsCompact(Number(value ?? 0)), "Spend"]}
-              contentStyle={{ borderRadius: 10, borderColor: "#DBE2EF", fontSize: 12 }}
+              contentStyle={{ borderRadius: 10, borderColor: "#D5CEA3", fontSize: 12 }}
             />
             <Area
               type="monotone"
               dataKey="spendCents"
               name="Spend"
-              stroke="#3F72AF"
+              stroke="#3C2A21"
               strokeWidth={2.5}
               fill="url(#poSpendGrad)"
             />
@@ -96,7 +96,7 @@ export function PoStatusDistributionChart({
                 <Cell key={entry.status} fill={PALETTE[idx % PALETTE.length]} />
               ))}
             </Pie>
-            <Tooltip contentStyle={{ borderRadius: 10, borderColor: "#DBE2EF", fontSize: 12 }} />
+            <Tooltip contentStyle={{ borderRadius: 10, borderColor: "#D5CEA3", fontSize: 12 }} />
             <Legend wrapperStyle={{ fontSize: 12 }} />
           </PieChart>
         </ResponsiveContainer>
@@ -130,15 +130,15 @@ export function SupplierSpendBarChart({
               type="category"
               dataKey="supplier"
               width={118}
-              tick={{ fontSize: 11, fill: "#112D4E" }}
+              tick={{ fontSize: 11, fill: "#1A120B" }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
               formatter={(value) => [formatCentsCompact(Number(value ?? 0)), "Spend"]}
-              contentStyle={{ borderRadius: 10, borderColor: "#DBE2EF", fontSize: 12 }}
+              contentStyle={{ borderRadius: 10, borderColor: "#D5CEA3", fontSize: 12 }}
             />
-            <Bar dataKey="spendCents" name="Spend" fill="#112D4E" radius={[0, 6, 6, 0]} barSize={18} />
+            <Bar dataKey="spendCents" name="Spend" fill="#1A120B" radius={[0, 6, 6, 0]} barSize={18} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -170,7 +170,7 @@ export function OnTimeDeliveryChart({
             />
             <Tooltip
               formatter={(value) => [`${Number(value ?? 0)}%`, "On-Time Rate"]}
-              contentStyle={{ borderRadius: 10, borderColor: "#DBE2EF", fontSize: 12 }}
+              contentStyle={{ borderRadius: 10, borderColor: "#D5CEA3", fontSize: 12 }}
             />
             <Line
               type="monotone"
@@ -210,9 +210,9 @@ export function WarehouseProcurementBarChart({
             />
             <Tooltip
               formatter={(value) => [formatCentsCompact(Number(value ?? 0)), "Spend"]}
-              contentStyle={{ borderRadius: 10, borderColor: "#DBE2EF", fontSize: 12 }}
+              contentStyle={{ borderRadius: 10, borderColor: "#D5CEA3", fontSize: 12 }}
             />
-            <Bar dataKey="spendCents" name="Spend" fill="#3F72AF" radius={[6, 6, 0, 0]} barSize={32} />
+            <Bar dataKey="spendCents" name="Spend" fill="#3C2A21" radius={[6, 6, 0, 0]} barSize={32} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -243,7 +243,7 @@ export function ReturnsTrendBarChart({
             />
             <Tooltip
               formatter={(value) => [formatCentsCompact(Number(value ?? 0)), "Returns"]}
-              contentStyle={{ borderRadius: 10, borderColor: "#DBE2EF", fontSize: 12 }}
+              contentStyle={{ borderRadius: 10, borderColor: "#D5CEA3", fontSize: 12 }}
             />
             <Bar dataKey="returnsCents" name="Returns" fill="#F59E0B" radius={[6, 6, 0, 0]} barSize={28} />
           </BarChart>

@@ -101,7 +101,7 @@ export default function PlatformAnalyticsPage() {
       {
         name: "Trial",
         count: organizations.filter((o) => o.status === "trial").length,
-        fill: "#3F72AF",
+        fill: "#3C2A21",
       },
       {
         name: "Suspended",
@@ -123,7 +123,7 @@ export default function PlatformAnalyticsPage() {
               aria-label="Filter analytics date range"
               value={range}
               onChange={(e) => setRange(e.target.value as RangeFilter)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             >
               <option value="12m">Last 12 Months</option>
               <option value="6m">Last 6 Months</option>
@@ -133,7 +133,7 @@ export default function PlatformAnalyticsPage() {
               aria-label="Select analytics granularity"
               value={granularity}
               onChange={(e) => setGranularity(e.target.value as Granularity)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             >
               <option value="monthly">Monthly View</option>
               <option value="quarterly">Quarterly View</option>

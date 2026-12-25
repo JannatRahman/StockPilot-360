@@ -100,7 +100,7 @@ export default function SuperAdminDashboardPage() {
       {
         name: "Trial",
         count: organizations.filter((o) => o.status === "trial").length,
-        fill: "#3F72AF",
+        fill: "#3C2A21",
       },
       {
         name: "Suspended",
@@ -167,15 +167,15 @@ export default function SuperAdminDashboardPage() {
         description="Welcome back. Here is the live platform overview across all StockPilot 360 tenants."
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
-              <Calendar className="h-3.5 w-3.5 text-[#3F72AF]" />
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+              <Calendar className="h-3.5 w-3.5 text-[#3C2A21]" />
               {todayFormatted}
             </span>
             <select
               aria-label="Select dashboard date range"
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value as DateRangeOption)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-1.5 text-xs font-medium text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             >
               <option value="12m">Last 12 Months</option>
               <option value="6m">Last 6 Months</option>
@@ -254,10 +254,10 @@ export default function SuperAdminDashboardPage() {
       </section>
 
       {/* Quick Actions */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#112D4E]">Quick Actions</h2>
+            <h2 className="text-sm font-semibold text-[#1A120B]">Quick Actions</h2>
             <p className="text-xs text-slate-500">
               Jump directly to core platform administration workflows.
             </p>
@@ -265,37 +265,37 @@ export default function SuperAdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/dashboard/super-admin/organizations"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
             >
               <Building2 className="h-3.5 w-3.5" />
               View Organizations
             </Link>
             <Link
               href="/dashboard/super-admin/subscriptions"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <CreditCard className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <CreditCard className="h-3.5 w-3.5 text-[#3C2A21]" />
               Manage Subscriptions
             </Link>
             <Link
               href="/dashboard/super-admin/plans"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <Layers className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Layers className="h-3.5 w-3.5 text-[#3C2A21]" />
               Manage Plans
             </Link>
             <Link
               href="/dashboard/super-admin/users"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <Users className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Users className="h-3.5 w-3.5 text-[#3C2A21]" />
               View Platform Users
             </Link>
             <Link
               href="/dashboard/super-admin/audit-logs"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
             >
-              <ScrollText className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <ScrollText className="h-3.5 w-3.5 text-[#3C2A21]" />
               View Audit Logs
             </Link>
           </div>
@@ -332,10 +332,10 @@ export default function SuperAdminDashboardPage() {
 
       {/* Recent Organizations + Organizations Nearing Limits */}
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-2 rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
+        <div className="xl:col-span-2 rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Recent Organizations
               </h2>
               <p className="text-xs text-slate-500">
@@ -344,14 +344,14 @@ export default function SuperAdminDashboardPage() {
             </div>
             <Link
               href="/dashboard/super-admin/organizations"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#3F72AF] hover:text-[#112D4E]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#3C2A21] hover:text-[#1A120B]"
             >
               View all <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Organization</th>
                   <th className="px-4 py-3 font-medium">Owner</th>
@@ -361,10 +361,10 @@ export default function SuperAdminDashboardPage() {
                   <th className="px-5 py-3 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {recentOrganizations.map((org) => (
-                  <tr key={org.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3 font-medium text-[#112D4E]">
+                  <tr key={org.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3 font-medium text-[#1A120B]">
                       {org.name}
                     </td>
                     <td className="px-4 py-3 text-slate-600">{org.ownerName}</td>
@@ -380,7 +380,7 @@ export default function SuperAdminDashboardPage() {
                     <td className="px-5 py-3 text-right">
                       <Link
                         href={`/dashboard/super-admin/organizations/${org.id}`}
-                        className="font-medium text-[#3F72AF] hover:text-[#112D4E] hover:underline"
+                        className="font-medium text-[#3C2A21] hover:text-[#1A120B] hover:underline"
                       >
                         Details
                       </Link>
@@ -392,10 +392,10 @@ export default function SuperAdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Organizations Nearing Limits
               </h2>
               <p className="text-xs text-slate-500">
@@ -408,12 +408,12 @@ export default function SuperAdminDashboardPage() {
             {orgsNearingLimits.map(({ org, highest }) => (
               <div
                 key={org.id}
-                className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3"
+                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <Link
                     href={`/dashboard/super-admin/organizations/${org.id}`}
-                    className="text-xs font-semibold text-[#112D4E] hover:text-[#3F72AF] hover:underline"
+                    className="text-xs font-semibold text-[#1A120B] hover:text-[#3C2A21] hover:underline"
                   >
                     {org.name}
                   </Link>
@@ -439,10 +439,10 @@ export default function SuperAdminDashboardPage() {
 
       {/* Recent Subscription Activities + Recent Platform Activity */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Recent Subscription Activities
               </h2>
               <p className="text-xs text-slate-500">
@@ -451,14 +451,14 @@ export default function SuperAdminDashboardPage() {
             </div>
             <Link
               href="/dashboard/super-admin/subscriptions"
-              className="text-xs font-medium text-[#3F72AF] hover:text-[#112D4E]"
+              className="text-xs font-medium text-[#3C2A21] hover:text-[#1A120B]"
             >
               Manage
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Organization</th>
                   <th className="px-4 py-3 font-medium">Previous</th>
@@ -467,19 +467,19 @@ export default function SuperAdminDashboardPage() {
                   <th className="px-5 py-3 font-medium">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {RECENT_SUBSCRIPTION_ACTIVITIES.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3 font-medium text-[#112D4E]">
+                  <tr key={item.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3 font-medium text-[#1A120B]">
                       <Link
                         href={`/dashboard/super-admin/organizations/${item.organizationId}`}
-                        className="hover:text-[#3F72AF] hover:underline"
+                        className="hover:text-[#3C2A21] hover:underline"
                       >
                         {item.organizationName}
                       </Link>
                     </td>
                     <td className="px-4 py-3 text-slate-500">{item.previousPlan}</td>
-                    <td className="px-4 py-3 font-medium text-[#112D4E]">
+                    <td className="px-4 py-3 font-medium text-[#1A120B]">
                       {item.currentPlan}
                     </td>
                     <td className="px-4 py-3">
@@ -504,10 +504,10 @@ export default function SuperAdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Recent Platform Activity
               </h2>
               <p className="text-xs text-slate-500">
@@ -516,7 +516,7 @@ export default function SuperAdminDashboardPage() {
             </div>
             <Link
               href="/dashboard/super-admin/audit-logs"
-              className="text-xs font-medium text-[#3F72AF] hover:text-[#112D4E]"
+              className="text-xs font-medium text-[#3C2A21] hover:text-[#1A120B]"
             >
               Audit Logs
             </Link>
@@ -525,14 +525,14 @@ export default function SuperAdminDashboardPage() {
             {RECENT_PLATFORM_ACTIVITY.map((event) => (
               <div
                 key={event.id}
-                className="flex items-start gap-3 rounded-lg border border-[#DBE2EF]/70 bg-[#F8FAFD] p-3"
+                className="flex items-start gap-3 rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3"
               >
-                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#3F72AF] shadow-2xs">
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#3C2A21] shadow-2xs">
                   <Activity className="h-3.5 w-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#112D4E]">
+                    <p className="text-xs font-semibold text-[#1A120B]">
                       {event.title}
                     </p>
                     <span className="shrink-0 text-[11px] text-slate-400">

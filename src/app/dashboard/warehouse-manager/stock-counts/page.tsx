@@ -88,7 +88,7 @@ export default function WarehouseStockCountsPage() {
           <button
             type="button"
             onClick={() => setStartOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
           >
             <Plus className="h-4 w-4" />
             Start Stock Count
@@ -118,10 +118,10 @@ export default function WarehouseStockCountsPage() {
         <KpiCard title="Completed" value={summary.completed} icon={CheckCircle2} />
       </section>
 
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
               <tr>
                 <th className="px-4 py-3.5 font-medium">Count ID</th>
                 <th className="px-3 py-3.5 font-medium">Warehouse / Location</th>
@@ -132,7 +132,7 @@ export default function WarehouseStockCountsPage() {
                 <th className="px-4 py-3.5 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DBE2EF]/70">
+            <tbody className="divide-y divide-[#D5CEA3]/70">
               {stockCounts.map((c) => {
                 const wh = warehouses.find((w) => w.id === c.warehouseId);
                 const stats = calculateCountDiscrepancies(c);
@@ -140,12 +140,12 @@ export default function WarehouseStockCountsPage() {
                   c.status === "In Progress" || c.status === "Scheduled";
 
                 return (
-                  <tr key={c.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                  <tr key={c.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                       {c.id}
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-medium text-[#112D4E]">{wh?.name}</p>
+                      <p className="font-medium text-[#1A120B]">{wh?.name}</p>
                       <p className="font-mono text-[10px] text-slate-500">
                         {c.locationCode}
                       </p>
@@ -182,7 +182,7 @@ export default function WarehouseStockCountsPage() {
                       <button
                         type="button"
                         onClick={() => openExecution(c)}
-                        className="rounded-md bg-[#112D4E] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3F72AF]"
+                        className="rounded-md bg-[#1A120B] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3C2A21]"
                       >
                         {canExecute ? "Execute Count" : "View Count"}
                       </button>
@@ -204,10 +204,10 @@ export default function WarehouseStockCountsPage() {
         >
           <form
             onSubmit={handleCreateSession}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Start Stock Count Session
               </h2>
               <button
@@ -220,13 +220,13 @@ export default function WarehouseStockCountsPage() {
             </div>
             <div className="mt-4 space-y-3 text-xs">
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Warehouse
                 </label>
                 <select
                   value={whId}
                   onChange={(e) => setWhId(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
                 >
                   {warehouses.map((w) => (
                     <option key={w.id} value={w.id}>
@@ -236,13 +236,13 @@ export default function WarehouseStockCountsPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Storage Location
                 </label>
                 <select
                   value={locCode}
                   onChange={(e) => setLocCode(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
                 >
                   {locations
                     .filter((l) => l.warehouseId === whId)
@@ -255,7 +255,7 @@ export default function WarehouseStockCountsPage() {
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Count Type
                   </label>
                   <select
@@ -263,7 +263,7 @@ export default function WarehouseStockCountsPage() {
                     onChange={(e) =>
                       setCountType(e.target.value as StockCountType)
                     }
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-xs text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-xs text-[#1A120B]"
                   >
                     <option value="Cycle Count">Cycle Count</option>
                     <option value="Full Stock Count">Full Stock Count</option>
@@ -276,26 +276,26 @@ export default function WarehouseStockCountsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Scheduled Date
                   </label>
                   <input
                     type="date"
                     value={scheduledDate}
                     onChange={(e) => setScheduledDate(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-xs text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-xs text-[#1A120B]"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Notes
                 </label>
                 <textarea
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
@@ -303,13 +303,13 @@ export default function WarehouseStockCountsPage() {
               <button
                 type="button"
                 onClick={() => setStartOpen(false)}
-                className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium"
+                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
               >
                 Start Session
               </button>
@@ -325,9 +325,9 @@ export default function WarehouseStockCountsPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 {activeSession.id} — {activeSession.countType}
               </h2>
               <button
@@ -341,7 +341,7 @@ export default function WarehouseStockCountsPage() {
 
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+                <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                   <tr>
                     <th className="px-3 py-2 font-medium">Product</th>
                     <th className="px-3 py-2 font-medium">System Qty</th>
@@ -349,7 +349,7 @@ export default function WarehouseStockCountsPage() {
                     <th className="px-3 py-2 font-medium">Discrepancy</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DBE2EF]/70">
+                <tbody className="divide-y divide-[#D5CEA3]/70">
                   {draftItems.map((it, idx) => {
                     const prod = products.find((p) => p.id === it.productId);
                     const diff =
@@ -362,7 +362,7 @@ export default function WarehouseStockCountsPage() {
 
                     return (
                       <tr key={it.productId}>
-                        <td className="px-3 py-2.5 font-medium text-[#112D4E]">
+                        <td className="px-3 py-2.5 font-medium text-[#1A120B]">
                           {prod?.name} ({prod?.sku})
                         </td>
                         <td className="px-3 py-2.5">{it.systemQty}</td>
@@ -383,7 +383,7 @@ export default function WarehouseStockCountsPage() {
                                 )
                               );
                             }}
-                            className="w-24 rounded border border-[#DBE2EF] px-2 py-1 text-xs"
+                            className="w-24 rounded border border-[#D5CEA3] px-2 py-1 text-xs"
                           />
                         </td>
                         <td
@@ -410,7 +410,7 @@ export default function WarehouseStockCountsPage() {
 
             {activeSession.status !== "Submitted" &&
             activeSession.status !== "Completed" ? (
-              <div className="mt-5 flex justify-end gap-2 border-t border-[#DBE2EF] pt-4">
+              <div className="mt-5 flex justify-end gap-2 border-t border-[#D5CEA3] pt-4">
                 <button
                   type="button"
                   onClick={() => {
@@ -418,7 +418,7 @@ export default function WarehouseStockCountsPage() {
                     setFeedback(`Draft saved locally for ${activeSession.id}.`);
                     setActiveSession(null);
                   }}
-                  className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium text-[#112D4E]"
+                  className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium text-[#1A120B]"
                 >
                   Save Draft
                 </button>
@@ -431,7 +431,7 @@ export default function WarehouseStockCountsPage() {
                     );
                     setActiveSession(null);
                   }}
-                  className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+                  className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
                 >
                   Submit for Review
                 </button>

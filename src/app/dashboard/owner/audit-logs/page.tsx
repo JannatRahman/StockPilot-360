@@ -96,15 +96,15 @@ export default function OwnerAuditLogsPage() {
         description={`Historical activity ledger scoped exclusively to ${organization.name}.`}
         badge={`${auditLogs.length} Records`}
         actions={
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
-            <Lock className="h-3.5 w-3.5 text-[#3F72AF]" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+            <Lock className="h-3.5 w-3.5 text-[#3C2A21]" />
             Read-Only History
           </span>
         }
       />
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -116,7 +116,7 @@ export default function OwnerAuditLogsPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search activity, user, or entity..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E] placeholder:text-slate-400 focus:border-[#3F72AF] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -127,7 +127,7 @@ export default function OwnerAuditLogsPage() {
               setUserFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Users</option>
             {uniqueUsers.map((u) => (
@@ -144,7 +144,7 @@ export default function OwnerAuditLogsPage() {
               setCategoryFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Categories</option>
             {uniqueCategories.map((c) => (
@@ -161,7 +161,7 @@ export default function OwnerAuditLogsPage() {
               setStatusFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Outcomes</option>
             <option value="success">Success</option>
@@ -178,7 +178,7 @@ export default function OwnerAuditLogsPage() {
                 setFromDate(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             />
             <input
               type="date"
@@ -188,13 +188,13 @@ export default function OwnerAuditLogsPage() {
                 setToDate(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             />
             <button
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -211,17 +211,17 @@ export default function OwnerAuditLogsPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">Activity</th>
                   <th className="px-4 py-3.5 font-medium">Performed By</th>
@@ -232,10 +232,10 @@ export default function OwnerAuditLogsPage() {
                   <th className="px-5 py-3.5 text-right font-medium">Inspect</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginated.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3.5 font-medium text-[#112D4E]">
+                  <tr key={log.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3.5 font-medium text-[#1A120B]">
                       {log.activity}
                     </td>
                     <td className="px-4 py-3.5 text-slate-700">
@@ -255,7 +255,7 @@ export default function OwnerAuditLogsPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedLog(log)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                       >
                         <Eye className="h-3 w-3" />
                         Details
@@ -283,9 +283,9 @@ export default function OwnerAuditLogsPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+          <div className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Audit Event Details
               </h2>
               <button
@@ -299,7 +299,7 @@ export default function OwnerAuditLogsPage() {
             <dl className="mt-4 space-y-2.5 text-xs">
               <div>
                 <dt className="text-slate-500">Activity</dt>
-                <dd className="mt-0.5 font-semibold text-[#112D4E]">
+                <dd className="mt-0.5 font-semibold text-[#1A120B]">
                   {selectedLog.activity}
                 </dd>
               </div>
@@ -309,23 +309,23 @@ export default function OwnerAuditLogsPage() {
               </div>
               <div className="flex justify-between pt-2">
                 <dt className="text-slate-500">Performed By</dt>
-                <dd className="font-medium text-[#112D4E]">
+                <dd className="font-medium text-[#1A120B]">
                   {selectedLog.performedBy}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Category</dt>
-                <dd className="text-[#112D4E]">{selectedLog.category}</dd>
+                <dd className="text-[#1A120B]">{selectedLog.category}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Entity</dt>
-                <dd className="font-mono text-[#112D4E]">
+                <dd className="font-mono text-[#1A120B]">
                   {selectedLog.relatedEntity}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Timestamp</dt>
-                <dd className="font-mono text-[#112D4E]">
+                <dd className="font-mono text-[#1A120B]">
                   {selectedLog.timestamp}
                 </dd>
               </div>

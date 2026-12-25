@@ -95,7 +95,7 @@ export default function WarehousePickingPage() {
         />
       </section>
 
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="relative sm:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -104,14 +104,14 @@ export default function WarehousePickingPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by order number, customer, or product..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
           <select
             aria-label="Filter by warehouse"
             value={warehouseFilter}
             onChange={(e) => setWarehouseFilter(e.target.value)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Warehouses</option>
             {warehouses.map((w) => (
@@ -123,10 +123,10 @@ export default function WarehousePickingPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
               <tr>
                 <th className="px-4 py-3.5 font-medium">Order</th>
                 <th className="px-3 py-3.5 font-medium">Product / Location</th>
@@ -136,7 +136,7 @@ export default function WarehousePickingPage() {
                 <th className="px-4 py-3.5 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DBE2EF]/70">
+            <tbody className="divide-y divide-[#D5CEA3]/70">
               {filtered.map((f) => {
                 const prod = products.find((p) => p.id === f.productId);
                 const wh = warehouses.find((w) => w.id === f.warehouseId);
@@ -144,23 +144,23 @@ export default function WarehousePickingPage() {
                   f.status === "Pending Picking" || f.status === "Picking";
 
                 return (
-                  <tr key={f.id} className="hover:bg-[#F8FAFD]">
+                  <tr key={f.id} className="hover:bg-[#FAF8F2]">
                     <td className="px-4 py-3">
-                      <p className="font-mono font-semibold text-[#112D4E]">
+                      <p className="font-mono font-semibold text-[#1A120B]">
                         {f.orderNumber}
                       </p>
                       <p className="text-[11px] text-slate-500">{f.customer}</p>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-medium text-[#112D4E]">{prod?.name}</p>
+                      <p className="font-medium text-[#1A120B]">{prod?.name}</p>
                       <p className="font-mono text-[10px] text-slate-500">
                         {f.locationCode}
                       </p>
                     </td>
                     <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {f.requiredQty} / {f.reservedQty} /{" "}
-                      <strong className="text-[#3F72AF]">{f.pickedQty}</strong>
+                      <strong className="text-[#3C2A21]">{f.pickedQty}</strong>
                     </td>
                     <td className="px-3 py-3">
                       <StatusBadge status="trial" label={f.status} />
@@ -175,7 +175,7 @@ export default function WarehousePickingPage() {
                             setNotes(f.notes);
                             setError("");
                           }}
-                          className="rounded-md bg-[#112D4E] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3F72AF]"
+                          className="rounded-md bg-[#1A120B] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3C2A21]"
                         >
                           Record Pick
                         </button>
@@ -201,10 +201,10 @@ export default function WarehousePickingPage() {
         >
           <form
             onSubmit={handlePickSubmit}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Record Picking — {activeOrder.orderNumber}
               </h2>
               <button
@@ -222,7 +222,7 @@ export default function WarehousePickingPage() {
                 Max Allowed: <strong>{Math.min(activeOrder.requiredQty, activeOrder.reservedQty)}</strong>
               </p>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Picked Quantity
                 </label>
                 <input
@@ -231,18 +231,18 @@ export default function WarehousePickingPage() {
                   max={Math.min(activeOrder.requiredQty, activeOrder.reservedQty)}
                   value={pickedQty}
                   onChange={(e) => setPickedQty(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Picking / Short-Pick Notes
                 </label>
                 <textarea
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
@@ -250,13 +250,13 @@ export default function WarehousePickingPage() {
               <button
                 type="button"
                 onClick={() => setActiveOrder(null)}
-                className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium"
+                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
               >
                 Save Pick
               </button>

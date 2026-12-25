@@ -102,7 +102,7 @@ export default function InventoryAdjustmentsPage() {
           <button
             type="button"
             onClick={() => setFormOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
           >
             <Plus className="h-4 w-4" />
             Request Adjustment
@@ -143,7 +143,7 @@ export default function InventoryAdjustmentsPage() {
       </section>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -155,7 +155,7 @@ export default function InventoryAdjustmentsPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search by ID, product, SKU, or requester..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
 
@@ -166,7 +166,7 @@ export default function InventoryAdjustmentsPage() {
               setWarehouseFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Warehouses</option>
             {warehouses.map((w) => (
@@ -183,7 +183,7 @@ export default function InventoryAdjustmentsPage() {
               setStatusFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Statuses</option>
             <option value="Pending">Pending</option>
@@ -201,13 +201,13 @@ export default function InventoryAdjustmentsPage() {
                 setFromDate(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2.5 py-2 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2.5 py-2 text-xs text-[#1A120B]"
             />
             <button
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -222,10 +222,10 @@ export default function InventoryAdjustmentsPage() {
           description="Try clearing your search or status filter."
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3.5 font-medium">ID</th>
                   <th className="px-3 py-3.5 font-medium">Product</th>
@@ -238,17 +238,17 @@ export default function InventoryAdjustmentsPage() {
                   <th className="px-4 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginated.map((adj) => {
                   const prod = products.find((p) => p.id === adj.productId);
                   const wh = warehouses.find((w) => w.id === adj.warehouseId);
                   return (
-                    <tr key={adj.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={adj.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {adj.id}
                       </td>
                       <td className="px-3 py-3">
-                        <p className="font-semibold text-[#112D4E]">
+                        <p className="font-semibold text-[#1A120B]">
                           {prod?.name}
                         </p>
                         <p className="font-mono text-[10px] text-slate-500">
@@ -291,7 +291,7 @@ export default function InventoryAdjustmentsPage() {
                         <button
                           type="button"
                           onClick={() => setDetailAdj(adj)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                         >
                           <Eye className="h-3 w-3" />
                           Details

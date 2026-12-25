@@ -137,9 +137,9 @@ export default function AdminInvitationsPage() {
       {/* Send Invitation Form */}
       <form
         onSubmit={handleSend}
-        className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs"
+        className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
       >
-        <h2 className="text-sm font-semibold text-[#112D4E]">
+        <h2 className="text-sm font-semibold text-[#1A120B]">
           Send Workspace Invitation
         </h2>
         <p className="mt-0.5 text-xs text-slate-500">
@@ -155,14 +155,14 @@ export default function AdminInvitationsPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="colleague@apexsupply.io"
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:bg-white focus:outline-none disabled:opacity-50"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:bg-white focus:outline-none disabled:opacity-50"
           />
           <select
             aria-label="Select role for invitation"
             disabled={limitReached}
             value={role}
             onChange={(e) => setRole(e.target.value as AdminAssignableRole)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none disabled:opacity-50"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none disabled:opacity-50"
           >
             {ADMIN_ASSIGNABLE_ROLES.map((r) => (
               <option key={r} value={r}>
@@ -176,12 +176,12 @@ export default function AdminInvitationsPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Optional welcome note..."
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:bg-white focus:outline-none disabled:opacity-50"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:bg-white focus:outline-none disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={limitReached}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
             Send Invitation
@@ -190,16 +190,16 @@ export default function AdminInvitationsPage() {
       </form>
 
       {/* Invitations Table */}
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DBE2EF] px-5 py-4">
-          <h2 className="text-sm font-semibold text-[#112D4E]">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5CEA3] px-5 py-4">
+          <h2 className="text-sm font-semibold text-[#1A120B]">
             Invitation History
           </h2>
           <select
             aria-label="Filter invitations by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-1.5 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-1.5 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>
@@ -219,7 +219,7 @@ export default function AdminInvitationsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">Email</th>
                   <th className="px-4 py-3.5 font-medium">Assigned Role</th>
@@ -229,10 +229,10 @@ export default function AdminInvitationsPage() {
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filtered.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3.5 font-medium text-[#112D4E]">
+                  <tr key={inv.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3.5 font-medium text-[#1A120B]">
                       {inv.email}
                     </td>
                     <td className="px-4 py-3.5 text-slate-700">{inv.role}</td>
@@ -270,7 +270,7 @@ export default function AdminInvitationsPage() {
                                 message: `Resent invitation to ${inv.email}.`,
                               });
                             }}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                           >
                             <RefreshCw className="h-3 w-3" />
                             Resend

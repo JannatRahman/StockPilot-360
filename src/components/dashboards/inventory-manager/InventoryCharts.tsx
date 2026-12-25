@@ -19,7 +19,7 @@ import {
   YAxis,
 } from "recharts";
 
-const PIE_COLORS = ["#112D4E", "#3F72AF", "#8DB7EB", "#10B981", "#F59E0B", "#64748B"];
+const PIE_COLORS = ["#1A120B", "#3C2A21", "#D5CEA3", "#10B981", "#F59E0B", "#64748B"];
 
 export function InventoryValueChart({
   data,
@@ -31,8 +31,8 @@ export function InventoryValueChart({
       <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
         <defs>
           <linearGradient id="invValFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#3F72AF" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#3F72AF" stopOpacity={0.02} />
+            <stop offset="5%" stopColor="#3C2A21" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="#3C2A21" stopOpacity={0.02} />
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
@@ -44,14 +44,14 @@ export function InventoryValueChart({
           tickFormatter={(v) => `$${Math.round(Number(v) / 1000)}k`}
         />
         <Tooltip
-          contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }}
+          contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }}
           formatter={(v) => [`$${Number(v).toLocaleString()}`, "Inventory Value"]}
         />
         <Area
           type="monotone"
           dataKey="valueDollars"
           name="Inventory Value"
-          stroke="#112D4E"
+          stroke="#1A120B"
           strokeWidth={2}
           fill="url(#invValFill)"
         />
@@ -72,9 +72,9 @@ export function WarehouseDistributionChart({
         <XAxis dataKey="name" tick={{ fontSize: 10, fill: "#64748B" }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
         <Tooltip
-          contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }}
+          contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }}
         />
-        <Bar dataKey="units" name="On-Hand Units" fill="#3F72AF" radius={[8, 8, 0, 0]} maxBarSize={48} />
+        <Bar dataKey="units" name="On-Hand Units" fill="#3C2A21" radius={[8, 8, 0, 0]} maxBarSize={48} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -102,7 +102,7 @@ export function CategoryPieChart({
             <Cell key={entry.name} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
           ))}
         </Pie>
-        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }} />
+        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }} />
         <Legend wrapperStyle={{ fontSize: "11px" }} />
       </PieChart>
     </ResponsiveContainer>
@@ -120,10 +120,10 @@ export function MovementTrendsChart({
         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
         <XAxis dataKey="period" tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} allowDecimals={false} />
-        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }} />
+        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }} />
         <Legend wrapperStyle={{ fontSize: "12px" }} />
         <Line type="monotone" dataKey="incomingMovements" name="Incoming" stroke="#10B981" strokeWidth={2} />
-        <Line type="monotone" dataKey="outgoingMovements" name="Outgoing" stroke="#3F72AF" strokeWidth={2} />
+        <Line type="monotone" dataKey="outgoingMovements" name="Outgoing" stroke="#3C2A21" strokeWidth={2} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -140,7 +140,7 @@ export function StockHealthChart({
         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
         <XAxis dataKey="status" tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} allowDecimals={false} />
-        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }} />
+        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }} />
         <Bar dataKey="count" name="Balances" radius={[8, 8, 0, 0]} maxBarSize={48}>
           {data.map((item) => (
             <Cell key={item.status} fill={item.fill} />
@@ -162,7 +162,7 @@ export function VelocityChart({
         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
         <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} allowDecimals={false} />
-        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }} />
+        <Tooltip contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }} />
         <Bar dataKey="count" name="Products" radius={[8, 8, 0, 0]} maxBarSize={52}>
           {data.map((item) => (
             <Cell key={item.label} fill={item.fill} />

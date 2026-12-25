@@ -75,7 +75,7 @@ export default function AdminNotificationsPage() {
             type="button"
             disabled={unreadCount === 0}
             onClick={markAllNotificationsRead}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <CheckCheck className="h-4 w-4" />
             Mark All as Read
@@ -100,7 +100,7 @@ export default function AdminNotificationsPage() {
       </section>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -109,7 +109,7 @@ export default function AdminNotificationsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search notifications..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E] placeholder:text-slate-400 focus:border-[#3F72AF] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -117,7 +117,7 @@ export default function AdminNotificationsPage() {
             aria-label="Filter by category"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Categories</option>
             <option value="Member">Member</option>
@@ -133,7 +133,7 @@ export default function AdminNotificationsPage() {
               aria-label="Filter by read status"
               value={readFilter}
               onChange={(e) => setReadFilter(e.target.value)}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="unread">Unread</option>
@@ -143,7 +143,7 @@ export default function AdminNotificationsPage() {
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -160,7 +160,7 @@ export default function AdminNotificationsPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Reset Filters
             </button>
@@ -173,16 +173,16 @@ export default function AdminNotificationsPage() {
               key={item.id}
               className={`flex flex-col justify-between gap-4 rounded-xl border p-4 shadow-xs sm:flex-row sm:items-center ${
                 item.read
-                  ? "border-[#DBE2EF] bg-white"
-                  : "border-[#8DB7EB] bg-[#DBE2EF]/25"
+                  ? "border-[#D5CEA3] bg-white"
+                  : "border-[#D5CEA3] bg-[#D5CEA3]/25"
               }`}
             >
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   {!item.read ? (
-                    <span className="h-2 w-2 rounded-full bg-[#3F72AF]" />
+                    <span className="h-2 w-2 rounded-full bg-[#3C2A21]" />
                   ) : null}
-                  <h3 className="text-sm font-semibold text-[#112D4E]">
+                  <h3 className="text-sm font-semibold text-[#1A120B]">
                     {item.title}
                   </h3>
                   <StatusBadge
@@ -203,14 +203,14 @@ export default function AdminNotificationsPage() {
                 <button
                   type="button"
                   onClick={() => toggleNotificationRead(item.id)}
-                  className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-1.5 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                  className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                 >
                   {item.read ? "Mark Unread" : "Mark Read"}
                 </button>
                 <Link
                   href={item.href}
                   onClick={() => toggleNotificationRead(item.id, true)}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#112D4E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#3F72AF]"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#1A120B] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#3C2A21]"
                 >
                   Open <ArrowRight className="h-3 w-3" />
                 </Link>

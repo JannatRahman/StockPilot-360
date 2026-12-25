@@ -108,38 +108,38 @@ export default function SuperAdminProfilePage() {
       />
 
       {/* Profile Overview Card */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           {avatarPreviewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={avatarPreviewUrl}
               alt={profile.name}
-              className="h-16 w-16 rounded-full border border-[#DBE2EF] object-cover"
+              className="h-16 w-16 rounded-full border border-[#D5CEA3] object-cover"
             />
           ) : (
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#112D4E] text-lg font-bold text-white">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#1A120B] text-lg font-bold text-white">
               {profile.avatarInitials}
             </div>
           )}
 
           <div className="flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold text-[#112D4E]">
+              <h2 className="text-lg font-semibold text-[#1A120B]">
                 {profile.name}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#112D4E] px-2.5 py-0.5 text-xs font-medium text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#1A120B] px-2.5 py-0.5 text-xs font-medium text-white">
                 <ShieldCheck className="h-3 w-3" />
                 {profile.role}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1">
-                <Mail className="h-3.5 w-3.5 text-[#3F72AF]" />
+                <Mail className="h-3.5 w-3.5 text-[#3C2A21]" />
                 {profile.email}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5 text-[#3F72AF]" />
+                <Calendar className="h-3.5 w-3.5 text-[#3C2A21]" />
                 Joined {formatDate(profile.createdAt)}
               </span>
             </div>
@@ -151,11 +151,11 @@ export default function SuperAdminProfilePage() {
         {/* Profile Editing Form */}
         <form
           onSubmit={handleProfileSubmit}
-          className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs"
+          className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
         >
-          <div className="mb-4 flex items-center gap-2 border-b border-[#DBE2EF] pb-3">
-            <User className="h-4 w-4 text-[#3F72AF]" />
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
+            <User className="h-4 w-4 text-[#3C2A21]" />
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Personal Information
             </h2>
           </div>
@@ -179,62 +179,62 @@ export default function SuperAdminProfilePage() {
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Full Name
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Email Address
               </label>
               <input
                 type="email"
                 value={profile.email}
                 disabled
-                className="w-full cursor-not-allowed rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-sm text-slate-500"
+                className="w-full cursor-not-allowed rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-sm text-slate-500"
               />
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Phone Number
                 </label>
                 <input
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Department
                 </label>
                 <input
                   type="text"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Timezone
               </label>
               <select
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 <option value="America/Los_Angeles (UTC-8)">
                   America/Los_Angeles (UTC-8)
@@ -252,7 +252,7 @@ export default function SuperAdminProfilePage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Profile Image URL (Preview)
               </label>
               <input
@@ -260,14 +260,14 @@ export default function SuperAdminProfilePage() {
                 value={avatarPreviewUrl}
                 onChange={(e) => setAvatarPreviewUrl(e.target.value)}
                 placeholder="https://example.com/avatar.png"
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
 
             <div className="pt-2">
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
               >
                 Save Profile
               </button>
@@ -278,11 +278,11 @@ export default function SuperAdminProfilePage() {
         {/* Security Section */}
         <form
           onSubmit={handlePasswordSubmit}
-          className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs"
+          className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
         >
-          <div className="mb-4 flex items-center gap-2 border-b border-[#DBE2EF] pb-3">
-            <KeyRound className="h-4 w-4 text-[#3F72AF]" />
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
+            <KeyRound className="h-4 w-4 text-[#3C2A21]" />
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Security & Password
             </h2>
           </div>
@@ -306,7 +306,7 @@ export default function SuperAdminProfilePage() {
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Current Password
               </label>
               <input
@@ -314,12 +314,12 @@ export default function SuperAdminProfilePage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter current password"
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 New Password
               </label>
               <input
@@ -327,12 +327,12 @@ export default function SuperAdminProfilePage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Confirm New Password
               </label>
               <input
@@ -340,14 +340,14 @@ export default function SuperAdminProfilePage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
 
             <div className="pt-2">
               <button
                 type="submit"
-                className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-4 py-2 text-xs font-medium text-[#112D4E] transition-colors hover:bg-[#DBE2EF]/50"
+                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-4 py-2 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#D5CEA3]/50"
               >
                 Update Password
               </button>

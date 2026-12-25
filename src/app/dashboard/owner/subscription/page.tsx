@@ -53,10 +53,10 @@ export default function OwnerSubscriptionPage() {
         actions={
           <Link
             href="/dashboard/owner/usage"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
           >
             View Usage & Limits
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#3F72AF]" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#3C2A21]" />
           </Link>
         }
       />
@@ -64,20 +64,20 @@ export default function OwnerSubscriptionPage() {
       {notice ? (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-xl border border-[#8DB7EB] bg-[#DBE2EF]/40 px-4 py-3 text-xs font-medium text-[#112D4E]"
+          className="flex items-center gap-2 rounded-xl border border-[#D5CEA3] bg-[#D5CEA3]/40 px-4 py-3 text-xs font-medium text-[#1A120B]"
         >
-          <Info className="h-4 w-4 shrink-0 text-[#3F72AF]" />
+          <Info className="h-4 w-4 shrink-0 text-[#3C2A21]" />
           {notice}
         </div>
       ) : null}
 
       {/* Current Subscription Overview + Plan Features */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center justify-between border-b border-[#DBE2EF] pb-3">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <div className="mb-4 flex items-center justify-between border-b border-[#D5CEA3] pb-3">
             <div className="flex items-center gap-2">
-              <CreditCard className="h-4 w-4 text-[#3F72AF]" />
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <CreditCard className="h-4 w-4 text-[#3C2A21]" />
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Current Subscription Overview
               </h2>
             </div>
@@ -86,26 +86,26 @@ export default function OwnerSubscriptionPage() {
           <dl className="grid grid-cols-2 gap-4 text-xs">
             <div>
               <dt className="text-slate-500">Current Plan</dt>
-              <dd className="mt-1 text-base font-bold text-[#112D4E]">
+              <dd className="mt-1 text-base font-bold text-[#1A120B]">
                 {subscription.planName}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Billing Interval</dt>
-              <dd className="mt-1 font-semibold capitalize text-[#112D4E]">
+              <dd className="mt-1 font-semibold capitalize text-[#1A120B]">
                 {subscription.billingCycle} (
                 {formatCurrency(subscription.price)})
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Start Date</dt>
-              <dd className="mt-1 font-medium text-[#112D4E]">
+              <dd className="mt-1 font-medium text-[#1A120B]">
                 {formatDate(subscription.startDate)}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Next Renewal Date</dt>
-              <dd className="mt-1 font-medium text-[#112D4E]">
+              <dd className="mt-1 font-medium text-[#1A120B]">
                 {formatDate(subscription.renewalDate)}
               </dd>
             </div>
@@ -118,37 +118,37 @@ export default function OwnerSubscriptionPage() {
           ) : null}
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center justify-between border-b border-[#DBE2EF] pb-3">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <div className="mb-4 flex items-center justify-between border-b border-[#D5CEA3] pb-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#3F72AF]" />
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <Sparkles className="h-4 w-4 text-[#3C2A21]" />
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Current Plan Limits & Features
               </h2>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
-            <div className="rounded-lg bg-[#F8FAFD] p-3">
+            <div className="rounded-lg bg-[#FAF8F2] p-3">
               <p className="text-slate-500">Max Users</p>
-              <p className="mt-1 text-sm font-bold text-[#112D4E]">
+              <p className="mt-1 text-sm font-bold text-[#1A120B]">
                 {formatNumber(currentPlan.maxUsers)}
               </p>
             </div>
-            <div className="rounded-lg bg-[#F8FAFD] p-3">
+            <div className="rounded-lg bg-[#FAF8F2] p-3">
               <p className="text-slate-500">Warehouses</p>
-              <p className="mt-1 text-sm font-bold text-[#112D4E]">
+              <p className="mt-1 text-sm font-bold text-[#1A120B]">
                 {formatNumber(currentPlan.maxWarehouses)}
               </p>
             </div>
-            <div className="rounded-lg bg-[#F8FAFD] p-3">
+            <div className="rounded-lg bg-[#FAF8F2] p-3">
               <p className="text-slate-500">Products</p>
-              <p className="mt-1 text-sm font-bold text-[#112D4E]">
+              <p className="mt-1 text-sm font-bold text-[#1A120B]">
                 {formatNumber(currentPlan.maxProducts)}
               </p>
             </div>
-            <div className="rounded-lg bg-[#F8FAFD] p-3">
+            <div className="rounded-lg bg-[#FAF8F2] p-3">
               <p className="text-slate-500">Storage</p>
-              <p className="mt-1 text-sm font-bold text-[#112D4E]">
+              <p className="mt-1 text-sm font-bold text-[#1A120B]">
                 {currentPlan.maxStorageGb} GB
               </p>
             </div>
@@ -167,7 +167,7 @@ export default function OwnerSubscriptionPage() {
       {/* Plan Comparison & Upgrade Options */}
       <section className="space-y-3">
         <div>
-          <h2 className="text-sm font-semibold text-[#112D4E]">
+          <h2 className="text-sm font-semibold text-[#1A120B]">
             Available Plans & Upgrade Options
           </h2>
           <p className="text-xs text-slate-500">
@@ -186,13 +186,13 @@ export default function OwnerSubscriptionPage() {
                 key={plan.id}
                 className={`flex flex-col justify-between rounded-xl border p-5 shadow-xs ${
                   isCurrent
-                    ? "border-[#112D4E] bg-white ring-1 ring-[#112D4E]"
-                    : "border-[#DBE2EF] bg-white"
+                    ? "border-[#1A120B] bg-white ring-1 ring-[#1A120B]"
+                    : "border-[#D5CEA3] bg-white"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="text-base font-semibold text-[#112D4E]">
+                    <h3 className="text-base font-semibold text-[#1A120B]">
                       {plan.name}
                     </h3>
                     {isCurrent ? (
@@ -200,7 +200,7 @@ export default function OwnerSubscriptionPage() {
                     ) : null}
                   </div>
                   <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-2xl font-bold text-[#112D4E]">
+                    <span className="text-2xl font-bold text-[#1A120B]">
                       {formatCurrency(plan.monthlyPrice)}
                     </span>
                     <span className="text-xs text-slate-500">/ month</span>
@@ -229,12 +229,12 @@ export default function OwnerSubscriptionPage() {
                   </ul>
                 </div>
 
-                <div className="mt-5 border-t border-[#DBE2EF] pt-4">
+                <div className="mt-5 border-t border-[#D5CEA3] pt-4">
                   {isCurrent ? (
                     <button
                       type="button"
                       disabled
-                      className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-slate-500"
+                      className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-slate-500"
                     >
                       Active Plan
                     </button>
@@ -242,7 +242,7 @@ export default function OwnerSubscriptionPage() {
                     <button
                       type="button"
                       onClick={() => setUpgradeTarget(plan)}
-                      className="w-full rounded-lg bg-[#112D4E] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+                      className="w-full rounded-lg bg-[#1A120B] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
                     >
                       Request Upgrade
                     </button>
@@ -260,15 +260,15 @@ export default function OwnerSubscriptionPage() {
 
       {/* Subscription History & Billing Notice */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="lg:col-span-2 rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Subscription History
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Date</th>
                   <th className="px-4 py-3 font-medium">Event</th>
@@ -277,19 +277,19 @@ export default function OwnerSubscriptionPage() {
                   <th className="px-5 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {subscription.history.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#F8FAFD]">
+                  <tr key={item.id} className="hover:bg-[#FAF8F2]">
                     <td className="px-5 py-3 text-slate-500">
                       {formatDate(item.date)}
                     </td>
-                    <td className="px-4 py-3 font-medium text-[#112D4E]">
+                    <td className="px-4 py-3 font-medium text-[#1A120B]">
                       {item.event}
                     </td>
                     <td className="px-4 py-3 text-slate-600">
                       {item.previousPlan}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                    <td className="px-4 py-3 font-semibold text-[#1A120B]">
                       {item.currentPlan}
                     </td>
                     <td className="px-5 py-3">
@@ -305,8 +305,8 @@ export default function OwnerSubscriptionPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-dashed border-[#DBE2EF] bg-white p-5">
-          <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-dashed border-[#D5CEA3] bg-white p-5">
+          <h2 className="text-sm font-semibold text-[#1A120B]">
             Billing & Invoices
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-slate-600">
@@ -324,10 +324,10 @@ export default function OwnerSubscriptionPage() {
         >
           <form
             onSubmit={handleConfirmUpgrade}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Request Upgrade to {upgradeTarget.name}
               </h2>
               <button
@@ -344,7 +344,7 @@ export default function OwnerSubscriptionPage() {
                 be completed via Stripe once backend billing is enabled.
               </p>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Billing Cycle
                 </label>
                 <select
@@ -352,7 +352,7 @@ export default function OwnerSubscriptionPage() {
                   onChange={(e) =>
                     setBillingCycle(e.target.value as "monthly" | "annual")
                   }
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 >
                   <option value="monthly">
                     Monthly ({formatCurrency(upgradeTarget.monthlyPrice)}/mo)
@@ -367,13 +367,13 @@ export default function OwnerSubscriptionPage() {
               <button
                 type="button"
                 onClick={() => setUpgradeTarget(null)}
-                className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-medium text-[#112D4E]"
+                className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
               >
                 Submit Upgrade Request
               </button>

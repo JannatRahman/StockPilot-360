@@ -190,14 +190,14 @@ export default function WarehouseReceivingPage() {
         />
       </section>
 
-      <div className="flex flex-wrap gap-2 border-b border-[#DBE2EF] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#D5CEA3] pb-3">
         <button
           type="button"
           onClick={() => setTab("pending")}
           className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
             tab === "pending"
-              ? "bg-[#112D4E] text-white"
-              : "border border-[#DBE2EF] bg-white text-[#112D4E]"
+              ? "bg-[#1A120B] text-white"
+              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
           }`}
         >
           Purchase Orders Queue ({filteredPOs.length})
@@ -207,8 +207,8 @@ export default function WarehouseReceivingPage() {
           onClick={() => setTab("history")}
           className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
             tab === "history"
-              ? "bg-[#112D4E] text-white"
-              : "border border-[#DBE2EF] bg-white text-[#112D4E]"
+              ? "bg-[#1A120B] text-white"
+              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
           }`}
         >
           Receiving History & GRNs ({filteredGrns.length})
@@ -216,7 +216,7 @@ export default function WarehouseReceivingPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="relative sm:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -225,14 +225,14 @@ export default function WarehouseReceivingPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by PO number, GRN number, or supplier..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
           <select
             aria-label="Filter by warehouse"
             value={warehouseFilter}
             onChange={(e) => setWarehouseFilter(e.target.value)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Warehouses</option>
             {warehouses.map((w) => (
@@ -245,10 +245,10 @@ export default function WarehouseReceivingPage() {
       </div>
 
       {tab === "pending" ? (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3.5 font-medium">PO Number</th>
                   <th className="px-3 py-3.5 font-medium">Supplier</th>
@@ -260,7 +260,7 @@ export default function WarehouseReceivingPage() {
                   <th className="px-4 py-3.5 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredPOs.map((po) => {
                   const q = calculatePOQuantities(po);
                   const wh = warehouses.find((w) => w.id === po.warehouseId);
@@ -268,18 +268,18 @@ export default function WarehouseReceivingPage() {
                     (p) => p.id === po.items[0]?.productId
                   );
                   return (
-                    <tr key={po.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={po.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {po.poNumber}
                       </td>
                       <td className="px-3 py-3 text-slate-700">{po.supplier}</td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {prod?.name}
                       </td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {q.ordered} / {q.accepted} /{" "}
-                        <strong className="text-[#3F72AF]">
+                        <strong className="text-[#3C2A21]">
                           {q.outstanding}
                         </strong>
                       </td>
@@ -305,7 +305,7 @@ export default function WarehouseReceivingPage() {
                           <button
                             type="button"
                             onClick={() => openReceiveModal(po)}
-                            className="inline-flex items-center gap-1 rounded-md bg-[#112D4E] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3F72AF]"
+                            className="inline-flex items-center gap-1 rounded-md bg-[#1A120B] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3C2A21]"
                           >
                             <PackageCheck className="h-3 w-3" />
                             Receive Goods
@@ -324,10 +324,10 @@ export default function WarehouseReceivingPage() {
           </div>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3.5 font-medium">GRN Number</th>
                   <th className="px-3 py-3.5 font-medium">PO</th>
@@ -339,12 +339,12 @@ export default function WarehouseReceivingPage() {
                   <th className="px-4 py-3.5 text-right font-medium">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredGrns.map((g) => {
                   const wh = warehouses.find((w) => w.id === g.warehouseId);
                   return (
-                    <tr key={g.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={g.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {g.grnNumber}
                       </td>
                       <td className="px-3 py-3 font-mono text-slate-700">
@@ -352,7 +352,7 @@ export default function WarehouseReceivingPage() {
                       </td>
                       <td className="px-3 py-3 text-slate-700">{g.supplier}</td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {g.physicallyReceivedQty} /{" "}
                         <span className="text-emerald-700">{g.acceptedQty}</span>{" "}
                         / <span className="text-amber-700">{g.damagedQty}</span>{" "}
@@ -371,7 +371,7 @@ export default function WarehouseReceivingPage() {
                         <button
                           type="button"
                           onClick={() => setDetailGrn(g)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B]"
                         >
                           <Eye className="h-3 w-3" />
                           View GRN
@@ -395,10 +395,10 @@ export default function WarehouseReceivingPage() {
         >
           <form
             onSubmit={handleReceiveSubmit}
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Receive Goods — {activePO.poNumber}
               </h2>
               <button
@@ -417,8 +417,8 @@ export default function WarehouseReceivingPage() {
                 </p>
               ) : null}
 
-              <div className="rounded-lg bg-[#F8FAFD] p-3">
-                <p className="font-semibold text-[#112D4E]">
+              <div className="rounded-lg bg-[#FAF8F2] p-3">
+                <p className="font-semibold text-[#1A120B]">
                   {
                     products.find((p) => p.id === activePO.items[0]?.productId)
                       ?.name
@@ -434,7 +434,7 @@ export default function WarehouseReceivingPage() {
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Phys. Recv.
                   </label>
                   <input
@@ -442,11 +442,11 @@ export default function WarehouseReceivingPage() {
                     min={1}
                     value={physicallyReceived}
                     onChange={(e) => setPhysicallyReceived(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-sm text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Accepted
                   </label>
                   <input
@@ -454,11 +454,11 @@ export default function WarehouseReceivingPage() {
                     min={0}
                     value={accepted}
                     onChange={(e) => setAccepted(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-sm text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Damaged
                   </label>
                   <input
@@ -466,11 +466,11 @@ export default function WarehouseReceivingPage() {
                     min={0}
                     value={damaged}
                     onChange={(e) => setDamaged(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-sm text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Rejected
                   </label>
                   <input
@@ -478,20 +478,20 @@ export default function WarehouseReceivingPage() {
                     min={0}
                     value={rejected}
                     onChange={(e) => setRejected(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-sm text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Storage Location
                   </label>
                   <select
                     value={locationCode}
                     onChange={(e) => setLocationCode(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-xs text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-xs text-[#1A120B]"
                   >
                     {locations
                       .filter((l) => l.warehouseId === activePO.warehouseId)
@@ -503,31 +503,31 @@ export default function WarehouseReceivingPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Batch # (Optional)
                   </label>
                   <input
                     type="text"
                     value={batchNumber}
                     onChange={(e) => setBatchNumber(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-xs text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-xs text-[#1A120B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Expiry Date
                   </label>
                   <input
                     type="date"
                     value={expiryDate}
                     onChange={(e) => setExpiryDate(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-xs text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-xs text-[#1A120B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Receiving Notes
                 </label>
                 <textarea
@@ -535,22 +535,22 @@ export default function WarehouseReceivingPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Condition notes (required if damaged or rejected > 0)..."
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
 
-            <div className="mt-6 flex justify-end gap-2.5 border-t border-[#DBE2EF] pt-4">
+            <div className="mt-6 flex justify-end gap-2.5 border-t border-[#D5CEA3] pt-4">
               <button
                 type="button"
                 onClick={() => setActivePO(null)}
-                className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-medium text-[#112D4E]"
+                className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
               >
                 Create Mock GRN
               </button>
@@ -566,9 +566,9 @@ export default function WarehouseReceivingPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+          <div className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 {detailGrn.grnNumber}
               </h2>
               <button
@@ -582,36 +582,36 @@ export default function WarehouseReceivingPage() {
             <dl className="mt-4 space-y-2 text-xs">
               <div className="flex justify-between">
                 <dt className="text-slate-500">Purchase Order</dt>
-                <dd className="font-mono font-semibold text-[#112D4E]">
+                <dd className="font-mono font-semibold text-[#1A120B]">
                   {detailGrn.poNumber}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Supplier</dt>
-                <dd className="text-[#112D4E]">{detailGrn.supplier}</dd>
+                <dd className="text-[#1A120B]">{detailGrn.supplier}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Location</dt>
-                <dd className="font-mono text-[#112D4E]">
+                <dd className="font-mono text-[#1A120B]">
                   {detailGrn.locationCode}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Physically Received</dt>
-                <dd className="font-semibold text-[#112D4E]">
+                <dd className="font-semibold text-[#1A120B]">
                   {detailGrn.physicallyReceivedQty}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Accepted / Damaged / Rejected</dt>
-                <dd className="font-semibold text-[#112D4E]">
+                <dd className="font-semibold text-[#1A120B]">
                   {detailGrn.acceptedQty} / {detailGrn.damagedQty} /{" "}
                   {detailGrn.rejectedQty}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Recorded By</dt>
-                <dd className="text-[#112D4E]">{detailGrn.recordedBy}</dd>
+                <dd className="text-[#1A120B]">{detailGrn.recordedBy}</dd>
               </div>
               <div className="pt-2">
                 <dt className="text-slate-500">Notes</dt>

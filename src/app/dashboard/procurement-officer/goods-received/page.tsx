@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, Eye, PackageCheck, Search } from "lucide-react";
@@ -83,7 +83,7 @@ export default function GoodsReceivedMonitoringPage() {
       </div>
 
       {/* Tabs + Search */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap gap-1.5">
           {[
             { id: "grns", label: `GRN History (${grns.length})` },
@@ -96,8 +96,8 @@ export default function GoodsReceivedMonitoringPage() {
               onClick={() => setTab(item.id as typeof tab)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 tab === item.id
-                  ? "bg-[#112D4E] text-white"
-                  : "bg-[#F8FAFD] text-slate-600 hover:bg-[#DBE2EF]/50"
+                  ? "bg-[#1A120B] text-white"
+                  : "bg-[#FAF8F2] text-slate-600 hover:bg-[#D5CEA3]/50"
               }`}
             >
               {item.label}
@@ -112,13 +112,13 @@ export default function GoodsReceivedMonitoringPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search GRN #, PO #, or supplier..."
-            className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-1.5 pr-3 pl-9 text-xs text-[#112D4E] outline-none focus:border-[#3F72AF]"
+            className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-1.5 pr-3 pl-9 text-xs text-[#1A120B] outline-none focus:border-[#3C2A21]"
           />
         </div>
       </div>
 
       {tab === "grns" && (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           {filteredGrns.length === 0 ? (
             <div className="p-8">
               <EmptyState title="No GRNs found" description="Try clearing your search query." />
@@ -126,7 +126,7 @@ export default function GoodsReceivedMonitoringPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+                <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                   <tr>
                     <th className="px-4 py-3 font-semibold">GRN #</th>
                     <th className="px-4 py-3 font-semibold">PO #</th>
@@ -140,9 +140,9 @@ export default function GoodsReceivedMonitoringPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredGrns.map((grn) => (
-                    <tr key={grn.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-semibold text-[#112D4E]">{grn.grnNumber}</td>
-                      <td className="px-4 py-3 font-medium text-[#3F72AF]">{grn.poNumber}</td>
+                    <tr key={grn.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-semibold text-[#1A120B]">{grn.grnNumber}</td>
+                      <td className="px-4 py-3 font-medium text-[#3C2A21]">{grn.poNumber}</td>
                       <td className="px-4 py-3 text-slate-700">{getSupplierName(grn.supplierId)}</td>
                       <td className="px-4 py-3 text-slate-600">{getWarehouseName(grn.warehouseId)}</td>
                       <td className="px-4 py-3 text-slate-600">{grn.receivedDate}</td>
@@ -160,7 +160,7 @@ export default function GoodsReceivedMonitoringPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedGrn(grn)}
-                          className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#112D4E]"
+                          className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#1A120B]"
                         >
                           <Eye className="h-3.5 w-3.5" />
                         </button>
@@ -175,10 +175,10 @@ export default function GoodsReceivedMonitoringPage() {
       )}
 
       {tab === "discrepancies" && (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">GRN / PO</th>
                   <th className="px-4 py-3 font-semibold">Supplier</th>
@@ -191,15 +191,15 @@ export default function GoodsReceivedMonitoringPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {discrepancies.map((d) => (
-                  <tr key={d.id} className="hover:bg-[#F8FAFD]">
+                  <tr key={d.id} className="hover:bg-[#FAF8F2]">
                     <td className="px-4 py-3">
-                      <div className="font-semibold text-[#112D4E]">{d.grnNumber}</div>
+                      <div className="font-semibold text-[#1A120B]">{d.grnNumber}</div>
                       <div className="text-[11px] text-slate-500">{d.poNumber}</div>
                     </td>
                     <td className="px-4 py-3 text-slate-700">{getSupplierName(d.supplierId)}</td>
                     <td className="px-4 py-3 text-slate-700">{getProductName(d.productId)}</td>
                     <td className="px-4 py-3 font-medium text-amber-700">{d.discrepancyType}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#112D4E]">
+                    <td className="px-4 py-3 text-right font-semibold text-[#1A120B]">
                       {d.affectedQty}
                     </td>
                     <td className="px-4 py-3">
@@ -213,7 +213,7 @@ export default function GoodsReceivedMonitoringPage() {
                           setDiscStatus(d.resolutionStatus);
                           setDiscNotes(d.coordinationNotes);
                         }}
-                        className="rounded-lg border border-[#DBE2EF] px-2.5 py-1 text-[11px] font-semibold text-[#3F72AF] hover:bg-[#F8FAFD]"
+                        className="rounded-lg border border-[#D5CEA3] px-2.5 py-1 text-[11px] font-semibold text-[#3C2A21] hover:bg-[#FAF8F2]"
                       >
                         Update Note
                       </button>
@@ -227,10 +227,10 @@ export default function GoodsReceivedMonitoringPage() {
       )}
 
       {tab === "expected" && (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">PO #</th>
                   <th className="px-4 py-3 font-semibold">Supplier</th>
@@ -244,12 +244,12 @@ export default function GoodsReceivedMonitoringPage() {
                 {expectedPos.map((po) => {
                   const overdue = isPoOverdue(po);
                   return (
-                    <tr key={po.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-semibold text-[#112D4E]">{po.poNumber}</td>
+                    <tr key={po.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-semibold text-[#1A120B]">{po.poNumber}</td>
                       <td className="px-4 py-3 text-slate-700">{getSupplierName(po.supplierId)}</td>
                       <td className="px-4 py-3 text-slate-600">{getWarehouseName(po.warehouseId)}</td>
                       <td className="px-4 py-3">{po.expectedDeliveryDate}</td>
-                      <td className="px-4 py-3 text-right font-semibold text-[#112D4E]">
+                      <td className="px-4 py-3 text-right font-semibold text-[#1A120B]">
                         {computePoOutstandingQty(po)}
                       </td>
                       <td className="px-4 py-3">
@@ -267,10 +267,10 @@ export default function GoodsReceivedMonitoringPage() {
       {/* GRN Detail Modal */}
       {selectedGrn && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-[#DBE2EF] bg-white p-6 shadow-xl text-xs">
+          <div className="w-full max-w-lg rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl text-xs">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-base font-semibold text-[#112D4E]">{selectedGrn.grnNumber}</h2>
+                <h2 className="text-base font-semibold text-[#1A120B]">{selectedGrn.grnNumber}</h2>
                 <p className="text-slate-500">
                   Linked to {selectedGrn.poNumber} · Recorded by {selectedGrn.recordedBy}
                 </p>
@@ -278,12 +278,12 @@ export default function GoodsReceivedMonitoringPage() {
               <button
                 type="button"
                 onClick={() => setSelectedGrn(null)}
-                className="rounded-lg border border-[#DBE2EF] px-3 py-1.5 font-medium text-slate-600"
+                className="rounded-lg border border-[#D5CEA3] px-3 py-1.5 font-medium text-slate-600"
               >
                 Close
               </button>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+            <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-[#D5CEA3] bg-[#FAF8F2] p-3">
               <div>
                 <span className="text-slate-500">Supplier:</span>{" "}
                 <strong>{getSupplierName(selectedGrn.supplierId)}</strong>
@@ -321,17 +321,17 @@ export default function GoodsReceivedMonitoringPage() {
       {/* Discrepancy Coordination Modal */}
       {editingDisc && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#DBE2EF] bg-white p-6 shadow-xl text-xs">
-            <h2 className="text-base font-semibold text-[#112D4E]">
+          <div className="w-full max-w-md rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl text-xs">
+            <h2 className="text-base font-semibold text-[#1A120B]">
               Coordinate Discrepancy — {editingDisc.grnNumber}
             </h2>
             <div className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block font-semibold text-[#112D4E]">Resolution Status</label>
+                <label className="mb-1 block font-semibold text-[#1A120B]">Resolution Status</label>
                 <select
                   value={discStatus}
                   onChange={(e) => setDiscStatus(e.target.value as DiscrepancyResolutionStatus)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
                 >
                   <option value="Open">Open</option>
                   <option value="Supplier Contacted">Supplier Contacted</option>
@@ -341,19 +341,19 @@ export default function GoodsReceivedMonitoringPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block font-semibold text-[#112D4E]">Coordination Notes</label>
+                <label className="mb-1 block font-semibold text-[#1A120B]">Coordination Notes</label>
                 <textarea
                   rows={3}
                   value={discNotes}
                   onChange={(e) => setDiscNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditingDisc(null)}
-                  className="rounded-lg border border-[#DBE2EF] px-4 py-2 font-semibold text-slate-600"
+                  className="rounded-lg border border-[#D5CEA3] px-4 py-2 font-semibold text-slate-600"
                 >
                   Cancel
                 </button>
@@ -363,7 +363,7 @@ export default function GoodsReceivedMonitoringPage() {
                     updateDiscrepancy(editingDisc.id, discStatus, discNotes);
                     setEditingDisc(null);
                   }}
-                  className="rounded-lg bg-[#112D4E] px-4 py-2 font-semibold text-white"
+                  className="rounded-lg bg-[#1A120B] px-4 py-2 font-semibold text-white"
                 >
                   Save Update
                 </button>

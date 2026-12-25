@@ -77,7 +77,7 @@ export function OrganizationDetailsView({
           action={
             <Link
               href="/dashboard/super-admin/organizations"
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Return to Organizations
             </Link>
@@ -125,14 +125,14 @@ export function OrganizationDetailsView({
 
       {/* Organization Overview Header Card */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#112D4E] text-sm font-bold text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1A120B] text-sm font-bold text-white">
               {org.initials}
             </div>
             <div className="min-w-0">
               <p className="text-xs text-slate-500">Organization Owner</p>
-              <p className="truncate text-sm font-semibold text-[#112D4E]">
+              <p className="truncate text-sm font-semibold text-[#1A120B]">
                 {org.ownerName}
               </p>
               <p className="truncate text-xs text-slate-500 flex items-center gap-1">
@@ -143,12 +143,12 @@ export function OrganizationDetailsView({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-500">Registered Members</span>
-            <Users className="h-4 w-4 text-[#3F72AF]" />
+            <Users className="h-4 w-4 text-[#3C2A21]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+          <p className="mt-2 text-2xl font-bold text-[#1A120B]">
             {formatNumber(org.usersCount)}
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -156,12 +156,12 @@ export function OrganizationDetailsView({
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-500">Catalog & Warehouses</span>
-            <Package className="h-4 w-4 text-[#3F72AF]" />
+            <Package className="h-4 w-4 text-[#3C2A21]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+          <p className="mt-2 text-2xl font-bold text-[#1A120B]">
             {formatNumber(org.productsCount)}
           </p>
           <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
@@ -170,12 +170,12 @@ export function OrganizationDetailsView({
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-500">Storage & Renewal</span>
-            <HardDrive className="h-4 w-4 text-[#3F72AF]" />
+            <HardDrive className="h-4 w-4 text-[#3C2A21]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+          <p className="mt-2 text-2xl font-bold text-[#1A120B]">
             {org.storageUsedGb} GB
           </p>
           <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
@@ -187,17 +187,17 @@ export function OrganizationDetailsView({
 
       {/* Subscription Info + Usage Overview */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CreditCard className="h-4 w-4 text-[#3F72AF]" />
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <CreditCard className="h-4 w-4 text-[#3C2A21]" />
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Subscription Information
               </h2>
             </div>
             <Link
               href={`/dashboard/super-admin/plans/${org.planId}`}
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               View Plan Details
             </Link>
@@ -217,38 +217,38 @@ export function OrganizationDetailsView({
             </div>
             <div>
               <dt className="text-slate-500">Billing Cycle</dt>
-              <dd className="mt-1 font-medium capitalize text-[#112D4E]">
+              <dd className="mt-1 font-medium capitalize text-[#1A120B]">
                 {org.billingCycle}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Billing Amount</dt>
-              <dd className="mt-1 font-semibold text-[#112D4E]">
+              <dd className="mt-1 font-semibold text-[#1A120B]">
                 {formatCurrency(subscription?.amount ?? 0)}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Start Date</dt>
-              <dd className="mt-1 font-medium text-[#112D4E]">
+              <dd className="mt-1 font-medium text-[#1A120B]">
                 {formatDate(subscription?.startDate ?? org.registeredAt)}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Renewal Date</dt>
-              <dd className="mt-1 font-medium text-[#112D4E]">
+              <dd className="mt-1 font-medium text-[#1A120B]">
                 {formatDate(org.renewalDate)}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Region</dt>
-              <dd className="mt-1 flex items-center gap-1 font-medium text-[#112D4E]">
+              <dd className="mt-1 flex items-center gap-1 font-medium text-[#1A120B]">
                 <Globe className="h-3.5 w-3.5 text-slate-400" />
                 {org.country}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Industry</dt>
-              <dd className="mt-1 flex items-center gap-1 font-medium text-[#112D4E]">
+              <dd className="mt-1 flex items-center gap-1 font-medium text-[#1A120B]">
                 <Building2 className="h-3.5 w-3.5 text-slate-400" />
                 {org.industry}
               </dd>
@@ -256,8 +256,8 @@ export function OrganizationDetailsView({
           </dl>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-4 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-4 text-sm font-semibold text-[#1A120B]">
             Usage Overview
           </h2>
           <div className="space-y-4">
@@ -288,11 +288,11 @@ export function OrganizationDetailsView({
 
       {/* Organization Members + Recent Activity */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
+        <div className="lg:col-span-2 rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
             <div className="flex items-center gap-2">
-              <UserCheck className="h-4 w-4 text-[#3F72AF]" />
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <UserCheck className="h-4 w-4 text-[#3C2A21]" />
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Organization Members
               </h2>
             </div>
@@ -307,7 +307,7 @@ export function OrganizationDetailsView({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+                <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                   <tr>
                     <th className="px-5 py-3 font-medium">Member</th>
                     <th className="px-4 py-3 font-medium">Role</th>
@@ -315,17 +315,17 @@ export function OrganizationDetailsView({
                     <th className="px-5 py-3 font-medium">Joined</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DBE2EF]/70">
+                <tbody className="divide-y divide-[#D5CEA3]/70">
                   {orgMembers.map((member) => {
                     const membership = member.memberships.find(
                       (m) => m.organizationId === organizationId
                     );
                     return (
-                      <tr key={member.id} className="hover:bg-[#F8FAFD]">
+                      <tr key={member.id} className="hover:bg-[#FAF8F2]">
                         <td className="px-5 py-3">
                           <Link
                             href={`/dashboard/super-admin/users/${member.id}`}
-                            className="font-semibold text-[#112D4E] hover:text-[#3F72AF] hover:underline"
+                            className="font-semibold text-[#1A120B] hover:text-[#3C2A21] hover:underline"
                           >
                             {member.name}
                           </Link>
@@ -351,10 +351,10 @@ export function OrganizationDetailsView({
           )}
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center gap-2">
-            <Activity className="h-4 w-4 text-[#3F72AF]" />
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+            <Activity className="h-4 w-4 text-[#3C2A21]" />
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Recent Organization Activity
             </h2>
           </div>
@@ -367,9 +367,9 @@ export function OrganizationDetailsView({
               {orgActivities.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-lg border border-[#DBE2EF]/70 bg-[#F8FAFD] p-3 text-xs"
+                  className="rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs"
                 >
-                  <p className="font-medium text-[#112D4E]">{item.description}</p>
+                  <p className="font-medium text-[#1A120B]">{item.description}</p>
                   <p className="mt-1 text-[11px] text-slate-500">
                     By {item.actorName} • {item.timestamp}
                   </p>

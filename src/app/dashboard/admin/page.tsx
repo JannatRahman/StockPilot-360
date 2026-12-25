@@ -111,10 +111,10 @@ export default function AdminDashboardPage() {
       </section>
 
       {/* Quick Actions */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#112D4E]">Quick Actions</h2>
+            <h2 className="text-sm font-semibold text-[#1A120B]">Quick Actions</h2>
             <p className="text-xs text-slate-500">
               Jump directly to core administrative workflows.
             </p>
@@ -122,44 +122,44 @@ export default function AdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/dashboard/admin/invitations"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
             >
               <UserPlus className="h-3.5 w-3.5" />
               Invite a Member
             </Link>
             <Link
               href="/dashboard/admin/users"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <Users className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Users className="h-3.5 w-3.5 text-[#3C2A21]" />
               View All Users
             </Link>
             <Link
               href="/dashboard/admin/roles"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <Shield className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Shield className="h-3.5 w-3.5 text-[#3C2A21]" />
               Manage Roles
             </Link>
             <Link
               href="/dashboard/admin/activity"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <Activity className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Activity className="h-3.5 w-3.5 text-[#3C2A21]" />
               Review Activity
             </Link>
             <Link
               href="/dashboard/admin/notifications"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <Bell className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Bell className="h-3.5 w-3.5 text-[#3C2A21]" />
               Notifications
             </Link>
             <Link
               href="/dashboard/admin/settings"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <Settings className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Settings className="h-3.5 w-3.5 text-[#3C2A21]" />
               Operational Settings
             </Link>
           </div>
@@ -177,17 +177,17 @@ export default function AdminDashboardPage() {
           </ChartCard>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Pending Invitations
               </h2>
               <p className="text-xs text-slate-500">Newly invited members</p>
             </div>
             <Link
               href="/dashboard/admin/invitations"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#3F72AF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Manage <ArrowRight className="h-3 w-3" />
             </Link>
@@ -201,10 +201,10 @@ export default function AdminDashboardPage() {
               {pendingInvites.slice(0, 4).map((inv) => (
                 <div
                   key={inv.id}
-                  className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3 text-xs"
+                  className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-semibold text-[#112D4E]">
+                    <span className="truncate font-semibold text-[#1A120B]">
                       {inv.email}
                     </span>
                     <StatusBadge status="trial" label="Pending" />
@@ -221,10 +221,10 @@ export default function AdminDashboardPage() {
 
       {/* Recent Member Activities + Administrative Notifications */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Recent Member Activities
               </h2>
               <p className="text-xs text-slate-500">
@@ -233,7 +233,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/dashboard/admin/activity"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               View all
             </Link>
@@ -242,11 +242,11 @@ export default function AdminDashboardPage() {
             {activities.slice(0, 4).map((act) => (
               <div
                 key={act.id}
-                className="flex items-start gap-3 rounded-lg border border-[#DBE2EF]/70 bg-[#F8FAFD] p-3 text-xs"
+                className="flex items-start gap-3 rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs"
               >
-                <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3F72AF]" />
+                <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3C2A21]" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-[#112D4E]">{act.activity}</p>
+                  <p className="font-semibold text-[#1A120B]">{act.activity}</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
                     {act.performedBy} • {act.timestamp.slice(0, 10)}
                   </p>
@@ -256,10 +256,10 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Administrative Notifications
               </h2>
               <p className="text-xs text-slate-500">
@@ -268,7 +268,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/dashboard/admin/notifications"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Open Center
             </Link>
@@ -278,14 +278,14 @@ export default function AdminDashboardPage() {
               <Link
                 key={not.id}
                 href={not.href}
-                className={`block rounded-lg border p-3 text-xs transition-colors hover:bg-[#F8FAFD] ${
+                className={`block rounded-lg border p-3 text-xs transition-colors hover:bg-[#FAF8F2] ${
                   not.read
-                    ? "border-[#DBE2EF]/70 bg-white"
-                    : "border-[#8DB7EB] bg-[#DBE2EF]/25"
+                    ? "border-[#D5CEA3]/70 bg-white"
+                    : "border-[#D5CEA3] bg-[#D5CEA3]/25"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#112D4E]">
+                  <span className="font-semibold text-[#1A120B]">
                     {not.title}
                   </span>
                   <StatusBadge

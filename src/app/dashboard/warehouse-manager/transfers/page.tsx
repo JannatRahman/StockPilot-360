@@ -151,14 +151,14 @@ export default function WarehouseTransfersPage() {
         />
       </section>
 
-      <div className="flex flex-wrap gap-2 border-b border-[#DBE2EF] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#D5CEA3] pb-3">
         <button
           type="button"
           onClick={() => setTab("outgoing")}
           className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
             tab === "outgoing"
-              ? "bg-[#112D4E] text-white"
-              : "border border-[#DBE2EF] bg-white text-[#112D4E]"
+              ? "bg-[#1A120B] text-white"
+              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
           }`}
         >
           Outgoing Transfers ({outgoing.length})
@@ -168,8 +168,8 @@ export default function WarehouseTransfersPage() {
           onClick={() => setTab("incoming")}
           className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
             tab === "incoming"
-              ? "bg-[#112D4E] text-white"
-              : "border border-[#DBE2EF] bg-white text-[#112D4E]"
+              ? "bg-[#1A120B] text-white"
+              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
           }`}
         >
           Incoming Transfers ({incoming.length})
@@ -179,18 +179,18 @@ export default function WarehouseTransfersPage() {
           onClick={() => setTab("history")}
           className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
             tab === "history"
-              ? "bg-[#112D4E] text-white"
-              : "border border-[#DBE2EF] bg-white text-[#112D4E]"
+              ? "bg-[#1A120B] text-white"
+              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
           }`}
         >
           Transfer History ({transfers.length})
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
               <tr>
                 <th className="px-4 py-3.5 font-medium">Transfer ID</th>
                 <th className="px-3 py-3.5 font-medium">Route</th>
@@ -200,7 +200,7 @@ export default function WarehouseTransfersPage() {
                 <th className="px-4 py-3.5 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DBE2EF]/70">
+            <tbody className="divide-y divide-[#D5CEA3]/70">
               {(tab === "outgoing"
                 ? outgoing
                 : tab === "incoming"
@@ -213,17 +213,17 @@ export default function WarehouseTransfersPage() {
                 );
                 const prod = products.find((p) => p.id === t.productId);
                 return (
-                  <tr key={t.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                  <tr key={t.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                       {t.id}
                     </td>
                     <td className="px-3 py-3 text-slate-700">
                       {src?.code} → {dst?.code}
                     </td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {prod?.name}
                     </td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {t.approvedQty} / {t.dispatchedQty} /{" "}
                       {t.receivedAcceptedQty}
                     </td>
@@ -249,7 +249,7 @@ export default function WarehouseTransfersPage() {
                             setDispatchNotes("");
                             setError("");
                           }}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#112D4E] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3F72AF]"
+                          className="inline-flex items-center gap-1 rounded-md bg-[#1A120B] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3C2A21]"
                         >
                           <Send className="h-3 w-3" />
                           Dispatch
@@ -295,10 +295,10 @@ export default function WarehouseTransfersPage() {
         >
           <form
             onSubmit={handleDispatchSubmit}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Dispatch Transfer {dispatchTarget.id}
               </h2>
               <button
@@ -315,7 +315,7 @@ export default function WarehouseTransfersPage() {
                 Approved Quantity: <strong>{dispatchTarget.approvedQty}</strong>
               </p>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Actual Dispatched Quantity
                 </label>
                 <input
@@ -324,18 +324,18 @@ export default function WarehouseTransfersPage() {
                   max={dispatchTarget.approvedQty}
                   value={dispatchQty}
                   onChange={(e) => setDispatchQty(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Dispatch Notes
                 </label>
                 <textarea
                   rows={2}
                   value={dispatchNotes}
                   onChange={(e) => setDispatchNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
@@ -343,13 +343,13 @@ export default function WarehouseTransfersPage() {
               <button
                 type="button"
                 onClick={() => setDispatchTarget(null)}
-                className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium"
+                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
               >
                 Confirm Dispatch
               </button>
@@ -367,10 +367,10 @@ export default function WarehouseTransfersPage() {
         >
           <form
             onSubmit={handleReceiveSubmit}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Receive Transfer {receiveTarget.id}
               </h2>
               <button
@@ -389,7 +389,7 @@ export default function WarehouseTransfersPage() {
               </p>
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Accepted
                   </label>
                   <input
@@ -397,11 +397,11 @@ export default function WarehouseTransfersPage() {
                     min={0}
                     value={accQty}
                     onChange={(e) => setAccQty(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-sm text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Damaged
                   </label>
                   <input
@@ -409,11 +409,11 @@ export default function WarehouseTransfersPage() {
                     min={0}
                     value={dmgQty}
                     onChange={(e) => setDmgQty(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-sm text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Missing
                   </label>
                   <input
@@ -421,19 +421,19 @@ export default function WarehouseTransfersPage() {
                     min={0}
                     value={missQty}
                     onChange={(e) => setMissQty(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-2.5 py-2 text-sm text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Notes
                 </label>
                 <textarea
                   rows={2}
                   value={receiveNotes}
                   onChange={(e) => setReceiveNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
@@ -441,7 +441,7 @@ export default function WarehouseTransfersPage() {
               <button
                 type="button"
                 onClick={() => setReceiveTarget(null)}
-                className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium"
+                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>

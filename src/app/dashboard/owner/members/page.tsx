@@ -147,7 +147,7 @@ export default function OwnerMembersPage() {
             type="button"
             disabled={userLimitReached}
             onClick={() => setInviteOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <UserPlus className="h-4 w-4" />
             Invite Member
@@ -203,7 +203,7 @@ export default function OwnerMembersPage() {
       </section>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -215,7 +215,7 @@ export default function OwnerMembersPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search members by name or email..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E] placeholder:text-slate-400 focus:border-[#3F72AF] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -226,7 +226,7 @@ export default function OwnerMembersPage() {
               setRoleFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Roles</option>
             {ALL_ORG_ROLES.map((r) => (
@@ -244,7 +244,7 @@ export default function OwnerMembersPage() {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active</option>
@@ -254,7 +254,7 @@ export default function OwnerMembersPage() {
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -271,17 +271,17 @@ export default function OwnerMembersPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">Member</th>
                   <th className="px-4 py-3.5 font-medium">Assigned Role</th>
@@ -291,7 +291,7 @@ export default function OwnerMembersPage() {
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginated.map((member) => {
                   const isLastActiveOwner =
                     member.role === "Organization Owner" &&
@@ -299,14 +299,14 @@ export default function OwnerMembersPage() {
                     activeOwnersCount <= 1;
 
                   return (
-                    <tr key={member.id} className="hover:bg-[#F8FAFD]">
+                    <tr key={member.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#DBE2EF] text-xs font-semibold text-[#112D4E]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D5CEA3] text-xs font-semibold text-[#1A120B]">
                             {member.avatarInitials}
                           </span>
                           <div>
-                            <p className="font-semibold text-[#112D4E]">
+                            <p className="font-semibold text-[#1A120B]">
                               {member.name}
                             </p>
                             <p className="text-[11px] text-slate-500">
@@ -326,7 +326,7 @@ export default function OwnerMembersPage() {
                               e.target.value as OrgAssignableRole
                             )
                           }
-                          className="rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-1 text-xs font-medium text-[#112D4E] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+                          className="rounded-lg border border-[#D5CEA3] bg-white px-2.5 py-1 text-xs font-medium text-[#1A120B] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
                         >
                           {ALL_ORG_ROLES.map((r) => (
                             <option key={r} value={r}>
@@ -349,7 +349,7 @@ export default function OwnerMembersPage() {
                           <button
                             type="button"
                             onClick={() => setDetailMember(member)}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                           >
                             <Eye className="h-3 w-3" />
                             View
@@ -363,7 +363,7 @@ export default function OwnerMembersPage() {
                                 ? "Last active Organization Owner is protected"
                                 : undefined
                             }
-                            className="rounded-md border border-[#DBE2EF] bg-white px-2 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-md border border-[#D5CEA3] bg-white px-2 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2] disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             {member.status === "active"
                               ? "Deactivate"
@@ -401,10 +401,10 @@ export default function OwnerMembersPage() {
       )}
 
       {/* Pending Invitations */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-        <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+        <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
           <div>
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Invitations
             </h2>
             <p className="text-xs text-slate-500">
@@ -422,7 +422,7 @@ export default function OwnerMembersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Email</th>
                   <th className="px-4 py-3 font-medium">Assigned Role</th>
@@ -432,10 +432,10 @@ export default function OwnerMembersPage() {
                   <th className="px-5 py-3 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {invitations.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3 font-medium text-[#112D4E]">
+                  <tr key={inv.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3 font-medium text-[#1A120B]">
                       {inv.email}
                     </td>
                     <td className="px-4 py-3 text-slate-700">{inv.role}</td>
@@ -469,7 +469,7 @@ export default function OwnerMembersPage() {
                                 message: `Invitation resent to ${inv.email}.`,
                               });
                             }}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                           >
                             <RefreshCw className="h-3 w-3" />
                             Resend
@@ -505,10 +505,10 @@ export default function OwnerMembersPage() {
         >
           <form
             onSubmit={handleInviteSubmit}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Invite Organization Member
               </h2>
               <button
@@ -521,7 +521,7 @@ export default function OwnerMembersPage() {
             </div>
             <div className="mt-4 space-y-4 text-xs">
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Email Address
                 </label>
                 <input
@@ -530,11 +530,11 @@ export default function OwnerMembersPage() {
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="colleague@apexsupply.io"
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Organization Role
                 </label>
                 <select
@@ -547,7 +547,7 @@ export default function OwnerMembersPage() {
                       >
                     )
                   }
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 >
                   {ASSIGNABLE_ROLES.map((r) => (
                     <option key={r} value={r}>
@@ -561,13 +561,13 @@ export default function OwnerMembersPage() {
               <button
                 type="button"
                 onClick={() => setInviteOpen(false)}
-                className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-medium text-[#112D4E]"
+                className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
               >
                 Send Invitation
               </button>
@@ -583,9 +583,9 @@ export default function OwnerMembersPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+          <div className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Member Details
               </h2>
               <button
@@ -599,19 +599,19 @@ export default function OwnerMembersPage() {
             <dl className="mt-4 space-y-2.5 text-xs">
               <div className="flex justify-between">
                 <dt className="text-slate-500">Full Name</dt>
-                <dd className="font-semibold text-[#112D4E]">{detailMember.name}</dd>
+                <dd className="font-semibold text-[#1A120B]">{detailMember.name}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Email</dt>
-                <dd className="text-[#112D4E]">{detailMember.email}</dd>
+                <dd className="text-[#1A120B]">{detailMember.email}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Role</dt>
-                <dd className="font-medium text-[#112D4E]">{detailMember.role}</dd>
+                <dd className="font-medium text-[#1A120B]">{detailMember.role}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Department</dt>
-                <dd className="text-[#112D4E]">{detailMember.department}</dd>
+                <dd className="text-[#1A120B]">{detailMember.department}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Status</dt>
@@ -621,11 +621,11 @@ export default function OwnerMembersPage() {
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Joined</dt>
-                <dd className="text-[#112D4E]">{formatDate(detailMember.joinedAt)}</dd>
+                <dd className="text-[#1A120B]">{formatDate(detailMember.joinedAt)}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Last Active</dt>
-                <dd className="text-[#112D4E]">
+                <dd className="text-[#1A120B]">
                   {formatDate(detailMember.lastActiveAt)}
                 </dd>
               </div>

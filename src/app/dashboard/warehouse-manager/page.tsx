@@ -182,7 +182,7 @@ export default function WarehouseDashboardPage() {
               aria-label="Filter by date range"
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value as "3m" | "6m")}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="6m">Last 6 Months</option>
               <option value="3m">Last 3 Months</option>
@@ -191,7 +191,7 @@ export default function WarehouseDashboardPage() {
               aria-label="Filter by warehouse"
               value={warehouseFilter}
               onChange={(e) => setWarehouseFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="all">All Assigned Warehouses</option>
               {warehouses.map((w) => (
@@ -206,7 +206,7 @@ export default function WarehouseDashboardPage() {
                 setWarehouseFilter("all");
                 setDateRange("6m");
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#D5CEA3] bg-white px-2.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -216,10 +216,10 @@ export default function WarehouseDashboardPage() {
       />
 
       {/* Quick Actions */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#112D4E]">Quick Actions</h2>
+            <h2 className="text-sm font-semibold text-[#1A120B]">Quick Actions</h2>
             <p className="text-xs text-slate-500">
               Jump directly to active warehouse floor queues.
             </p>
@@ -227,30 +227,30 @@ export default function WarehouseDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/dashboard/warehouse-manager/receiving"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               <PackageCheck className="h-3.5 w-3.5" />
               Receive Goods
             </Link>
             <Link
               href="/dashboard/warehouse-manager/transfers"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <ArrowLeftRight className="h-3.5 w-3.5 text-[#3C2A21]" />
               Incoming Transfers
             </Link>
             <Link
               href="/dashboard/warehouse-manager/stock-counts"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <ClipboardCheck className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <ClipboardCheck className="h-3.5 w-3.5 text-[#3C2A21]" />
               Start Stock Count
             </Link>
             <Link
               href="/dashboard/warehouse-manager/dispatch"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
             >
-              <Truck className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Truck className="h-3.5 w-3.5 text-[#3C2A21]" />
               Pending Dispatches
             </Link>
           </div>
@@ -260,17 +260,17 @@ export default function WarehouseDashboardPage() {
       {/* 8 Clickable KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Link href="/dashboard/warehouse-manager/warehouses" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Assigned Warehouses
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {warehouses.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <Warehouse className="h-5 w-5" />
               </div>
             </div>
@@ -279,17 +279,17 @@ export default function WarehouseDashboardPage() {
         </Link>
 
         <Link href="/dashboard/warehouse-manager/inventory" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Total Warehouse Stock
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {formatNumber(totalOnHand)}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <Boxes className="h-5 w-5" />
               </div>
             </div>
@@ -298,17 +298,17 @@ export default function WarehouseDashboardPage() {
         </Link>
 
         <Link href="/dashboard/warehouse-manager/receiving" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Pending Receivings
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {pendingReceivings.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <PackageCheck className="h-5 w-5" />
               </div>
             </div>
@@ -317,17 +317,17 @@ export default function WarehouseDashboardPage() {
         </Link>
 
         <Link href="/dashboard/warehouse-manager/transfers" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Pending Transfers
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {pendingTransfers.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <ArrowLeftRight className="h-5 w-5" />
               </div>
             </div>
@@ -338,17 +338,17 @@ export default function WarehouseDashboardPage() {
         </Link>
 
         <Link href="/dashboard/warehouse-manager/dispatch" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Pending Dispatches
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {pendingDispatches.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <Truck className="h-5 w-5" />
               </div>
             </div>
@@ -357,17 +357,17 @@ export default function WarehouseDashboardPage() {
         </Link>
 
         <Link href="/dashboard/warehouse-manager/stock-counts" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Pending Stock Counts
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-2 text-2xl font-bold text-[#1A120B]">
                   {pendingCounts.length}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <ClipboardCheck className="h-5 w-5" />
               </div>
             </div>
@@ -376,7 +376,7 @@ export default function WarehouseDashboardPage() {
         </Link>
 
         <Link href="/dashboard/warehouse-manager/discrepancies" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
@@ -395,17 +395,17 @@ export default function WarehouseDashboardPage() {
         </Link>
 
         <Link href="/dashboard/warehouse-manager/reports" className="block">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs hover:shadow-sm">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs hover:shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   In-Transit Transfers
                 </p>
-                <p className="mt-2 text-2xl font-bold text-[#3F72AF]">
+                <p className="mt-2 text-2xl font-bold text-[#3C2A21]">
                   {inTransitCount}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DBE2EF]/60 text-[#3F72AF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D5CEA3]/60 text-[#3C2A21]">
                 <Activity className="h-5 w-5" />
               </div>
             </div>
@@ -432,21 +432,21 @@ export default function WarehouseDashboardPage() {
 
       {/* Pending Receivings + Pending Dispatches */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Pending Receivings
             </h2>
             <Link
               href="/dashboard/warehouse-manager/receiving"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Open Receiving
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">PO</th>
                   <th className="px-3 py-3 font-medium">Supplier</th>
@@ -455,18 +455,18 @@ export default function WarehouseDashboardPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {pendingReceivings.map((po) => {
                   const q = calculatePOQuantities(po);
                   const wh = warehouses.find((w) => w.id === po.warehouseId);
                   return (
-                    <tr key={po.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={po.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {po.poNumber}
                       </td>
                       <td className="px-3 py-3 text-slate-700">{po.supplier}</td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 font-semibold text-[#112D4E]">
+                      <td className="px-3 py-3 font-semibold text-[#1A120B]">
                         {q.outstanding} / {q.ordered}
                       </td>
                       <td className="px-4 py-3">
@@ -489,21 +489,21 @@ export default function WarehouseDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Pending Fulfillment & Dispatches
             </h2>
             <Link
               href="/dashboard/warehouse-manager/dispatch"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Open Dispatch
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Order</th>
                   <th className="px-3 py-3 font-medium">Customer</th>
@@ -512,17 +512,17 @@ export default function WarehouseDashboardPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {pendingDispatches.map((f) => {
                   const wh = warehouses.find((w) => w.id === f.warehouseId);
                   return (
-                    <tr key={f.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={f.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {f.orderNumber}
                       </td>
                       <td className="px-3 py-3 text-slate-700">{f.customer}</td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {f.dispatchedQty} / {f.requiredQty}
                       </td>
                       <td className="px-4 py-3">
@@ -539,14 +539,14 @@ export default function WarehouseDashboardPage() {
 
       {/* Open Discrepancies + Recent Warehouse Activity */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Open Discrepancies
             </h2>
             <Link
               href="/dashboard/warehouse-manager/discrepancies"
-              className="text-xs font-medium text-[#3F72AF] hover:underline"
+              className="text-xs font-medium text-[#3C2A21] hover:underline"
             >
               Investigate
             </Link>
@@ -557,10 +557,10 @@ export default function WarehouseDashboardPage() {
               return (
                 <div
                   key={d.id}
-                  className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3 text-xs"
+                  className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-semibold text-[#112D4E]">
+                    <span className="font-mono font-semibold text-[#1A120B]">
                       {d.id} • {d.type}
                     </span>
                     <StatusBadge
@@ -580,8 +580,8 @@ export default function WarehouseDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
             Recent Warehouse Activity
           </h2>
           <div className="space-y-2.5">
@@ -590,11 +590,11 @@ export default function WarehouseDashboardPage() {
               return (
                 <div
                   key={act.id}
-                  className="flex items-start gap-3 rounded-lg border border-[#DBE2EF]/70 bg-[#F8FAFD] p-3 text-xs"
+                  className="flex items-start gap-3 rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs"
                 >
-                  <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3F72AF]" />
+                  <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3C2A21]" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#112D4E]">{act.activity}</p>
+                    <p className="font-semibold text-[#1A120B]">{act.activity}</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
                       {wh?.code} • {act.performedBy} • {act.timestamp}
                     </p>

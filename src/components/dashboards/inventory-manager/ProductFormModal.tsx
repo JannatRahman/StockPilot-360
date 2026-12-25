@@ -149,9 +149,9 @@ function ProductFormBody({
       role="dialog"
       aria-modal="true"
     >
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-          <h2 className="text-base font-semibold text-[#112D4E]">
+      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+        <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+          <h2 className="text-base font-semibold text-[#1A120B]">
             {initialProduct ? `Edit Product: ${initialProduct.name}` : "Add New Product"}
           </h2>
           <button
@@ -167,63 +167,63 @@ function ProductFormBody({
         <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-xs">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Product Name *
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
               {errors.name ? (
                 <p className="mt-1 text-rose-600">{errors.name}</p>
               ) : null}
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Brand
               </label>
               <input
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 SKU *
               </label>
               <input
                 type="text"
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
               {errors.sku ? (
                 <p className="mt-1 text-rose-600">{errors.sku}</p>
               ) : null}
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Barcode *
               </label>
               <input
                 type="text"
                 value={barcode}
                 onChange={(e) => setBarcode(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
               {errors.barcode ? (
                 <p className="mt-1 text-rose-600">{errors.barcode}</p>
               ) : null}
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Unit of Measurement
               </label>
               <input
@@ -231,14 +231,14 @@ function ProductFormBody({
                 value={unitOfMeasurement}
                 onChange={(e) => setUnitOfMeasurement(e.target.value)}
                 placeholder="Unit, Case, Roll..."
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Category *
               </label>
               <select
@@ -247,7 +247,7 @@ function ProductFormBody({
                   setCategoryId(e.target.value);
                   setSubcategoryId("");
                 }}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 {parentCategories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -257,13 +257,13 @@ function ProductFormBody({
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Subcategory
               </label>
               <select
                 value={subcategoryId}
                 onChange={(e) => setSubcategoryId(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 <option value="">None</option>
                 {subcategories.map((sc) => (
@@ -274,13 +274,13 @@ function ProductFormBody({
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Product Type
               </label>
               <select
                 value={productType}
                 onChange={(e) => setProductType(e.target.value as ProductType)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 <option value="Standard">Standard</option>
                 <option value="Perishable">Perishable</option>
@@ -289,13 +289,13 @@ function ProductFormBody({
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ProductStatus)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 <option value="Active">Active</option>
                 <option value="Draft">Draft</option>
@@ -306,7 +306,7 @@ function ProductFormBody({
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Cost Price ($)
               </label>
               <input
@@ -315,14 +315,14 @@ function ProductFormBody({
                 min={0}
                 value={costPrice}
                 onChange={(e) => setCostPrice(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
               {errors.costPrice ? (
                 <p className="mt-1 text-rose-600">{errors.costPrice}</p>
               ) : null}
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Selling Price ($)
               </label>
               <input
@@ -331,14 +331,14 @@ function ProductFormBody({
                 min={0}
                 value={sellingPrice}
                 onChange={(e) => setSellingPrice(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
               {errors.sellingPrice ? (
                 <p className="mt-1 text-rose-600">{errors.sellingPrice}</p>
               ) : null}
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Min Stock
               </label>
               <input
@@ -346,14 +346,14 @@ function ProductFormBody({
                 min={0}
                 value={minStockLevel}
                 onChange={(e) => setMinStockLevel(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
               {errors.minStock ? (
                 <p className="mt-1 text-rose-600">{errors.minStock}</p>
               ) : null}
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Max Stock
               </label>
               <input
@@ -361,14 +361,14 @@ function ProductFormBody({
                 min={0}
                 value={maxStockLevel}
                 onChange={(e) => setMaxStockLevel(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
               {errors.maxStock ? (
                 <p className="mt-1 text-rose-600">{errors.maxStock}</p>
               ) : null}
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Reorder Level
               </label>
               <input
@@ -376,25 +376,25 @@ function ProductFormBody({
                 min={0}
                 value={reorderLevel}
                 onChange={(e) => setReorderLevel(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Description
               </label>
               <textarea
                 rows={2}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Product Image URL (Optional)
               </label>
               <input
@@ -402,21 +402,21 @@ function ProductFormBody({
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="https://example.com/product.png"
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
             </div>
           </div>
 
           {productType === "Variant" ? (
-            <div className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+            <div className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="font-semibold text-[#112D4E]">
+                <span className="font-semibold text-[#1A120B]">
                   Product Variants
                 </span>
                 <button
                   type="button"
                   onClick={addVariantRow}
-                  className="inline-flex items-center gap-1 rounded-md bg-[#112D4E] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#3F72AF]"
+                  className="inline-flex items-center gap-1 rounded-md bg-[#1A120B] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#3C2A21]"
                 >
                   <Plus className="h-3 w-3" />
                   Add Variant
@@ -442,7 +442,7 @@ function ProductFormBody({
                             )
                           )
                         }
-                        className="rounded border border-[#DBE2EF] bg-white px-2.5 py-1.5 text-xs"
+                        className="rounded border border-[#D5CEA3] bg-white px-2.5 py-1.5 text-xs"
                       />
                       <input
                         type="text"
@@ -457,7 +457,7 @@ function ProductFormBody({
                             )
                           )
                         }
-                        className="rounded border border-[#DBE2EF] bg-white px-2.5 py-1.5 text-xs"
+                        className="rounded border border-[#D5CEA3] bg-white px-2.5 py-1.5 text-xs"
                       />
                       <input
                         type="text"
@@ -472,7 +472,7 @@ function ProductFormBody({
                             )
                           )
                         }
-                        className="rounded border border-[#DBE2EF] bg-white px-2.5 py-1.5 text-xs"
+                        className="rounded border border-[#D5CEA3] bg-white px-2.5 py-1.5 text-xs"
                       />
                       <button
                         type="button"
@@ -490,17 +490,17 @@ function ProductFormBody({
             </div>
           ) : null}
 
-          <div className="flex justify-end gap-2.5 border-t border-[#DBE2EF] pt-4">
+          <div className="flex justify-end gap-2.5 border-t border-[#D5CEA3] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 font-medium text-[#1A120B]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#112D4E] px-4 py-2 font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 font-medium text-white hover:bg-[#3C2A21]"
             >
               {initialProduct ? "Save Product Changes" : "Create Product"}
             </button>

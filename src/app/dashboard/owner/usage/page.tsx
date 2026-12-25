@@ -63,7 +63,7 @@ export default function OwnerUsagePage() {
         actions={
           <Link
             href="/dashboard/owner/subscription"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
           >
             Upgrade Plan
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -101,8 +101,8 @@ export default function OwnerUsagePage() {
 
       {/* Usage Bars + Warnings */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-4 text-sm font-semibold text-[#112D4E]">
+        <div className="lg:col-span-2 rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-4 text-sm font-semibold text-[#1A120B]">
             Resource Utilization
           </h2>
           <div className="space-y-5">
@@ -118,9 +118,9 @@ export default function OwnerUsagePage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Capacity Warnings
             </h2>
             <AlertTriangle className="h-4 w-4 text-amber-500" />
@@ -156,8 +156,8 @@ export default function OwnerUsagePage() {
 
       {/* Plan Features & Restrictions */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
             Included in {currentPlan.name} Plan
           </h2>
           <ul className="space-y-2 text-xs text-slate-700">
@@ -170,8 +170,8 @@ export default function OwnerUsagePage() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
             Enterprise Capabilities (Upgrade Required)
           </h2>
           <ul className="space-y-2 text-xs text-slate-500">
