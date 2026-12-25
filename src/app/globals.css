@@ -1,12 +1,74 @@
 ﻿@import "tailwindcss";
 
-:root { --background: #f7f8f5; --foreground: #17231f; }
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f8f5;
+  --foreground: #17231f;
+  --surface: #ffffff;
+  --surface-muted: #fbfcfa;
+  --surface-subtle: #f2f5f1;
+  --primary: #174d3b;
+  --primary-hover: #103d2e;
+  --primary-soft: #edf5ef;
+  --primary-accent: #438263;
+  --border: #e5eae5;
+  --border-subtle: #edf0ed;
+  --text-muted: #5a6962;
+  --text-subtle: #78867f;
+}
+
+.dark {
+  --background: #0d1512;
+  --foreground: #e8f0ec;
+  --surface: #141f1b;
+  --surface-muted: #192621;
+  --surface-subtle: #1d2d27;
+  --primary: #2f8c6a;
+  --primary-hover: #3ca37c;
+  --primary-soft: #173329;
+  --primary-accent: #5cb88a;
+  --border: #24352e;
+  --border-subtle: #1d2c26;
+  --text-muted: #9db0a7;
+  --text-subtle: #788c83;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-accent: var(--primary-accent);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

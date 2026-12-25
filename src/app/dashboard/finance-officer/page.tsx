@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Finance Officer</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { OverviewView } from "@/components/dashboards/finance-officer/overview-view";
+
+export default function FinanceOfficerOverviewPage() {
+  return <OverviewView />;
+}

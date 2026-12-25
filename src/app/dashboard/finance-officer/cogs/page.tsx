@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Cogs</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { CogsCalculatorView } from "@/components/dashboards/finance-officer/cogs-calculator-view";
+
+export default function CogsCalculatorPage() {
+  return <CogsCalculatorView />;
+}

@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Supplier Payables</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { SupplierPayablesView } from "@/components/dashboards/finance-officer/supplier-payables-view";
+
+export default function SupplierPayablesPage() {
+  return <SupplierPayablesView />;
+}
