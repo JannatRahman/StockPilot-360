@@ -190,7 +190,7 @@ export default function Navbar() {
           ) : (
             <>
               <Link
-                href="/signin"
+                href="/login"
                 className="text-sm font-semibold text-[#112D4E] transition hover:text-[#3F72AF]"
               >
                 Sign in

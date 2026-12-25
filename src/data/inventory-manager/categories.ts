@@ -1,0 +1,68 @@
+import type { ProductCategory } from "@/types/inventory-manager";
+
+export const INITIAL_INVENTORY_CATEGORIES: ProductCategory[] = [
+  {
+    id: "cat-elec",
+    name: "Electronics & IoT",
+    description: "Barcode scanners, industrial sensors, and smart warehouse hardware.",
+    parentId: null,
+    status: "Active",
+    createdAt: "2025-11-15",
+  },
+  {
+    id: "cat-pack",
+    name: "Packaging & Shipping",
+    description: "Pallet wrap, corrugated boxes, thermal labels, and sealing supplies.",
+    parentId: null,
+    status: "Active",
+    createdAt: "2025-11-15",
+  },
+  {
+    id: "cat-cold",
+    name: "Cold-Chain Consumables",
+    description: "Temperature-sensitive reagents, gel packs, and insulated liners.",
+    parentId: null,
+    status: "Active",
+    createdAt: "2025-11-20",
+  },
+  {
+    id: "cat-ind",
+    name: "Industrial Hardware",
+    description: "Valves, fasteners, couplings, and MRO replacement components.",
+    parentId: null,
+    status: "Active",
+    createdAt: "2025-12-01",
+  },
+  {
+    id: "cat-safe",
+    name: "Safety & PPE",
+    description: "High-visibility vests, cut-resistant gloves, and facility safety gear.",
+    parentId: null,
+    status: "Active",
+    createdAt: "2025-12-05",
+  },
+  {
+    id: "cat-scan",
+    name: "Handheld Scanners",
+    description: "2D wireless and Bluetooth warehouse barcode scanners.",
+    parentId: "cat-elec",
+    status: "Active",
+    createdAt: "2026-01-10",
+  },
+  {
+    id: "cat-lbl",
+    name: "Thermal Labels",
+    description: "Direct thermal and thermal transfer shipping label rolls.",
+    parentId: "cat-pack",
+    status: "Active",
+    createdAt: "2026-01-14",
+  },
+  {
+    id: "cat-legacy",
+    name: "Legacy Analog Meters",
+    description: "Discontinued mechanical pressure gauges.",
+    parentId: "cat-ind",
+    status: "Archived",
+    createdAt: "2025-11-18",
+  },
+];
