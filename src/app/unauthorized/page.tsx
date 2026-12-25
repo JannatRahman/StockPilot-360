@@ -1,1 +1,11 @@
-﻿export default function Page() { return <main><h1>Unauthorized</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import React from 'react';
+
+const Unauthorized = () => {
+  return (
+    <div>
+      no access
+    </div>
+  );
+};
+
+export default Unauthorized;
