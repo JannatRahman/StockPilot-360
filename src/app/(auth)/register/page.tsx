@@ -64,7 +64,7 @@ export default function SignupPage() {
         return
       }
 
-      router.push('/')
+      router.push('/dashboard')
       router.refresh()
     } catch {
       setError('Something went wrong. Please try again.')
@@ -80,7 +80,7 @@ export default function SignupPage() {
     try {
       await authClient.signIn.social({
         provider: 'google',
-        callbackURL: '/',
+        callbackURL: '/dashboard',
       })
     } catch {
       setError('Google sign-up failed. Please try again.')

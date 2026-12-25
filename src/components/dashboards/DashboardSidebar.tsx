@@ -13,7 +13,8 @@ export function DashboardSidebar() {
     pathname?.startsWith("/dashboard/owner") ||
     pathname?.startsWith("/dashboard/admin") ||
     pathname?.startsWith("/dashboard/inventory-manager") ||
-    pathname?.startsWith("/dashboard/warehouse-manager")
+    pathname?.startsWith("/dashboard/warehouse-manager") ||
+    pathname?.startsWith("/dashboard/procurement-officer")
   ) {
     return null;
   }

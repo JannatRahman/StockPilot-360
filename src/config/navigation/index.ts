@@ -1,6 +1,7 @@
 import { INVENTORY_MANAGER_NAV_CONFIG } from "./inventory-manager";
 import { ORGANIZATION_ADMIN_NAV_CONFIG } from "./organization-admin";
 import { ORGANIZATION_OWNER_NAV_CONFIG } from "./organization-owner";
+import { PROCUREMENT_OFFICER_NAV_CONFIG } from "./procurement-officer";
 import { SUPER_ADMIN_NAV_CONFIG } from "./super-admin";
 import { WAREHOUSE_MANAGER_NAV_CONFIG } from "./warehouse-manager";
 import type { PlatformRole, RoleSidebarConfig } from "./types";
@@ -18,6 +19,7 @@ export const ROLE_NAVIGATION_REGISTRY: Partial<
   ORGANIZATION_ADMIN: ORGANIZATION_ADMIN_NAV_CONFIG,
   INVENTORY_MANAGER: INVENTORY_MANAGER_NAV_CONFIG,
   WAREHOUSE_MANAGER: WAREHOUSE_MANAGER_NAV_CONFIG,
+  PROCUREMENT_OFFICER: PROCUREMENT_OFFICER_NAV_CONFIG,
 };
 
 export function getNavigationForRole(role: PlatformRole): RoleSidebarConfig {
