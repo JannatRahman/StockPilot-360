@@ -1,1 +1,6 @@
-﻿export function GET() { return Response.json({ error: "Not implemented" }, { status: 501 }); }
+import { createSalesRouteHandlers } from "@/server/modules/sales/sales.handlers";
+
+const handlers = createSalesRouteHandlers();
+
+export const GET = handlers.getSalesOrders;
+export const POST = handlers.postSalesOrder;

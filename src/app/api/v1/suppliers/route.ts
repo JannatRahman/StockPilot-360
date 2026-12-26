@@ -1,1 +1,6 @@
-﻿export function GET() { return Response.json({ error: "Not implemented" }, { status: 501 }); }
+import { createSuppliersRouteHandlers } from "@/server/modules/suppliers/suppliers.handlers";
+
+const handlers = createSuppliersRouteHandlers();
+
+export const GET = handlers.getSuppliers;
+export const POST = handlers.postSupplier;

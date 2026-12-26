@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
+import { getStripeClient } from "@/lib/stripe";
+import { ServiceUnavailableError } from "@/server/shared/errors/app-error";
 import { requireBillingActor } from "@/lib/billing/authorization";
 import {
   getStripePriceIdForPlan,
@@ -49,6 +50,7 @@ export async function PATCH(request: Request): Promise<NextResponse> {
       const cancelAtPeriodEnd = body.action === "cancel_at_period_end";
 
       if (current.stripeSubscriptionId) {
+        const stripe = getStripeClient();
         await stripe.subscriptions.update(current.stripeSubscriptionId, {
           cancel_at_period_end: cancelAtPeriodEnd,
         });
@@ -93,6 +95,7 @@ export async function PATCH(request: Request): Promise<NextResponse> {
         );
       }
 
+      const stripe = getStripeClient();
       const stripeSub = await stripe.subscriptions.retrieve(current.stripeSubscriptionId);
       const primaryItem = stripeSub.items.data[0];
       if (!primaryItem) {
@@ -128,6 +131,9 @@ export async function PATCH(request: Request): Promise<NextResponse> {
 
     return NextResponse.json({ error: "Unsupported subscription action." }, { status: 400 });
   } catch (err: unknown) {
+    if (err instanceof ServiceUnavailableError) {
+      return NextResponse.json({ error: err.message }, { status: err.statusCode });
+    }
     const message =
       err instanceof Error ? err.message : "Failed to update subscription.";
     return NextResponse.json({ error: message }, { status: 500 });

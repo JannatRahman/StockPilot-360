@@ -1,1 +1,3 @@
-﻿// prisma.ts scaffold placeholder.
+import "server-only";
+
+export { prisma } from "../../../lib/prisma.ts";

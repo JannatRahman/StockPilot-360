@@ -1,113 +1,88 @@
-import { NextResponse } from "next/server";
-import { headers } from "next/headers";
-import { stripe } from "@/lib/stripe";
-import { requireBillingActor } from "@/lib/billing/authorization";
+import { PERMISSIONS } from "@/lib/permissions";
+import { getStripeClient } from "@/lib/stripe";
+import { authorizeRequest } from "@/server/middleware/authorize";
+import { parseJsonBody, v } from "@/server/middleware/validate-request";
 import {
-  getStripePriceIdForPlan,
-  getTrustedPlan,
-  type BillingCycle,
-} from "@/lib/billing/plans";
-import { getOrgSubscription, upsertOrgSubscription } from "@/lib/billing/store";
+  BadRequestError,
+  ServiceUnavailableError,
+} from "@/server/shared/errors/app-error";
+import { apiSuccess, withErrorHandler } from "@/server/shared/errors/error-handler";
 
-export async function POST(request: Request): Promise<NextResponse> {
-  try {
-    const authCheck = await requireBillingActor();
-    if (!authCheck.ok) {
-      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
+const checkoutSessionSchema = v.object({
+  priceId: v.optional(v.string({ minLength: 1, maxLength: 200 })),
+  successPath: v.optional(
+    v.string({
+      minLength: 1,
+      maxLength: 200,
+      pattern: /^\/(?!\/)/,
+      patternMessage: "Redirect path must be a relative path starting with '/'.",
+    }),
+  ),
+  cancelPath: v.optional(
+    v.string({
+      minLength: 1,
+      maxLength: 200,
+      pattern: /^\/(?!\/)/,
+      patternMessage: "Redirect path must be a relative path starting with '/'.",
+    }),
+  ),
+});
+
+function resolveAppOrigin(request: Request): string {
+  const configuredUrl = process.env.BETTER_AUTH_URL?.trim();
+  if (configuredUrl) {
+    try {
+      return new URL(configuredUrl).origin;
+    } catch {
+      // Fall back to the request origin when BETTER_AUTH_URL is not a full URL.
     }
-    const { actor } = authCheck;
-
-    const body = (await request.json().catch(() => ({}))) as {
-      planId?: string;
-      billingCycle?: BillingCycle;
-    };
-
-    const planId = typeof body.planId === "string" ? body.planId : "";
-    const billingCycle: BillingCycle =
-      body.billingCycle === "annual" ? "annual" : "monthly";
-
-    const plan = getTrustedPlan(planId);
-    if (!plan) {
-      return NextResponse.json(
-        { error: "Invalid subscription plan selected." },
-        { status: 400 }
-      );
-    }
-
-    if (plan.id === "plan-free") {
-      return NextResponse.json(
-        { error: "Free plan does not require Stripe Checkout." },
-        { status: 400 }
-      );
-    }
-
-    const { priceId, envKey } = getStripePriceIdForPlan(plan.id, billingCycle);
-    if (!priceId) {
-      return NextResponse.json(
-        {
-          error: `Stripe Price ID is not configured on the server (${envKey ?? "unknown"}). Set ${envKey} in .env to enable live checkout for ${plan.name} (${billingCycle}).`,
-          missingEnvVar: envKey,
-        },
-        { status: 503 }
-      );
-    }
-
-    const headersList = await headers();
-    const origin =
-      headersList.get("origin") ||
-      process.env.BETTER_AUTH_URL ||
-      "http://localhost:3000";
-
-    const orgSub = getOrgSubscription(actor.organizationId);
-    let stripeCustomerId = orgSub.stripeCustomerId;
-
-    if (!stripeCustomerId) {
-      const customer = await stripe.customers.create({
-        email: actor.email,
-        name: orgSub.organizationName,
-        metadata: {
-          organizationId: actor.organizationId,
-          ownerUserId: actor.userId,
-        },
-      });
-      stripeCustomerId = customer.id;
-      upsertOrgSubscription(actor.organizationId, { stripeCustomerId });
-    }
-
-    const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
-      customer: stripeCustomerId,
-      line_items: [{ price: priceId, quantity: 1 }],
-      allow_promotion_codes: false,
-      metadata: {
-        organizationId: actor.organizationId,
-        userId: actor.userId,
-        planId: plan.id,
-        billingCycle,
-      },
-      subscription_data: {
-        metadata: {
-          organizationId: actor.organizationId,
-          userId: actor.userId,
-          planId: plan.id,
-          billingCycle,
-        },
-      },
-      success_url: `${origin}/dashboard/billing/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/dashboard/billing/cancel?plan=${encodeURIComponent(plan.id)}`,
-    });
-
-    if (!session.url) {
-      return NextResponse.json(
-        { error: "Unable to create Stripe Checkout session URL." },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({ url: session.url, sessionId: session.id });
-  } catch (err: unknown) {
-    const message =
-      err instanceof Error ? err.message : "Failed to create checkout session.";
-    return NextResponse.json({ error: message }, { status: 500 });
   }
+  return new URL(request.url).origin;
 }
+
+export const POST = withErrorHandler(async (request: Request) => {
+  const context = await authorizeRequest(PERMISSIONS.BILLING_MANAGE, {
+    request,
+  });
+
+  const body = await parseJsonBody(request, checkoutSessionSchema);
+  const priceId = body.priceId ?? process.env.STRIPE_DEFAULT_PRICE_ID?.trim();
+
+  if (!priceId || priceId.includes("{{")) {
+    throw new BadRequestError("A valid Stripe priceId is required.");
+  }
+
+  const stripe = getStripeClient();
+  const origin = resolveAppOrigin(request);
+  const successPath = body.successPath ?? "/dashboard/owner/subscription";
+  const cancelPath = body.cancelPath ?? "/dashboard/owner/subscription";
+
+  const session = await stripe.checkout.sessions.create({
+    mode: "subscription",
+    line_items: [
+      {
+        price: priceId,
+        quantity: 1,
+      },
+    ],
+    client_reference_id: context.organization.id,
+    metadata: {
+      organizationId: context.organization.id,
+      userId: context.user.id,
+    },
+    success_url: `${origin}${successPath}?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}${cancelPath}`,
+  });
+
+  if (!session.url) {
+    throw new ServiceUnavailableError("Unable to create Stripe checkout session.");
+  }
+
+  return apiSuccess(
+    {
+      sessionId: session.id,
+      url: session.url,
+    },
+    { status: 201 },
+  );
+});

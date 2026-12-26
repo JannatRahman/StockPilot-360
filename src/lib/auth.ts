@@ -1,43 +1,68 @@
+import "server-only";
+
 import { betterAuth } from "better-auth";
+import { prismaAdapter } from "better-auth/adapters/prisma";
+import { guardPrismaAdapterFactory } from "./auth-prisma-adapter";
+import {
+  normalizeAuthUserName,
+  resolveGoogleDisplayName,
+} from "./auth-user-name";
+import { prisma } from "./prisma";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
+const socialProviders =
+  googleClientId && googleClientSecret
+    ? {
+        google: {
+          clientId: googleClientId,
+          clientSecret: googleClientSecret,
+          mapProfileToUser: (profile: {
+            name?: unknown;
+            given_name?: unknown;
+            family_name?: unknown;
+          }) => ({
+            name: resolveGoogleDisplayName(profile),
+          }),
+        },
+      }
+    : {};
+
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
-  secret: process.env.BETTER_AUTH_SECRET,
+  database: guardPrismaAdapterFactory(
+    prismaAdapter(prisma, {
+      provider: "postgresql",
+    }),
+  ),
   emailAndPassword: {
     enabled: true,
   },
-  user: {
-    additionalFields: {
-      role: {
-        type: "string",
-        required: false,
-        defaultValue: "viewer-auditor",
-        input: false,
-      },
-      organizationId: {
-        type: "string",
-        required: false,
-        input: false,
-      },
-    },
-  },
-  account: {
-    accountLinking: {
-      enabled: true,
-      trustedProviders: ["google"],
-    },
-  },
-  socialProviders:
-    googleClientId && googleClientSecret
-      ? {
-          google: {
-            clientId: googleClientId,
-            clientSecret: googleClientSecret,
-            prompt: "select_account",
+  socialProviders,
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => ({
+          data: {
+            ...user,
+            name: normalizeAuthUserName(user.name),
           },
-        }
-      : {},
+        }),
+      },
+      update: {
+        before: async (user) => {
+          if (!Object.hasOwn(user, "name")) {
+            return;
+          }
+
+          return {
+            data: {
+              ...user,
+              name: normalizeAuthUserName(user.name),
+            },
+          };
+        },
+      },
+    },
+  },
 });

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
+import { getStripeClient } from "@/lib/stripe";
+import { ServiceUnavailableError } from "@/server/shared/errors/app-error";
 import { requireBillingActor } from "@/lib/billing/authorization";
 import { getOrgSubscription } from "@/lib/billing/store";
 import { getTrustedPlan } from "@/lib/billing/plans";
@@ -21,6 +22,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       );
     }
 
+    const stripe = getStripeClient();
     const checkoutSession = await stripe.checkout.sessions.retrieve(sessionId, {
       expand: ["subscription"],
     });
@@ -62,6 +64,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       persistedSubscription: persistedSub,
     });
   } catch (err: unknown) {
+    if (err instanceof ServiceUnavailableError) {
+      return NextResponse.json({ error: err.message }, { status: err.statusCode });
+    }
     const message =
       err instanceof Error ? err.message : "Unable to verify Stripe Checkout session.";
     return NextResponse.json({ error: message }, { status: 500 });

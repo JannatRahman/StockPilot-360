@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { stripe } from "@/lib/stripe";
+import { getStripeClient } from "@/lib/stripe";
+import { ServiceUnavailableError } from "@/server/shared/errors/app-error";
 import { requireBillingActor } from "@/lib/billing/authorization";
 import { getOrgSubscription } from "@/lib/billing/store";
 
@@ -29,6 +30,7 @@ export async function POST(): Promise<NextResponse> {
       process.env.BETTER_AUTH_URL ||
       "http://localhost:3000";
 
+    const stripe = getStripeClient();
     const portalSession = await stripe.billingPortal.sessions.create({
       customer: orgSub.stripeCustomerId,
       return_url: `${origin}/dashboard/owner/subscription`,
@@ -36,6 +38,9 @@ export async function POST(): Promise<NextResponse> {
 
     return NextResponse.json({ url: portalSession.url });
   } catch (err: unknown) {
+    if (err instanceof ServiceUnavailableError) {
+      return NextResponse.json({ error: err.message }, { status: err.statusCode });
+    }
     const message =
       err instanceof Error ? err.message : "Failed to open Stripe billing portal.";
     return NextResponse.json({ error: message }, { status: 500 });
