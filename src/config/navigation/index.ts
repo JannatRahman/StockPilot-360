@@ -1,3 +1,4 @@
+import { FINANCE_OFFICER_NAV_CONFIG } from "./finance-officer";
 import { INVENTORY_MANAGER_NAV_CONFIG } from "./inventory-manager";
 import { ORGANIZATION_ADMIN_NAV_CONFIG } from "./organization-admin";
 import { ORGANIZATION_OWNER_NAV_CONFIG } from "./organization-owner";
@@ -22,6 +23,7 @@ export const ROLE_NAVIGATION_REGISTRY: Partial<
   WAREHOUSE_MANAGER: WAREHOUSE_MANAGER_NAV_CONFIG,
   PROCUREMENT_OFFICER: PROCUREMENT_OFFICER_NAV_CONFIG,
   SALES_MANAGER: SALES_MANAGER_NAV_CONFIG,
+  FINANCE_OFFICER: FINANCE_OFFICER_NAV_CONFIG,
 };
 
 export function getNavigationForRole(role: PlatformRole): RoleSidebarConfig {
