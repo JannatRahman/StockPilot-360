@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Sales Manager</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { SalesOverviewView } from "@/components/dashboards/sales-manager/overview-view";
+
+export default function SalesManagerOverviewPage() {
+  return <SalesOverviewView />;
+}

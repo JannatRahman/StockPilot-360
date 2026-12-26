@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Returns</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { ReturnsView } from "@/components/dashboards/sales-manager/returns-view";
+
+export default function ReturnsPage() {
+  return <ReturnsView />;
+}

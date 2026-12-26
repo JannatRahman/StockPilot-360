@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Customers</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { CustomersView } from "@/components/dashboards/sales-manager/customers-view";
+
+export default function CustomersPage() {
+  return <CustomersView />;
+}

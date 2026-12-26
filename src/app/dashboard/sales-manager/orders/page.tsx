@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Orders</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { SalesOrdersView } from "@/components/dashboards/sales-manager/orders-view";
+
+export default function SalesOrdersPage() {
+  return <SalesOrdersView />;
+}
