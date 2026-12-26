@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal machine, IDE, and extension files
+.antigravity/
+**/.antigravity/
+.vscode/extensions/
+.claude.json
+.bash_history
+.gitconfig
+.lesshst
+.node_repl_history
+ntuser.ini
+NTUSER.DAT*

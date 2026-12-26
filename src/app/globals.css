@@ -1,53 +1,38 @@
-﻿@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
+@import "tailwindcss";
+@import "@heroui/styles/css";
 
 :root {
-  --background: #f7f8f5;
-  --foreground: #17231f;
-  --surface: #ffffff;
-  --surface-muted: #fbfcfa;
-  --surface-subtle: #f2f5f1;
-  --primary: #174d3b;
-  --primary-hover: #103d2e;
-  --primary-soft: #edf5ef;
-  --primary-accent: #438263;
-  --border: #e5eae5;
-  --border-subtle: #edf0ed;
-  --text-muted: #5a6962;
-  --text-subtle: #78867f;
+  --background: #E5E5CB;
+  --foreground: #1A120B;
+  --sp-primary: #3C2A21;
+  --sp-secondary: #D5CEA3;
+  --sp-bg: #E5E5CB;
+  --sp-contrast: #1A120B;
+  --sp-surface: #FAF8F2;
+  --sp-surface-elevated: #FFFFFF;
+  --sp-surface-muted: #EFEBD6;
+  --sp-border: #D5CEA3;
+  --sp-text-muted: #6E5D53;
 }
 
-.dark {
-  --background: #0d1512;
-  --foreground: #e8f0ec;
-  --surface: #141f1b;
-  --surface-muted: #192621;
-  --surface-subtle: #1d2d27;
-  --primary: #2f8c6a;
-  --primary-hover: #3ca37c;
-  --primary-soft: #173329;
-  --primary-accent: #5cb88a;
-  --border: #24352e;
-  --border-subtle: #1d2c26;
-  --text-muted: #9db0a7;
-  --text-subtle: #788c83;
+.dark,
+[data-theme="dark"] {
+  --background: #1A120B;
+  --foreground: #E5E5CB;
+  --sp-primary: #D5CEA3;
+  --sp-secondary: #3C2A21;
+  --sp-bg: #1A120B;
+  --sp-contrast: #F8F5ED;
+  --sp-surface: #241A14;
+  --sp-surface-elevated: #2B2019;
+  --sp-surface-muted: #33261E;
+  --sp-border: #4A382C;
+  --sp-text-muted: #BDB5AA;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-muted: var(--surface-muted);
-  --color-surface-subtle: var(--surface-subtle);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-soft: var(--primary-soft);
-  --color-primary-accent: var(--primary-accent);
-  --color-border: var(--border);
-  --color-border-subtle: var(--border-subtle);
-  --color-muted: var(--text-muted);
-  --color-subtle: var(--text-subtle);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -64,11 +49,65 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-@media print {
-  .no-print {
-    display: none !important;
+/* Subtle 3D layered card elevation for StockPilot 360 dashboards */
+.sp-kpi-card {
+  position: relative;
+  transform: perspective(900px) translateZ(0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  box-shadow: 0 1px 2px rgba(26, 18, 11, 0.06), 0 6px 16px -8px rgba(60, 42, 33, 0.12);
+}
+
+.sp-kpi-card:hover {
+  transform: perspective(900px) translateY(-3px) rotateX(1.25deg);
+  box-shadow: 0 10px 24px -10px rgba(26, 18, 11, 0.18), 0 2px 6px rgba(60, 42, 33, 0.08);
+}
+
+.sp-card-surface {
+  box-shadow: 0 1px 3px rgba(26, 18, 11, 0.05), 0 8px 20px -12px rgba(60, 42, 33, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-kpi-card,
+  .sp-kpi-card:hover {
+    transform: none;
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+  }
+}
+
+@keyframes sp-kenburns-in {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes sp-kenburns-pan {
+  0% {
+    transform: scale(1.06) translate3d(-1.5%, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(1.5%, -0.6%, 0);
+  }
+}
+
+.sp-scene-motion-in {
+  animation: sp-kenburns-in 7s ease-out forwards;
+}
+
+.sp-scene-motion-pan {
+  animation: sp-kenburns-pan 7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-scene-motion-in,
+  .sp-scene-motion-pan {
+    animation: none;
   }
 }
