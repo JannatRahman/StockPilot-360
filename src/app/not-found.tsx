@@ -1,4 +1,6 @@
-﻿
+
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Boxes, Home, Search } from "lucide-react";
 
@@ -108,7 +110,7 @@ export default function NotFound() {
         {/* Footer */}
         <div className="mt-16 border-t border-[#E5E5CB] pt-6">
           <p className="text-xs text-[#999387]">
-            © {new Date().getFullYear()} StockPilot 360. All rights reserved.
+            © 2026 StockPilot 360. All rights reserved.
           </p>
           <p className="mt-1 text-[10px] tracking-wide text-[#B0A999]">
             INVENTORY INTELLIGENCE · BUILT FOR BETTER OPERATIONS

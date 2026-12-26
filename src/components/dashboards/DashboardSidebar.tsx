@@ -14,7 +14,8 @@ export function DashboardSidebar() {
     pathname?.startsWith("/dashboard/admin") ||
     pathname?.startsWith("/dashboard/inventory-manager") ||
     pathname?.startsWith("/dashboard/warehouse-manager") ||
-    pathname?.startsWith("/dashboard/procurement-officer")
+    pathname?.startsWith("/dashboard/procurement-officer") ||
+    pathname?.startsWith("/dashboard/sales-manager")
   ) {
     return null;
   }
