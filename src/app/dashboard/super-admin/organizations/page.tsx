@@ -92,7 +92,7 @@ export default function OrganizationsManagementPage() {
       />
 
       {/* Search & Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative sm:col-span-2 lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -104,7 +104,7 @@ export default function OrganizationsManagementPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search by organization name or owner email..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E] placeholder:text-slate-400 focus:border-[#3F72AF] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -115,7 +115,7 @@ export default function OrganizationsManagementPage() {
               setStatusFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -130,7 +130,7 @@ export default function OrganizationsManagementPage() {
               setPlanFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Plans</option>
             {plans.map((plan) => (
@@ -149,13 +149,13 @@ export default function OrganizationsManagementPage() {
                 setDateFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2.5 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2.5 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             />
             <button
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#D5CEA3] bg-white px-2.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -173,23 +173,23 @@ export default function OrganizationsManagementPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">
                     <button
                       type="button"
                       onClick={() => handleSort("name")}
-                      className="inline-flex items-center gap-1 hover:text-[#112D4E]"
+                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
                     >
                       Organization <ArrowUpDown className="h-3 w-3" />
                     </button>
@@ -200,7 +200,7 @@ export default function OrganizationsManagementPage() {
                     <button
                       type="button"
                       onClick={() => handleSort("usersCount")}
-                      className="inline-flex items-center gap-1 hover:text-[#112D4E]"
+                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
                     >
                       Users <ArrowUpDown className="h-3 w-3" />
                     </button>
@@ -212,7 +212,7 @@ export default function OrganizationsManagementPage() {
                     <button
                       type="button"
                       onClick={() => handleSort("registeredAt")}
-                      className="inline-flex items-center gap-1 hover:text-[#112D4E]"
+                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
                     >
                       Registered <ArrowUpDown className="h-3 w-3" />
                     </button>
@@ -220,18 +220,18 @@ export default function OrganizationsManagementPage() {
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginatedOrgs.map((org) => (
-                  <tr key={org.id} className="hover:bg-[#F8FAFD]">
+                  <tr key={org.id} className="hover:bg-[#FAF8F2]">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#112D4E] text-xs font-semibold text-white">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1A120B] text-xs font-semibold text-white">
                           {org.initials}
                         </span>
                         <div>
                           <Link
                             href={`/dashboard/super-admin/organizations/${org.id}`}
-                            className="font-semibold text-[#112D4E] hover:text-[#3F72AF] hover:underline"
+                            className="font-semibold text-[#1A120B] hover:text-[#3C2A21] hover:underline"
                           >
                             {org.name}
                           </Link>
@@ -240,7 +240,7 @@ export default function OrganizationsManagementPage() {
                       </div>
                     </td>
                     <td className="px-4 py-3.5">
-                      <p className="font-medium text-[#112D4E]">{org.ownerName}</p>
+                      <p className="font-medium text-[#1A120B]">{org.ownerName}</p>
                       <p className="text-[11px] text-slate-500">{org.ownerEmail}</p>
                     </td>
                     <td className="px-4 py-3.5">
@@ -265,7 +265,7 @@ export default function OrganizationsManagementPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           href={`/dashboard/super-admin/organizations/${org.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                         >
                           <Eye className="h-3 w-3" />
                           View
@@ -273,7 +273,7 @@ export default function OrganizationsManagementPage() {
                         <Link
                           href={`/dashboard/super-admin/audit-logs?org=${encodeURIComponent(org.name)}`}
                           title="View activity"
-                          className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-[#F8FAFD]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-[#FAF8F2]"
                         >
                           <ScrollText className="h-3 w-3" />
                         </Link>

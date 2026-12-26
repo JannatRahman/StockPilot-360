@@ -57,10 +57,10 @@ function CategoryFormBody({
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
       >
-        <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-          <h2 className="text-base font-semibold text-[#112D4E]">
+        <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+          <h2 className="text-base font-semibold text-[#1A120B]">
             {initialCategory ? `Edit Category: ${initialCategory.name}` : "Add Category"}
           </h2>
           <button
@@ -75,38 +75,38 @@ function CategoryFormBody({
         <div className="mt-4 space-y-4 text-xs">
           {error ? <p className="text-rose-600">{error}</p> : null}
           <div>
-            <label className="mb-1 block font-medium text-[#112D4E]">
+            <label className="mb-1 block font-medium text-[#1A120B]">
               Category Name *
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-[#112D4E]">
+            <label className="mb-1 block font-medium text-[#1A120B]">
               Description
             </label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Parent Category
               </label>
               <select
                 value={parentId}
                 onChange={(e) => setParentId(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               >
                 <option value="">None (Top-Level)</option>
                 {availableParents.map((p) => (
@@ -117,13 +117,13 @@ function CategoryFormBody({
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as CategoryStatus)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               >
                 <option value="Active">Active</option>
                 <option value="Archived">Archived</option>
@@ -132,17 +132,17 @@ function CategoryFormBody({
           </div>
         </div>
 
-        <div className="mt-6 flex justify-end gap-2.5 border-t border-[#DBE2EF] pt-4">
+        <div className="mt-6 flex justify-end gap-2.5 border-t border-[#D5CEA3] pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-medium text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+            className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
           >
             {initialCategory ? "Save Changes" : "Create Category"}
           </button>

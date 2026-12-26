@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useState } from "react";
 import { Archive, Building2, Edit3, Eye, Plus, RotateCcw, Search } from "lucide-react";
@@ -203,7 +203,7 @@ export default function SuppliersPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1a3d66]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21]"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Supplier
@@ -233,7 +233,7 @@ export default function SuppliersPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -244,7 +244,7 @@ export default function SuppliersPage() {
               setPage(1);
             }}
             placeholder="Search by supplier name, code, contact, or email..."
-            className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pr-3 pl-9 text-xs text-[#112D4E] outline-none focus:border-[#3F72AF]"
+            className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pr-3 pl-9 text-xs text-[#1A120B] outline-none focus:border-[#3C2A21]"
           />
         </div>
         <select
@@ -253,7 +253,7 @@ export default function SuppliersPage() {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] outline-none focus:border-[#3F72AF]"
+          className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] outline-none focus:border-[#3C2A21]"
         >
           <option value="all">All Statuses</option>
           <option value="Active">Active</option>
@@ -263,7 +263,7 @@ export default function SuppliersPage() {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as "name" | "leadTime" | "spend")}
-          className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] outline-none focus:border-[#3F72AF]"
+          className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] outline-none focus:border-[#3C2A21]"
         >
           <option value="name">Sort: Name (A–Z)</option>
           <option value="spend">Sort: Highest Spend</option>
@@ -272,7 +272,7 @@ export default function SuppliersPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         {pagedSuppliers.length === 0 ? (
           <div className="p-8">
             <EmptyState
@@ -283,7 +283,7 @@ export default function SuppliersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Supplier</th>
                   <th className="px-4 py-3 font-semibold">Contact</th>
@@ -298,9 +298,9 @@ export default function SuppliersPage() {
                 {pagedSuppliers.map((s) => {
                   const perf = performanceMap.get(s.id);
                   return (
-                    <tr key={s.id} className="hover:bg-[#F8FAFD]">
+                    <tr key={s.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-4 py-3">
-                        <div className="font-semibold text-[#112D4E]">{s.name}</div>
+                        <div className="font-semibold text-[#1A120B]">{s.name}</div>
                         <div className="text-[11px] text-slate-500">
                           {s.code} · {s.city}
                         </div>
@@ -310,11 +310,11 @@ export default function SuppliersPage() {
                         <div className="text-[11px] text-slate-500">{s.email}</div>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-medium text-[#112D4E]">{s.paymentTerms}</div>
+                        <div className="font-medium text-[#1A120B]">{s.paymentTerms}</div>
                         <div className="text-[11px] text-slate-500">{s.leadTimeDays} days lead</div>
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <div className="font-semibold text-[#112D4E]">
+                        <div className="font-semibold text-[#1A120B]">
                           {formatCents(perf?.totalSpendCents ?? 0)}
                         </div>
                         <div className="text-[11px] text-slate-500">{perf?.totalPos ?? 0} POs</div>
@@ -340,7 +340,7 @@ export default function SuppliersPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedSupplier(s)}
-                            className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#112D4E]"
+                            className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#1A120B]"
                             title="View details & performance"
                           >
                             <Eye className="h-3.5 w-3.5" />
@@ -348,7 +348,7 @@ export default function SuppliersPage() {
                           <button
                             type="button"
                             onClick={() => openEditModal(s)}
-                            className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#112D4E]"
+                            className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#1A120B]"
                             title="Edit supplier"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
@@ -381,7 +381,7 @@ export default function SuppliersPage() {
             </table>
           </div>
         )}
-        <div className="border-t border-[#DBE2EF] px-4 py-3">
+        <div className="border-t border-[#D5CEA3] px-4 py-3">
           <PaginationControls
             currentPage={safePage}
             totalPages={totalPages}
@@ -395,8 +395,8 @@ export default function SuppliersPage() {
       {/* Add / Edit Modal */}
       {formOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-            <h2 className="text-base font-semibold text-[#112D4E]">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+            <h2 className="text-base font-semibold text-[#1A120B]">
               {editingSupplier ? `Edit Supplier — ${editingSupplier.code}` : "Add New Supplier"}
             </h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -410,67 +410,67 @@ export default function SuppliersPage() {
               )}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Supplier Name *</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Supplier Name *</label>
                   <input
                     type="text"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Contact Person *</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Contact Person *</label>
                   <input
                     type="text"
                     value={form.contactPerson}
                     onChange={(e) => setForm({ ...form, contactPerson: e.target.value })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Email *</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Email *</label>
                   <input
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Phone</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Phone</label>
                   <input
                     type="text"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Address</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Address</label>
                   <input
                     type="text"
                     value={form.address}
                     onChange={(e) => setForm({ ...form, address: e.target.value })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">City / State</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">City / State</label>
                   <input
                     type="text"
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Payment Terms</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Payment Terms</label>
                   <select
                     value={form.paymentTerms}
                     onChange={(e) =>
                       setForm({ ...form, paymentTerms: e.target.value as Supplier["paymentTerms"] })
                     }
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   >
                     <option value="Net 15">Net 15</option>
                     <option value="Net 30">Net 30</option>
@@ -480,31 +480,31 @@ export default function SuppliersPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Lead Time (Days)</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Lead Time (Days)</label>
                   <input
                     type="number"
                     min={1}
                     max={90}
                     value={form.leadTimeDays}
                     onChange={(e) => setForm({ ...form, leadTimeDays: Number(e.target.value) })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Tax ID</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Tax ID</label>
                   <input
                     type="text"
                     value={form.taxId}
                     onChange={(e) => setForm({ ...form, taxId: e.target.value })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Status</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Status</label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value as SupplierStatus })}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   >
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
@@ -513,7 +513,7 @@ export default function SuppliersPage() {
                 </div>
               </div>
               <div>
-                <label className="mb-1 block font-semibold text-[#112D4E]">
+                <label className="mb-1 block font-semibold text-[#1A120B]">
                   Categories (comma-separated)
                 </label>
                 <input
@@ -521,29 +521,29 @@ export default function SuppliersPage() {
                   value={form.categoriesText}
                   onChange={(e) => setForm({ ...form, categoriesText: e.target.value })}
                   placeholder="Packaging, Thermal Media"
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-semibold text-[#112D4E]">Notes</label>
+                <label className="mb-1 block font-semibold text-[#1A120B]">Notes</label>
                 <textarea
                   rows={2}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
-                  className="rounded-lg border border-[#DBE2EF] px-4 py-2 font-semibold text-slate-600 hover:bg-slate-50"
+                  className="rounded-lg border border-[#D5CEA3] px-4 py-2 font-semibold text-slate-600 hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#112D4E] px-4 py-2 font-semibold text-white hover:bg-[#1a3d66]"
+                  className="rounded-lg bg-[#1A120B] px-4 py-2 font-semibold text-white hover:bg-[#3C2A21]"
                 >
                   {editingSupplier ? "Save Changes" : "Create Supplier"}
                 </button>
@@ -556,11 +556,11 @@ export default function SuppliersPage() {
       {/* Supplier Detail & Performance Modal */}
       {selectedSupplier && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-semibold text-[#112D4E]">{selectedSupplier.name}</h2>
+                  <h2 className="text-base font-semibold text-[#1A120B]">{selectedSupplier.name}</h2>
                   <StatusBadge status={selectedSupplier.status} />
                 </div>
                 <p className="text-xs text-slate-500">
@@ -570,7 +570,7 @@ export default function SuppliersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedSupplier(null)}
-                className="rounded-lg border border-[#DBE2EF] px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                className="rounded-lg border border-[#D5CEA3] px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
               >
                 Close
               </button>
@@ -580,32 +580,32 @@ export default function SuppliersPage() {
               const perf = performanceMap.get(selectedSupplier.id);
               return (
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+                  <div className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
                     <div className="text-[11px] text-slate-500">Total Spend</div>
-                    <div className="mt-1 text-sm font-bold text-[#112D4E]">
+                    <div className="mt-1 text-sm font-bold text-[#1A120B]">
                       {formatCents(perf?.totalSpendCents ?? 0)}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+                  <div className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
                     <div className="text-[11px] text-slate-500">On-Time Rate</div>
-                    <div className="mt-1 text-sm font-bold text-[#112D4E]">
+                    <div className="mt-1 text-sm font-bold text-[#1A120B]">
                       {perf?.onTimeRatePercent !== null && perf?.onTimeRatePercent !== undefined
                         ? `${perf.onTimeRatePercent}%`
                         : "N/A"}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+                  <div className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
                     <div className="text-[11px] text-slate-500">Quality Acceptance</div>
-                    <div className="mt-1 text-sm font-bold text-[#112D4E]">
+                    <div className="mt-1 text-sm font-bold text-[#1A120B]">
                       {perf?.qualityAcceptancePercent !== null &&
                       perf?.qualityAcceptancePercent !== undefined
                         ? `${perf.qualityAcceptancePercent}%`
                         : "N/A"}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+                  <div className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
                     <div className="text-[11px] text-slate-500">Returns Filed</div>
-                    <div className="mt-1 text-sm font-bold text-[#112D4E]">
+                    <div className="mt-1 text-sm font-bold text-[#1A120B]">
                       {perf?.returnCount ?? 0}
                     </div>
                   </div>
@@ -613,32 +613,32 @@ export default function SuppliersPage() {
               );
             })()}
 
-            <div className="mt-4 grid gap-3 rounded-xl border border-[#DBE2EF] p-4 text-xs sm:grid-cols-2">
+            <div className="mt-4 grid gap-3 rounded-xl border border-[#D5CEA3] p-4 text-xs sm:grid-cols-2">
               <div>
                 <span className="text-slate-500">Contact:</span>{" "}
-                <strong className="text-[#112D4E]">{selectedSupplier.contactPerson}</strong>
+                <strong className="text-[#1A120B]">{selectedSupplier.contactPerson}</strong>
               </div>
               <div>
                 <span className="text-slate-500">Email:</span>{" "}
-                <strong className="text-[#112D4E]">{selectedSupplier.email}</strong>
+                <strong className="text-[#1A120B]">{selectedSupplier.email}</strong>
               </div>
               <div>
                 <span className="text-slate-500">Phone:</span>{" "}
-                <strong className="text-[#112D4E]">{selectedSupplier.phone}</strong>
+                <strong className="text-[#1A120B]">{selectedSupplier.phone}</strong>
               </div>
               <div>
                 <span className="text-slate-500">Location:</span>{" "}
-                <strong className="text-[#112D4E]">
+                <strong className="text-[#1A120B]">
                   {selectedSupplier.address}, {selectedSupplier.city}
                 </strong>
               </div>
               <div>
                 <span className="text-slate-500">Payment Terms:</span>{" "}
-                <strong className="text-[#112D4E]">{selectedSupplier.paymentTerms}</strong>
+                <strong className="text-[#1A120B]">{selectedSupplier.paymentTerms}</strong>
               </div>
               <div>
                 <span className="text-slate-500">Lead Time:</span>{" "}
-                <strong className="text-[#112D4E]">{selectedSupplier.leadTimeDays} days</strong>
+                <strong className="text-[#1A120B]">{selectedSupplier.leadTimeDays} days</strong>
               </div>
             </div>
             {selectedSupplier.notes && (

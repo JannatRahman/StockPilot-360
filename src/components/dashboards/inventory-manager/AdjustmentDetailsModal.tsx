@@ -34,9 +34,9 @@ export function AdjustmentDetailsModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-lg rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-          <h2 className="text-base font-semibold text-[#112D4E]">
+      <div className="w-full max-w-lg rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+        <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+          <h2 className="text-base font-semibold text-[#1A120B]">
             Adjustment {adjustment.id}
           </h2>
           <button
@@ -49,22 +49,22 @@ export function AdjustmentDetailsModal({
         </div>
 
         <div className="mt-4 space-y-4 text-xs">
-          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#F8FAFD] p-3.5">
+          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#FAF8F2] p-3.5">
             <div>
               <dt className="text-slate-500">Product</dt>
-              <dd className="mt-0.5 font-semibold text-[#112D4E]">
+              <dd className="mt-0.5 font-semibold text-[#1A120B]">
                 {product?.name ?? adjustment.productId} ({product?.sku})
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Warehouse</dt>
-              <dd className="mt-0.5 font-medium text-[#112D4E]">
+              <dd className="mt-0.5 font-medium text-[#1A120B]">
                 {warehouse?.name ?? adjustment.warehouseId}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">System / Physical</dt>
-              <dd className="mt-0.5 font-medium text-[#112D4E]">
+              <dd className="mt-0.5 font-medium text-[#1A120B]">
                 {adjustment.systemQty} → {adjustment.physicalQty}
               </dd>
             </div>
@@ -82,7 +82,7 @@ export function AdjustmentDetailsModal({
             </div>
             <div>
               <dt className="text-slate-500">Reason</dt>
-              <dd className="mt-0.5 text-[#112D4E]">{adjustment.reason}</dd>
+              <dd className="mt-0.5 text-[#1A120B]">{adjustment.reason}</dd>
             </div>
             <div>
               <dt className="text-slate-500">Status</dt>
@@ -102,13 +102,13 @@ export function AdjustmentDetailsModal({
             </div>
             <div>
               <dt className="text-slate-500">Requested By</dt>
-              <dd className="mt-0.5 text-[#112D4E]">
+              <dd className="mt-0.5 text-[#1A120B]">
                 {adjustment.requestedBy} ({formatDate(adjustment.requestedDate)})
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Approval / Movement Ref</dt>
-              <dd className="mt-0.5 text-[#112D4E]">
+              <dd className="mt-0.5 text-[#1A120B]">
                 {adjustment.reviewedBy
                   ? `${adjustment.reviewedBy} • ${adjustment.relatedMovementRef ?? "Pending post"}`
                   : "Awaiting review"}
@@ -117,12 +117,12 @@ export function AdjustmentDetailsModal({
           </dl>
 
           <div>
-            <p className="font-medium text-[#112D4E]">Notes</p>
+            <p className="font-medium text-[#1A120B]">Notes</p>
             <p className="mt-1 text-slate-600">{adjustment.notes}</p>
           </div>
 
           {adjustment.status === "Pending" ? (
-            <div className="border-t border-[#DBE2EF] pt-3">
+            <div className="border-t border-[#D5CEA3] pt-3">
               <p className="mb-2 text-[11px] text-slate-500">
                 Demo Prototype Controls (simulated local state transition only):
               </p>

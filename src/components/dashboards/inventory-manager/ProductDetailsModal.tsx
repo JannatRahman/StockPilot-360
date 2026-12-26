@@ -46,10 +46,10 @@ export function ProductDetailsModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-        <div className="flex items-start justify-between gap-3 border-b border-[#DBE2EF] pb-3">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+        <div className="flex items-start justify-between gap-3 border-b border-[#D5CEA3] pb-3">
           <div>
-            <h2 className="text-base font-semibold text-[#112D4E]">
+            <h2 className="text-base font-semibold text-[#1A120B]">
               {product.name}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -69,22 +69,22 @@ export function ProductDetailsModal({
         <div className="mt-4 space-y-5 text-xs">
           <p className="text-slate-600">{product.description}</p>
 
-          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#F8FAFD] p-3.5 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#FAF8F2] p-3.5 sm:grid-cols-4">
             <div>
               <dt className="text-slate-500">Cost Price</dt>
-              <dd className="mt-0.5 font-semibold text-[#112D4E]">
+              <dd className="mt-0.5 font-semibold text-[#1A120B]">
                 {formatCents(product.costPriceCents)}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Selling Price</dt>
-              <dd className="mt-0.5 font-semibold text-[#112D4E]">
+              <dd className="mt-0.5 font-semibold text-[#1A120B]">
                 {formatCents(product.sellingPriceCents)}
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Min / Max</dt>
-              <dd className="mt-0.5 font-medium text-[#112D4E]">
+              <dd className="mt-0.5 font-medium text-[#1A120B]">
                 {product.minStockLevel} / {product.maxStockLevel}
               </dd>
             </div>
@@ -106,15 +106,15 @@ export function ProductDetailsModal({
           </dl>
 
           <div>
-            <h3 className="mb-2 font-semibold text-[#112D4E]">
+            <h3 className="mb-2 font-semibold text-[#1A120B]">
               Stock by Warehouse
             </h3>
             {productBalances.length === 0 ? (
               <p className="text-slate-500">No warehouse balances recorded.</p>
             ) : (
-              <div className="overflow-x-auto rounded-lg border border-[#DBE2EF]">
+              <div className="overflow-x-auto rounded-lg border border-[#D5CEA3]">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F8FAFD] text-slate-500">
+                  <thead className="bg-[#FAF8F2] text-slate-500">
                     <tr>
                       <th className="px-3 py-2 font-medium">Warehouse</th>
                       <th className="px-3 py-2 font-medium">On-Hand</th>
@@ -123,7 +123,7 @@ export function ProductDetailsModal({
                       <th className="px-3 py-2 font-medium">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DBE2EF]/70">
+                  <tbody className="divide-y divide-[#D5CEA3]/70">
                     {productBalances.map((b) => {
                       const whName =
                         warehouses.find((w) => w.id === b.warehouseId)?.name ??
@@ -136,12 +136,12 @@ export function ProductDetailsModal({
                       );
                       return (
                         <tr key={b.id}>
-                          <td className="px-3 py-2 font-medium text-[#112D4E]">
+                          <td className="px-3 py-2 font-medium text-[#1A120B]">
                             {whName}
                           </td>
                           <td className="px-3 py-2">{b.onHandQty}</td>
                           <td className="px-3 py-2">{b.reservedQty}</td>
-                          <td className="px-3 py-2 font-semibold text-[#112D4E]">
+                          <td className="px-3 py-2 font-semibold text-[#1A120B]">
                             {eligible}
                           </td>
                           <td className="px-3 py-2">
@@ -166,7 +166,7 @@ export function ProductDetailsModal({
           </div>
 
           <div>
-            <h3 className="mb-2 font-semibold text-[#112D4E]">
+            <h3 className="mb-2 font-semibold text-[#1A120B]">
               Recent Stock Movements
             </h3>
             {productMovements.length === 0 ? (
@@ -176,10 +176,10 @@ export function ProductDetailsModal({
                 {productMovements.map((m) => (
                   <div
                     key={m.id}
-                    className="flex items-center justify-between rounded-lg border border-[#DBE2EF]/70 bg-[#F8FAFD] px-3 py-2"
+                    className="flex items-center justify-between rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] px-3 py-2"
                   >
                     <div>
-                      <span className="font-semibold text-[#112D4E]">
+                      <span className="font-semibold text-[#1A120B]">
                         {m.movementType}
                       </span>{" "}
                       <span className="text-slate-500">({m.reference})</span>
@@ -200,7 +200,7 @@ export function ProductDetailsModal({
             )}
           </div>
 
-          <div className="flex justify-between border-t border-[#DBE2EF] pt-3 text-[11px] text-slate-500">
+          <div className="flex justify-between border-t border-[#D5CEA3] pt-3 text-[11px] text-slate-500">
             <span>Created: {formatDate(product.createdAt)}</span>
             <span>Last Updated: {formatDate(product.updatedAt)}</span>
           </div>

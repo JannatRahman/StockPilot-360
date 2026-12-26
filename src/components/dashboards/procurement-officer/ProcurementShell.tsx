@@ -65,13 +65,13 @@ export function ProcurementShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {toast && (
-          <div className="border-b border-[#DBE2EF] bg-white px-4 py-2.5 sm:px-6 lg:px-8">
+          <div className="border-b border-[#D5CEA3] bg-white px-4 py-2.5 sm:px-6 lg:px-8">
             <div
               className={`mx-auto flex max-w-7xl items-center justify-between rounded-lg border px-3.5 py-2 text-xs font-medium ${
                 toast.tone === "warning"
                   ? "border-amber-200 bg-amber-50 text-amber-900"
                   : toast.tone === "info"
-                    ? "border-[#DBE2EF] bg-[#F8FAFD] text-[#112D4E]"
+                    ? "border-[#D5CEA3] bg-[#FAF8F2] text-[#1A120B]"
                     : "border-emerald-200 bg-emerald-50 text-emerald-900"
               }`}
             >

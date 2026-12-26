@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
@@ -159,14 +159,14 @@ export default function ProcurementDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/dashboard/procurement-officer/requisitions"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-semibold text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-semibold text-[#1A120B] hover:bg-[#FAF8F2]"
             >
-              <Plus className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Plus className="h-3.5 w-3.5 text-[#3C2A21]" />
               New Requisition
             </Link>
             <Link
               href="/dashboard/procurement-officer/purchase-orders"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1a3d66]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21]"
             >
               <FileText className="h-3.5 w-3.5" />
               Create Purchase Order
@@ -176,7 +176,7 @@ export default function ProcurementDashboardPage() {
       />
 
       {/* Filters Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center gap-3">
           <div>
             <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -185,7 +185,7 @@ export default function ProcurementDashboardPage() {
             <select
               value={warehouseFilter}
               onChange={(e) => setWarehouseFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-1.5 text-xs font-medium text-[#112D4E] outline-none focus:border-[#3F72AF]"
+              className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-1.5 text-xs font-medium text-[#1A120B] outline-none focus:border-[#3C2A21]"
             >
               <option value="all">All Warehouses</option>
               {warehouses.map((w) => (
@@ -202,7 +202,7 @@ export default function ProcurementDashboardPage() {
             <select
               value={supplierFilter}
               onChange={(e) => setSupplierFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-1.5 text-xs font-medium text-[#112D4E] outline-none focus:border-[#3F72AF]"
+              className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-1.5 text-xs font-medium text-[#1A120B] outline-none focus:border-[#3C2A21]"
             >
               <option value="all">All Suppliers</option>
               {suppliers.map((s) => (
@@ -220,7 +220,7 @@ export default function ProcurementDashboardPage() {
               setWarehouseFilter("all");
               setSupplierFilter("all");
             }}
-            className="rounded-lg border border-[#DBE2EF] px-3 py-1.5 text-xs font-medium text-[#3F72AF] hover:bg-[#F8FAFD]"
+            className="rounded-lg border border-[#D5CEA3] px-3 py-1.5 text-xs font-medium text-[#3C2A21] hover:bg-[#FAF8F2]"
           >
             Reset Filters
           </button>
@@ -310,15 +310,15 @@ export default function ProcurementDashboardPage() {
       {/* Operational Tables */}
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Recent Purchase Orders */}
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">Recent Purchase Orders</h2>
+              <h2 className="text-sm font-semibold text-[#1A120B]">Recent Purchase Orders</h2>
               <p className="text-xs text-slate-500">Latest vendor orders and receiving progress</p>
             </div>
             <Link
               href="/dashboard/procurement-officer/purchase-orders"
-              className="text-xs font-semibold text-[#3F72AF] hover:underline"
+              className="text-xs font-semibold text-[#3C2A21] hover:underline"
             >
               View all
             </Link>
@@ -326,7 +326,7 @@ export default function ProcurementDashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#DBE2EF] text-slate-500">
+                <tr className="border-b border-[#D5CEA3] text-slate-500">
                   <th className="pb-2 font-semibold">PO #</th>
                   <th className="pb-2 font-semibold">Supplier</th>
                   <th className="pb-2 font-semibold">Progress</th>
@@ -336,13 +336,13 @@ export default function ProcurementDashboardPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredPos.slice(0, 6).map((po) => (
-                  <tr key={po.id} className="hover:bg-[#F8FAFD]">
-                    <td className="py-2.5 font-semibold text-[#112D4E]">{po.poNumber}</td>
+                  <tr key={po.id} className="hover:bg-[#FAF8F2]">
+                    <td className="py-2.5 font-semibold text-[#1A120B]">{po.poNumber}</td>
                     <td className="py-2.5 text-slate-700">{getSupplierName(po.supplierId)}</td>
                     <td className="py-2.5 text-slate-600">
                       {computePoAcceptedQty(po)} / {computePoOrderedQty(po)} units
                     </td>
-                    <td className="py-2.5 text-right font-medium text-[#112D4E]">
+                    <td className="py-2.5 text-right font-medium text-[#1A120B]">
                       {formatCents(computePoTotalCents(po))}
                     </td>
                     <td className="py-2.5 text-right">
@@ -356,15 +356,15 @@ export default function ProcurementDashboardPage() {
         </div>
 
         {/* Expected & Overdue Deliveries */}
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#112D4E]">Expected & Overdue Deliveries</h2>
+              <h2 className="text-sm font-semibold text-[#1A120B]">Expected & Overdue Deliveries</h2>
               <p className="text-xs text-slate-500">Incoming shipments coordinated with warehouses</p>
             </div>
             <Link
               href="/dashboard/procurement-officer/goods-received"
-              className="text-xs font-semibold text-[#3F72AF] hover:underline"
+              className="text-xs font-semibold text-[#3C2A21] hover:underline"
             >
               Monitor receiving
             </Link>
@@ -372,7 +372,7 @@ export default function ProcurementDashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#DBE2EF] text-slate-500">
+                <tr className="border-b border-[#D5CEA3] text-slate-500">
                   <th className="pb-2 font-semibold">PO #</th>
                   <th className="pb-2 font-semibold">Warehouse</th>
                   <th className="pb-2 font-semibold">Expected</th>
@@ -384,11 +384,11 @@ export default function ProcurementDashboardPage() {
                 {openPos.slice(0, 6).map((po) => {
                   const overdue = isPoOverdue(po);
                   return (
-                    <tr key={po.id} className="hover:bg-[#F8FAFD]">
-                      <td className="py-2.5 font-semibold text-[#112D4E]">{po.poNumber}</td>
+                    <tr key={po.id} className="hover:bg-[#FAF8F2]">
+                      <td className="py-2.5 font-semibold text-[#1A120B]">{po.poNumber}</td>
                       <td className="py-2.5 text-slate-700">{getWarehouseName(po.warehouseId)}</td>
                       <td className="py-2.5 text-slate-600">{po.expectedDeliveryDate}</td>
-                      <td className="py-2.5 text-right font-medium text-[#112D4E]">
+                      <td className="py-2.5 text-right font-medium text-[#1A120B]">
                         {computePoOutstandingQty(po)} units
                       </td>
                       <td className="py-2.5 text-right">

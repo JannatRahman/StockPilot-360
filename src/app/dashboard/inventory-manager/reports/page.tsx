@@ -228,7 +228,7 @@ export default function InventoryReportsPage() {
               aria-label="Select costing method"
               value={costingMethod}
               onChange={(e) => setCostingMethod(e.target.value as CostingMethod)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="Weighted Average Cost (WAC)">WAC Costing</option>
               <option value="FIFO">FIFO Costing</option>
@@ -237,7 +237,7 @@ export default function InventoryReportsPage() {
               aria-label="Filter by date range"
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value as "3m" | "6m")}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="6m">Last 6 Months</option>
               <option value="3m">Last 3 Months</option>
@@ -246,7 +246,7 @@ export default function InventoryReportsPage() {
               aria-label="Filter by warehouse"
               value={warehouseFilter}
               onChange={(e) => setWarehouseFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="all">All Warehouses</option>
               {warehouses.map((w) => (
@@ -259,7 +259,7 @@ export default function InventoryReportsPage() {
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="all">All Categories</option>
               {categories
@@ -273,7 +273,7 @@ export default function InventoryReportsPage() {
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -327,7 +327,7 @@ export default function InventoryReportsPage() {
       </section>
 
       {/* Report Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#DBE2EF] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#D5CEA3] pb-3">
         {(
           [
             { id: "summary", label: "Inventory Summary" },
@@ -347,8 +347,8 @@ export default function InventoryReportsPage() {
             onClick={() => setTab(t.id)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === t.id
-                ? "bg-[#112D4E] text-white"
-                : "border border-[#DBE2EF] bg-white text-[#112D4E] hover:bg-[#F8FAFD]"
+                ? "bg-[#1A120B] text-white"
+                : "border border-[#D5CEA3] bg-white text-[#1A120B] hover:bg-[#FAF8F2]"
             }`}
           >
             {t.label}
@@ -370,11 +370,11 @@ export default function InventoryReportsPage() {
       </section>
 
       {/* Active Report Table */}
-      <section className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <section className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         {tab === "velocity" ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-3 py-3 font-medium">SKU</th>
@@ -382,7 +382,7 @@ export default function InventoryReportsPage() {
                   <th className="px-4 py-3 font-medium">Classification</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {products
                   .filter((p) => p.status === "Active")
                   .map((p) => {
@@ -396,14 +396,14 @@ export default function InventoryReportsPage() {
                         ? "Slow-Moving"
                         : "Dead Stock";
                     return (
-                      <tr key={p.id} className="hover:bg-[#F8FAFD]">
-                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                      <tr key={p.id} className="hover:bg-[#FAF8F2]">
+                        <td className="px-4 py-3 font-semibold text-[#1A120B]">
                           {p.name}
                         </td>
                         <td className="px-3 py-3 font-mono text-slate-500">
                           {p.sku}
                         </td>
-                        <td className="px-3 py-3 font-medium text-[#112D4E]">
+                        <td className="px-3 py-3 font-medium text-[#1A120B]">
                           {count}
                         </td>
                         <td className="px-4 py-3">
@@ -427,7 +427,7 @@ export default function InventoryReportsPage() {
         ) : tab === "product" ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-3 py-3 font-medium">SKU</th>
@@ -436,7 +436,7 @@ export default function InventoryReportsPage() {
                   <th className="px-4 py-3 font-medium">Total Valuation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {products
                   .filter(
                     (p) =>
@@ -452,18 +452,18 @@ export default function InventoryReportsPage() {
                       0
                     );
                     return (
-                      <tr key={p.id} className="hover:bg-[#F8FAFD]">
-                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                      <tr key={p.id} className="hover:bg-[#FAF8F2]">
+                        <td className="px-4 py-3 font-semibold text-[#1A120B]">
                           {p.name}
                         </td>
                         <td className="px-3 py-3 font-mono text-slate-500">
                           {p.sku}
                         </td>
                         <td className="px-3 py-3">{onHand}</td>
-                        <td className="px-3 py-3 font-medium text-[#112D4E]">
+                        <td className="px-3 py-3 font-medium text-[#1A120B]">
                           {eligible}
                         </td>
-                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                        <td className="px-4 py-3 font-semibold text-[#1A120B]">
                           {formatCents(onHand * p.costPriceCents)}
                         </td>
                       </tr>
@@ -474,17 +474,17 @@ export default function InventoryReportsPage() {
           </div>
         ) : tab === "aging" ? (
           <div className="p-5">
-            <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
+            <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
               Stock Aging Distribution
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {agingBuckets.map((b) => (
                 <div
                   key={b.range}
-                  className="rounded-xl border border-[#DBE2EF] bg-[#F8FAFD] p-4 text-xs"
+                  className="rounded-xl border border-[#D5CEA3] bg-[#FAF8F2] p-4 text-xs"
                 >
                   <p className="text-slate-500">{b.range}</p>
-                  <p className="mt-1 text-2xl font-bold text-[#112D4E]">
+                  <p className="mt-1 text-2xl font-bold text-[#1A120B]">
                     {b.count}
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
@@ -497,7 +497,7 @@ export default function InventoryReportsPage() {
         ) : tab === "expiry" ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Batch</th>
                   <th className="px-3 py-3 font-medium">Product</th>
@@ -506,17 +506,17 @@ export default function InventoryReportsPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {batches.map((b) => {
                   const prod = productMap.get(b.productId);
                   const days = calculateDaysRemaining(b.expiryDate);
                   const status = deriveBatchStatus(days);
                   return (
-                    <tr key={b.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={b.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {b.batchNumber}
                       </td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {prod?.name}
                       </td>
                       <td className="px-3 py-3">{b.quantity}</td>
@@ -544,7 +544,7 @@ export default function InventoryReportsPage() {
         ) : tab === "movements" ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">ID</th>
                   <th className="px-3 py-3 font-medium">Product</th>
@@ -553,13 +553,13 @@ export default function InventoryReportsPage() {
                   <th className="px-4 py-3 font-medium">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {movements.slice(0, 12).map((m) => (
-                  <tr key={m.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-medium text-[#112D4E]">
+                  <tr key={m.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-medium text-[#1A120B]">
                       {m.id}
                     </td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {productMap.get(m.productId)?.name}
                     </td>
                     <td className="px-3 py-3 text-slate-600">{m.movementType}</td>
@@ -581,7 +581,7 @@ export default function InventoryReportsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-3 py-3 font-medium">Warehouse</th>
@@ -591,7 +591,7 @@ export default function InventoryReportsPage() {
                   <th className="px-4 py-3 font-medium">Valuation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {scopedBalances
                   .filter((b) => {
                     if (tab !== "low-stock") return true;
@@ -610,19 +610,19 @@ export default function InventoryReportsPage() {
                     const wh = warehouses.find((w) => w.id === b.warehouseId);
                     const valCents = b.onHandQty * (prod?.costPriceCents ?? 0);
                     return (
-                      <tr key={b.id} className="hover:bg-[#F8FAFD]">
-                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                      <tr key={b.id} className="hover:bg-[#FAF8F2]">
+                        <td className="px-4 py-3 font-semibold text-[#1A120B]">
                           {prod?.name}
                         </td>
                         <td className="px-3 py-3 text-slate-600">{wh?.name}</td>
                         <td className="px-3 py-3">{b.onHandQty}</td>
-                        <td className="px-3 py-3 font-medium text-[#112D4E]">
+                        <td className="px-3 py-3 font-medium text-[#1A120B]">
                           {calculateEligibleAvailableStock(b)}
                         </td>
                         <td className="px-3 py-3 text-slate-600">
                           {formatCents(prod?.costPriceCents ?? 0)}
                         </td>
-                        <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                        <td className="px-4 py-3 font-semibold text-[#1A120B]">
                           {formatCents(valCents)}
                         </td>
                       </tr>

@@ -30,8 +30,8 @@ export function SalesPerformanceChart({
       <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
         <defs>
           <linearGradient id="ownerSalesFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#3F72AF" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#3F72AF" stopOpacity={0.02} />
+            <stop offset="5%" stopColor="#3C2A21" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="#3C2A21" stopOpacity={0.02} />
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
@@ -43,14 +43,14 @@ export function SalesPerformanceChart({
           tickFormatter={(v) => `$${Math.round(Number(v) / 1000)}k`}
         />
         <Tooltip
-          contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }}
+          contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }}
           formatter={(value) => [`$${Number(value).toLocaleString()}`, "Sales"]}
         />
         <Area
           type="monotone"
           dataKey="sales"
           name="Sales"
-          stroke="#112D4E"
+          stroke="#1A120B"
           strokeWidth={2}
           fill="url(#ownerSalesFill)"
         />
@@ -76,16 +76,16 @@ export function PurchasePerformanceChart({
           tickFormatter={(v) => `$${Math.round(Number(v) / 1000)}k`}
         />
         <Tooltip
-          contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }}
+          contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }}
           formatter={(value) => [`$${Number(value).toLocaleString()}`, "Purchases"]}
         />
         <Line
           type="monotone"
           dataKey="purchases"
           name="Purchases"
-          stroke="#3F72AF"
+          stroke="#3C2A21"
           strokeWidth={2.5}
-          dot={{ r: 3, fill: "#112D4E" }}
+          dot={{ r: 3, fill: "#1A120B" }}
         />
       </LineChart>
     </ResponsiveContainer>
@@ -114,13 +114,13 @@ export function WarehouseStockChart({
           tickFormatter={(v) => `$${Math.round(Number(v) / 1000)}k`}
         />
         <Tooltip
-          contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }}
+          contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }}
           formatter={(value) => [`$${Number(value).toLocaleString()}`, "Stock Value"]}
         />
         <Bar
           dataKey="stockValue"
           name="Stock Value"
-          fill="#3F72AF"
+          fill="#3C2A21"
           radius={[8, 8, 0, 0]}
           maxBarSize={48}
         />
@@ -146,13 +146,13 @@ export function FinancialComparisonChart({
           tickFormatter={(v) => `$${Math.round(Number(v) / 1000)}k`}
         />
         <Tooltip
-          contentStyle={{ borderRadius: "10px", borderColor: "#DBE2EF", fontSize: "12px" }}
+          contentStyle={{ borderRadius: "10px", borderColor: "#D5CEA3", fontSize: "12px" }}
           formatter={(value) => `$${Number(value).toLocaleString()}`}
         />
         <Legend wrapperStyle={{ fontSize: "12px" }} />
-        <Bar dataKey="sales" name="Sales" fill="#112D4E" radius={[4, 4, 0, 0]} />
-        <Bar dataKey="cogs" name="COGS" fill="#8DB7EB" radius={[4, 4, 0, 0]} />
-        <Bar dataKey="grossProfit" name="Gross Profit" fill="#3F72AF" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="sales" name="Sales" fill="#1A120B" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="cogs" name="COGS" fill="#D5CEA3" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="grossProfit" name="Gross Profit" fill="#3C2A21" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

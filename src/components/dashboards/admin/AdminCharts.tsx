@@ -35,21 +35,21 @@ export function RoleDistributionChart({
           type="category"
           dataKey="role"
           width={130}
-          tick={{ fontSize: 11, fill: "#112D4E" }}
+          tick={{ fontSize: 11, fill: "#1A120B" }}
           axisLine={false}
           tickLine={false}
         />
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />
         <Bar
           dataKey="count"
           name="Members"
-          fill="#3F72AF"
+          fill="#3C2A21"
           radius={[0, 6, 6, 0]}
           maxBarSize={22}
         />

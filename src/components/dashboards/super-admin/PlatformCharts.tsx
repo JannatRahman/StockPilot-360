@@ -78,7 +78,7 @@ export function OrganizationGrowthChart({
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />
@@ -113,7 +113,7 @@ export function UserGrowthChart({
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />
@@ -156,7 +156,7 @@ export function SubscriptionDistributionChart({
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />
@@ -180,7 +180,7 @@ export function OrganizationStatusChart({
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />
@@ -208,7 +208,7 @@ export function PlanDistributionBarChart({
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />
@@ -234,7 +234,7 @@ export function PlatformActivityChart({ data }: { data: MonthlyMetricPoint[] }) 
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />
@@ -261,7 +261,7 @@ export function TrialConversionChart({ data }: { data: MonthlyMetricPoint[] }) {
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#DBE2EF",
+            borderColor: "#D5CEA3",
             fontSize: "12px",
           }}
         />

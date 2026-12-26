@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useState } from "react";
 import { ClipboardList, Eye, Plus, Search, Send, Trash2, XCircle } from "lucide-react";
@@ -125,7 +125,7 @@ export default function RequisitionsPage() {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1a3d66]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21]"
           >
             <Plus className="h-3.5 w-3.5" />
             Create Requisition
@@ -155,7 +155,7 @@ export default function RequisitionsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -163,13 +163,13 @@ export default function RequisitionsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by PR #, title, or requester..."
-            className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pr-3 pl-9 text-xs text-[#112D4E] outline-none focus:border-[#3F72AF]"
+            className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pr-3 pl-9 text-xs text-[#1A120B] outline-none focus:border-[#3C2A21]"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs font-medium text-[#112D4E] outline-none focus:border-[#3F72AF]"
+          className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B] outline-none focus:border-[#3C2A21]"
         >
           <option value="all">All Statuses</option>
           <option value="Draft">Draft</option>
@@ -182,7 +182,7 @@ export default function RequisitionsPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         {filtered.length === 0 ? (
           <div className="p-8">
             <EmptyState
@@ -193,7 +193,7 @@ export default function RequisitionsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">PR #</th>
                   <th className="px-4 py-3 font-semibold">Title & Department</th>
@@ -207,12 +207,12 @@ export default function RequisitionsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filtered.map((req) => (
-                  <tr key={req.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                  <tr key={req.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-semibold text-[#1A120B]">
                       {req.requisitionNumber}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-[#112D4E]">{req.title}</div>
+                      <div className="font-medium text-[#1A120B]">{req.title}</div>
                       <div className="text-[11px] text-slate-500">
                         {req.requesterName} · {req.department}
                       </div>
@@ -222,7 +222,7 @@ export default function RequisitionsPage() {
                     <td className="px-4 py-3">
                       <StatusBadge status={req.priority} />
                     </td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#112D4E]">
+                    <td className="px-4 py-3 text-right font-semibold text-[#1A120B]">
                       {formatCents(computeRequisitionTotalCents(req))}
                     </td>
                     <td className="px-4 py-3">
@@ -233,7 +233,7 @@ export default function RequisitionsPage() {
                         <button
                           type="button"
                           onClick={() => setDetailReq(req)}
-                          className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#112D4E]"
+                          className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#1A120B]"
                           title="View requisition"
                         >
                           <Eye className="h-3.5 w-3.5" />
@@ -242,7 +242,7 @@ export default function RequisitionsPage() {
                           <button
                             type="button"
                             onClick={() => submitRequisition(req.id)}
-                            className="rounded-md p-1.5 text-[#3F72AF] hover:bg-blue-50"
+                            className="rounded-md p-1.5 text-[#3C2A21] hover:bg-blue-50"
                             title="Submit for approval"
                           >
                             <Send className="h-3.5 w-3.5" />
@@ -271,29 +271,29 @@ export default function RequisitionsPage() {
       {/* Create Requisition Modal */}
       {createOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DBE2EF] bg-white p-6 shadow-xl">
-            <h2 className="text-base font-semibold text-[#112D4E]">Create Purchase Requisition</h2>
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
+            <h2 className="text-base font-semibold text-[#1A120B]">Create Purchase Requisition</h2>
             <p className="mt-1 text-xs text-slate-500">
               Submit requests to Organization Owner / Finance for approval (local demo state).
             </p>
             <div className="mt-4 space-y-4 text-xs">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Title *</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Title *</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g., Q1 Chicago Pallet Wrap Replenishment"
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Warehouse</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Warehouse</label>
                   <select
                     value={warehouseId}
                     onChange={(e) => setWarehouseId(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   >
                     {warehouses.map((w) => (
                       <option key={w.id} value={w.id}>
@@ -303,29 +303,29 @@ export default function RequisitionsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Department</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Department</label>
                   <input
                     type="text"
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Needed By Date</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Needed By Date</label>
                   <input
                     type="date"
                     value={neededByDate}
                     onChange={(e) => setNeededByDate(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-semibold text-[#112D4E]">Priority</label>
+                  <label className="mb-1 block font-semibold text-[#1A120B]">Priority</label>
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as RequisitionPriority)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                   >
                     <option value="Low">Low</option>
                     <option value="Normal">Normal</option>
@@ -337,11 +337,11 @@ export default function RequisitionsPage() {
 
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-semibold text-[#112D4E]">Requested Line Items</span>
+                  <span className="font-semibold text-[#1A120B]">Requested Line Items</span>
                   <button
                     type="button"
                     onClick={handleAddLine}
-                    className="text-xs font-semibold text-[#3F72AF] hover:underline"
+                    className="text-xs font-semibold text-[#3C2A21] hover:underline"
                   >
                     + Add Line
                   </button>
@@ -350,7 +350,7 @@ export default function RequisitionsPage() {
                   {lines.map((line) => (
                     <div
                       key={line.id}
-                      className="grid grid-cols-12 items-center gap-2 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-2"
+                      className="grid grid-cols-12 items-center gap-2 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-2"
                     >
                       <select
                         value={line.productId}
@@ -368,7 +368,7 @@ export default function RequisitionsPage() {
                             )
                           );
                         }}
-                        className="col-span-6 rounded border border-[#DBE2EF] bg-white px-2 py-1.5"
+                        className="col-span-6 rounded border border-[#D5CEA3] bg-white px-2 py-1.5"
                       >
                         {products.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -389,9 +389,9 @@ export default function RequisitionsPage() {
                             )
                           )
                         }
-                        className="col-span-2 rounded border border-[#DBE2EF] bg-white px-2 py-1.5 text-right"
+                        className="col-span-2 rounded border border-[#D5CEA3] bg-white px-2 py-1.5 text-right"
                       />
-                      <div className="col-span-3 text-right font-medium text-[#112D4E]">
+                      <div className="col-span-3 text-right font-medium text-[#1A120B]">
                         {formatCents(line.requestedQty * line.estimatedUnitCostCents)}
                       </div>
                       <button
@@ -411,12 +411,12 @@ export default function RequisitionsPage() {
               </div>
 
               <div>
-                <label className="mb-1 block font-semibold text-[#112D4E]">Justification / Notes</label>
+                <label className="mb-1 block font-semibold text-[#1A120B]">Justification / Notes</label>
                 <textarea
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 outline-none focus:border-[#3F72AF]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 outline-none focus:border-[#3C2A21]"
                 />
               </div>
 
@@ -424,21 +424,21 @@ export default function RequisitionsPage() {
                 <button
                   type="button"
                   onClick={() => setCreateOpen(false)}
-                  className="rounded-lg border border-[#DBE2EF] px-4 py-2 font-semibold text-slate-600 hover:bg-slate-50"
+                  className="rounded-lg border border-[#D5CEA3] px-4 py-2 font-semibold text-slate-600 hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={() => handleCreate(false)}
-                  className="rounded-lg border border-[#112D4E] px-4 py-2 font-semibold text-[#112D4E] hover:bg-[#F8FAFD]"
+                  className="rounded-lg border border-[#1A120B] px-4 py-2 font-semibold text-[#1A120B] hover:bg-[#FAF8F2]"
                 >
                   Save Draft
                 </button>
                 <button
                   type="button"
                   onClick={() => handleCreate(true)}
-                  className="rounded-lg bg-[#112D4E] px-4 py-2 font-semibold text-white hover:bg-[#1a3d66]"
+                  className="rounded-lg bg-[#1A120B] px-4 py-2 font-semibold text-white hover:bg-[#3C2A21]"
                 >
                   Submit for Approval
                 </button>
@@ -451,11 +451,11 @@ export default function RequisitionsPage() {
       {/* Details Modal */}
       {detailReq && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#DBE2EF] bg-white p-6 shadow-xl text-xs">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl text-xs">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-semibold text-[#112D4E]">
+                  <h2 className="text-base font-semibold text-[#1A120B]">
                     {detailReq.requisitionNumber}
                   </h2>
                   <StatusBadge status={detailReq.status} />
@@ -465,12 +465,12 @@ export default function RequisitionsPage() {
               <button
                 type="button"
                 onClick={() => setDetailReq(null)}
-                className="rounded-lg border border-[#DBE2EF] px-3 py-1.5 font-medium text-slate-600 hover:bg-slate-50"
+                className="rounded-lg border border-[#D5CEA3] px-3 py-1.5 font-medium text-slate-600 hover:bg-slate-50"
               >
                 Close
               </button>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+            <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-[#D5CEA3] bg-[#FAF8F2] p-3">
               <div>
                 <span className="text-slate-500">Requester:</span>{" "}
                 <strong>{detailReq.requesterName}</strong>
@@ -494,7 +494,7 @@ export default function RequisitionsPage() {
               </div>
             )}
             <table className="mt-4 w-full text-left">
-              <thead className="border-b border-[#DBE2EF] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] text-slate-500">
                 <tr>
                   <th className="py-2 font-semibold">Product</th>
                   <th className="py-2 font-semibold text-right">Qty</th>
@@ -506,7 +506,7 @@ export default function RequisitionsPage() {
                 {detailReq.items.map((item) => (
                   <tr key={item.id}>
                     <td className="py-2">
-                      <div className="font-medium text-[#112D4E]">
+                      <div className="font-medium text-[#1A120B]">
                         {getProductName(item.productId)}
                       </div>
                       <div className="text-[11px] text-slate-500">
@@ -515,7 +515,7 @@ export default function RequisitionsPage() {
                     </td>
                     <td className="py-2 text-right">{item.requestedQty}</td>
                     <td className="py-2 text-right">{formatCents(item.estimatedUnitCostCents)}</td>
-                    <td className="py-2 text-right font-semibold text-[#112D4E]">
+                    <td className="py-2 text-right font-semibold text-[#1A120B]">
                       {formatCents(item.requestedQty * item.estimatedUnitCostCents)}
                     </td>
                   </tr>

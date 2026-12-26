@@ -65,7 +65,7 @@ export function PlanDetailsView({ planId }: { planId: string }) {
           action={
             <Link
               href="/dashboard/super-admin/plans"
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Return to Plans
             </Link>
@@ -88,7 +88,7 @@ export function PlanDetailsView({ planId }: { planId: string }) {
             <button
               type="button"
               onClick={() => setEditOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <Edit3 className="h-3.5 w-3.5" />
               Edit Plan
@@ -135,14 +135,14 @@ export function PlanDetailsView({ planId }: { planId: string }) {
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Plan Information */}
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-4 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-4 text-sm font-semibold text-[#1A120B]">
             Plan Information
           </h2>
           <dl className="space-y-3 text-xs">
             <div className="flex justify-between">
               <dt className="text-slate-500">Plan Name</dt>
-              <dd className="font-semibold text-[#112D4E]">{plan.name}</dd>
+              <dd className="font-semibold text-[#1A120B]">{plan.name}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Plan ID</dt>
@@ -156,19 +156,19 @@ export function PlanDetailsView({ planId }: { planId: string }) {
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Monthly Price</dt>
-              <dd className="font-semibold text-[#112D4E]">
+              <dd className="font-semibold text-[#1A120B]">
                 {formatCurrency(plan.monthlyPrice)}
               </dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Annual Price</dt>
-              <dd className="font-semibold text-[#112D4E]">
+              <dd className="font-semibold text-[#1A120B]">
                 {formatCurrency(plan.annualPrice)}
               </dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Trial Duration</dt>
-              <dd className="font-medium text-[#112D4E]">
+              <dd className="font-medium text-[#1A120B]">
                 {plan.trialDays} days
               </dd>
             </div>
@@ -176,44 +176,44 @@ export function PlanDetailsView({ planId }: { planId: string }) {
         </div>
 
         {/* Plan Limits */}
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-4 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-4 text-sm font-semibold text-[#1A120B]">
             Plan Limits
           </h2>
           <dl className="space-y-3 text-xs">
             <div className="flex items-center justify-between">
               <dt className="inline-flex items-center gap-1.5 text-slate-500">
-                <Users className="h-3.5 w-3.5 text-[#3F72AF]" />
+                <Users className="h-3.5 w-3.5 text-[#3C2A21]" />
                 Maximum Users
               </dt>
-              <dd className="font-semibold text-[#112D4E]">
+              <dd className="font-semibold text-[#1A120B]">
                 {formatNumber(plan.maxUsers)}
               </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt className="inline-flex items-center gap-1.5 text-slate-500">
-                <Package className="h-3.5 w-3.5 text-[#3F72AF]" />
+                <Package className="h-3.5 w-3.5 text-[#3C2A21]" />
                 Maximum Products
               </dt>
-              <dd className="font-semibold text-[#112D4E]">
+              <dd className="font-semibold text-[#1A120B]">
                 {formatNumber(plan.maxProducts)}
               </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt className="inline-flex items-center gap-1.5 text-slate-500">
-                <Warehouse className="h-3.5 w-3.5 text-[#3F72AF]" />
+                <Warehouse className="h-3.5 w-3.5 text-[#3C2A21]" />
                 Maximum Warehouses
               </dt>
-              <dd className="font-semibold text-[#112D4E]">
+              <dd className="font-semibold text-[#1A120B]">
                 {formatNumber(plan.maxWarehouses)}
               </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt className="inline-flex items-center gap-1.5 text-slate-500">
-                <HardDrive className="h-3.5 w-3.5 text-[#3F72AF]" />
+                <HardDrive className="h-3.5 w-3.5 text-[#3C2A21]" />
                 Storage Allowance
               </dt>
-              <dd className="font-semibold text-[#112D4E]">
+              <dd className="font-semibold text-[#1A120B]">
                 {plan.maxStorageGb} GB
               </dd>
             </div>
@@ -221,13 +221,13 @@ export function PlanDetailsView({ planId }: { planId: string }) {
         </div>
 
         {/* Features */}
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-4 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-4 text-sm font-semibold text-[#1A120B]">
             Features & Capabilities
           </h2>
-          <div className="mb-3 flex items-center justify-between rounded-lg bg-[#F8FAFD] px-3 py-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#112D4E]">
-              <Sparkles className="h-3.5 w-3.5 text-[#3F72AF]" />
+          <div className="mb-3 flex items-center justify-between rounded-lg bg-[#FAF8F2] px-3 py-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#1A120B]">
+              <Sparkles className="h-3.5 w-3.5 text-[#3C2A21]" />
               Advanced Analytics
             </span>
             <StatusBadge

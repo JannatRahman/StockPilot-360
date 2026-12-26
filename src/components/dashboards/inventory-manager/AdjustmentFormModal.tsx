@@ -91,10 +91,10 @@ export function AdjustmentFormModal({
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-lg rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+        className="w-full max-w-lg rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
       >
-        <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-          <h2 className="text-base font-semibold text-[#112D4E]">
+        <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+          <h2 className="text-base font-semibold text-[#1A120B]">
             Request Stock Adjustment
           </h2>
           <button
@@ -111,13 +111,13 @@ export function AdjustmentFormModal({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Product
               </label>
               <select
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               >
                 {activeProducts.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -127,13 +127,13 @@ export function AdjustmentFormModal({
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Warehouse
               </label>
               <select
                 value={warehouseId}
                 onChange={(e) => setWarehouseId(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               >
                 {warehouses.map((w) => (
                   <option key={w.id} value={w.id}>
@@ -144,10 +144,10 @@ export function AdjustmentFormModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3">
+          <div className="grid grid-cols-3 gap-3 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
             <div>
               <p className="text-slate-500">System Qty</p>
-              <p className="mt-1 text-base font-bold text-[#112D4E]">
+              <p className="mt-1 text-base font-bold text-[#1A120B]">
                 {systemQty}
               </p>
             </div>
@@ -158,7 +158,7 @@ export function AdjustmentFormModal({
                 min={0}
                 value={physicalQty}
                 onChange={(e) => setPhysicalQty(e.target.value)}
-                className="mt-1 w-full rounded border border-[#DBE2EF] bg-white px-2.5 py-1 text-sm font-semibold text-[#112D4E]"
+                className="mt-1 w-full rounded border border-[#D5CEA3] bg-white px-2.5 py-1 text-sm font-semibold text-[#1A120B]"
               />
             </div>
             <div>
@@ -178,13 +178,13 @@ export function AdjustmentFormModal({
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-[#112D4E]">
+            <label className="mb-1 block font-medium text-[#1A120B]">
               Adjustment Reason
             </label>
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value as AdjustmentReason)}
-              className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
             >
               {REASONS.map((r) => (
                 <option key={r} value={r}>
@@ -195,7 +195,7 @@ export function AdjustmentFormModal({
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-[#112D4E]">
+            <label className="mb-1 block font-medium text-[#1A120B]">
               Notes *
             </label>
             <textarea
@@ -203,7 +203,7 @@ export function AdjustmentFormModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Document count variance or condition details..."
-              className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
             />
           </div>
 
@@ -213,17 +213,17 @@ export function AdjustmentFormModal({
           </p>
         </div>
 
-        <div className="mt-6 flex justify-end gap-2.5 border-t border-[#DBE2EF] pt-4">
+        <div className="mt-6 flex justify-end gap-2.5 border-t border-[#D5CEA3] pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-medium text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+            className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
           >
             Submit Mock Request
           </button>

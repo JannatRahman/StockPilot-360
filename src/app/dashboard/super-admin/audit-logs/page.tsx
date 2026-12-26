@@ -97,15 +97,15 @@ export default function AuditLogsPage() {
         description="Immutable, read-only record of platform-wide administrative and tenant actions."
         badge={`${auditLogs.length} Events`}
         actions={
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
-            <Lock className="h-3.5 w-3.5 text-[#3F72AF]" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+            <Lock className="h-3.5 w-3.5 text-[#3C2A21]" />
             Read-Only Ledger
           </span>
         }
       />
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -117,7 +117,7 @@ export default function AuditLogsPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search activity, actor, or organization..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E] placeholder:text-slate-400 focus:border-[#3F72AF] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -128,7 +128,7 @@ export default function AuditLogsPage() {
               setActorFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Actors</option>
             {uniqueActors.map((actor) => (
@@ -145,7 +145,7 @@ export default function AuditLogsPage() {
               setActionFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Action Types</option>
             {Object.entries(ACTION_LABELS).map(([key, label]) => (
@@ -162,7 +162,7 @@ export default function AuditLogsPage() {
               setOrgFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Organizations</option>
             {organizations.map((org) => (
@@ -181,7 +181,7 @@ export default function AuditLogsPage() {
                 setFromDate(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             />
             <input
               type="date"
@@ -191,13 +191,13 @@ export default function AuditLogsPage() {
                 setToDate(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             />
             <button
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -214,17 +214,17 @@ export default function AuditLogsPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">Activity Description</th>
                   <th className="px-4 py-3.5 font-medium">Actor</th>
@@ -235,14 +235,14 @@ export default function AuditLogsPage() {
                   <th className="px-5 py-3.5 font-medium">Result</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginated.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3.5 font-medium text-[#112D4E]">
+                  <tr key={log.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3.5 font-medium text-[#1A120B]">
                       {log.description}
                     </td>
                     <td className="px-4 py-3.5">
-                      <p className="font-medium text-[#112D4E]">{log.actorName}</p>
+                      <p className="font-medium text-[#1A120B]">{log.actorName}</p>
                       <p className="text-[11px] text-slate-500">{log.actorEmail}</p>
                     </td>
                     <td className="px-4 py-3.5 text-slate-600">{log.actorRole}</td>
@@ -253,7 +253,7 @@ export default function AuditLogsPage() {
                       {log.organizationId && log.organizationName ? (
                         <Link
                           href={`/dashboard/super-admin/organizations/${log.organizationId}`}
-                          className="font-medium text-[#3F72AF] hover:underline"
+                          className="font-medium text-[#3C2A21] hover:underline"
                         >
                           {log.organizationName}
                         </Link>

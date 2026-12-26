@@ -60,13 +60,13 @@ export default function AdminSettingsPage() {
             <button
               type="button"
               onClick={handleCancel}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
             >
               Save Changes
             </button>
@@ -94,11 +94,11 @@ export default function AdminSettingsPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* A. Read-Only General Organization Information */}
-        <section className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center justify-between border-b border-[#DBE2EF] pb-3">
+        <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <div className="mb-4 flex items-center justify-between border-b border-[#D5CEA3] pb-3">
             <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#3F72AF]" />
-              <h2 className="text-sm font-semibold text-[#112D4E]">
+              <Building2 className="h-4 w-4 text-[#3C2A21]" />
+              <h2 className="text-sm font-semibold text-[#1A120B]">
                 Organization Information (Owner-Controlled)
               </h2>
             </div>
@@ -106,12 +106,12 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="space-y-3 text-xs">
-            <div className="flex items-center gap-3 rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] p-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#112D4E] text-xs font-bold text-white">
+            <div className="flex items-center gap-3 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1A120B] text-xs font-bold text-white">
                 {settings.readOnlyOrg.logoInitials}
               </div>
               <div>
-                <p className="font-semibold text-[#112D4E]">
+                <p className="font-semibold text-[#1A120B]">
                   {settings.readOnlyOrg.name}
                 </p>
                 <p className="text-[11px] text-slate-500">
@@ -123,17 +123,17 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 rounded-lg bg-[#F8FAFD] p-3">
+            <div className="grid grid-cols-2 gap-3 rounded-lg bg-[#FAF8F2] p-3">
               <div>
                 <p className="text-slate-500">Contact Phone</p>
-                <p className="mt-0.5 font-medium text-[#112D4E]">
+                <p className="mt-0.5 font-medium text-[#1A120B]">
                   {settings.readOnlyOrg.contactPhone}
                 </p>
               </div>
               <div>
                 <p className="text-slate-500">Currency & Tax</p>
-                <p className="mt-0.5 flex items-center gap-1 font-medium text-[#112D4E]">
-                  <Receipt className="h-3 w-3 text-[#3F72AF]" />
+                <p className="mt-0.5 flex items-center gap-1 font-medium text-[#1A120B]">
+                  <Receipt className="h-3 w-3 text-[#3C2A21]" />
                   {settings.readOnlyOrg.currency} • {settings.readOnlyOrg.taxLabel}{" "}
                   ({settings.readOnlyOrg.taxRatePercent}%)
                 </p>
@@ -143,10 +143,10 @@ export default function AdminSettingsPage() {
         </section>
 
         {/* B. Editable Operational Preferences */}
-        <section className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#DBE2EF] pb-3">
-            <Sliders className="h-4 w-4 text-[#3F72AF]" />
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
+            <Sliders className="h-4 w-4 text-[#3C2A21]" />
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Operational Preferences
             </h2>
           </div>
@@ -154,7 +154,7 @@ export default function AdminSettingsPage() {
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Default Measurement Units
                 </label>
                 <select
@@ -167,7 +167,7 @@ export default function AdminSettingsPage() {
                         | "Units / kg",
                     })
                   }
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 >
                   <option value="Units / lb">Units / lb</option>
                   <option value="Units / kg">Units / kg</option>
@@ -175,7 +175,7 @@ export default function AdminSettingsPage() {
               </div>
 
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Default Receiving Warehouse
                 </label>
                 <select
@@ -186,7 +186,7 @@ export default function AdminSettingsPage() {
                       defaultWarehouse: e.target.value,
                     })
                   }
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 >
                   <option value="Chicago Central Hub">Chicago Central Hub</option>
                   <option value="Dallas Regional Depot">
@@ -199,7 +199,7 @@ export default function AdminSettingsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#112D4E]">
+              <label className="mb-1 block font-medium text-[#1A120B]">
                 Low-Stock Warning Threshold (%)
               </label>
               <input
@@ -213,12 +213,12 @@ export default function AdminSettingsPage() {
                     autoLowStockThresholdPct: Number(e.target.value),
                   })
                 }
-                className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               />
             </div>
 
-            <label className="flex items-center justify-between rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3.5 py-2.5">
-              <span className="font-medium text-[#112D4E]">
+            <label className="flex items-center justify-between rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3.5 py-2.5">
+              <span className="font-medium text-[#1A120B]">
                 Require Reason for Stock Adjustments
               </span>
               <input
@@ -230,12 +230,12 @@ export default function AdminSettingsPage() {
                     requireReasonForStockAdjustment: e.target.checked,
                   })
                 }
-                className="h-4 w-4 rounded border-slate-300 text-[#112D4E]"
+                className="h-4 w-4 rounded border-slate-300 text-[#1A120B]"
               />
             </label>
 
-            <label className="flex items-center justify-between rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3.5 py-2.5">
-              <span className="font-medium text-[#112D4E]">
+            <label className="flex items-center justify-between rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3.5 py-2.5">
+              <span className="font-medium text-[#1A120B]">
                 Enable Barcode Scanning in Warehouses
               </span>
               <input
@@ -247,17 +247,17 @@ export default function AdminSettingsPage() {
                     enableBarcodeScanning: e.target.checked,
                   })
                 }
-                className="h-4 w-4 rounded border-slate-300 text-[#112D4E]"
+                className="h-4 w-4 rounded border-slate-300 text-[#1A120B]"
               />
             </label>
           </div>
         </section>
 
         {/* C. Administrative Notification Preferences */}
-        <section className="lg:col-span-2 rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#DBE2EF] pb-3">
-            <Bell className="h-4 w-4 text-[#3F72AF]" />
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <section className="lg:col-span-2 rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
+            <Bell className="h-4 w-4 text-[#3C2A21]" />
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Administrative Notification Preferences
             </h2>
           </div>
@@ -294,10 +294,10 @@ export default function AdminSettingsPage() {
             ).map((item) => (
               <label
                 key={item.key}
-                className="flex items-center justify-between rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3.5 py-2.5"
+                className="flex items-center justify-between rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3.5 py-2.5"
               >
                 <div>
-                  <p className="font-medium text-[#112D4E]">{item.label}</p>
+                  <p className="font-medium text-[#1A120B]">{item.label}</p>
                   <p className="text-[11px] text-slate-500">{item.desc}</p>
                 </div>
                 <input
@@ -309,7 +309,7 @@ export default function AdminSettingsPage() {
                       [item.key]: e.target.checked,
                     })
                   }
-                  className="h-4 w-4 rounded border-slate-300 text-[#112D4E]"
+                  className="h-4 w-4 rounded border-slate-300 text-[#1A120B]"
                 />
               </label>
             ))}

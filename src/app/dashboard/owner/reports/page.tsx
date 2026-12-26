@@ -78,7 +78,7 @@ export default function OwnerReportsPage() {
               aria-label="Filter report date range"
               value={range}
               onChange={(e) => setRange(e.target.value as "3m" | "6m")}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             >
               <option value="6m">Last 6 Months</option>
               <option value="3m">Last 3 Months</option>
@@ -87,7 +87,7 @@ export default function OwnerReportsPage() {
               aria-label="Filter by warehouse"
               value={warehouseFilter}
               onChange={(e) => setWarehouseFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             >
               <option value="all">All Warehouses</option>
               {OWNER_WAREHOUSE_SUMMARIES.map((wh) => (
@@ -164,15 +164,15 @@ export default function OwnerReportsPage() {
 
       {/* Warehouse Performance + Low Stock + User Activity */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Warehouse Performance Summary
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Warehouse</th>
                   <th className="px-4 py-3 font-medium">SKUs</th>
@@ -181,10 +181,10 @@ export default function OwnerReportsPage() {
                   <th className="px-5 py-3 font-medium">Utilization</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredWarehouses.map((wh) => (
-                  <tr key={wh.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3 font-semibold text-[#112D4E]">
+                  <tr key={wh.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3 font-semibold text-[#1A120B]">
                       {wh.name}
                     </td>
                     <td className="px-4 py-3 text-slate-700">
@@ -193,10 +193,10 @@ export default function OwnerReportsPage() {
                     <td className="px-4 py-3 text-slate-700">
                       {formatNumber(wh.totalUnits)}
                     </td>
-                    <td className="px-4 py-3 font-medium text-[#112D4E]">
+                    <td className="px-4 py-3 font-medium text-[#1A120B]">
                       {formatCurrency(wh.stockValue)}
                     </td>
-                    <td className="px-5 py-3 font-medium text-[#3F72AF]">
+                    <td className="px-5 py-3 font-medium text-[#3C2A21]">
                       {wh.utilizationPct}%
                     </td>
                   </tr>
@@ -206,9 +206,9 @@ export default function OwnerReportsPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Low-Stock Report
             </h2>
             <AlertTriangle className="h-4 w-4 text-amber-500" />
@@ -217,10 +217,10 @@ export default function OwnerReportsPage() {
             {OWNER_LOW_STOCK_ALERTS.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2.5 text-xs"
+                className="flex items-center justify-between rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2.5 text-xs"
               >
                 <div>
-                  <p className="font-semibold text-[#112D4E]">
+                  <p className="font-semibold text-[#1A120B]">
                     {item.productName}
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -237,15 +237,15 @@ export default function OwnerReportsPage() {
       </section>
 
       {/* Organization User Activity */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-        <div className="border-b border-[#DBE2EF] px-5 py-4">
-          <h2 className="text-sm font-semibold text-[#112D4E]">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+        <div className="border-b border-[#D5CEA3] px-5 py-4">
+          <h2 className="text-sm font-semibold text-[#1A120B]">
             Organization Member Activity Summary
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
               <tr>
                 <th className="px-5 py-3 font-medium">Member</th>
                 <th className="px-4 py-3 font-medium">Role</th>
@@ -253,10 +253,10 @@ export default function OwnerReportsPage() {
                 <th className="px-5 py-3 font-medium">Last Active</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DBE2EF]/70">
+            <tbody className="divide-y divide-[#D5CEA3]/70">
               {members.map((m) => (
-                <tr key={m.id} className="hover:bg-[#F8FAFD]">
-                  <td className="px-5 py-3 font-semibold text-[#112D4E]">
+                <tr key={m.id} className="hover:bg-[#FAF8F2]">
+                  <td className="px-5 py-3 font-semibold text-[#1A120B]">
                     {m.name}
                   </td>
                   <td className="px-4 py-3 text-slate-700">{m.role}</td>

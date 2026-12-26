@@ -114,7 +114,7 @@ export default function ProcurementReportsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1a3d66]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21]"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -144,7 +144,7 @@ export default function ProcurementReportsPage() {
       </div>
 
       {/* Report Tabs */}
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#DBE2EF] bg-white p-3 shadow-xs">
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#D5CEA3] bg-white p-3 shadow-xs">
         {[
           { id: "summary", label: "Purchase Summary" },
           { id: "suppliers", label: "Supplier Performance" },
@@ -157,8 +157,8 @@ export default function ProcurementReportsPage() {
             onClick={() => setTab(item.id as typeof tab)}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               tab === item.id
-                ? "bg-[#112D4E] text-white"
-                : "bg-[#F8FAFD] text-slate-600 hover:bg-[#DBE2EF]/50"
+                ? "bg-[#1A120B] text-white"
+                : "bg-[#FAF8F2] text-slate-600 hover:bg-[#D5CEA3]/50"
             }`}
           >
             {item.label}
@@ -177,10 +177,10 @@ export default function ProcurementReportsPage() {
       )}
 
       {tab === "suppliers" && (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Supplier</th>
                   <th className="px-4 py-3 font-semibold">Status</th>
@@ -193,13 +193,13 @@ export default function ProcurementReportsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {supplierMetrics.map(({ supplier, metrics }) => (
-                  <tr key={supplier.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-semibold text-[#112D4E]">{supplier.name}</td>
+                  <tr key={supplier.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-semibold text-[#1A120B]">{supplier.name}</td>
                     <td className="px-4 py-3">
                       <StatusBadge status={supplier.status} />
                     </td>
                     <td className="px-4 py-3 text-right">{metrics.totalPos}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#112D4E]">
+                    <td className="px-4 py-3 text-right font-semibold text-[#1A120B]">
                       {formatCents(metrics.totalSpendCents)}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -220,10 +220,10 @@ export default function ProcurementReportsPage() {
       )}
 
       {tab === "history" && (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">PO #</th>
                   <th className="px-4 py-3 font-semibold">Supplier</th>
@@ -235,12 +235,12 @@ export default function ProcurementReportsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {purchaseOrders.map((po) => (
-                  <tr key={po.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-semibold text-[#112D4E]">{po.poNumber}</td>
+                  <tr key={po.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-semibold text-[#1A120B]">{po.poNumber}</td>
                     <td className="px-4 py-3 text-slate-700">{getSupplierName(po.supplierId)}</td>
                     <td className="px-4 py-3 text-slate-600">{getWarehouseName(po.warehouseId)}</td>
                     <td className="px-4 py-3 text-slate-600">{po.orderDate}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#112D4E]">
+                    <td className="px-4 py-3 text-right font-semibold text-[#1A120B]">
                       {formatCents(computePoTotalCents(po))}
                     </td>
                     <td className="px-4 py-3">
@@ -255,10 +255,10 @@ export default function ProcurementReportsPage() {
       )}
 
       {tab === "returns" && (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Return #</th>
                   <th className="px-4 py-3 font-semibold">PO #</th>
@@ -270,12 +270,12 @@ export default function ProcurementReportsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {returns.map((ret) => (
-                  <tr key={ret.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-semibold text-[#112D4E]">{ret.returnNumber}</td>
-                    <td className="px-4 py-3 text-[#3F72AF]">{ret.poNumber}</td>
+                  <tr key={ret.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-semibold text-[#1A120B]">{ret.returnNumber}</td>
+                    <td className="px-4 py-3 text-[#3C2A21]">{ret.poNumber}</td>
                     <td className="px-4 py-3 text-slate-700">{getSupplierName(ret.supplierId)}</td>
                     <td className="px-4 py-3 text-slate-600">{ret.requestedDate}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#112D4E]">
+                    <td className="px-4 py-3 text-right font-semibold text-[#1A120B]">
                       {formatCents(computeReturnTotalCents(ret))}
                     </td>
                     <td className="px-4 py-3">

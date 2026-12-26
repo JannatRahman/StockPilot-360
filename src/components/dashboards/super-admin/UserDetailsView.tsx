@@ -52,7 +52,7 @@ export function UserDetailsView({ userId }: { userId: string }) {
           action={
             <Link
               href="/dashboard/super-admin/users"
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Return to Users
             </Link>
@@ -74,9 +74,9 @@ export function UserDetailsView({ userId }: { userId: string }) {
             <StatusBadge status={user.status} />
             <Link
               href={`/dashboard/super-admin/organizations/${user.primaryOrgId}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
-              <Building2 className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Building2 className="h-3.5 w-3.5 text-[#3C2A21]" />
               View Organization
             </Link>
             <button
@@ -105,34 +105,34 @@ export function UserDetailsView({ userId }: { userId: string }) {
       />
 
       {/* User Information */}
-      <section className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#112D4E] text-lg font-bold text-white">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#1A120B] text-lg font-bold text-white">
             {user.avatarInitials}
           </div>
           <div className="grid flex-1 grid-cols-1 gap-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <p className="text-slate-500">Email Address</p>
-              <p className="mt-1 flex items-center gap-1.5 font-medium text-[#112D4E]">
-                <Mail className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <p className="mt-1 flex items-center gap-1.5 font-medium text-[#1A120B]">
+                <Mail className="h-3.5 w-3.5 text-[#3C2A21]" />
                 {user.email}
               </p>
             </div>
             <div>
               <p className="text-slate-500">Primary Role</p>
-              <p className="mt-1 font-medium text-[#112D4E]">{user.primaryRole}</p>
+              <p className="mt-1 font-medium text-[#1A120B]">{user.primaryRole}</p>
             </div>
             <div>
               <p className="text-slate-500">Registered Date</p>
-              <p className="mt-1 flex items-center gap-1.5 font-medium text-[#112D4E]">
-                <Calendar className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <p className="mt-1 flex items-center gap-1.5 font-medium text-[#1A120B]">
+                <Calendar className="h-3.5 w-3.5 text-[#3C2A21]" />
                 {formatDate(user.registeredAt)}
               </p>
             </div>
             <div>
               <p className="text-slate-500">Last Active</p>
-              <p className="mt-1 flex items-center gap-1.5 font-medium text-[#112D4E]">
-                <Clock className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <p className="mt-1 flex items-center gap-1.5 font-medium text-[#1A120B]">
+                <Clock className="h-3.5 w-3.5 text-[#3C2A21]" />
                 {formatDate(user.lastActiveAt)}
               </p>
             </div>
@@ -142,9 +142,9 @@ export function UserDetailsView({ userId }: { userId: string }) {
 
       {/* Organization Memberships + Activity */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="border-b border-[#DBE2EF] px-5 py-4">
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="border-b border-[#D5CEA3] px-5 py-4">
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Organization Memberships
             </h2>
             <p className="text-xs text-slate-500">
@@ -153,7 +153,7 @@ export function UserDetailsView({ userId }: { userId: string }) {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3 font-medium">Organization</th>
                   <th className="px-4 py-3 font-medium">Role</th>
@@ -161,13 +161,13 @@ export function UserDetailsView({ userId }: { userId: string }) {
                   <th className="px-5 py-3 font-medium">Joined</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {user.memberships.map((membership) => (
-                  <tr key={membership.organizationId} className="hover:bg-[#F8FAFD]">
-                    <td className="px-5 py-3 font-semibold text-[#112D4E]">
+                  <tr key={membership.organizationId} className="hover:bg-[#FAF8F2]">
+                    <td className="px-5 py-3 font-semibold text-[#1A120B]">
                       <Link
                         href={`/dashboard/super-admin/organizations/${membership.organizationId}`}
-                        className="hover:text-[#3F72AF] hover:underline"
+                        className="hover:text-[#3C2A21] hover:underline"
                       >
                         {membership.organizationName}
                       </Link>
@@ -186,10 +186,10 @@ export function UserDetailsView({ userId }: { userId: string }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center gap-2">
-            <Activity className="h-4 w-4 text-[#3F72AF]" />
-            <h2 className="text-sm font-semibold text-[#112D4E]">
+            <Activity className="h-4 w-4 text-[#3C2A21]" />
+            <h2 className="text-sm font-semibold text-[#1A120B]">
               Activity Overview
             </h2>
           </div>
@@ -202,9 +202,9 @@ export function UserDetailsView({ userId }: { userId: string }) {
               {userActivities.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-lg border border-[#DBE2EF]/70 bg-[#F8FAFD] p-3 text-xs"
+                  className="rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs"
                 >
-                  <p className="font-medium text-[#112D4E]">{item.description}</p>
+                  <p className="font-medium text-[#1A120B]">{item.description}</p>
                   <p className="mt-1 text-[11px] text-slate-500">
                     {item.organizationName ?? "Platform"} • {item.timestamp}
                   </p>

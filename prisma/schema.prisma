@@ -1,4 +1,4 @@
-﻿generator client {
+generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
@@ -11,29 +11,80 @@ enum OrganizationStatus { ACTIVE SUSPENDED }
 enum MembershipStatus { INVITED ACTIVE SUSPENDED }
 enum ProductStatus { ACTIVE ARCHIVED }
 enum StockMovementType { OPENING INBOUND OUTBOUND ADJUSTMENT TRANSFER_IN TRANSFER_OUT }
+enum SubscriptionStatus { ACTIVE TRIALING PAST_DUE UNPAID CANCELED INCOMPLETE INCOMPLETE_EXPIRED }
+enum BillingInterval { MONTHLY ANNUAL }
 
 model User {
-  id           String       @id @default(cuid())
-  name         String?
-  email        String       @unique
-  emailVerified Boolean     @default(false)
-  image        String?
-  memberships  Membership[]
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  id            String       @id @default(cuid())
+  name          String?
+  email         String       @unique
+  emailVerified Boolean      @default(false)
+  image         String?
+  memberships   Membership[]
+  sessions      Session[]
+  accounts      Account[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
 }
 
 model Organization {
-  id          String             @id @default(cuid())
-  name        String
-  slug        String             @unique
-  status      OrganizationStatus @default(ACTIVE)
-  memberships Membership[]
-  roles       Role[]
-  products    Product[]
-  warehouses  Warehouse[]
-  createdAt   DateTime           @default(now())
-  updatedAt   DateTime           @updatedAt
+  id           String                    @id @default(cuid())
+  name         String
+  slug         String                    @unique
+  status       OrganizationStatus        @default(ACTIVE)
+  memberships  Membership[]
+  roles        Role[]
+  products     Product[]
+  warehouses   Warehouse[]
+  subscription OrganizationSubscription?
+  payments     SubscriptionPayment[]
+  createdAt    DateTime                  @default(now())
+  updatedAt    DateTime                  @updatedAt
 }
 
 model Membership {
@@ -155,4 +206,49 @@ model StockMovement {
 
   @@index([organizationId, productId, occurredAt])
   @@index([organizationId, warehouseId, occurredAt])
+}
+
+model OrganizationSubscription {
+  id                   String             @id @default(cuid())
+  organizationId       String             @unique
+  stripeCustomerId     String?            @unique
+  stripeSubscriptionId String?            @unique
+  stripePriceId        String?
+  planId               String             @default("plan-free")
+  status               SubscriptionStatus @default(ACTIVE)
+  billingInterval      BillingInterval    @default(MONTHLY)
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean            @default(false)
+  canceledAt           DateTime?
+  organization         Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@index([status])
+}
+
+model SubscriptionPayment {
+  id                    String       @id @default(cuid())
+  organizationId        String
+  stripeCustomerId      String?
+  stripeInvoiceId       String       @unique
+  stripePaymentIntentId String?
+  amountCents           Int
+  currency              String       @default("usd")
+  status                String
+  invoiceUrl            String?
+  paidAt                DateTime     @default(now())
+  organization          Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt             DateTime     @default(now())
+
+  @@index([organizationId, paidAt])
+}
+
+model StripeWebhookEvent {
+  id            String   @id @default(cuid())
+  stripeEventId String   @unique
+  eventType     String
+  status        String   @default("PROCESSED")
+  processedAt   DateTime @default(now())
 }

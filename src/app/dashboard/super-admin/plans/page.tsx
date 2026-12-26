@@ -61,7 +61,7 @@ export default function PlansManagementPage() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F72AF]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
           >
             <Plus className="h-4 w-4" />
             Create Plan
@@ -78,12 +78,12 @@ export default function PlansManagementPage() {
           return (
             <div
               key={plan.id}
-              className="flex flex-col justify-between rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs"
+              className="flex flex-col justify-between rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-base font-semibold text-[#112D4E]">
+                    <h2 className="text-base font-semibold text-[#1A120B]">
                       {plan.name}
                     </h2>
                     <p className="mt-1 text-xs text-slate-500">
@@ -93,9 +93,9 @@ export default function PlansManagementPage() {
                   <StatusBadge status={plan.status} />
                 </div>
 
-                <div className="mt-4 border-y border-[#DBE2EF]/80 py-3">
+                <div className="mt-4 border-y border-[#D5CEA3]/80 py-3">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-2xl font-bold text-[#112D4E]">
+                    <span className="text-2xl font-bold text-[#1A120B]">
                       {formatCurrency(plan.monthlyPrice)}
                     </span>
                     <span className="text-xs text-slate-500">/ month</span>
@@ -108,53 +108,53 @@ export default function PlansManagementPage() {
                 <dl className="mt-4 space-y-2 text-xs">
                   <div className="flex items-center justify-between text-slate-600">
                     <dt className="inline-flex items-center gap-1.5">
-                      <Users className="h-3.5 w-3.5 text-[#3F72AF]" />
+                      <Users className="h-3.5 w-3.5 text-[#3C2A21]" />
                       Max Users
                     </dt>
-                    <dd className="font-semibold text-[#112D4E]">
+                    <dd className="font-semibold text-[#1A120B]">
                       {formatNumber(plan.maxUsers)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between text-slate-600">
                     <dt className="inline-flex items-center gap-1.5">
-                      <Package className="h-3.5 w-3.5 text-[#3F72AF]" />
+                      <Package className="h-3.5 w-3.5 text-[#3C2A21]" />
                       Max Products
                     </dt>
-                    <dd className="font-semibold text-[#112D4E]">
+                    <dd className="font-semibold text-[#1A120B]">
                       {formatNumber(plan.maxProducts)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between text-slate-600">
                     <dt className="inline-flex items-center gap-1.5">
-                      <Warehouse className="h-3.5 w-3.5 text-[#3F72AF]" />
+                      <Warehouse className="h-3.5 w-3.5 text-[#3C2A21]" />
                       Max Warehouses
                     </dt>
-                    <dd className="font-semibold text-[#112D4E]">
+                    <dd className="font-semibold text-[#1A120B]">
                       {formatNumber(plan.maxWarehouses)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between text-slate-600">
                     <dt className="inline-flex items-center gap-1.5">
-                      <HardDrive className="h-3.5 w-3.5 text-[#3F72AF]" />
+                      <HardDrive className="h-3.5 w-3.5 text-[#3C2A21]" />
                       Storage
                     </dt>
-                    <dd className="font-semibold text-[#112D4E]">
+                    <dd className="font-semibold text-[#1A120B]">
                       {plan.maxStorageGb} GB
                     </dd>
                   </div>
                   <div className="flex items-center justify-between text-slate-600">
                     <dt className="inline-flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5 text-[#3F72AF]" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#3C2A21]" />
                       Advanced Analytics
                     </dt>
-                    <dd className="font-semibold text-[#112D4E]">
+                    <dd className="font-semibold text-[#1A120B]">
                       {plan.advancedAnalytics ? "Included" : "No"}
                     </dd>
                   </div>
                 </dl>
 
-                <div className="mt-4 rounded-lg bg-[#F8FAFD] px-3 py-2 text-xs text-slate-600">
-                  <strong className="text-[#112D4E]">{subscriberCount}</strong>{" "}
+                <div className="mt-4 rounded-lg bg-[#FAF8F2] px-3 py-2 text-xs text-slate-600">
+                  <strong className="text-[#1A120B]">{subscriberCount}</strong>{" "}
                   organizations subscribed
                 </div>
 
@@ -171,10 +171,10 @@ export default function PlansManagementPage() {
                 </ul>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#DBE2EF] pt-4">
+              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#D5CEA3] pt-4">
                 <Link
                   href={`/dashboard/super-admin/plans/${plan.id}`}
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-1.5 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[#D5CEA3] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Details
@@ -182,7 +182,7 @@ export default function PlansManagementPage() {
                 <button
                   type="button"
                   onClick={() => handleOpenEdit(plan)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-1.5 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#D5CEA3] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                   Edit

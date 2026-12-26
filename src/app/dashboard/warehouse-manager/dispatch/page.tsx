@@ -126,10 +126,10 @@ export default function WarehouseDispatchPage() {
         />
       </section>
 
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
               <tr>
                 <th className="px-4 py-3.5 font-medium">Order</th>
                 <th className="px-3 py-3.5 font-medium">Product</th>
@@ -140,7 +140,7 @@ export default function WarehouseDispatchPage() {
                 <th className="px-4 py-3.5 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DBE2EF]/70">
+            <tbody className="divide-y divide-[#D5CEA3]/70">
               {fulfillments.map((f) => {
                 const prod = products.find((p) => p.id === f.productId);
                 const wh = warehouses.find((w) => w.id === f.warehouseId);
@@ -150,20 +150,20 @@ export default function WarehouseDispatchPage() {
                   f.status === "Partially Dispatched";
 
                 return (
-                  <tr key={f.id} className="hover:bg-[#F8FAFD]">
+                  <tr key={f.id} className="hover:bg-[#FAF8F2]">
                     <td className="px-4 py-3">
-                      <p className="font-mono font-semibold text-[#112D4E]">
+                      <p className="font-mono font-semibold text-[#1A120B]">
                         {f.orderNumber}
                       </p>
                       <p className="text-[11px] text-slate-500">{f.customer}</p>
                     </td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {prod?.name}
                     </td>
                     <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {f.requiredQty} / {f.pickedQty} / {f.packedQty} /{" "}
-                      <strong className="text-[#3F72AF]">
+                      <strong className="text-[#3C2A21]">
                         {f.dispatchedQty}
                       </strong>
                     </td>
@@ -192,7 +192,7 @@ export default function WarehouseDispatchPage() {
                             setPackNotes("");
                             setError("");
                           }}
-                          className="rounded-md bg-[#3F72AF] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#112D4E]"
+                          className="rounded-md bg-[#3C2A21] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#1A120B]"
                         >
                           Pack Order
                         </button>
@@ -207,7 +207,7 @@ export default function WarehouseDispatchPage() {
                             setDispatchNotes("");
                             setError("");
                           }}
-                          className="rounded-md bg-[#112D4E] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3F72AF]"
+                          className="rounded-md bg-[#1A120B] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3C2A21]"
                         >
                           Dispatch
                         </button>
@@ -234,10 +234,10 @@ export default function WarehouseDispatchPage() {
         >
           <form
             onSubmit={handlePackSubmit}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Pack Order — {packTarget.orderNumber}
               </h2>
               <button
@@ -254,7 +254,7 @@ export default function WarehouseDispatchPage() {
                 Picked Quantity: <strong>{packTarget.pickedQty}</strong>
               </p>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Packed Quantity
                 </label>
                 <input
@@ -263,18 +263,18 @@ export default function WarehouseDispatchPage() {
                   max={packTarget.pickedQty}
                   value={packQty}
                   onChange={(e) => setPackQty(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Packaging Notes
                 </label>
                 <textarea
                   rows={2}
                   value={packNotes}
                   onChange={(e) => setPackNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
@@ -282,13 +282,13 @@ export default function WarehouseDispatchPage() {
               <button
                 type="button"
                 onClick={() => setPackTarget(null)}
-                className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium"
+                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
               >
                 Complete Packing
               </button>
@@ -306,10 +306,10 @@ export default function WarehouseDispatchPage() {
         >
           <form
             onSubmit={handleDispatchSubmit}
-            className="w-full max-w-md rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Dispatch Order — {dispatchTarget.orderNumber}
               </h2>
               <button
@@ -327,7 +327,7 @@ export default function WarehouseDispatchPage() {
                 <strong>{dispatchTarget.packedQty - dispatchTarget.dispatchedQty}</strong>
               </p>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Actual Dispatched Quantity
                 </label>
                 <input
@@ -336,23 +336,23 @@ export default function WarehouseDispatchPage() {
                   max={dispatchTarget.packedQty - dispatchTarget.dispatchedQty}
                   value={dispatchQty}
                   onChange={(e) => setDispatchQty(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Carrier
                   </label>
                   <input
                     type="text"
                     value={carrier}
                     onChange={(e) => setCarrier(e.target.value)}
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[#112D4E]">
+                  <label className="mb-1 block font-medium text-[#1A120B]">
                     Tracking Ref
                   </label>
                   <input
@@ -360,19 +360,19 @@ export default function WarehouseDispatchPage() {
                     value={trackingRef}
                     onChange={(e) => setTrackingRef(e.target.value)}
                     placeholder="TRK-000123"
-                    className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Notes
                 </label>
                 <textarea
                   rows={2}
                   value={dispatchNotes}
                   onChange={(e) => setDispatchNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
@@ -380,13 +380,13 @@ export default function WarehouseDispatchPage() {
               <button
                 type="button"
                 onClick={() => setDispatchTarget(null)}
-                className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium"
+                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
               >
                 Confirm Dispatch
               </button>

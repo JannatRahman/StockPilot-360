@@ -59,7 +59,7 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
           action={
             <Link
               href="/dashboard/warehouse-manager/warehouses"
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
             >
               Return to Warehouses
             </Link>
@@ -102,58 +102,58 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
       </section>
 
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
             Warehouse Overview
           </h2>
           <dl className="space-y-2.5 text-xs">
             <div className="flex items-center gap-2 text-slate-600">
-              <User className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <User className="h-3.5 w-3.5 text-[#3C2A21]" />
               <span>{warehouse.contactPerson}</span>
             </div>
             <div className="flex items-center gap-2 text-slate-600">
-              <Mail className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Mail className="h-3.5 w-3.5 text-[#3C2A21]" />
               <span>{warehouse.email}</span>
             </div>
             <div className="flex items-center gap-2 text-slate-600">
-              <Phone className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Phone className="h-3.5 w-3.5 text-[#3C2A21]" />
               <span>{warehouse.phone}</span>
             </div>
-            <div className="border-t border-[#DBE2EF] pt-3 flex justify-between">
+            <div className="border-t border-[#D5CEA3] pt-3 flex justify-between">
               <span className="text-slate-500">Damaged / Quarantined / Expired</span>
-              <strong className="text-[#112D4E]">
+              <strong className="text-[#1A120B]">
                 {summary.damaged} / {summary.quarantined} / {summary.expired}
               </strong>
             </div>
           </dl>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
             Operational Queues
           </h2>
           <dl className="space-y-2.5 text-xs">
             <div className="flex justify-between">
               <dt className="text-slate-500">Pending Receivings</dt>
-              <dd className="font-semibold text-[#112D4E]">{whReceiving.length}</dd>
+              <dd className="font-semibold text-[#1A120B]">{whReceiving.length}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Active Transfers</dt>
-              <dd className="font-semibold text-[#112D4E]">{whTransfers.length}</dd>
+              <dd className="font-semibold text-[#1A120B]">{whTransfers.length}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Pending Fulfillment Orders</dt>
-              <dd className="font-semibold text-[#112D4E]">{whFulfillments.length}</dd>
+              <dd className="font-semibold text-[#1A120B]">{whFulfillments.length}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Stock Count Sessions</dt>
-              <dd className="font-semibold text-[#112D4E]">{whCounts.length}</dd>
+              <dd className="font-semibold text-[#1A120B]">{whCounts.length}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#112D4E]">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
             Recent Warehouse Activity
           </h2>
           {whActivities.length === 0 ? (
@@ -163,9 +163,9 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
               {whActivities.map((a) => (
                 <div
                   key={a.id}
-                  className="rounded-lg bg-[#F8FAFD] p-2.5 text-xs"
+                  className="rounded-lg bg-[#FAF8F2] p-2.5 text-xs"
                 >
-                  <p className="font-medium text-[#112D4E]">{a.activity}</p>
+                  <p className="font-medium text-[#1A120B]">{a.activity}</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
                     {a.performedBy} • {a.timestamp}
                   </p>

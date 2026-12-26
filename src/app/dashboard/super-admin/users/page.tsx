@@ -107,7 +107,7 @@ export default function PlatformUsersPage() {
       </section>
 
       {/* Search & Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -119,7 +119,7 @@ export default function PlatformUsersPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search by user name or email..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E] placeholder:text-slate-400 focus:border-[#3F72AF] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -130,7 +130,7 @@ export default function PlatformUsersPage() {
               setOrgFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Organizations</option>
             {organizations.map((org) => (
@@ -147,7 +147,7 @@ export default function PlatformUsersPage() {
               setStatusFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -163,12 +163,12 @@ export default function PlatformUsersPage() {
                 setDateFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2.5 py-2 text-xs text-[#112D4E] focus:border-[#3F72AF] focus:outline-none"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2.5 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
             />
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#D5CEA3] bg-white px-2.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -185,17 +185,17 @@ export default function PlatformUsersPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">User</th>
                   <th className="px-4 py-3.5 font-medium">Organization</th>
@@ -206,18 +206,18 @@ export default function PlatformUsersPage() {
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginated.map((user) => (
-                  <tr key={user.id} className="hover:bg-[#F8FAFD]">
+                  <tr key={user.id} className="hover:bg-[#FAF8F2]">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#DBE2EF] text-xs font-semibold text-[#112D4E]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D5CEA3] text-xs font-semibold text-[#1A120B]">
                           {user.avatarInitials}
                         </span>
                         <div>
                           <Link
                             href={`/dashboard/super-admin/users/${user.id}`}
-                            className="font-semibold text-[#112D4E] hover:text-[#3F72AF] hover:underline"
+                            className="font-semibold text-[#1A120B] hover:text-[#3C2A21] hover:underline"
                           >
                             {user.name}
                           </Link>
@@ -228,7 +228,7 @@ export default function PlatformUsersPage() {
                     <td className="px-4 py-3.5">
                       <Link
                         href={`/dashboard/super-admin/organizations/${user.primaryOrgId}`}
-                        className="inline-flex items-center gap-1 font-medium text-[#3F72AF] hover:underline"
+                        className="inline-flex items-center gap-1 font-medium text-[#3C2A21] hover:underline"
                       >
                         <Building2 className="h-3 w-3" />
                         {user.primaryOrgName}
@@ -250,7 +250,7 @@ export default function PlatformUsersPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           href={`/dashboard/super-admin/users/${user.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                         >
                           <Eye className="h-3 w-3" />
                           Details

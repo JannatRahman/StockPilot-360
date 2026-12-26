@@ -113,7 +113,7 @@ export default function WarehouseDiscrepanciesPage() {
         <KpiCard title="Resolved" value={summary.resolved} icon={CheckCircle2} />
       </section>
 
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
           <div className="relative sm:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -122,14 +122,14 @@ export default function WarehouseDiscrepanciesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by ID, related record, or product..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
           <select
             aria-label="Filter by type"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Types</option>
             <option value="Receiving">Receiving</option>
@@ -142,7 +142,7 @@ export default function WarehouseDiscrepanciesPage() {
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Statuses</option>
             <option value="Open">Open</option>
@@ -153,10 +153,10 @@ export default function WarehouseDiscrepanciesPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
               <tr>
                 <th className="px-4 py-3.5 font-medium">ID</th>
                 <th className="px-3 py-3.5 font-medium">Type / Record</th>
@@ -168,22 +168,22 @@ export default function WarehouseDiscrepanciesPage() {
                 <th className="px-4 py-3.5 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DBE2EF]/70">
+            <tbody className="divide-y divide-[#D5CEA3]/70">
               {filtered.map((d) => {
                 const prod = products.find((p) => p.id === d.productId);
                 const wh = warehouses.find((w) => w.id === d.warehouseId);
                 return (
-                  <tr key={d.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                  <tr key={d.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                       {d.id}
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-medium text-[#112D4E]">{d.type}</p>
+                      <p className="font-medium text-[#1A120B]">{d.type}</p>
                       <p className="font-mono text-[10px] text-slate-500">
                         {d.relatedRecord}
                       </p>
                     </td>
-                    <td className="px-3 py-3 font-medium text-[#112D4E]">
+                    <td className="px-3 py-3 font-medium text-[#1A120B]">
                       {prod?.name}
                     </td>
                     <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
@@ -209,7 +209,7 @@ export default function WarehouseDiscrepanciesPage() {
                       <button
                         type="button"
                         onClick={() => openDetails(d)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#112D4E]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B]"
                       >
                         <Eye className="h-3 w-3" />
                         Investigate
@@ -231,10 +231,10 @@ export default function WarehouseDiscrepanciesPage() {
         >
           <form
             onSubmit={handleSave}
-            className="w-full max-w-lg rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-lg rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Discrepancy {selected.id} — {selected.relatedRecord}
               </h2>
               <button
@@ -252,7 +252,7 @@ export default function WarehouseDiscrepanciesPage() {
                 <strong className="text-rose-600">{selected.difference}</strong>
               </p>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Investigation Status (Simulated)
                 </label>
                 <select
@@ -260,7 +260,7 @@ export default function WarehouseDiscrepanciesPage() {
                   onChange={(e) =>
                     setEditStatus(e.target.value as DiscrepancyStatus)
                   }
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
                 >
                   <option value="Open">Open</option>
                   <option value="Under Investigation">Under Investigation</option>
@@ -269,25 +269,25 @@ export default function WarehouseDiscrepanciesPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Investigation Notes
                 </label>
                 <textarea
                   rows={2}
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#112D4E]">
+                <label className="mb-1 block font-medium text-[#1A120B]">
                   Proposed Resolution
                 </label>
                 <textarea
                   rows={2}
                   value={editResolution}
                   onChange={(e) => setEditResolution(e.target.value)}
-                  className="w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
                 />
               </div>
             </div>
@@ -295,13 +295,13 @@ export default function WarehouseDiscrepanciesPage() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg border border-[#DBE2EF] px-4 py-2 text-xs font-medium"
+                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
               >
                 Save Notes
               </button>

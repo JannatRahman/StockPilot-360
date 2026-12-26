@@ -206,7 +206,7 @@ export default function InventoryProductsPage() {
             <button
               type="button"
               onClick={() => setImportOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <Upload className="h-3.5 w-3.5" />
               Import CSV
@@ -214,7 +214,7 @@ export default function InventoryProductsPage() {
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -225,7 +225,7 @@ export default function InventoryProductsPage() {
                 setEditingProduct(null);
                 setFormOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               <Plus className="h-4 w-4" />
               Add Product
@@ -250,7 +250,7 @@ export default function InventoryProductsPage() {
       ) : null}
 
       {/* Search & Filters */}
-      <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -262,7 +262,7 @@ export default function InventoryProductsPage() {
                 setCurrentPage(1);
               }}
               placeholder="Search by name, SKU, or barcode..."
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
 
@@ -273,7 +273,7 @@ export default function InventoryProductsPage() {
               setCategoryFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Categories</option>
             {categories
@@ -292,7 +292,7 @@ export default function InventoryProductsPage() {
               setTypeFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Types</option>
             <option value="Standard">Standard</option>
@@ -308,7 +308,7 @@ export default function InventoryProductsPage() {
               setStatusFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Statuses</option>
             <option value="Active">Active</option>
@@ -324,7 +324,7 @@ export default function InventoryProductsPage() {
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-2.5 py-2 text-xs text-[#112D4E]"
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2.5 py-2 text-xs text-[#1A120B]"
             >
               <option value={8}>8 / page</option>
               <option value={15}>15 / page</option>
@@ -334,7 +334,7 @@ export default function InventoryProductsPage() {
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs text-[#112D4E] hover:bg-[#F8FAFD]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs text-[#1A120B] hover:bg-[#FAF8F2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -351,23 +351,23 @@ export default function InventoryProductsPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white"
+              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3.5 font-medium">
                     <button
                       type="button"
                       onClick={() => handleSort("name")}
-                      className="inline-flex items-center gap-1 hover:text-[#112D4E]"
+                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
                     >
                       Product <ArrowUpDown className="h-3 w-3" />
                     </button>
@@ -379,7 +379,7 @@ export default function InventoryProductsPage() {
                     <button
                       type="button"
                       onClick={() => handleSort("cost")}
-                      className="inline-flex items-center gap-1 hover:text-[#112D4E]"
+                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
                     >
                       Cost / Sell <ArrowUpDown className="h-3 w-3" />
                     </button>
@@ -390,7 +390,7 @@ export default function InventoryProductsPage() {
                     <button
                       type="button"
                       onClick={() => handleSort("updatedAt")}
-                      className="inline-flex items-center gap-1 hover:text-[#112D4E]"
+                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
                     >
                       Updated <ArrowUpDown className="h-3 w-3" />
                     </button>
@@ -398,21 +398,21 @@ export default function InventoryProductsPage() {
                   <th className="px-4 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginated.map((p) => {
                   const catName =
                     categories.find((c) => c.id === p.categoryId)?.name ?? "—";
                   const totalOnHand = onHandByProduct.get(p.id) ?? 0;
 
                   return (
-                    <tr key={p.id} className="hover:bg-[#F8FAFD]">
+                    <tr key={p.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DBE2EF]/70 text-[10px] font-bold text-[#112D4E]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#D5CEA3]/70 text-[10px] font-bold text-[#1A120B]">
                             {p.name.slice(0, 2).toUpperCase()}
                           </span>
                           <div>
-                            <p className="font-semibold text-[#112D4E]">
+                            <p className="font-semibold text-[#1A120B]">
                               {p.name}
                             </p>
                             <p className="text-[11px] text-slate-500">
@@ -422,7 +422,7 @@ export default function InventoryProductsPage() {
                         </div>
                       </td>
                       <td className="px-3 py-3">
-                        <p className="font-mono font-medium text-[#112D4E]">
+                        <p className="font-mono font-medium text-[#1A120B]">
                           {p.sku}
                         </p>
                         <p className="font-mono text-[10px] text-slate-400">
@@ -434,14 +434,14 @@ export default function InventoryProductsPage() {
                         {p.productType} • {p.unitOfMeasurement}
                       </td>
                       <td className="px-3 py-3">
-                        <p className="font-medium text-[#112D4E]">
+                        <p className="font-medium text-[#1A120B]">
                           {formatCents(p.costPriceCents)}
                         </p>
                         <p className="text-[11px] text-slate-500">
                           Sell: {formatCents(p.sellingPriceCents)}
                         </p>
                       </td>
-                      <td className="px-3 py-3 font-semibold text-[#112D4E]">
+                      <td className="px-3 py-3 font-semibold text-[#1A120B]">
                         {formatNumber(totalOnHand)}
                       </td>
                       <td className="px-3 py-3">
@@ -465,7 +465,7 @@ export default function InventoryProductsPage() {
                             type="button"
                             onClick={() => setDetailProduct(p)}
                             title="View details"
-                            className="rounded-md border border-[#DBE2EF] bg-white p-1.5 text-[#112D4E] hover:bg-[#F8FAFD]"
+                            className="rounded-md border border-[#D5CEA3] bg-white p-1.5 text-[#1A120B] hover:bg-[#FAF8F2]"
                           >
                             <Eye className="h-3.5 w-3.5" />
                           </button>
@@ -476,7 +476,7 @@ export default function InventoryProductsPage() {
                               setFormOpen(true);
                             }}
                             title="Edit product"
-                            className="rounded-md border border-[#DBE2EF] bg-white p-1.5 text-[#112D4E] hover:bg-[#F8FAFD]"
+                            className="rounded-md border border-[#D5CEA3] bg-white p-1.5 text-[#1A120B] hover:bg-[#FAF8F2]"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                           </button>
@@ -562,10 +562,10 @@ export default function InventoryProductsPage() {
         >
           <form
             onSubmit={handleImportSubmit}
-            className="w-full max-w-lg rounded-xl border border-[#DBE2EF] bg-white p-6 shadow-xl"
+            className="w-full max-w-lg rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] pb-3">
-              <h2 className="text-base font-semibold text-[#112D4E]">
+            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
+              <h2 className="text-base font-semibold text-[#1A120B]">
                 Import Products (Frontend CSV Preview)
               </h2>
               <button
@@ -579,7 +579,7 @@ export default function InventoryProductsPage() {
             <div className="mt-4 space-y-3 text-xs">
               <p className="text-slate-600">
                 Paste CSV rows in format:{" "}
-                <code className="rounded bg-[#F8FAFD] px-1">
+                <code className="rounded bg-[#FAF8F2] px-1">
                   SKU,Barcode,Name,Category,Type,Cost,Selling
                 </code>
               </p>
@@ -587,20 +587,20 @@ export default function InventoryProductsPage() {
                 rows={4}
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
-                className="w-full rounded-lg border border-[#DBE2EF] p-3 font-mono text-xs text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] p-3 font-mono text-xs text-[#1A120B]"
               />
             </div>
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setImportOpen(false)}
-                className="rounded-lg border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-medium text-[#112D4E]"
+                className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#112D4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
               >
                 Import to Demo Catalog
               </button>

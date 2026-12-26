@@ -139,7 +139,7 @@ export default function WarehouseReportsPage() {
               aria-label="Filter by warehouse"
               value={warehouseFilter}
               onChange={(e) => setWarehouseFilter(e.target.value)}
-              className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs font-medium text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-medium text-[#1A120B]"
             >
               <option value="all">All Assigned Warehouses</option>
               {warehouses.map((w) => (
@@ -151,7 +151,7 @@ export default function WarehouseReportsPage() {
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112D4E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#3F72AF]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -185,7 +185,7 @@ export default function WarehouseReportsPage() {
         <KpiCard title="Open Discrepancies" value={summary.openDiscrepancies} icon={AlertTriangle} />
       </section>
 
-      <div className="flex flex-wrap gap-2 border-b border-[#DBE2EF] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#D5CEA3] pb-3">
         {(
           [
             { id: "summary", label: "Warehouse Summary" },
@@ -201,8 +201,8 @@ export default function WarehouseReportsPage() {
             onClick={() => setTab(t.id)}
             className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
               tab === t.id
-                ? "bg-[#112D4E] text-white"
-                : "border border-[#DBE2EF] bg-white text-[#112D4E]"
+                ? "bg-[#1A120B] text-white"
+                : "border border-[#D5CEA3] bg-white text-[#1A120B]"
             }`}
           >
             {t.label}
@@ -210,11 +210,11 @@ export default function WarehouseReportsPage() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
         <div className="overflow-x-auto">
           {tab === "summary" ? (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Warehouse</th>
                   <th className="px-3 py-3 font-medium">Code</th>
@@ -222,19 +222,19 @@ export default function WarehouseReportsPage() {
                   <th className="px-4 py-3 font-medium">On-Hand Units</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {warehouses.map((w) => {
                   const whBal = balances.filter((b) => b.warehouseId === w.id);
                   return (
-                    <tr key={w.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-semibold text-[#112D4E]">
+                    <tr key={w.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-semibold text-[#1A120B]">
                         {w.name}
                       </td>
                       <td className="px-3 py-3 font-mono text-slate-600">
                         {w.code}
                       </td>
                       <td className="px-3 py-3">{whBal.length}</td>
-                      <td className="px-4 py-3 font-bold text-[#112D4E]">
+                      <td className="px-4 py-3 font-bold text-[#1A120B]">
                         {formatNumber(
                           whBal.reduce((s, b) => s + b.onHandQty, 0)
                         )}
@@ -246,7 +246,7 @@ export default function WarehouseReportsPage() {
             </table>
           ) : tab === "receiving" ? (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">GRN</th>
                   <th className="px-3 py-3 font-medium">PO</th>
@@ -255,10 +255,10 @@ export default function WarehouseReportsPage() {
                   <th className="px-4 py-3 font-medium">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {grns.map((g) => (
-                  <tr key={g.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                  <tr key={g.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                       {g.grnNumber}
                     </td>
                     <td className="px-3 py-3 font-mono">{g.poNumber}</td>
@@ -275,7 +275,7 @@ export default function WarehouseReportsPage() {
             </table>
           ) : tab === "transfers" ? (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Transfer</th>
                   <th className="px-3 py-3 font-medium">Route</th>
@@ -283,10 +283,10 @@ export default function WarehouseReportsPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {transfers.map((t) => (
-                  <tr key={t.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                  <tr key={t.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                       {t.id}
                     </td>
                     <td className="px-3 py-3">
@@ -305,7 +305,7 @@ export default function WarehouseReportsPage() {
             </table>
           ) : tab === "dispatch" ? (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Order</th>
                   <th className="px-3 py-3 font-medium">Customer</th>
@@ -314,10 +314,10 @@ export default function WarehouseReportsPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {fulfillments.map((f) => (
-                  <tr key={f.id} className="hover:bg-[#F8FAFD]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                  <tr key={f.id} className="hover:bg-[#FAF8F2]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                       {f.orderNumber}
                     </td>
                     <td className="px-3 py-3">{f.customer}</td>
@@ -336,7 +336,7 @@ export default function WarehouseReportsPage() {
             </table>
           ) : (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Count ID</th>
                   <th className="px-3 py-3 font-medium">Warehouse</th>
@@ -344,12 +344,12 @@ export default function WarehouseReportsPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {stockCounts.map((c) => {
                   const st = calculateCountDiscrepancies(c);
                   return (
-                    <tr key={c.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={c.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {c.id}
                       </td>
                       <td className="px-3 py-3">

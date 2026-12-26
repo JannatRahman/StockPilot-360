@@ -243,7 +243,7 @@ function InventoryStockContent() {
       </section>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#DBE2EF] pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#D5CEA3] pb-3">
         {(
           [
             { id: "balances", label: "Stock Balances" },
@@ -261,8 +261,8 @@ function InventoryStockContent() {
             }}
             className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
               tab === t.id
-                ? "bg-[#112D4E] text-white"
-                : "border border-[#DBE2EF] bg-white text-[#112D4E] hover:bg-[#F8FAFD]"
+                ? "bg-[#1A120B] text-white"
+                : "border border-[#D5CEA3] bg-white text-[#1A120B] hover:bg-[#FAF8F2]"
             }`}
           >
             {t.label}
@@ -272,7 +272,7 @@ function InventoryStockContent() {
 
       {/* Filters */}
       {tab !== "intelligence" ? (
-        <div className="rounded-xl border border-[#DBE2EF] bg-white p-4 shadow-xs">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="relative lg:col-span-2">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -284,7 +284,7 @@ function InventoryStockContent() {
                   setCurrentPage(1);
                 }}
                 placeholder="Search by product, SKU, reference, or batch..."
-                className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] py-2 pl-9 pr-3 text-xs text-[#112D4E]"
+                className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
               />
             </div>
 
@@ -295,7 +295,7 @@ function InventoryStockContent() {
                 setWarehouseFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+              className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
             >
               <option value="all">All Warehouses</option>
               {warehouses.map((w) => (
@@ -313,7 +313,7 @@ function InventoryStockContent() {
                   setCategoryFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
               >
                 <option value="all">All Categories</option>
                 {categories
@@ -332,7 +332,7 @@ function InventoryStockContent() {
                   setMovementTypeFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
               >
                 <option value="all">All Movement Types</option>
                 <option value="Purchase Receiving">Purchase Receiving</option>
@@ -354,7 +354,7 @@ function InventoryStockContent() {
                     setStatusFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-lg border border-[#DBE2EF] bg-[#F8FAFD] px-3 py-2 text-xs text-[#112D4E]"
+                  className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
                 >
                   <option value="all">All Stock Statuses</option>
                   <option value="In Stock">In Stock</option>
@@ -370,7 +370,7 @@ function InventoryStockContent() {
                 type="button"
                 onClick={resetFilters}
                 title="Reset filters"
-                className="inline-flex shrink-0 items-center rounded-lg border border-[#DBE2EF] bg-white p-2 text-xs text-[#112D4E] hover:bg-[#F8FAFD]"
+                className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs text-[#1A120B] hover:bg-[#FAF8F2]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
@@ -387,10 +387,10 @@ function InventoryStockContent() {
             description="Try clearing your search or warehouse filter."
           />
         ) : (
-          <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+          <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+                <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                   <tr>
                     <th className="px-4 py-3.5 font-medium">Product</th>
                     <th className="px-3 py-3.5 font-medium">Warehouse</th>
@@ -403,7 +403,7 @@ function InventoryStockContent() {
                     <th className="px-4 py-3.5 text-right font-medium">View</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DBE2EF]/70">
+                <tbody className="divide-y divide-[#D5CEA3]/70">
                   {filteredBalances
                     .slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
                     .map(({ balance, product, eligible, status }) => {
@@ -411,9 +411,9 @@ function InventoryStockContent() {
                         (w) => w.id === balance.warehouseId
                       );
                       return (
-                        <tr key={balance.id} className="hover:bg-[#F8FAFD]">
+                        <tr key={balance.id} className="hover:bg-[#FAF8F2]">
                           <td className="px-4 py-3">
-                            <p className="font-semibold text-[#112D4E]">
+                            <p className="font-semibold text-[#1A120B]">
                               {product.name}
                             </p>
                             <p className="font-mono text-[10px] text-slate-500">
@@ -421,13 +421,13 @@ function InventoryStockContent() {
                             </p>
                           </td>
                           <td className="px-3 py-3 text-slate-700">{wh?.name}</td>
-                          <td className="px-3 py-3 font-medium text-[#112D4E]">
+                          <td className="px-3 py-3 font-medium text-[#1A120B]">
                             {balance.onHandQty}
                           </td>
                           <td className="px-3 py-3 text-slate-600">
                             {balance.reservedQty}
                           </td>
-                          <td className="px-3 py-3 font-bold text-[#112D4E]">
+                          <td className="px-3 py-3 font-bold text-[#1A120B]">
                             {eligible}
                           </td>
                           <td className="px-3 py-3 text-slate-500">
@@ -454,7 +454,7 @@ function InventoryStockContent() {
                             <button
                               type="button"
                               onClick={() => setDetailProduct(product)}
-                              className="inline-flex items-center gap-1 rounded-md border border-[#DBE2EF] bg-white px-2 py-1 text-[11px] font-medium text-[#112D4E] hover:bg-[#F8FAFD]"
+                              className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
                             >
                               <Eye className="h-3 w-3" />
                               Details
@@ -478,19 +478,19 @@ function InventoryStockContent() {
       ) : null}
 
       {tab === "movements" ? (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] px-5 py-3 text-xs">
-            <span className="font-semibold text-[#112D4E]">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-3 text-xs">
+            <span className="font-semibold text-[#1A120B]">
               Historical Stock Movements
             </span>
             <span className="inline-flex items-center gap-1 text-slate-500">
-              <Lock className="h-3.5 w-3.5 text-[#3F72AF]" />
+              <Lock className="h-3.5 w-3.5 text-[#3C2A21]" />
               Read-Only Monitoring
             </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">ID</th>
                   <th className="px-3 py-3 font-medium">Product</th>
@@ -502,19 +502,19 @@ function InventoryStockContent() {
                   <th className="px-4 py-3 font-medium">Date / By</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredMovements
                   .slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
                   .map((m) => {
                     const prod = productMap.get(m.productId);
                     const wh = warehouses.find((w) => w.id === m.warehouseId);
                     return (
-                      <tr key={m.id} className="hover:bg-[#F8FAFD]">
-                        <td className="px-4 py-3 font-mono font-medium text-[#112D4E]">
+                      <tr key={m.id} className="hover:bg-[#FAF8F2]">
+                        <td className="px-4 py-3 font-mono font-medium text-[#1A120B]">
                           {m.id}
                         </td>
                         <td className="px-3 py-3">
-                          <p className="font-semibold text-[#112D4E]">
+                          <p className="font-semibold text-[#1A120B]">
                             {prod?.name}
                           </p>
                           <p className="font-mono text-[10px] text-slate-500">
@@ -558,10 +558,10 @@ function InventoryStockContent() {
       ) : null}
 
       {tab === "batches" ? (
-        <div className="overflow-hidden rounded-xl border border-[#DBE2EF] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DBE2EF] bg-[#F8FAFD] text-slate-500">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3.5 font-medium">Batch Number</th>
                   <th className="px-3 py-3.5 font-medium">Product</th>
@@ -572,19 +572,19 @@ function InventoryStockContent() {
                   <th className="px-4 py-3.5 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]/70">
+              <tbody className="divide-y divide-[#D5CEA3]/70">
                 {enrichedBatches.map(({ batch, product, days, status }) => {
                   const wh = warehouses.find((w) => w.id === batch.warehouseId);
                   return (
-                    <tr key={batch.id} className="hover:bg-[#F8FAFD]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#112D4E]">
+                    <tr key={batch.id} className="hover:bg-[#FAF8F2]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {batch.batchNumber}
                       </td>
-                      <td className="px-3 py-3 font-medium text-[#112D4E]">
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">
                         {product?.name}
                       </td>
                       <td className="px-3 py-3 text-slate-600">{wh?.name}</td>
-                      <td className="px-3 py-3 font-semibold text-[#112D4E]">
+                      <td className="px-3 py-3 font-semibold text-[#1A120B]">
                         {batch.quantity}
                       </td>
                       <td className="px-3 py-3 text-slate-500">
@@ -617,8 +617,8 @@ function InventoryStockContent() {
 
       {tab === "intelligence" ? (
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#112D4E]">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#1A120B]">
               <AlertTriangle className="h-4 w-4 text-amber-500" />
               Reorder Suggestions ({intelligence.lowStock.length + intelligence.outOfStock.length})
             </h3>
@@ -631,12 +631,12 @@ function InventoryStockContent() {
                 .map((r) => (
                   <div
                     key={r.balance.id}
-                    className="flex justify-between rounded-lg bg-[#F8FAFD] px-3 py-2"
+                    className="flex justify-between rounded-lg bg-[#FAF8F2] px-3 py-2"
                   >
-                    <span className="truncate font-medium text-[#112D4E]">
+                    <span className="truncate font-medium text-[#1A120B]">
                       {r.product.name}
                     </span>
-                    <span className="shrink-0 font-semibold text-[#3F72AF]">
+                    <span className="shrink-0 font-semibold text-[#3C2A21]">
                       +{r.reorderQty}
                     </span>
                   </div>
@@ -644,8 +644,8 @@ function InventoryStockContent() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#112D4E]">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#1A120B]">
               <XCircle className="h-4 w-4 text-rose-500" />
               Overstock & Aging (60+ Days)
             </h3>
@@ -656,10 +656,10 @@ function InventoryStockContent() {
               {intelligence.overstocked.map((r) => (
                 <div
                   key={r.balance.id}
-                  className="flex justify-between rounded-lg bg-[#F8FAFD] px-3 py-2"
+                  className="flex justify-between rounded-lg bg-[#FAF8F2] px-3 py-2"
                 >
                   <span>{r.product.name}</span>
-                  <span className="font-semibold text-[#3F72AF]">
+                  <span className="font-semibold text-[#3C2A21]">
                     {r.eligible} / {r.product.maxStockLevel}
                   </span>
                 </div>
@@ -670,24 +670,24 @@ function InventoryStockContent() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DBE2EF] bg-white p-5 shadow-xs">
-            <h3 className="text-sm font-semibold text-[#112D4E]">
+          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+            <h3 className="text-sm font-semibold text-[#1A120B]">
               Movement Velocity
             </h3>
             <div className="mt-3 space-y-2.5 text-xs">
-              <div className="flex justify-between rounded-lg bg-[#F8FAFD] px-3 py-2">
+              <div className="flex justify-between rounded-lg bg-[#FAF8F2] px-3 py-2">
                 <span>Fast-Moving (2+ movements)</span>
                 <strong className="text-emerald-700">
                   {intelligence.fastMoving.length} SKUs
                 </strong>
               </div>
-              <div className="flex justify-between rounded-lg bg-[#F8FAFD] px-3 py-2">
+              <div className="flex justify-between rounded-lg bg-[#FAF8F2] px-3 py-2">
                 <span>Slow-Moving (1 movement)</span>
-                <strong className="text-[#3F72AF]">
+                <strong className="text-[#3C2A21]">
                   {intelligence.slowMoving.length} SKUs
                 </strong>
               </div>
-              <div className="flex justify-between rounded-lg bg-[#F8FAFD] px-3 py-2">
+              <div className="flex justify-between rounded-lg bg-[#FAF8F2] px-3 py-2">
                 <span>Dead Stock (0 movements)</span>
                 <strong className="text-rose-600">
                   {intelligence.deadStock.length} SKUs
