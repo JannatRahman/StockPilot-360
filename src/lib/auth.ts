@@ -1,28 +1,43 @@
 import { betterAuth } from "better-auth";
-// import { prismaAdapter } from "better-auth/adapters/prisma";
- 
+
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
-  emailAndPassword: { 
-    enabled: true, 
-  }, 
-  additionalFields: { 
-    role: { 
-      type: "string", 
-      defaultValue: "viwer", 
-    },
-    name: { 
-      type: "string",
-    }, 
+  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  secret: process.env.BETTER_AUTH_SECRET,
+  emailAndPassword: {
+    enabled: true,
   },
-  socialProviders: { 
-    github: { 
-      clientId: process.env.GOOGLE_CLIENT_ID as string, 
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string, 
-    }, 
-  }, 
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "viewer-auditor",
+        input: false,
+      },
+      organizationId: {
+        type: "string",
+        required: false,
+        input: false,
+      },
+    },
+  },
+  account: {
+    accountLinking: {
+      enabled: true,
+      trustedProviders: ["google"],
+    },
+  },
+  socialProviders:
+    googleClientId && googleClientSecret
+      ? {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+            prompt: "select_account",
+          },
+        }
+      : {},
 });
-    // database: prismaAdapter(prisma, {
-    //     provider: "postgresql", // or "mysql", "sqlite", ...etc
-    // })
-

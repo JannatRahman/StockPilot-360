@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
   CheckCircle2,
   CreditCard,
+  ExternalLink,
   Info,
+  Loader2,
   Sparkles,
   X,
 } from "lucide-react";
@@ -20,6 +22,27 @@ import {
   formatNumber,
 } from "@/components/dashboards/super-admin/ui";
 import type { OwnerPlanTier } from "@/types/owner";
+
+interface LivePaymentRecord {
+  id: string;
+  stripeInvoiceId: string;
+  amountCents: number;
+  currency: string;
+  status: string;
+  invoiceUrl: string | null;
+  paidAt: string;
+}
+
+interface LiveSubscriptionRecord {
+  planId: string;
+  planName: string;
+  status: string;
+  billingCycle: "monthly" | "annual";
+  stripeCustomerId: string | null;
+  stripeSubscriptionId: string | null;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+}
 
 export default function OwnerSubscriptionPage() {
   const {
@@ -34,30 +57,148 @@ export default function OwnerSubscriptionPage() {
     subscription.billingCycle
   );
   const [notice, setNotice] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [busyAction, setBusyAction] = useState<string | null>(null);
+  const [liveSub, setLiveSub] = useState<LiveSubscriptionRecord | null>(null);
+  const [livePayments, setLivePayments] = useState<LivePaymentRecord[]>([]);
 
-  const handleConfirmUpgrade = (e: React.FormEvent) => {
+  useEffect(() => {
+    let active = true;
+    fetch("/api/v1/subscriptions", { credentials: "include", cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (data.subscription) setLiveSub(data.subscription);
+        if (Array.isArray(data.payments)) setLivePayments(data.payments);
+      })
+      .catch(() => null);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleConfirmUpgrade = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!upgradeTarget) return;
-    requestPlanUpgrade(upgradeTarget.id, billingCycle);
-    setNotice(
-      `Upgrade request to ${upgradeTarget.name} (${billingCycle}) recorded in session state. Live billing checkout requires Stripe backend integration.`
-    );
-    setUpgradeTarget(null);
+    setErrorMsg(null);
+    setNotice(null);
+    setBusyAction("checkout");
+
+    try {
+      const res = await fetch("/api/checkout-sessions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          planId: upgradeTarget.id,
+          billingCycle,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to start Stripe Checkout.");
+        requestPlanUpgrade(upgradeTarget.id, billingCycle);
+        setUpgradeTarget(null);
+        return;
+      }
+      if (data.url) {
+        window.location.href = data.url;
+        return;
+      }
+    } catch {
+      setErrorMsg("Network error while creating Stripe Checkout session.");
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleOpenPortal = async () => {
+    setErrorMsg(null);
+    setBusyAction("portal");
+    try {
+      const res = await fetch("/api/v1/subscriptions/portal", {
+        method: "POST",
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to open Stripe Customer Portal.");
+        return;
+      }
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    } catch {
+      setErrorMsg("Network error while opening Stripe Customer Portal.");
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleToggleCancelAtPeriodEnd = async () => {
+    setErrorMsg(null);
+    setNotice(null);
+    const nextAction = liveSub?.cancelAtPeriodEnd
+      ? "reactivate"
+      : "cancel_at_period_end";
+    setBusyAction("cancel");
+    try {
+      const res = await fetch("/api/v1/subscriptions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ action: nextAction }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to update cancellation setting.");
+        return;
+      }
+      if (data.subscription) {
+        setLiveSub(data.subscription);
+        setNotice(
+          data.subscription.cancelAtPeriodEnd
+            ? "Subscription scheduled to cancel at the end of the current billing period."
+            : "Subscription renewal reactivated."
+        );
+      }
+    } catch {
+      setErrorMsg("Network error while updating subscription.");
+    } finally {
+      setBusyAction(null);
+    }
   };
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Subscription & Billing"
-        description="View your organization's active plan, included entitlements, and upgrade options."
+        description="View your organization's active plan, included entitlements, and manage Stripe billing."
         actions={
-          <Link
-            href="/dashboard/owner/usage"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
-          >
-            View Usage & Limits
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#3C2A21]" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            {liveSub?.stripeCustomerId && (
+              <button
+                type="button"
+                disabled={busyAction === "portal"}
+                onClick={handleOpenPortal}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#3C2A21] px-3.5 py-2 text-xs font-medium text-[#E5E5CB] hover:bg-[#1A120B] disabled:opacity-60"
+              >
+                {busyAction === "portal" ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <ExternalLink className="h-3.5 w-3.5" />
+                )}
+                Stripe Billing Portal
+              </button>
+            )}
+            <Link
+              href="/dashboard/owner/usage"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
+            >
+              View Usage & Limits
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#3C2A21]" />
+            </Link>
+          </div>
         }
       />
 
@@ -68,6 +209,16 @@ export default function OwnerSubscriptionPage() {
         >
           <Info className="h-4 w-4 shrink-0 text-[#3C2A21]" />
           {notice}
+        </div>
+      ) : null}
+
+      {errorMsg ? (
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
+        >
+          <Info className="h-4 w-4 shrink-0 text-rose-600" />
+          {errorMsg}
         </div>
       ) : null}
 
@@ -305,14 +456,56 @@ export default function OwnerSubscriptionPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-dashed border-[#D5CEA3] bg-white p-5">
+        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <h2 className="text-sm font-semibold text-[#1A120B]">
-            Billing & Invoices
+            Billing, Invoices & Cancellation
           </h2>
-          <p className="mt-2 text-xs leading-relaxed text-slate-600">
-            Invoice PDFs and payment method management will appear here once
-            the Stripe checkout session API is connected.
-          </p>
+          {livePayments.length > 0 ? (
+            <ul className="mt-3 space-y-2 text-xs">
+              {livePayments.map((pay) => (
+                <li
+                  key={pay.id}
+                  className="flex items-center justify-between rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] px-3 py-2"
+                >
+                  <div>
+                    <p className="font-semibold text-[#1A120B]">
+                      ${(pay.amountCents / 100).toFixed(2)}{" "}
+                      <span className="uppercase">{pay.currency}</span>
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {formatDate(pay.paidAt)} · {pay.status}
+                    </p>
+                  </div>
+                  {pay.invoiceUrl ? (
+                    <a
+                      href={pay.invoiceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-[#3C2A21] hover:underline"
+                    >
+                      Invoice
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              Stripe invoice PDFs and payment receipts appear here automatically after checkout and webhook sync.
+            </p>
+          )}
+          <div className="mt-4 border-t border-[#D5CEA3]/70 pt-3">
+            <button
+              type="button"
+              disabled={busyAction === "cancel"}
+              onClick={handleToggleCancelAtPeriodEnd}
+              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-semibold text-[#3C2A21] hover:bg-[#EFEBD6] disabled:opacity-60"
+            >
+              {liveSub?.cancelAtPeriodEnd
+                ? "Reactivate Renewal"
+                : "Cancel at Period End"}
+            </button>
+          </div>
         </div>
       </section>
 
@@ -328,7 +521,7 @@ export default function OwnerSubscriptionPage() {
           >
             <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
               <h2 className="text-base font-semibold text-[#1A120B]">
-                Request Upgrade to {upgradeTarget.name}
+                Subscribe to {upgradeTarget.name}
               </h2>
               <button
                 type="button"
@@ -340,8 +533,7 @@ export default function OwnerSubscriptionPage() {
             </div>
             <div className="mt-4 space-y-4 text-xs">
               <p className="text-slate-600">
-                Select your preferred billing interval. Payment collection will
-                be completed via Stripe once backend billing is enabled.
+                Select your billing interval and proceed to Stripe-hosted Checkout to activate your organization&apos;s subscription.
               </p>
               <div>
                 <label className="mb-1 block font-medium text-[#1A120B]">
@@ -373,9 +565,13 @@ export default function OwnerSubscriptionPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
+                disabled={busyAction === "checkout"}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#3C2A21] px-4 py-2 text-xs font-medium text-[#E5E5CB] hover:bg-[#1A120B] disabled:opacity-60"
               >
-                Submit Upgrade Request
+                {busyAction === "checkout" && (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                )}
+                Continue to Stripe Checkout
               </button>
             </div>
           </form>

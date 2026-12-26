@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -45,7 +45,7 @@ async function redirectUserByRole(router: ReturnType<typeof useRouter>) {
     typeof role === "string" ? ROLE_DASHBOARDS[role] : undefined;
 
   if (!dashboardPath) {
-    router.replace("/unauthorized");
+    router.replace("/onboarding");
     router.refresh();
     return;
   }
