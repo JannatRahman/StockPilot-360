@@ -47,8 +47,8 @@ const productLinks = [
 
 const navLinks = [
   { name: "Pricing", href: "/pricing" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "About", href: "/#about" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 const dropdownVariants = {

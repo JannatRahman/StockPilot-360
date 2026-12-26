@@ -14,6 +14,9 @@
   --sp-border: #D5CEA3;
   --sp-text-muted: #6E5D53;
 }
+html {
+  scroll-behavior: smooth;
+}
 
 .dark,
 [data-theme="dark"] {
