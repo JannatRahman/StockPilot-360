@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Inventory</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+﻿import { AuditorInventoryView } from "@/components/dashboards/viewer-auditor/inventory-view";
+
+export default function AuditorInventoryPage() {
+  return <AuditorInventoryView />;
+}
