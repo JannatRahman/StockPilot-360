@@ -7,6 +7,7 @@ import type {
   TenantContext,
   TenantRoleSummary,
 } from "../../types/auth.ts";
+import type { TenantSession } from "../../types/role.ts";
 import {
   BadRequestError,
   ForbiddenError,
@@ -180,7 +181,8 @@ function buildTenantContext(
 
 /**
  * Resolves and verifies authenticated user, active organization, and active membership.
- * Never trusts a client-supplied organization ID without verifying DB membership.
+ * A requested organization ID is only a selector: the database must confirm
+ * active membership for the authenticated Better Auth user before it is used.
  */
 export async function resolveTenantContextWithDeps(
   deps: TenantResolutionDeps,
@@ -256,4 +258,36 @@ export async function requireTenantContext(
     },
     input,
   );
+}
+
+export interface TenantScopedRecord {
+  organizationId: string;
+}
+
+/** Scopes records using a tenant session obtained from trusted server context. */
+export function scopeByTenant<T extends TenantScopedRecord>(
+  records: T[],
+  session: TenantSession,
+): T[] {
+  return records.filter(
+    (record) => record.organizationId === session.organizationId,
+  );
+}
+
+/**
+ * Rejects a payload tenant that differs from the already resolved tenant and
+ * always returns the trusted tenant ID for downstream persistence.
+ */
+export function ensurePayloadTenant(
+  session: TenantSession,
+  payloadOrganizationId: unknown,
+): string {
+  if (typeof payloadOrganizationId === "string" && payloadOrganizationId.trim()) {
+    if (payloadOrganizationId.trim() !== session.organizationId) {
+      throw new ForbiddenError(
+        "Cross-tenant access denied: organizationId does not match the active session.",
+      );
+    }
+  }
+  return session.organizationId;
 }
