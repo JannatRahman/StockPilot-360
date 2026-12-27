@@ -1,1 +1,5 @@
-﻿import { NextResponse, type NextRequest } from "next/server"; export function proxy(request: NextRequest) { void request; return NextResponse.next(); }
+import { NextResponse } from "next/server";
+
+export function proxy() {
+  return NextResponse.next();
+}

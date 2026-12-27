@@ -1,1 +1,5 @@
-﻿export default function Page() { return <main><h1>Viewer Auditor</h1><p>Page scaffold. Feature implementation is pending.</p></main>; }
+import {ViewerAuditorDashboard} from "@/components/dashboards/viewer-auditor/ViewerAuditorDashboard";
+
+export default function Page() {
+  return <ViewerAuditorDashboard />;
+}

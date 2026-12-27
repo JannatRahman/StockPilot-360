@@ -1,1 +1,6 @@
-﻿export function GET() { return Response.json({ error: "Not implemented" }, { status: 501 }); }
+import { createReservationsRouteHandlers } from "@/server/modules/reservations/reservations.handlers";
+
+const handlers = createReservationsRouteHandlers();
+
+export const GET = handlers.getReservations;
+export const POST = handlers.postReservation;
