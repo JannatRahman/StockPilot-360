@@ -15,6 +15,7 @@ import {
   RotateCcw,
   XCircle,
 } from "lucide-react";
+import { InventoryLivePanel } from "@/components/dashboards/inventory-manager/InventoryLivePanel";
 import { useInventory } from "@/components/dashboards/inventory-manager/InventoryContext";
 import {
   PageHeader,
@@ -278,6 +279,8 @@ export default function InventoryDashboardPage() {
           </div>
         }
       />
+
+      <InventoryLivePanel />
 
       {/* Quick Actions */}
       <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">

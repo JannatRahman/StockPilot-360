@@ -7,6 +7,7 @@ import {
   PageHeader,
   StatusBadge,
 } from "@/components/dashboards/super-admin/ui";
+import { FinanceLiveOverview } from "../_components/FinanceLiveOverview";
 import {
   MOCK_FINANCE_PAYMENTS,
   MOCK_FINANCE_SUPPLIERS,
@@ -56,8 +57,10 @@ export default function SupplierPayablesPage() {
       <PageHeader
         title="Supplier Payables"
         description="Read-only monitoring of supplier invoices, payment histories, and overdue liabilities."
-        badge="Read-Only Ledger (No Live Payments)"
+        badge="Live AP API Connected"
       />
+
+      <FinanceLiveOverview mode="payables" />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard

@@ -21,6 +21,7 @@ import {
   SupplierSpendBarChart,
   WarehouseProcurementBarChart,
 } from "@/components/dashboards/procurement-officer/ProcurementCharts";
+import { ProcurementLivePanel } from "@/components/dashboards/procurement-officer/ProcurementLivePanel";
 import { useProcurement } from "@/components/dashboards/procurement-officer/ProcurementContext";
 import { KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
 import { PROCUREMENT_MONTHLY_TRENDS } from "@/data/procurement-officer/workspace";
@@ -154,7 +155,7 @@ export default function ProcurementDashboardPage() {
       <PageHeader
         title="Procurement Dashboard"
         description="Monitor suppliers, purchase requisitions, purchase orders, incoming deliveries, and returns."
-        badge="Frontend Prototype"
+        badge="Live API Connected"
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Link
@@ -174,6 +175,8 @@ export default function ProcurementDashboardPage() {
           </div>
         }
       />
+
+      <ProcurementLivePanel />
 
       {/* Filters Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
