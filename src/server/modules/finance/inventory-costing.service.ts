@@ -1,5 +1,6 @@
 import "server-only";
-import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import { Prisma, type PrismaClient } from "@/generated/prisma/client";
+import type { PurchaseOrderStatus } from "@/generated/prisma/enums";
 import { parseUtcIsoDate } from "./ap-math";
 import { assertFinancePermission, type VerifiedFinanceActor } from "./auth";
 import {
@@ -19,6 +20,7 @@ import {
 import { FinanceServiceError } from "./errors";
 import { PostgresFxRateProvider, type FxRateProvider } from "./fx-provider";
 import { resolveOpenAccountingPeriod } from "./period-guard";
+import { allocateTransferReceiptToFifoSlices } from "./transfer-fifo";
 
 type DbClient = PrismaClient | Prisma.TransactionClient;
 
@@ -636,6 +638,17 @@ export async function postGrnToCostLayers(
   assertFinancePermission(actor, "INVENTORY_COST_WRITE", { isMutation: true });
 
   return prisma.$transaction(async (tx) => {
+    const lockedGrn = await tx.$queryRaw<Array<{ id: string }>>`
+      SELECT "id"
+      FROM "GoodsReceivedNote"
+      WHERE "organizationId" = ${actor.organizationId}
+        AND "id" = ${grnId}
+      FOR UPDATE
+    `;
+    if (lockedGrn.length === 0) {
+      throw new FinanceServiceError(404, "GRN_NOT_FOUND", "Goods received note not found.");
+    }
+
     const grn = await tx.goodsReceivedNote.findUnique({
       where: { organizationId_id: { organizationId: actor.organizationId, id: grnId } },
       include: {
@@ -665,6 +678,124 @@ export async function postGrnToCostLayers(
     }
     if (grn.items.length === 0) {
       throw new FinanceServiceError(422, "EMPTY_GRN", "GRN has no items to post.");
+    }
+
+    let previousPurchaseOrderStatus: string | null = null;
+    if (grn.purchaseOrderId) {
+      const lockedPurchaseOrder = await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id"
+        FROM "PurchaseOrder"
+        WHERE "organizationId" = ${actor.organizationId}
+          AND "id" = ${grn.purchaseOrderId}
+        FOR UPDATE
+      `;
+      if (lockedPurchaseOrder.length === 0) {
+        throw new FinanceServiceError(
+          404,
+          "PURCHASE_ORDER_NOT_FOUND",
+          "Linked purchase order not found in this organization.",
+        );
+      }
+
+      const purchaseOrder = await tx.purchaseOrder.findUnique({
+        where: {
+          organizationId_id: {
+            organizationId: actor.organizationId,
+            id: grn.purchaseOrderId,
+          },
+        },
+        select: { id: true, supplierId: true, warehouseId: true, status: true },
+      });
+      if (
+        !purchaseOrder ||
+        purchaseOrder.supplierId !== grn.supplierId ||
+        purchaseOrder.warehouseId !== grn.warehouseId
+      ) {
+        throw new FinanceServiceError(
+          422,
+          "GRN_PURCHASE_ORDER_MISMATCH",
+          "The linked purchase order must match the GRN supplier and warehouse.",
+        );
+      }
+      if (!["APPROVED", "SENT_TO_SUPPLIER", "PARTIALLY_RECEIVED"].includes(purchaseOrder.status)) {
+        throw new FinanceServiceError(
+          422,
+          "PURCHASE_ORDER_NOT_RECEIVABLE",
+          `The linked purchase order cannot receive goods while its status is ${purchaseOrder.status}.`,
+        );
+      }
+      previousPurchaseOrderStatus = purchaseOrder.status;
+
+      if (grn.items.some((item) => !item.poItemId)) {
+        throw new FinanceServiceError(
+          422,
+          "PO_ITEM_REQUIRED",
+          "Every item on a purchase-order-linked GRN must reference a purchase-order item.",
+        );
+      }
+
+      const poItemIds = [...new Set(grn.items.map((item) => item.poItemId!))].sort();
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id"
+        FROM "PurchaseOrderItem"
+        WHERE "organizationId" = ${actor.organizationId}
+          AND "purchaseOrderId" = ${grn.purchaseOrderId}
+        ORDER BY "id" ASC
+        FOR UPDATE
+      `;
+
+      const purchaseOrderItems = await tx.purchaseOrderItem.findMany({
+        where: {
+          organizationId: actor.organizationId,
+          purchaseOrderId: grn.purchaseOrderId,
+          id: { in: poItemIds },
+        },
+        select: { id: true, productId: true, orderedQty: true, receivedQty: true },
+        orderBy: { id: "asc" },
+      });
+      const purchaseOrderItemById = new Map(purchaseOrderItems.map((item) => [item.id, item]));
+
+      for (const grnItem of grn.items) {
+        const poItem = purchaseOrderItemById.get(grnItem.poItemId!);
+        if (!poItem || poItem.productId !== grnItem.productId) {
+          throw new FinanceServiceError(
+            422,
+            "PO_ITEM_LINK_MISMATCH",
+            "Every GRN item must reference a matching product item on its linked purchase order.",
+          );
+        }
+      }
+
+      const receivedByPoItemId = new Map<string, string>();
+      for (const item of grn.items) {
+        const poItemId = item.poItemId!;
+        receivedByPoItemId.set(
+          poItemId,
+          addDecimalStrings(receivedByPoItemId.get(poItemId) ?? "0.0000", item.receivedQty.toString(), 4),
+        );
+      }
+
+      for (const [poItemId, receiptQty] of receivedByPoItemId) {
+        const poItem = purchaseOrderItemById.get(poItemId)!;
+        const outstandingQty = subtractDecimalStrings(
+          poItem.orderedQty.toString(),
+          poItem.receivedQty.toString(),
+          4,
+        );
+        if (compareDecimalStrings(receiptQty, outstandingQty, 4) > 0) {
+          throw new FinanceServiceError(
+            422,
+            "PO_RECEIPT_EXCEEDS_OUTSTANDING",
+            `GRN quantity ${receiptQty} exceeds the outstanding quantity ${outstandingQty} for purchase-order item ${poItemId}.`,
+          );
+        }
+      }
+    } else if (grn.items.some((item) => item.poItemId)) {
+      throw new FinanceServiceError(
+        422,
+        "PO_ITEM_WITHOUT_PURCHASE_ORDER",
+        "A GRN item cannot reference a purchase-order item unless the GRN is linked to that purchase order.",
+      );
     }
 
     const businessDate = options.postingDate
@@ -777,14 +908,18 @@ export async function postGrnToCostLayers(
       }
     }
 
+    let nextPurchaseOrderStatus: PurchaseOrderStatus | null = null;
     if (grn.purchaseOrderId) {
       const poItems = await tx.purchaseOrderItem.findMany({
         where: { organizationId: actor.organizationId, purchaseOrderId: grn.purchaseOrderId },
         select: { orderedQty: true, receivedQty: true },
       });
-      const allReceived = poItems.every(
-        (pi) => compareDecimalStrings(pi.receivedQty.toString(), pi.orderedQty.toString(), 4) >= 0,
-      );
+      const allReceived =
+        poItems.length > 0 &&
+        poItems.every(
+          (pi) => compareDecimalStrings(pi.receivedQty.toString(), pi.orderedQty.toString(), 4) >= 0,
+        );
+      nextPurchaseOrderStatus = allReceived ? "RECEIVED" : "PARTIALLY_RECEIVED";
       await tx.purchaseOrder.update({
         where: {
           organizationId_id: {
@@ -792,7 +927,7 @@ export async function postGrnToCostLayers(
             id: grn.purchaseOrderId,
           },
         },
-        data: { status: allReceived ? "RECEIVED" : "PARTIALLY_RECEIVED" },
+        data: { status: nextPurchaseOrderStatus },
       });
     }
 
@@ -814,6 +949,13 @@ export async function postGrnToCostLayers(
         metadata: {
           grnNumber: grn.grnNumber,
           layersCreated: createdLayers.length,
+          purchaseOrderId: grn.purchaseOrderId,
+          ...(previousPurchaseOrderStatus && nextPurchaseOrderStatus
+            ? {
+                purchaseOrderFromStatus: previousPurchaseOrderStatus,
+                purchaseOrderToStatus: nextPurchaseOrderStatus,
+              }
+            : {}),
         },
       },
     });
@@ -825,7 +967,7 @@ export async function postGrnToCostLayers(
       movements: createdMovements,
       alreadyPosted: false,
     };
-  });
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted });
 }
 
 // ============================================================================
@@ -896,6 +1038,9 @@ async function executeTransferInTx(
       "INVALID_STATUS_TRANSITION",
       "Cancelled stock transfer cannot be executed.",
     );
+  }
+  if (transfer.status !== "DRAFT") {
+    throw new FinanceServiceError(409, "STAGED_TRANSFER_REQUIRED", "This transfer must use the staged approval, dispatch, and receipt operations.");
   }
   if (transfer.sourceWarehouseId === transfer.destWarehouseId) {
     throw new FinanceServiceError(
@@ -1114,7 +1259,8 @@ export async function createStockTransfer(
     items: Array<{ productId: string; quantity: string }>;
   },
 ) {
-  assertFinancePermission(actor, "INVENTORY_COST_WRITE", { isMutation: true });
+  if (!actor.permissions.has("STOCK_TRANSFER_WRITE") || actor.isReadOnly) assertFinancePermission(actor, "INVENTORY_COST_WRITE", { isMutation: true });
+  if (input.executeImmediately && !actor.permissions.has("INVENTORY_COST_WRITE")) throw new FinanceServiceError(403, "FORBIDDEN", "Immediate legacy transfer execution requires inventory cost write permission.");
 
   if (input.sourceWarehouseId === input.destWarehouseId) {
     throw new FinanceServiceError(
@@ -1194,6 +1340,9 @@ export async function createStockTransfer(
       include: { items: true },
     });
 
+    await tx.stockTransferHistory.create({ data: { organizationId: actor.organizationId, transferId: created.id, actorUserId: actor.userId, action: "CREATE", toStatus: "DRAFT" } });
+    await tx.auditLog.create({ data: { organizationId: actor.organizationId, actorUserId: actor.userId, actorName: actor.name, actorRole: actorRoleLabel(actor), action: "CREATE_STOCK_TRANSFER", resourceType: "StockTransfer", resourceId: created.id, status: "SUCCESS" } });
+
     if (input.executeImmediately) {
       const execResult = await executeTransferInTx(tx, actor, created.id, transferDate);
       return { ...execResult, idempotentReplay: false };
@@ -1216,6 +1365,124 @@ export async function executeStockTransfer(
   return prisma.$transaction((tx) =>
     executeTransferInTx(tx, actor, transferId, dateOverride),
   );
+}
+
+export async function decideStockTransfer(prisma: PrismaClient, actor: VerifiedFinanceActor, transferId: string, decision: "APPROVE" | "REJECT", reason?: string) {
+  if (!actor.permissions.has("STOCK_TRANSFER_APPROVE") || actor.isReadOnly) throw new FinanceServiceError(403, "FORBIDDEN", "Missing required permission: STOCK_TRANSFER_APPROVE.");
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "StockTransfer" WHERE "organizationId" = ${actor.organizationId} AND "id" = ${transferId} FOR UPDATE`;
+    const transfer = await tx.stockTransfer.findUnique({ where: { organizationId_id: { organizationId: actor.organizationId, id: transferId } } });
+    if (!transfer) throw new FinanceServiceError(404, "TRANSFER_NOT_FOUND", "Stock transfer not found.");
+    if (transfer.status !== "SUBMITTED") throw new FinanceServiceError(409, "INVALID_STATUS_TRANSITION", "Only submitted transfers can be decided.");
+    if (decision === "APPROVE" && transfer.createdByUserId === actor.userId) throw new FinanceServiceError(403, "SELF_APPROVAL_FORBIDDEN", "Transfer requester cannot approve their own transfer.");
+    if (decision === "REJECT" && !reason?.trim()) throw new FinanceServiceError(400, "REJECTION_REASON_REQUIRED", "A rejection reason is required.");
+    const status = decision === "APPROVE" ? "APPROVED" : "REJECTED";
+    const updated = await tx.stockTransfer.update({ where: { organizationId_id: { organizationId: actor.organizationId, id: transfer.id } }, data: { status, decidedByUserId: actor.userId, decidedAt: new Date(), decisionReason: reason?.trim() ?? null } });
+    await tx.stockTransferHistory.create({ data: { organizationId: actor.organizationId, transferId, actorUserId: actor.userId, action: decision, fromStatus: transfer.status, toStatus: status, reason: reason?.trim() ?? null } });
+    await tx.auditLog.create({ data: { organizationId: actor.organizationId, actorUserId: actor.userId, actorName: actor.name, actorRole: actorRoleLabel(actor), action: `${decision}_STOCK_TRANSFER`, resourceType: "StockTransfer", resourceId: transferId, status: "SUCCESS", reason: reason?.trim() ?? null } });
+    return updated;
+  });
+}
+
+export async function submitStockTransfer(prisma: PrismaClient, actor: VerifiedFinanceActor, transferId: string) {
+  if (!actor.permissions.has("STOCK_TRANSFER_WRITE") || actor.isReadOnly) throw new FinanceServiceError(403, "FORBIDDEN", "Missing required permission: STOCK_TRANSFER_WRITE.");
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "StockTransfer" WHERE "organizationId" = ${actor.organizationId} AND "id" = ${transferId} FOR UPDATE`;
+    const transfer = await tx.stockTransfer.findUnique({ where: { organizationId_id: { organizationId: actor.organizationId, id: transferId } }, include: { items: true } });
+    if (!transfer) throw new FinanceServiceError(404, "TRANSFER_NOT_FOUND", "Stock transfer not found.");
+    if (transfer.status !== "DRAFT" || transfer.items.length === 0) throw new FinanceServiceError(409, "INVALID_STATUS_TRANSITION", "Only nonempty draft transfers can be submitted.");
+    const updated = await tx.stockTransfer.update({ where: { organizationId_id: { organizationId: actor.organizationId, id: transferId } }, data: { status: "SUBMITTED", submittedByUserId: actor.userId, submittedAt: new Date() } });
+    await tx.stockTransferHistory.create({ data: { organizationId: actor.organizationId, transferId, actorUserId: actor.userId, action: "SUBMIT", fromStatus: "DRAFT", toStatus: "SUBMITTED" } });
+    await tx.auditLog.create({ data: { organizationId: actor.organizationId, actorUserId: actor.userId, actorName: actor.name, actorRole: actorRoleLabel(actor), action: "SUBMIT_STOCK_TRANSFER", resourceType: "StockTransfer", resourceId: transferId, status: "SUCCESS" } });
+    return updated;
+  });
+}
+
+export async function dispatchStockTransfer(prisma: PrismaClient, actor: VerifiedFinanceActor, transferId: string, quantities: Array<{ itemId: string; quantity: string }>) {
+  if (!actor.permissions.has("STOCK_TRANSFER_DISPATCH") || actor.isReadOnly) throw new FinanceServiceError(403, "FORBIDDEN", "Missing required permission: STOCK_TRANSFER_DISPATCH.");
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "StockTransfer" WHERE "organizationId" = ${actor.organizationId} AND "id" = ${transferId} FOR UPDATE`;
+    const transfer = await tx.stockTransfer.findUnique({ where: { organizationId_id: { organizationId: actor.organizationId, id: transferId } }, include: { items: true } });
+    if (!transfer) throw new FinanceServiceError(404, "TRANSFER_NOT_FOUND", "Stock transfer not found.");
+    if (transfer.status !== "APPROVED") throw new FinanceServiceError(409, "INVALID_STATUS_TRANSITION", "Only approved transfers can be dispatched.");
+    if (transfer.sourceWarehouseId === transfer.destWarehouseId) throw new FinanceServiceError(422, "SAME_WAREHOUSE_TRANSFER", "Source and destination must differ.");
+    if (new Set(quantities.map((line) => line.itemId)).size !== quantities.length || quantities.length !== transfer.items.length) throw new FinanceServiceError(400, "INVALID_DISPATCH_LINES", "Provide exactly one dispatch quantity per transfer item.");
+    const itemMap = new Map(transfer.items.map((item) => [item.id, item]));
+    const lines = quantities.map((line) => ({ line, item: itemMap.get(line.itemId) })).sort((a, b) => (a.item?.productId ?? "").localeCompare(b.item?.productId ?? ""));
+    if (lines.some(({ item }) => !item)) throw new FinanceServiceError(404, "TRANSFER_ITEM_NOT_FOUND", "A transfer item does not belong to this transfer.");
+    const pools = await lockInventoryPoolsDeterministic(tx, actor.organizationId, lines.map(({ item }) => ({ warehouseId: transfer.sourceWarehouseId, productId: item!.productId })));
+    const period = await resolveOpenAccountingPeriod(tx, actor.organizationId, transfer.transferDate);
+    for (const { line, item } of lines) {
+      const quantity = addDecimalStrings("0", line.quantity, 4);
+      if (compareDecimalStrings(quantity, "0", 4) <= 0 || compareDecimalStrings(quantity, item!.quantity.toString(), 4) > 0) throw new FinanceServiceError(422, "INVALID_DISPATCH_QUANTITY", "Dispatched quantity must be positive and no greater than requested.");
+      const key = `${transfer.sourceWarehouseId}::${item!.productId}`;
+      const available = pools.get(key) ?? "0.0000";
+      if (compareDecimalStrings(available, quantity, 4) < 0) throw new FinanceServiceError(422, "INSUFFICIENT_STOCK", `Insufficient available stock for product ${item!.productId}.`);
+      const movement = await tx.stockMovement.create({ data: { organizationId: actor.organizationId, warehouseId: transfer.sourceWarehouseId, productId: item!.productId, type: "TRANSFER_OUT", quantity: `-${quantity}`, reference: transfer.transferNumber, note: `Dispatch to ${transfer.destWarehouseId}`, idempotencyKey: `TRF-OUT:${item!.id}`, createdByUserId: actor.userId, businessDate: transfer.transferDate, occurredAt: transfer.transferDate } });
+      await consumeFifoLayersInTx(tx, { organizationId: actor.organizationId, warehouseId: transfer.sourceWarehouseId, productId: item!.productId, quantity, sourceType: "TRANSFER_OUT", sourceId: item!.id, eventType: "TRANSFER_OUT", stockMovementId: movement.id, referenceType: "STOCK_TRANSFER_ITEM", referenceId: item!.id, businessDate: transfer.transferDate, periodId: period?.id ?? null, createdByUserId: actor.userId, note: `Transfer ${transfer.transferNumber} dispatched` });
+      const next = subtractDecimalStrings(available, quantity, 4); pools.set(key, next);
+      await tx.inventoryBalance.update({ where: { organizationId_productId_warehouseId: { organizationId: actor.organizationId, productId: item!.productId, warehouseId: transfer.sourceWarehouseId } }, data: { quantity: next } });
+      await tx.stockTransferItem.update({ where: { organizationId_id: { organizationId: actor.organizationId, id: item!.id } }, data: { dispatchedQty: quantity } });
+    }
+    const updated = await tx.stockTransfer.update({ where: { organizationId_id: { organizationId: actor.organizationId, id: transferId } }, data: { status: "IN_TRANSIT", dispatchedByUserId: actor.userId, dispatchedAt: new Date() } });
+    await tx.stockTransferHistory.create({ data: { organizationId: actor.organizationId, transferId, actorUserId: actor.userId, action: "DISPATCH", fromStatus: transfer.status, toStatus: "IN_TRANSIT" } });
+    await tx.auditLog.create({ data: { organizationId: actor.organizationId, actorUserId: actor.userId, actorName: actor.name, actorRole: actorRoleLabel(actor), action: "DISPATCH_STOCK_TRANSFER", resourceType: "StockTransfer", resourceId: transferId, status: "SUCCESS" } });
+    return updated;
+  });
+}
+
+export async function receiveStockTransfer(prisma: PrismaClient, actor: VerifiedFinanceActor, transferId: string, lines: Array<{ itemId: string; receivedQty: string; damagedQty: string; missingQty: string; reason?: string }>, reason?: string, idempotencyKey?: string) {
+  if (!actor.permissions.has("STOCK_TRANSFER_RECEIVE") || actor.isReadOnly) throw new FinanceServiceError(403, "FORBIDDEN", "Missing required permission: STOCK_TRANSFER_RECEIVE.");
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "StockTransfer" WHERE "organizationId" = ${actor.organizationId} AND "id" = ${transferId} FOR UPDATE`;
+    if (idempotencyKey) {
+      const replay = await tx.stockTransferReceipt.findUnique({ where: { organizationId_idempotencyKey: { organizationId: actor.organizationId, idempotencyKey } } });
+      if (replay) {
+        if (replay.transferId !== transferId) throw new FinanceServiceError(409, "IDEMPOTENCY_KEY_CONFLICT", "Receipt idempotency key belongs to another transfer.");
+        return { receiptId: replay.id, idempotentReplay: true };
+      }
+    }
+    const transfer = await tx.stockTransfer.findUnique({ where: { organizationId_id: { organizationId: actor.organizationId, id: transferId } }, include: { items: true } });
+    if (!transfer) throw new FinanceServiceError(404, "TRANSFER_NOT_FOUND", "Stock transfer not found.");
+    if (transfer.status !== "IN_TRANSIT" && transfer.status !== "PARTIALLY_RECEIVED") throw new FinanceServiceError(409, "TRANSFER_NOT_IN_TRANSIT", "Only dispatched transfers can be received.");
+    if (new Set(lines.map((line) => line.itemId)).size !== lines.length || lines.length === 0) throw new FinanceServiceError(400, "INVALID_RECEIPT_LINES", "Receipt item lines must be unique and nonempty.");
+    const byId = new Map(transfer.items.map((item) => [item.id, item]));
+    const prepared = lines.map((line) => ({ line, item: byId.get(line.itemId) })).sort((a, b) => (a.item?.productId ?? "").localeCompare(b.item?.productId ?? ""));
+    if (prepared.some(({ item }) => !item)) throw new FinanceServiceError(404, "TRANSFER_ITEM_NOT_FOUND", "A receipt item does not belong to this transfer.");
+    const pools = await lockInventoryPoolsDeterministic(tx, actor.organizationId, prepared.map(({ item }) => ({ warehouseId: transfer.destWarehouseId, productId: item!.productId })));
+    const period = await resolveOpenAccountingPeriod(tx, actor.organizationId, transfer.transferDate);
+    const receipt = await tx.stockTransferReceipt.create({ data: { organizationId: actor.organizationId, transferId, receivedByUserId: actor.userId, reason: reason?.trim() || null, idempotencyKey: idempotencyKey ?? null } });
+    for (const { line, item } of prepared) {
+      const accepted = addDecimalStrings("0", line.receivedQty, 4); const damaged = addDecimalStrings("0", line.damagedQty, 4); const missing = addDecimalStrings("0", line.missingQty, 4);
+      const accounted = addDecimalStrings(addDecimalStrings(accepted, damaged, 4), missing, 4);
+      const oldAccounted = addDecimalStrings(addDecimalStrings(item!.receivedQty.toString(), item!.damagedQty.toString(), 4), item!.missingQty.toString(), 4);
+      const remaining = subtractDecimalStrings(item!.dispatchedQty.toString(), oldAccounted, 4);
+      if (compareDecimalStrings(accounted, "0", 4) <= 0 || compareDecimalStrings(accounted, remaining, 4) > 0) throw new FinanceServiceError(422, "RECEIPT_QUANTITY_EXCEEDED", `Receipt quantities exceed remaining dispatch quantity for ${item!.productId}.`);
+      await tx.stockTransferReceiptItem.create({ data: { organizationId: actor.organizationId, receiptId: receipt.id, transferItemId: item!.id, receivedQty: accepted, damagedQty: damaged, missingQty: missing, reason: line.reason?.trim() ?? null } });
+      if (compareDecimalStrings(accepted, "0", 4) > 0) {
+        const movement = await tx.stockMovement.create({ data: { organizationId: actor.organizationId, warehouseId: transfer.destWarehouseId, productId: item!.productId, type: "TRANSFER_IN", quantity: accepted, reference: `${transfer.transferNumber}:${receipt.id}`, note: `Accepted receipt from ${transfer.sourceWarehouseId}`, idempotencyKey: `TRF-IN:${receipt.id}:${item!.id}`, createdByUserId: actor.userId, businessDate: transfer.transferDate, occurredAt: receipt.receivedAt } });
+        const consumptions = await tx.fifoConsumption.findMany({ where: { organizationId: actor.organizationId, sourceType: "TRANSFER_OUT", sourceId: item!.id }, orderBy: [{ consumedAt: "asc" }, { id: "asc" }] });
+        const allocations = allocateTransferReceiptToFifoSlices(consumptions, item!.receivedQty.toString(), accepted);
+        for (const { slice, quantity: allocated } of allocations) {
+            const layer = await tx.inventoryCostLayer.findUnique({ where: { organizationId_id: { organizationId: actor.organizationId, id: slice.layerId } } });
+            if (!layer) throw new FinanceServiceError(409, "FIFO_LAYER_MISSING", "Original FIFO cost layer was not found.");
+            const cost = computeLayerValuation(allocated, slice.unitCost.toString());
+            const destinationLayer = await tx.inventoryCostLayer.create({ data: { organizationId: actor.organizationId, warehouseId: transfer.destWarehouseId, productId: item!.productId, sourceType: "TRANSFER_IN", sourceId: `${item!.id}:${receipt.id}:${slice.id}`, originLayerId: slice.layerId, receivedAt: slice.consumedAt, originalQty: allocated, remainingQty: allocated, originalUnitCost: slice.unitCost, effectiveUnitCost: slice.unitCost, currencyCode: layer.currencyCode, isClosed: false } });
+            await tx.inventoryCostEvent.create({ data: { organizationId: actor.organizationId, warehouseId: transfer.destWarehouseId, productId: item!.productId, layerId: destinationLayer.id, eventType: "TRANSFER_IN", quantityDelta: allocated, unitCost: slice.unitCost, valueDelta: cost, stockMovementId: movement.id, referenceType: "STOCK_TRANSFER_RECEIPT", referenceId: receipt.id, idempotencyKey: `TRF-IN-EVT:${receipt.id}:${slice.id}`, businessDate: transfer.transferDate, periodId: period?.id ?? null, note: `Transfer ${transfer.transferNumber} receipt`, createdByUserId: actor.userId } });
+        }
+        const balanceKey = `${transfer.destWarehouseId}::${item!.productId}`; const next = addDecimalStrings(pools.get(balanceKey) ?? "0.0000", accepted, 4); pools.set(balanceKey, next);
+        await tx.inventoryBalance.update({ where: { organizationId_productId_warehouseId: { organizationId: actor.organizationId, productId: item!.productId, warehouseId: transfer.destWarehouseId } }, data: { quantity: next } });
+      }
+      await tx.stockTransferItem.update({ where: { organizationId_id: { organizationId: actor.organizationId, id: item!.id } }, data: { receivedQty: addDecimalStrings(item!.receivedQty.toString(), accepted, 4), damagedQty: addDecimalStrings(item!.damagedQty.toString(), damaged, 4), missingQty: addDecimalStrings(item!.missingQty.toString(), missing, 4) } });
+    }
+    const refreshed = await tx.stockTransferItem.findMany({ where: { organizationId: actor.organizationId, stockTransferId: transferId } });
+    const complete = refreshed.every((item) => compareDecimalStrings(addDecimalStrings(addDecimalStrings(item.receivedQty.toString(), item.damagedQty.toString(), 4), item.missingQty.toString(), 4), item.dispatchedQty.toString(), 4) === 0);
+    const status = complete ? "RECEIVED" : "PARTIALLY_RECEIVED";
+    const updated = await tx.stockTransfer.update({ where: { organizationId_id: { organizationId: actor.organizationId, id: transferId } }, data: { status, ...(complete ? { receivedByUserId: actor.userId, receivedAt: new Date() } : {}) } });
+    await tx.stockTransferHistory.create({ data: { organizationId: actor.organizationId, transferId, actorUserId: actor.userId, action: "RECEIVE", fromStatus: transfer.status, toStatus: status, reason: reason?.trim() ?? null } });
+    await tx.auditLog.create({ data: { organizationId: actor.organizationId, actorUserId: actor.userId, actorName: actor.name, actorRole: actorRoleLabel(actor), action: "RECEIVE_STOCK_TRANSFER", resourceType: "StockTransfer", resourceId: transferId, status: "SUCCESS", reason: reason?.trim() ?? null } });
+    return { transfer: updated, receiptId: receipt.id };
+  });
 }
 
 // ============================================================================
@@ -1645,6 +1912,7 @@ export async function createAndPostStockAdjustment(
     adjustmentDate: string;
     idempotencyKey?: string;
   },
+  transactionClient?: Prisma.TransactionClient,
 ) {
   assertFinancePermission(actor, "INVENTORY_COST_WRITE", { isMutation: true });
 
@@ -1671,7 +1939,7 @@ export async function createAndPostStockAdjustment(
     );
   }
 
-  return prisma.$transaction(async (tx) => {
+  const post = async (tx: Prisma.TransactionClient) => {
     if (idempotencyKey) {
       const existing = await tx.stockAdjustment.findUnique({
         where: {
@@ -1919,7 +2187,8 @@ export async function createAndPostStockAdjustment(
       totalCostDelta,
       idempotentReplay: false,
     };
-  });
+  };
+  return transactionClient ? post(transactionClient) : prisma.$transaction(post);
 }
 
 /**
@@ -2262,7 +2531,7 @@ export async function dispatchFulfillmentWithFifoCogs(
     items: Array<{ salesOrderItemId: string; quantity: string }>;
   },
 ) {
-  assertFinancePermission(actor, "INVENTORY_COST_WRITE", { isMutation: true });
+  assertFinancePermission(actor, "SALES_FULFILLMENT_WRITE", { isMutation: true });
 
   const dispatchDate = parseBusinessDate(input.dispatchDate, "dispatchDate");
   const idempotencyKey = input.idempotencyKey?.trim() || undefined;
@@ -2283,6 +2552,25 @@ export async function dispatchFulfillmentWithFifoCogs(
       }
     }
 
+    // Serialize fulfillment against cancellation, reservation release, and other
+    // fulfillment attempts for this order before reading item quantities.
+    await tx.$queryRaw`SELECT "id" FROM "SalesOrder" WHERE "organizationId" = ${actor.organizationId} AND "id" = ${input.salesOrderId} FOR UPDATE`;
+    // The idempotency key lookup above can race with another transaction that
+    // is waiting on this order lock, so repeat it after acquiring the lock.
+    if (idempotencyKey) {
+      const existing = await tx.fulfillment.findUnique({
+        where: { organizationId_idempotencyKey: { organizationId: actor.organizationId, idempotencyKey } },
+        include: { items: true },
+      });
+      if (existing) return { fulfillment: existing, consumptions: [], events: [], idempotentReplay: true };
+    }
+    const existingNumber = await tx.fulfillment.findUnique({
+      where: { organizationId_fulfillmentNo: { organizationId: actor.organizationId, fulfillmentNo: input.fulfillmentNo.trim() } },
+      include: { items: true },
+    });
+    if (existingNumber) {
+      return { fulfillment: existingNumber, consumptions: [], events: [], idempotentReplay: true };
+    }
     const period = await resolveOpenAccountingPeriod(tx, actor.organizationId, dispatchDate);
 
     const salesOrder = await tx.salesOrder.findUnique({
@@ -2297,12 +2585,15 @@ export async function dispatchFulfillmentWithFifoCogs(
     if (!salesOrder) {
       throw new FinanceServiceError(404, "SALES_ORDER_NOT_FOUND", "Sales order not found.");
     }
-    if (salesOrder.status === "CANCELLED") {
+    if (salesOrder.status !== "RESERVED" && salesOrder.status !== "PACKED" && salesOrder.status !== "DISPATCHED") {
       throw new FinanceServiceError(
         422,
         "INVALID_STATUS_TRANSITION",
-        "Cannot fulfill a cancelled sales order.",
+        "Only reserved or partially dispatched sales orders can be fulfilled.",
       );
+    }
+    if (new Set(input.items.map((item) => item.salesOrderItemId)).size !== input.items.length || input.items.length === 0) {
+      throw new FinanceServiceError(400, "INVALID_FULFILLMENT_ITEMS", "Fulfillment items must be unique and nonempty.");
     }
 
     const soItemMap = new Map(salesOrder.items.map((i) => [i.id, i]));
@@ -2330,6 +2621,9 @@ export async function dispatchFulfillmentWithFifoCogs(
           "OVER_FULFILLMENT",
           `Requested dispatch (${qtyNorm}) exceeds remaining ordered quantity (${remainingToDispatch}) for product ${soItem.productId}.`,
         );
+      }
+      if (compareDecimalStrings(qtyNorm, soItem.reservedQty.toString(), 4) > 0 || compareDecimalStrings(qtyNorm, soItem.pickedQty.toString(), 4) > 0) {
+        throw new FinanceServiceError(422, "FULFILLMENT_EXCEEDS_PICKED", `Dispatch quantity must not exceed picked and reserved quantity for product ${soItem.productId}.`);
       }
       return { soItem, qtyNorm };
     });
@@ -2450,11 +2744,16 @@ export async function dispatchFulfillmentWithFifoCogs(
         compareDecimalStrings(req.soItem.reservedQty.toString(), req.qtyNorm, 4) >= 0
           ? subtractDecimalStrings(req.soItem.reservedQty.toString(), req.qtyNorm, 4)
           : "0.0000";
+      const nextPicked =
+        compareDecimalStrings(req.soItem.pickedQty.toString(), req.qtyNorm, 4) >= 0
+          ? subtractDecimalStrings(req.soItem.pickedQty.toString(), req.qtyNorm, 4)
+          : "0.0000";
       await tx.salesOrderItem.update({
         where: { organizationId_id: { organizationId: actor.organizationId, id: req.soItem.id } },
         data: {
           dispatchedQty: nextDispatched,
           reservedQty: nextReserved,
+          pickedQty: nextPicked,
         },
       });
     }

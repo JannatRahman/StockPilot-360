@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import { getDashboardPath } from "@/lib/auth/role-redirect";
+import { getMembershipDashboardPath } from "@/lib/auth/role-redirect";
 
 export default function AuthRedirectPage() {
   const router = useRouter();
@@ -13,7 +13,7 @@ export default function AuthRedirectPage() {
 
     async function resolveDestination() {
       try {
-        const res = await fetch("/api/auth/get-session", {
+        const res = await fetch("/api/v1/organizations", {
           method: "GET",
           credentials: "include",
           cache: "no-store",
@@ -22,23 +22,9 @@ export default function AuthRedirectPage() {
           if (active) router.replace("/login");
           return;
         }
-        const session = await res.json();
-        if (!session?.user) {
-          if (active) router.replace("/login");
-          return;
-        }
-
-        const role = session.user.role as string | undefined;
-        const orgId = session.user.organizationId as string | undefined;
-        const dashboard = getDashboardPath(role);
-
-        // New Google/email users without an organization membership go to onboarding.
-        if (!orgId || dashboard === "/unauthorized" || role === "viewer-auditor") {
-          if (active) router.replace("/onboarding");
-          return;
-        }
-
-        if (active) router.replace(dashboard);
+        const memberships = await res.json();
+        const dashboard = getMembershipDashboardPath(memberships?.items ?? []);
+        if (active) router.replace(dashboard ?? "/onboarding");
       } catch {
         if (active) router.replace("/login");
       }

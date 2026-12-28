@@ -8,7 +8,7 @@ async function main() {
     const currencies = await seedCurrencies(prisma);
     const permissions = await seedPermissions(prisma);
     console.log(
-      `Seeded reference data idempotently: ${currencies} currencies, ${permissions} financial permissions.`,
+      `Seeded reference data idempotently: ${currencies} currencies, ${permissions} organization permissions.`,
     );
   } finally {
     await prisma.$disconnect();

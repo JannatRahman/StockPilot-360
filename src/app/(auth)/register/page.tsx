@@ -20,19 +20,10 @@ import {
 import { motion, useReducedMotion } from "motion/react";
 
 import { authClient, signUp } from "@/lib/auth-client";
-
-const ROLE_DASHBOARDS: Record<string, string> = {
-  "super-admin": "/dashboard/super-admin",
-  "organization-owner": "/dashboard/organization-owner",
-  "inventory-manager": "/dashboard/inventory-manager",
-  "warehouse-manager": "/dashboard/warehouse-manager",
-  "procurement-officer": "/dashboard/procurement-officer",
-  "sales-manager": "/dashboard/sales-manager",
-  "finance-officer": "/dashboard/finance-officer",
-};
+import { getMembershipDashboardPath } from "@/lib/auth/role-redirect";
 
 async function redirectUserByRole(router: ReturnType<typeof useRouter>) {
-  const response = await fetch("/api/auth/get-session", {
+  const response = await fetch("/api/v1/organizations", {
     method: "GET",
     credentials: "include",
     cache: "no-store",
@@ -42,11 +33,8 @@ async function redirectUserByRole(router: ReturnType<typeof useRouter>) {
     throw new Error("Unable to retrieve your account information.");
   }
 
-  const session = await response.json();
-  const role = session?.user?.role;
-
-  const dashboardPath =
-    typeof role === "string" ? ROLE_DASHBOARDS[role] : undefined;
+  const memberships = await response.json();
+  const dashboardPath = getMembershipDashboardPath(memberships?.items ?? []);
 
   if (!dashboardPath) {
     router.replace("/onboarding");

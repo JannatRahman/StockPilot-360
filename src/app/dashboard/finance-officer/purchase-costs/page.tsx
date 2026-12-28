@@ -19,8 +19,111 @@ import {
 } from "../_data/mock-finance";
 import { formatTaka, formatTakaCompact } from "../_lib/currency";
 import { buildPurchaseCostComparisons } from "../_lib/financial-calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+const LIVE_PURCHASE_COST_PAGE_SIZE = 7;
+
+interface LiveSupplierInvoiceItem {
+  id: string;
+  description: string;
+  quantity: string | number;
+  unitPrice: string | number;
+  taxRate: string | number;
+  lineTotal: string | number;
+}
+
+interface LiveSupplierInvoice {
+  id: string;
+  invoiceNumber: string;
+  currencyCode: string;
+  status: string;
+  invoiceDate: string;
+  dueDate: string;
+  totalAmount: string | number;
+  settledAmount: string | number;
+  outstandingAmount: string | number;
+  supplier: { name: string; code: string };
+  items: LiveSupplierInvoiceItem[];
+}
+
+interface LiveLandedCost {
+  id: string;
+  documentNumber: string;
+  costType: string;
+  allocationMethod: string;
+  status: string;
+  currencyCode: string;
+  totalAmount: string;
+  baseTotalAmount: string;
+  allocationCount: number;
+  documentDate: string;
+  allocatedAt: string | null;
+}
+
+function LivePurchaseCostSection({
+  title,
+  total,
+  loading,
+  error,
+  organizationName,
+  onRefresh,
+  emptyMessage,
+  children,
+}: {
+  title: string;
+  total: number;
+  loading: boolean;
+  error: string | null;
+  organizationName?: string | null;
+  onRefresh: () => void;
+  emptyMessage: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">{title}</h2>
+        <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">{total} total</span>
+      </div>
+      <LiveDataStatusStrip
+        label={title}
+        loading={loading}
+        error={error}
+        empty={!loading && !error && total === 0}
+        organizationName={organizationName}
+        onRefresh={onRefresh}
+        emptyMessage={emptyMessage}
+      />
+      {!loading && !error && total > 0 ? children : null}
+    </section>
+  );
+}
 
 export default function PurchaseCostsPage() {
+  const organization = useOrganization();
+  const liveQuery = organization.organizationId
+    ? `organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_PURCHASE_COST_PAGE_SIZE}`
+    : null;
+  const liveInvoices = useLiveApiQuery<{
+    items: LiveSupplierInvoice[];
+    total: number;
+    page: number;
+    pageSize: number;
+  }>(liveQuery ? `/api/v1/supplier-invoices?${liveQuery}` : null);
+  const liveLandedCosts = useLiveApiQuery<{
+    items: LiveLandedCost[];
+    total: number;
+    page: number;
+    pageSize: number;
+    summary: { totalBaseAmount: string; totalAllocatedBase: string };
+  }>(liveQuery ? `/api/v1/finance/reports/landed-costs?${liveQuery}` : null);
+  const refreshLivePurchaseCosts = () => {
+    organization.refetch();
+    liveInvoices.refetch();
+    liveLandedCosts.refetch();
+  };
+
   const [search, setSearch] = useState("");
   const [supplierFilter, setSupplierFilter] = useState("all");
 
@@ -88,6 +191,66 @@ export default function PurchaseCostsPage() {
         description="Read-only analysis of procurement spend, supplier unit costs, and historical price movements."
         badge="Read-Only Analysis"
       />
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <LivePurchaseCostSection
+          title="Live Supplier Invoices"
+          total={liveInvoices.data?.total ?? 0}
+          loading={organization.loading || liveInvoices.loading}
+          error={organization.error || liveInvoices.error}
+          organizationName={organization.organization?.name}
+          onRefresh={refreshLivePurchaseCosts}
+          emptyMessage="No supplier invoices were returned for this organization."
+        >
+          <div className="mt-3 space-y-2">
+            {liveInvoices.data?.items.map((invoice) => (
+              <article key={invoice.id} className="rounded-xl border border-[#D5CEA3]/70 p-3 text-xs dark:border-[#4A382C]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">{invoice.invoiceNumber} · {invoice.status}</h3>
+                  <span>{invoice.currencyCode} {invoice.totalAmount}</span>
+                </div>
+                <p className="mt-1 text-slate-600 dark:text-[#BDB5AA]">{invoice.supplier.name} ({invoice.supplier.code}) · Invoice {invoice.invoiceDate} · Due {invoice.dueDate}</p>
+                <p className="mt-1 text-slate-600 dark:text-[#BDB5AA]">Settled {invoice.settledAmount} · Outstanding {invoice.outstandingAmount}</p>
+                {invoice.items.length ? (
+                  <ul className="mt-2 space-y-1 border-t border-[#D5CEA3]/50 pt-2 dark:border-[#4A382C]">
+                    {invoice.items.map((item) => (
+                      <li key={item.id} className="text-slate-600 dark:text-[#BDB5AA]">
+                        {item.description} · Qty {item.quantity} · Unit price {item.unitPrice} · Tax rate {item.taxRate} · Line total {item.lineTotal}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </LivePurchaseCostSection>
+
+        <LivePurchaseCostSection
+          title="Live Landed Costs"
+          total={liveLandedCosts.data?.total ?? 0}
+          loading={organization.loading || liveLandedCosts.loading}
+          error={organization.error || liveLandedCosts.error}
+          organizationName={organization.organization?.name}
+          onRefresh={refreshLivePurchaseCosts}
+          emptyMessage="No landed cost records were returned for this organization."
+        >
+          <p className="mt-3 text-xs text-slate-600 dark:text-[#BDB5AA]">
+            Backend summary · Base amount {liveLandedCosts.data?.summary.totalBaseAmount} · Allocated base amount {liveLandedCosts.data?.summary.totalAllocatedBase}
+          </p>
+          <div className="mt-2 space-y-2">
+            {liveLandedCosts.data?.items.map((cost) => (
+              <article key={cost.id} className="rounded-xl border border-[#D5CEA3]/70 p-3 text-xs dark:border-[#4A382C]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">{cost.documentNumber} · {cost.status} · {cost.costType}</h3>
+                  <span>{cost.currencyCode} {cost.totalAmount}</span>
+                </div>
+                <p className="mt-1 text-slate-600 dark:text-[#BDB5AA]">Date {cost.documentDate} · Base amount {cost.baseTotalAmount} · {cost.allocationMethod} · Allocations {cost.allocationCount}</p>
+                {cost.allocatedAt ? <p className="mt-1 text-slate-600 dark:text-[#BDB5AA]">Allocated {cost.allocatedAt}</p> : null}
+              </article>
+            ))}
+          </div>
+        </LivePurchaseCostSection>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <KpiCard

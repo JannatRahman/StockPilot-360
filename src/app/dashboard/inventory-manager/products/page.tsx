@@ -17,6 +17,7 @@ import {
 import { useInventory } from "@/components/dashboards/inventory-manager/InventoryContext";
 import { ProductFormModal } from "@/components/dashboards/inventory-manager/ProductFormModal";
 import { ProductDetailsModal } from "@/components/dashboards/inventory-manager/ProductDetailsModal";
+import { InventoryLivePanel } from "@/components/dashboards/inventory-manager/InventoryLivePanel";
 import {
   ConfirmDialog,
   EmptyState,
@@ -233,6 +234,8 @@ export default function InventoryProductsPage() {
           </div>
         }
       />
+
+      <InventoryLivePanel />
 
       {feedback ? (
         <div

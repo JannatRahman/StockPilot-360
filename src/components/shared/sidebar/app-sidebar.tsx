@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Menu } from "lucide-react";
 import { getNavigationForRole, type PlatformRole } from "@/config/navigation";
+import { OrganizationSelector } from "@/components/shared/organization-provider";
 import { SidebarHeader } from "./sidebar-header";
 import { SidebarNavigation } from "./sidebar-navigation";
 import { SidebarFooter } from "./sidebar-footer";
@@ -32,6 +33,9 @@ export function AppSidebar({
       {/* Desktop persistent sidebar */}
       <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-[#D5CEA3]/70 bg-[#FAF8F2] dark:border-[#4A382C] dark:bg-[#211813] lg:flex">
         <SidebarHeader roleLabel={config.roleLabel} homeHref={config.homeHref} />
+        <div className="px-3 pt-3">
+          <OrganizationSelector />
+        </div>
         <SidebarNavigation items={config.items} />
         <SidebarFooter
           userName={userName}
@@ -75,6 +79,9 @@ export function AppSidebar({
               homeHref={config.homeHref}
               onCloseMobile={() => setMobileOpen(false)}
             />
+            <div className="px-3 pt-3">
+              <OrganizationSelector />
+            </div>
             <SidebarNavigation
               items={config.items}
               onNavigate={() => setMobileOpen(false)}

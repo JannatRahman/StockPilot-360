@@ -25,8 +25,24 @@ import {
 import { ChartCard } from "@/components/dashboards/super-admin/PlatformCharts";
 import { RoleDistributionChart } from "@/components/dashboards/admin/AdminCharts";
 import { OWNER_ROLE_DEFINITIONS } from "@/data/owner/workspace";
+import {
+  LiveDataStatusStrip,
+  useLiveApiQuery,
+} from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveRolesCountResponse {
+  items: Array<{ id: string }>;
+  total: number;
+}
 
 export default function AdminDashboardPage() {
+  const organization = useOrganization();
+  const liveRoles = useLiveApiQuery<LiveRolesCountResponse>(
+    organization.organizationId
+      ? `/api/v1/roles?organizationId=${encodeURIComponent(organization.organizationId)}`
+      : null,
+  );
   const {
     orgName,
     planLimits,
@@ -57,6 +73,35 @@ export default function AdminDashboardPage() {
         description={`Day-to-day user, role, invitation, and administrative overview for ${orgName}.`}
         badge="Admin Workspace"
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+            Live Organization Snapshot
+          </h2>
+          <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">
+            {liveRoles.data?.total ?? 0} live roles
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="organization roles"
+          loading={organization.loading || liveRoles.loading}
+          error={organization.error || liveRoles.error}
+          empty={
+            !organization.loading &&
+            !liveRoles.loading &&
+            !organization.error &&
+            !liveRoles.error &&
+            (liveRoles.data?.total ?? 0) === 0
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            liveRoles.refetch();
+          }}
+          emptyMessage="No live roles were returned for this organization."
+        />
+      </section>
 
       {/* 8 KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

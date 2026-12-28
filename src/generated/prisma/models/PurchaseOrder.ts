@@ -266,7 +266,9 @@ export type PurchaseOrderWhereInput = {
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   items?: Prisma.PurchaseOrderItemListRelationFilter
+  requisition?: Prisma.XOR<Prisma.PurchaseRequisitionNullableScalarRelationFilter, Prisma.PurchaseRequisitionWhereInput> | null
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteListRelationFilter
+  purchaseReturns?: Prisma.PurchaseReturnListRelationFilter
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderListRelationFilter
 }
 
@@ -290,7 +292,9 @@ export type PurchaseOrderOrderByWithRelationInput = {
   supplier?: Prisma.SupplierOrderByWithRelationInput
   warehouse?: Prisma.WarehouseOrderByWithRelationInput
   items?: Prisma.PurchaseOrderItemOrderByRelationAggregateInput
+  requisition?: Prisma.PurchaseRequisitionOrderByWithRelationInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteOrderByRelationAggregateInput
+  purchaseReturns?: Prisma.PurchaseReturnOrderByRelationAggregateInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderOrderByRelationAggregateInput
 }
 
@@ -319,7 +323,9 @@ export type PurchaseOrderWhereUniqueInput = Prisma.AtLeast<{
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   items?: Prisma.PurchaseOrderItemListRelationFilter
+  requisition?: Prisma.XOR<Prisma.PurchaseRequisitionNullableScalarRelationFilter, Prisma.PurchaseRequisitionWhereInput> | null
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteListRelationFilter
+  purchaseReturns?: Prisma.PurchaseReturnListRelationFilter
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderListRelationFilter
 }, "id" | "organizationId_poNumber" | "organizationId_id">
 
@@ -382,7 +388,9 @@ export type PurchaseOrderCreateInput = {
   supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
   items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -403,7 +411,9 @@ export type PurchaseOrderUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -424,7 +434,9 @@ export type PurchaseOrderUpdateInput = {
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -445,7 +457,9 @@ export type PurchaseOrderUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -508,6 +522,11 @@ export type PurchaseOrderListRelationFilter = {
 
 export type PurchaseOrderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PurchaseOrderNullableScalarRelationFilter = {
+  is?: Prisma.PurchaseOrderWhereInput | null
+  isNot?: Prisma.PurchaseOrderWhereInput | null
 }
 
 export type PurchaseOrderOrganizationIdPoNumberCompoundUniqueInput = {
@@ -577,11 +596,6 @@ export type PurchaseOrderMinOrderByAggregateInput = {
 export type PurchaseOrderScalarRelationFilter = {
   is?: Prisma.PurchaseOrderWhereInput
   isNot?: Prisma.PurchaseOrderWhereInput
-}
-
-export type PurchaseOrderNullableScalarRelationFilter = {
-  is?: Prisma.PurchaseOrderWhereInput | null
-  isNot?: Prisma.PurchaseOrderWhereInput | null
 }
 
 export type PurchaseOrderCreateNestedManyWithoutOrganizationInput = {
@@ -710,6 +724,22 @@ export type PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput = {
   deleteMany?: Prisma.PurchaseOrderScalarWhereInput | Prisma.PurchaseOrderScalarWhereInput[]
 }
 
+export type PurchaseOrderCreateNestedOneWithoutRequisitionInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutRequisitionInput, Prisma.PurchaseOrderUncheckedCreateWithoutRequisitionInput>
+  connectOrCreate?: Prisma.PurchaseOrderCreateOrConnectWithoutRequisitionInput
+  connect?: Prisma.PurchaseOrderWhereUniqueInput
+}
+
+export type PurchaseOrderUpdateOneWithoutRequisitionNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutRequisitionInput, Prisma.PurchaseOrderUncheckedCreateWithoutRequisitionInput>
+  connectOrCreate?: Prisma.PurchaseOrderCreateOrConnectWithoutRequisitionInput
+  upsert?: Prisma.PurchaseOrderUpsertWithoutRequisitionInput
+  disconnect?: Prisma.PurchaseOrderWhereInput | boolean
+  delete?: Prisma.PurchaseOrderWhereInput | boolean
+  connect?: Prisma.PurchaseOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderUpdateToOneWithWhereWithoutRequisitionInput, Prisma.PurchaseOrderUpdateWithoutRequisitionInput>, Prisma.PurchaseOrderUncheckedUpdateWithoutRequisitionInput>
+}
+
 export type EnumPurchaseOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.PurchaseOrderStatus
 }
@@ -744,6 +774,22 @@ export type PurchaseOrderUpdateOneWithoutGoodsReceivedNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderUpdateToOneWithWhereWithoutGoodsReceivedNotesInput, Prisma.PurchaseOrderUpdateWithoutGoodsReceivedNotesInput>, Prisma.PurchaseOrderUncheckedUpdateWithoutGoodsReceivedNotesInput>
 }
 
+export type PurchaseOrderCreateNestedOneWithoutPurchaseReturnsInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutPurchaseReturnsInput, Prisma.PurchaseOrderUncheckedCreateWithoutPurchaseReturnsInput>
+  connectOrCreate?: Prisma.PurchaseOrderCreateOrConnectWithoutPurchaseReturnsInput
+  connect?: Prisma.PurchaseOrderWhereUniqueInput
+}
+
+export type PurchaseOrderUpdateOneWithoutPurchaseReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutPurchaseReturnsInput, Prisma.PurchaseOrderUncheckedCreateWithoutPurchaseReturnsInput>
+  connectOrCreate?: Prisma.PurchaseOrderCreateOrConnectWithoutPurchaseReturnsInput
+  upsert?: Prisma.PurchaseOrderUpsertWithoutPurchaseReturnsInput
+  disconnect?: Prisma.PurchaseOrderWhereInput | boolean
+  delete?: Prisma.PurchaseOrderWhereInput | boolean
+  connect?: Prisma.PurchaseOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderUpdateToOneWithWhereWithoutPurchaseReturnsInput, Prisma.PurchaseOrderUpdateWithoutPurchaseReturnsInput>, Prisma.PurchaseOrderUncheckedUpdateWithoutPurchaseReturnsInput>
+}
+
 export type PurchaseOrderCreateNestedOneWithoutInvoiceMatchesInput = {
   create?: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutInvoiceMatchesInput, Prisma.PurchaseOrderUncheckedCreateWithoutInvoiceMatchesInput>
   connectOrCreate?: Prisma.PurchaseOrderCreateOrConnectWithoutInvoiceMatchesInput
@@ -774,7 +820,9 @@ export type PurchaseOrderCreateWithoutOrganizationInput = {
   supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
   items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -794,7 +842,9 @@ export type PurchaseOrderUncheckedCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -861,7 +911,9 @@ export type PurchaseOrderCreateWithoutWarehouseInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrdersInput
   supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
   items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -880,7 +932,9 @@ export type PurchaseOrderUncheckedCreateWithoutWarehouseInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -926,7 +980,9 @@ export type PurchaseOrderCreateWithoutSupplierInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
   items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -945,7 +1001,9 @@ export type PurchaseOrderUncheckedCreateWithoutSupplierInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -975,6 +1033,110 @@ export type PurchaseOrderUpdateManyWithWhereWithoutSupplierInput = {
   data: Prisma.XOR<Prisma.PurchaseOrderUpdateManyMutationInput, Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierInput>
 }
 
+export type PurchaseOrderCreateWithoutRequisitionInput = {
+  id?: string
+  poNumber: string
+  currencyCode: string
+  orderDate: Date | string
+  expectedDate?: Date | string | null
+  status?: $Enums.PurchaseOrderStatus
+  notes?: string | null
+  createdByUserId: string
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrdersInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
+  items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
+}
+
+export type PurchaseOrderUncheckedCreateWithoutRequisitionInput = {
+  id?: string
+  organizationId: string
+  poNumber: string
+  supplierId: string
+  warehouseId: string
+  currencyCode: string
+  orderDate: Date | string
+  expectedDate?: Date | string | null
+  status?: $Enums.PurchaseOrderStatus
+  notes?: string | null
+  createdByUserId: string
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
+}
+
+export type PurchaseOrderCreateOrConnectWithoutRequisitionInput = {
+  where: Prisma.PurchaseOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutRequisitionInput, Prisma.PurchaseOrderUncheckedCreateWithoutRequisitionInput>
+}
+
+export type PurchaseOrderUpsertWithoutRequisitionInput = {
+  update: Prisma.XOR<Prisma.PurchaseOrderUpdateWithoutRequisitionInput, Prisma.PurchaseOrderUncheckedUpdateWithoutRequisitionInput>
+  create: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutRequisitionInput, Prisma.PurchaseOrderUncheckedCreateWithoutRequisitionInput>
+  where?: Prisma.PurchaseOrderWhereInput
+}
+
+export type PurchaseOrderUpdateToOneWithWhereWithoutRequisitionInput = {
+  where?: Prisma.PurchaseOrderWhereInput
+  data: Prisma.XOR<Prisma.PurchaseOrderUpdateWithoutRequisitionInput, Prisma.PurchaseOrderUncheckedUpdateWithoutRequisitionInput>
+}
+
+export type PurchaseOrderUpdateWithoutRequisitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  poNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+  items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
+}
+
+export type PurchaseOrderUncheckedUpdateWithoutRequisitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  poNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+}
+
 export type PurchaseOrderCreateWithoutItemsInput = {
   id?: string
   poNumber: string
@@ -991,7 +1153,9 @@ export type PurchaseOrderCreateWithoutItemsInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrdersInput
   supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -1011,7 +1175,9 @@ export type PurchaseOrderUncheckedCreateWithoutItemsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -1047,7 +1213,9 @@ export type PurchaseOrderUpdateWithoutItemsInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1067,7 +1235,9 @@ export type PurchaseOrderUncheckedUpdateWithoutItemsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1088,6 +1258,8 @@ export type PurchaseOrderCreateWithoutGoodsReceivedNotesInput = {
   supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
   items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -1108,6 +1280,8 @@ export type PurchaseOrderUncheckedCreateWithoutGoodsReceivedNotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
 }
 
@@ -1144,6 +1318,8 @@ export type PurchaseOrderUpdateWithoutGoodsReceivedNotesInput = {
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1164,6 +1340,112 @@ export type PurchaseOrderUncheckedUpdateWithoutGoodsReceivedNotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+}
+
+export type PurchaseOrderCreateWithoutPurchaseReturnsInput = {
+  id?: string
+  poNumber: string
+  currencyCode: string
+  orderDate: Date | string
+  expectedDate?: Date | string | null
+  status?: $Enums.PurchaseOrderStatus
+  notes?: string | null
+  createdByUserId: string
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrdersInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
+  items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutPurchaseOrderInput
+}
+
+export type PurchaseOrderUncheckedCreateWithoutPurchaseReturnsInput = {
+  id?: string
+  organizationId: string
+  poNumber: string
+  supplierId: string
+  warehouseId: string
+  currencyCode: string
+  orderDate: Date | string
+  expectedDate?: Date | string | null
+  status?: $Enums.PurchaseOrderStatus
+  notes?: string | null
+  createdByUserId: string
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedCreateNestedManyWithoutPurchaseOrderInput
+}
+
+export type PurchaseOrderCreateOrConnectWithoutPurchaseReturnsInput = {
+  where: Prisma.PurchaseOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutPurchaseReturnsInput, Prisma.PurchaseOrderUncheckedCreateWithoutPurchaseReturnsInput>
+}
+
+export type PurchaseOrderUpsertWithoutPurchaseReturnsInput = {
+  update: Prisma.XOR<Prisma.PurchaseOrderUpdateWithoutPurchaseReturnsInput, Prisma.PurchaseOrderUncheckedUpdateWithoutPurchaseReturnsInput>
+  create: Prisma.XOR<Prisma.PurchaseOrderCreateWithoutPurchaseReturnsInput, Prisma.PurchaseOrderUncheckedCreateWithoutPurchaseReturnsInput>
+  where?: Prisma.PurchaseOrderWhereInput
+}
+
+export type PurchaseOrderUpdateToOneWithWhereWithoutPurchaseReturnsInput = {
+  where?: Prisma.PurchaseOrderWhereInput
+  data: Prisma.XOR<Prisma.PurchaseOrderUpdateWithoutPurchaseReturnsInput, Prisma.PurchaseOrderUncheckedUpdateWithoutPurchaseReturnsInput>
+}
+
+export type PurchaseOrderUpdateWithoutPurchaseReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  poNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+  items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
+}
+
+export type PurchaseOrderUncheckedUpdateWithoutPurchaseReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  poNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1184,7 +1466,9 @@ export type PurchaseOrderCreateWithoutInvoiceMatchesInput = {
   supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseOrdersInput
   items?: Prisma.PurchaseOrderItemCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutPurchaseOrderInput
 }
 
 export type PurchaseOrderUncheckedCreateWithoutInvoiceMatchesInput = {
@@ -1204,7 +1488,9 @@ export type PurchaseOrderUncheckedCreateWithoutInvoiceMatchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutPurchaseOrderInput
 }
 
 export type PurchaseOrderCreateOrConnectWithoutInvoiceMatchesInput = {
@@ -1240,7 +1526,9 @@ export type PurchaseOrderUpdateWithoutInvoiceMatchesInput = {
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
 }
 
 export type PurchaseOrderUncheckedUpdateWithoutInvoiceMatchesInput = {
@@ -1260,7 +1548,9 @@ export type PurchaseOrderUncheckedUpdateWithoutInvoiceMatchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
 export type PurchaseOrderCreateManyOrganizationInput = {
@@ -1296,7 +1586,9 @@ export type PurchaseOrderUpdateWithoutOrganizationInput = {
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1316,7 +1608,9 @@ export type PurchaseOrderUncheckedUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1369,7 +1663,9 @@ export type PurchaseOrderUpdateWithoutWarehouseInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1388,7 +1684,9 @@ export type PurchaseOrderUncheckedUpdateWithoutWarehouseInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1440,7 +1738,9 @@ export type PurchaseOrderUpdateWithoutSupplierInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseOrdersNestedInput
   items?: Prisma.PurchaseOrderItemUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1459,7 +1759,9 @@ export type PurchaseOrderUncheckedUpdateWithoutSupplierInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  requisition?: Prisma.PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   invoiceMatches?: Prisma.SupplierInvoicePurchaseOrderUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
@@ -1487,12 +1789,14 @@ export type PurchaseOrderUncheckedUpdateManyWithoutSupplierInput = {
 export type PurchaseOrderCountOutputType = {
   items: number
   goodsReceivedNotes: number
+  purchaseReturns: number
   invoiceMatches: number
 }
 
 export type PurchaseOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | PurchaseOrderCountOutputTypeCountItemsArgs
   goodsReceivedNotes?: boolean | PurchaseOrderCountOutputTypeCountGoodsReceivedNotesArgs
+  purchaseReturns?: boolean | PurchaseOrderCountOutputTypeCountPurchaseReturnsArgs
   invoiceMatches?: boolean | PurchaseOrderCountOutputTypeCountInvoiceMatchesArgs
 }
 
@@ -1523,6 +1827,13 @@ export type PurchaseOrderCountOutputTypeCountGoodsReceivedNotesArgs<ExtArgs exte
 /**
  * PurchaseOrderCountOutputType without action
  */
+export type PurchaseOrderCountOutputTypeCountPurchaseReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseReturnWhereInput
+}
+
+/**
+ * PurchaseOrderCountOutputType without action
+ */
 export type PurchaseOrderCountOutputTypeCountInvoiceMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SupplierInvoicePurchaseOrderWhereInput
 }
@@ -1548,7 +1859,9 @@ export type PurchaseOrderSelect<ExtArgs extends runtime.Types.Extensions.Interna
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   items?: boolean | Prisma.PurchaseOrder$itemsArgs<ExtArgs>
+  requisition?: boolean | Prisma.PurchaseOrder$requisitionArgs<ExtArgs>
   goodsReceivedNotes?: boolean | Prisma.PurchaseOrder$goodsReceivedNotesArgs<ExtArgs>
+  purchaseReturns?: boolean | Prisma.PurchaseOrder$purchaseReturnsArgs<ExtArgs>
   invoiceMatches?: boolean | Prisma.PurchaseOrder$invoiceMatchesArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseOrder"]>
@@ -1619,7 +1932,9 @@ export type PurchaseOrderInclude<ExtArgs extends runtime.Types.Extensions.Intern
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   items?: boolean | Prisma.PurchaseOrder$itemsArgs<ExtArgs>
+  requisition?: boolean | Prisma.PurchaseOrder$requisitionArgs<ExtArgs>
   goodsReceivedNotes?: boolean | Prisma.PurchaseOrder$goodsReceivedNotesArgs<ExtArgs>
+  purchaseReturns?: boolean | Prisma.PurchaseOrder$purchaseReturnsArgs<ExtArgs>
   invoiceMatches?: boolean | Prisma.PurchaseOrder$invoiceMatchesArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1641,7 +1956,9 @@ export type $PurchaseOrderPayload<ExtArgs extends runtime.Types.Extensions.Inter
     supplier: Prisma.$SupplierPayload<ExtArgs>
     warehouse: Prisma.$WarehousePayload<ExtArgs>
     items: Prisma.$PurchaseOrderItemPayload<ExtArgs>[]
+    requisition: Prisma.$PurchaseRequisitionPayload<ExtArgs> | null
     goodsReceivedNotes: Prisma.$GoodsReceivedNotePayload<ExtArgs>[]
+    purchaseReturns: Prisma.$PurchaseReturnPayload<ExtArgs>[]
     invoiceMatches: Prisma.$SupplierInvoicePurchaseOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2058,7 +2375,9 @@ export interface Prisma__PurchaseOrderClient<T, Null = never, ExtArgs extends ru
   supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   warehouse<T extends Prisma.WarehouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseClient<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.PurchaseOrder$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrder$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requisition<T extends Prisma.PurchaseOrder$requisitionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrder$requisitionArgs<ExtArgs>>): Prisma.Prisma__PurchaseRequisitionClient<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   goodsReceivedNotes<T extends Prisma.PurchaseOrder$goodsReceivedNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrder$goodsReceivedNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseReturns<T extends Prisma.PurchaseOrder$purchaseReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrder$purchaseReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceMatches<T extends Prisma.PurchaseOrder$invoiceMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrder$invoiceMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoicePurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2529,6 +2848,25 @@ export type PurchaseOrder$itemsArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * PurchaseOrder.requisition
+ */
+export type PurchaseOrder$requisitionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequisition
+   */
+  select?: Prisma.PurchaseRequisitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequisition
+   */
+  omit?: Prisma.PurchaseRequisitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequisitionInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequisitionWhereInput
+}
+
+/**
  * PurchaseOrder.goodsReceivedNotes
  */
 export type PurchaseOrder$goodsReceivedNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2550,6 +2888,30 @@ export type PurchaseOrder$goodsReceivedNotesArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.GoodsReceivedNoteScalarFieldEnum | Prisma.GoodsReceivedNoteScalarFieldEnum[]
+}
+
+/**
+ * PurchaseOrder.purchaseReturns
+ */
+export type PurchaseOrder$purchaseReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseReturn
+   */
+  select?: Prisma.PurchaseReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseReturn
+   */
+  omit?: Prisma.PurchaseReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseReturnInclude<ExtArgs> | null
+  where?: Prisma.PurchaseReturnWhereInput
+  orderBy?: Prisma.PurchaseReturnOrderByWithRelationInput | Prisma.PurchaseReturnOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseReturnScalarFieldEnum | Prisma.PurchaseReturnScalarFieldEnum[]
 }
 
 /**

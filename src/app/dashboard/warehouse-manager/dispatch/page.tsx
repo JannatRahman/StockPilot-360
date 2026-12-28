@@ -10,15 +10,20 @@ import {
   formatDate,
 } from "@/components/dashboards/super-admin/ui";
 import type { FulfillmentOrder } from "@/types/warehouse-manager";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { apiRequest } from "@/lib/api-client";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveSalesOrder { id: string; orderNumber: string; customerName: string; warehouseId: string; status: string; items: Array<{ id: string; productId: string; orderedQty: string; reservedQty: string; pickedQty: string; dispatchedQty: string; product: { name: string } }> }
+interface LiveSalesOrderResponse { data: LiveSalesOrder[] }
 
 export default function WarehouseDispatchPage() {
-  const {
-    warehouses,
-    products,
-    fulfillments,
-    recordPacking,
-    recordDispatch,
-  } = useWarehouse();
+  const { warehouses, products, recordPacking } = useWarehouse();
+  const organization = useOrganization();
+  const ordersQuery = useLiveApiQuery<LiveSalesOrderResponse>(organization.organizationId ? `/api/v1/sales-orders?organizationId=${encodeURIComponent(organization.organizationId)}` : null);
+  const fulfillments: Array<FulfillmentOrder & { salesOrderItemId: string }> = (ordersQuery.data?.data ?? []).flatMap((order) => order.items
+    .filter((item) => order.status !== "CANCELLED" && (Number(item.pickedQty) > 0 || Number(item.dispatchedQty) > 0))
+    .map((item) => ({ id: order.id, salesOrderItemId: item.id, orderNumber: order.orderNumber, customer: order.customerName, warehouseId: order.warehouseId, productId: item.productId, locationCode: "—", requiredQty: Number(item.orderedQty), reservedQty: Number(item.reservedQty), pickedQty: Number(item.pickedQty), packedQty: Number(item.pickedQty) + Number(item.dispatchedQty), dispatchedQty: Number(item.dispatchedQty), orderDate: "", priority: "Standard" as const, status: Number(item.dispatchedQty) > 0 ? "Partially Dispatched" as const : "Ready for Dispatch" as const, notes: item.product.name })));
 
   const [packTarget, setPackTarget] = useState<FulfillmentOrder | null>(null);
   const [packQty, setPackQty] = useState("0");
@@ -49,7 +54,7 @@ export default function WarehouseDispatchPage() {
     setError("");
   };
 
-  const handleDispatchSubmit = (e: React.FormEvent) => {
+  const handleDispatchSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!dispatchTarget) return;
     const remaining = dispatchTarget.packedQty - dispatchTarget.dispatchedQty;
@@ -58,18 +63,13 @@ export default function WarehouseDispatchPage() {
       setError(`Dispatch quantity must be between 1 and ${remaining}.`);
       return;
     }
-    recordDispatch(
-      dispatchTarget.id,
-      qty,
-      carrier,
-      trackingRef,
-      dispatchNotes
-    );
-    setFeedback(
-      `Dispatch updated in demo data for ${dispatchTarget.orderNumber} (${qty} units shipped).`
-    );
-    setDispatchTarget(null);
-    setError("");
+    try {
+      await apiRequest("/api/v1/fulfillments", { method: "POST", headers: { "Content-Type": "application/json", "x-organization-id": organization.organizationId ?? "" }, body: JSON.stringify({ orderId: dispatchTarget.id, salesOrderId: dispatchTarget.id, salesOrderItemId: (dispatchTarget as FulfillmentOrder & { salesOrderItemId: string }).salesOrderItemId, fulfillmentNo: `FUL-${crypto.randomUUID()}`, idempotencyKey: crypto.randomUUID(), dispatchDate: new Date().toISOString().slice(0, 10), items: [{ salesOrderItemId: (dispatchTarget as FulfillmentOrder & { salesOrderItemId: string }).salesOrderItemId, quantity: String(qty) }] }) });
+      setFeedback(`Dispatched ${qty} units for ${dispatchTarget.orderNumber}.`);
+      ordersQuery.refetch();
+      setDispatchTarget(null);
+      setError("");
+    } catch (err) { setError(err instanceof Error ? err.message : "Unable to dispatch fulfillment."); }
   };
 
   return (
@@ -78,6 +78,7 @@ export default function WarehouseDispatchPage() {
         title="Packing & Dispatch"
         description="Pack picked orders, record carrier/tracking details, and execute full or partial dispatches."
       />
+      <LiveDataStatusStrip label="picked sales order quantities" loading={ordersQuery.loading} error={ordersQuery.error} empty={!ordersQuery.loading && !ordersQuery.error && fulfillments.length === 0} onRefresh={ordersQuery.refetch} emptyMessage="No picked quantities are ready for dispatch." />
 
       {feedback ? (
         <div
@@ -99,7 +100,7 @@ export default function WarehouseDispatchPage() {
           title="Pending Packing"
           value={
             fulfillments.filter(
-              (f) => f.status === "Picked" || f.status === "Packing"
+              (f) => f.pickedQty > 0 && f.dispatchedQty === 0
             ).length
           }
           icon={Package}
@@ -144,7 +145,7 @@ export default function WarehouseDispatchPage() {
               {fulfillments.map((f) => {
                 const prod = products.find((p) => p.id === f.productId);
                 const wh = warehouses.find((w) => w.id === f.warehouseId);
-                const canPack = f.status === "Picked" || f.status === "Packing";
+                const canPack = false;
                 const canDispatch =
                   f.status === "Ready for Dispatch" ||
                   f.status === "Partially Dispatched";

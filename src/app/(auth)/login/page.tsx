@@ -19,7 +19,7 @@ import {
 import { motion, useReducedMotion } from "motion/react";
 
 import { authClient, signIn } from "@/lib/auth-client";
-import { getDashboardPath } from "@/lib/auth/role-redirect";
+import { getMembershipDashboardPath } from "@/lib/auth/role-redirect";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -74,7 +74,7 @@ export default function SignInPage() {
         );
       }
 
-      const response = await fetch("/api/auth/get-session", {
+      const response = await fetch("/api/v1/organizations", {
         method: "GET",
         credentials: "include",
         cache: "no-store",
@@ -84,10 +84,10 @@ export default function SignInPage() {
         throw new Error("Unable to retrieve your account information.");
       }
 
-      const session = await response.json();
-      const dashboardPath = getDashboardPath(session?.user?.role);
+      const memberships = await response.json();
+      const dashboardPath = getMembershipDashboardPath(memberships?.items ?? []);
 
-      router.replace(dashboardPath);
+      router.replace(dashboardPath ?? "/onboarding");
       router.refresh();
     } catch (err) {
       setError(

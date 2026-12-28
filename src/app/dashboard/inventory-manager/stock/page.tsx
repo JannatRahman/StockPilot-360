@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useInventory } from "@/components/dashboards/inventory-manager/InventoryContext";
 import { ProductDetailsModal } from "@/components/dashboards/inventory-manager/ProductDetailsModal";
+import { InventoryBalanceLiveSummary } from "@/components/dashboards/inventory-manager/InventoryLivePanel";
 import {
   EmptyState,
   KpiCard,
@@ -222,6 +223,8 @@ function InventoryStockContent() {
         title="Stock Management"
         description="Monitor warehouse stock balances, read-only movement history, batch expiry, and inventory intelligence."
       />
+
+      <InventoryBalanceLiveSummary />
 
       {/* 7 Separate Stock Overview Cards */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">

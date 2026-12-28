@@ -9,8 +9,33 @@ import {
   StatusBadge,
   formatNumber,
 } from "@/components/dashboards/super-admin/ui";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+const LIVE_WAREHOUSE_PAGE_SIZE = 7;
+
+interface LiveWarehouse {
+  id: string;
+  name: string;
+  code: string;
+  isActive: boolean;
+  createdAt: string;
+}
+
+interface LiveWarehousesResponse {
+  items: LiveWarehouse[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 export default function WarehouseListingPage() {
+  const organization = useOrganization();
+  const liveWarehouses = useLiveApiQuery<LiveWarehousesResponse>(
+    organization.organizationId
+      ? `/api/v1/warehouses?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_WAREHOUSE_PAGE_SIZE}`
+      : null,
+  );
   const { warehouses, locations, balances } = useWarehouse();
 
   const [tab, setTab] = useState<"warehouses" | "locations">("warehouses");
@@ -48,6 +73,57 @@ export default function WarehouseListingPage() {
         description="View assigned warehouses, operational contacts, and read-only bin locations."
         badge={`${warehouses.length} Assigned Hubs`}
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Warehouses</h2>
+          <span className="text-xs text-slate-500">
+            {liveWarehouses.data?.total ?? 0} total warehouses
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="warehouses"
+          loading={organization.loading || liveWarehouses.loading}
+          error={organization.error || liveWarehouses.error}
+          empty={
+            !organization.loading &&
+            !liveWarehouses.loading &&
+            !organization.error &&
+            !liveWarehouses.error &&
+            (liveWarehouses.data?.total ?? 0) === 0
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            liveWarehouses.refetch();
+          }}
+          emptyMessage="No live warehouses found for this organization."
+        />
+        {!organization.loading &&
+        !liveWarehouses.loading &&
+        !organization.error &&
+        !liveWarehouses.error &&
+        liveWarehouses.data?.items.length ? (
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {liveWarehouses.data.items.map((warehouse) => (
+              <article
+                key={warehouse.id}
+                className="rounded-lg border border-[#D5CEA3]/70 p-3 text-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-[#1A120B]">
+                    {warehouse.name} ({warehouse.code})
+                  </h3>
+                  <span className="text-slate-600">
+                    {warehouse.isActive ? "Active" : "Inactive"}
+                  </span>
+                </div>
+                <p className="mt-1 text-slate-600">Created: {warehouse.createdAt}</p>
+              </article>
+            ))}
+          </div>
+        ) : null}
+      </section>
 
       <div className="flex flex-wrap items-center gap-2 border-b border-[#D5CEA3] pb-3">
         <button

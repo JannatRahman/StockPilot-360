@@ -264,11 +264,14 @@ export type ProductWhereInput = {
   balances?: Prisma.InventoryBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
   poItems?: Prisma.PurchaseOrderItemListRelationFilter
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemListRelationFilter
   grnItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
+  purchaseReturnItems?: Prisma.PurchaseReturnItemListRelationFilter
   salesOrderItems?: Prisma.SalesOrderItemListRelationFilter
   fulfillmentItems?: Prisma.FulfillmentItemListRelationFilter
   stockTransferItems?: Prisma.StockTransferItemListRelationFilter
   stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
+  stockCountItems?: Prisma.StockCountItemListRelationFilter
   invoiceItems?: Prisma.SupplierInvoiceItemListRelationFilter
   costLayers?: Prisma.InventoryCostLayerListRelationFilter
   costEvents?: Prisma.InventoryCostEventListRelationFilter
@@ -290,11 +293,14 @@ export type ProductOrderByWithRelationInput = {
   balances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
   movements?: Prisma.StockMovementOrderByRelationAggregateInput
   poItems?: Prisma.PurchaseOrderItemOrderByRelationAggregateInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemOrderByRelationAggregateInput
   grnItems?: Prisma.GoodsReceivedNoteItemOrderByRelationAggregateInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemOrderByRelationAggregateInput
   salesOrderItems?: Prisma.SalesOrderItemOrderByRelationAggregateInput
   fulfillmentItems?: Prisma.FulfillmentItemOrderByRelationAggregateInput
   stockTransferItems?: Prisma.StockTransferItemOrderByRelationAggregateInput
   stockAdjustments?: Prisma.StockAdjustmentOrderByRelationAggregateInput
+  stockCountItems?: Prisma.StockCountItemOrderByRelationAggregateInput
   invoiceItems?: Prisma.SupplierInvoiceItemOrderByRelationAggregateInput
   costLayers?: Prisma.InventoryCostLayerOrderByRelationAggregateInput
   costEvents?: Prisma.InventoryCostEventOrderByRelationAggregateInput
@@ -321,11 +327,14 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   balances?: Prisma.InventoryBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
   poItems?: Prisma.PurchaseOrderItemListRelationFilter
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemListRelationFilter
   grnItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
+  purchaseReturnItems?: Prisma.PurchaseReturnItemListRelationFilter
   salesOrderItems?: Prisma.SalesOrderItemListRelationFilter
   fulfillmentItems?: Prisma.FulfillmentItemListRelationFilter
   stockTransferItems?: Prisma.StockTransferItemListRelationFilter
   stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
+  stockCountItems?: Prisma.StockCountItemListRelationFilter
   invoiceItems?: Prisma.SupplierInvoiceItemListRelationFilter
   costLayers?: Prisma.InventoryCostLayerListRelationFilter
   costEvents?: Prisma.InventoryCostEventListRelationFilter
@@ -380,11 +389,14 @@ export type ProductCreateInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -405,11 +417,14 @@ export type ProductUncheckedCreateInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -430,11 +445,14 @@ export type ProductUpdateInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -455,11 +473,14 @@ export type ProductUncheckedUpdateInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -665,6 +686,20 @@ export type ProductUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutMovementsInput, Prisma.ProductUpdateWithoutMovementsInput>, Prisma.ProductUncheckedUpdateWithoutMovementsInput>
 }
 
+export type ProductCreateNestedOneWithoutPurchaseRequisitionItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutPurchaseRequisitionItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput
+  upsert?: Prisma.ProductUpsertWithoutPurchaseRequisitionItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseRequisitionItemsInput, Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
+}
+
 export type ProductCreateNestedOneWithoutPoItemsInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutPoItemsInput, Prisma.ProductUncheckedCreateWithoutPoItemsInput>
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPoItemsInput
@@ -691,6 +726,20 @@ export type ProductUpdateOneRequiredWithoutGrnItemsNestedInput = {
   upsert?: Prisma.ProductUpsertWithoutGrnItemsInput
   connect?: Prisma.ProductWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutGrnItemsInput, Prisma.ProductUpdateWithoutGrnItemsInput>, Prisma.ProductUncheckedUpdateWithoutGrnItemsInput>
+}
+
+export type ProductCreateNestedOneWithoutPurchaseReturnItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseReturnItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutPurchaseReturnItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseReturnItemsInput
+  upsert?: Prisma.ProductUpsertWithoutPurchaseReturnItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseReturnItemsInput, Prisma.ProductUpdateWithoutPurchaseReturnItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
 }
 
 export type ProductCreateNestedOneWithoutSalesOrderItemsInput = {
@@ -733,6 +782,20 @@ export type ProductUpdateOneRequiredWithoutStockTransferItemsNestedInput = {
   upsert?: Prisma.ProductUpsertWithoutStockTransferItemsInput
   connect?: Prisma.ProductWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutStockTransferItemsInput, Prisma.ProductUpdateWithoutStockTransferItemsInput>, Prisma.ProductUncheckedUpdateWithoutStockTransferItemsInput>
+}
+
+export type ProductCreateNestedOneWithoutStockCountItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutStockCountItemsInput, Prisma.ProductUncheckedCreateWithoutStockCountItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutStockCountItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutStockCountItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutStockCountItemsInput, Prisma.ProductUncheckedCreateWithoutStockCountItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutStockCountItemsInput
+  upsert?: Prisma.ProductUpsertWithoutStockCountItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutStockCountItemsInput, Prisma.ProductUpdateWithoutStockCountItemsInput>, Prisma.ProductUncheckedUpdateWithoutStockCountItemsInput>
 }
 
 export type ProductCreateNestedOneWithoutStockAdjustmentsInput = {
@@ -820,11 +883,14 @@ export type ProductCreateWithoutOrganizationInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -844,11 +910,14 @@ export type ProductUncheckedCreateWithoutOrganizationInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -910,11 +979,14 @@ export type ProductCreateWithoutBalancesInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -934,11 +1006,14 @@ export type ProductUncheckedCreateWithoutBalancesInput = {
   updatedAt?: Date | string
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -974,11 +1049,14 @@ export type ProductUpdateWithoutBalancesInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -998,11 +1076,14 @@ export type ProductUncheckedUpdateWithoutBalancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -1022,11 +1103,14 @@ export type ProductCreateWithoutMovementsInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -1046,11 +1130,14 @@ export type ProductUncheckedCreateWithoutMovementsInput = {
   updatedAt?: Date | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -1086,11 +1173,14 @@ export type ProductUpdateWithoutMovementsInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -1110,11 +1200,138 @@ export type ProductUncheckedUpdateWithoutMovementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutPurchaseRequisitionItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput = {
+  id?: string
+  organizationId: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+}
+
+export type ProductUpsertWithoutPurchaseRequisitionItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutPurchaseRequisitionItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
+}
+
+export type ProductUpdateWithoutPurchaseRequisitionItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -1134,11 +1351,14 @@ export type ProductCreateWithoutPoItemsInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -1158,11 +1378,14 @@ export type ProductUncheckedCreateWithoutPoItemsInput = {
   updatedAt?: Date | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -1198,11 +1421,14 @@ export type ProductUpdateWithoutPoItemsInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -1222,11 +1448,14 @@ export type ProductUncheckedUpdateWithoutPoItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -1247,10 +1476,13 @@ export type ProductCreateWithoutGrnItemsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -1271,10 +1503,13 @@ export type ProductUncheckedCreateWithoutGrnItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -1311,10 +1546,13 @@ export type ProductUpdateWithoutGrnItemsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -1335,10 +1573,137 @@ export type ProductUncheckedUpdateWithoutGrnItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutPurchaseReturnItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutPurchaseReturnItemsInput = {
+  id?: string
+  organizationId: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutPurchaseReturnItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+}
+
+export type ProductUpsertWithoutPurchaseReturnItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutPurchaseReturnItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
+}
+
+export type ProductUpdateWithoutPurchaseReturnItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutPurchaseReturnItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -1359,10 +1724,13 @@ export type ProductCreateWithoutSalesOrderItemsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -1383,10 +1751,13 @@ export type ProductUncheckedCreateWithoutSalesOrderItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -1423,10 +1794,13 @@ export type ProductUpdateWithoutSalesOrderItemsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -1447,10 +1821,13 @@ export type ProductUncheckedUpdateWithoutSalesOrderItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -1471,10 +1848,13 @@ export type ProductCreateWithoutFulfillmentItemsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -1495,10 +1875,13 @@ export type ProductUncheckedCreateWithoutFulfillmentItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -1535,10 +1918,13 @@ export type ProductUpdateWithoutFulfillmentItemsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -1559,10 +1945,13 @@ export type ProductUncheckedUpdateWithoutFulfillmentItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -1583,10 +1972,13 @@ export type ProductCreateWithoutStockTransferItemsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -1607,10 +1999,13 @@ export type ProductUncheckedCreateWithoutStockTransferItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -1647,10 +2042,13 @@ export type ProductUpdateWithoutStockTransferItemsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -1671,9 +2069,136 @@ export type ProductUncheckedUpdateWithoutStockTransferItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutStockCountItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutStockCountItemsInput = {
+  id?: string
+  organizationId: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutStockCountItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutStockCountItemsInput, Prisma.ProductUncheckedCreateWithoutStockCountItemsInput>
+}
+
+export type ProductUpsertWithoutStockCountItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutStockCountItemsInput, Prisma.ProductUncheckedUpdateWithoutStockCountItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutStockCountItemsInput, Prisma.ProductUncheckedCreateWithoutStockCountItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutStockCountItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutStockCountItemsInput, Prisma.ProductUncheckedUpdateWithoutStockCountItemsInput>
+}
+
+export type ProductUpdateWithoutStockCountItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutStockCountItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
@@ -1695,10 +2220,13 @@ export type ProductCreateWithoutStockAdjustmentsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -1719,10 +2247,13 @@ export type ProductUncheckedCreateWithoutStockAdjustmentsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -1759,10 +2290,13 @@ export type ProductUpdateWithoutStockAdjustmentsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -1783,10 +2317,13 @@ export type ProductUncheckedUpdateWithoutStockAdjustmentsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -1807,11 +2344,14 @@ export type ProductCreateWithoutInvoiceItemsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
@@ -1831,11 +2371,14 @@ export type ProductUncheckedCreateWithoutInvoiceItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
@@ -1871,11 +2414,14 @@ export type ProductUpdateWithoutInvoiceItemsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
@@ -1895,11 +2441,14 @@ export type ProductUncheckedUpdateWithoutInvoiceItemsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
@@ -1919,11 +2468,14 @@ export type ProductCreateWithoutCostLayersInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
@@ -1943,11 +2495,14 @@ export type ProductUncheckedCreateWithoutCostLayersInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
@@ -1983,11 +2538,14 @@ export type ProductUpdateWithoutCostLayersInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
@@ -2007,11 +2565,14 @@ export type ProductUncheckedUpdateWithoutCostLayersInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
@@ -2031,11 +2592,14 @@ export type ProductCreateWithoutCostEventsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
@@ -2055,11 +2619,14 @@ export type ProductUncheckedCreateWithoutCostEventsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
@@ -2095,11 +2662,14 @@ export type ProductUpdateWithoutCostEventsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
@@ -2119,11 +2689,14 @@ export type ProductUncheckedUpdateWithoutCostEventsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
@@ -2143,11 +2716,14 @@ export type ProductCreateWithoutFifoConsumptionsInput = {
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
@@ -2167,11 +2743,14 @@ export type ProductUncheckedCreateWithoutFifoConsumptionsInput = {
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
   costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
@@ -2207,11 +2786,14 @@ export type ProductUpdateWithoutFifoConsumptionsInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -2231,11 +2813,14 @@ export type ProductUncheckedUpdateWithoutFifoConsumptionsInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -2266,11 +2851,14 @@ export type ProductUpdateWithoutOrganizationInput = {
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
@@ -2290,11 +2878,14 @@ export type ProductUncheckedUpdateWithoutOrganizationInput = {
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
   invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
   costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
@@ -2322,11 +2913,14 @@ export type ProductCountOutputType = {
   balances: number
   movements: number
   poItems: number
+  purchaseRequisitionItems: number
   grnItems: number
+  purchaseReturnItems: number
   salesOrderItems: number
   fulfillmentItems: number
   stockTransferItems: number
   stockAdjustments: number
+  stockCountItems: number
   invoiceItems: number
   costLayers: number
   costEvents: number
@@ -2337,11 +2931,14 @@ export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   balances?: boolean | ProductCountOutputTypeCountBalancesArgs
   movements?: boolean | ProductCountOutputTypeCountMovementsArgs
   poItems?: boolean | ProductCountOutputTypeCountPoItemsArgs
+  purchaseRequisitionItems?: boolean | ProductCountOutputTypeCountPurchaseRequisitionItemsArgs
   grnItems?: boolean | ProductCountOutputTypeCountGrnItemsArgs
+  purchaseReturnItems?: boolean | ProductCountOutputTypeCountPurchaseReturnItemsArgs
   salesOrderItems?: boolean | ProductCountOutputTypeCountSalesOrderItemsArgs
   fulfillmentItems?: boolean | ProductCountOutputTypeCountFulfillmentItemsArgs
   stockTransferItems?: boolean | ProductCountOutputTypeCountStockTransferItemsArgs
   stockAdjustments?: boolean | ProductCountOutputTypeCountStockAdjustmentsArgs
+  stockCountItems?: boolean | ProductCountOutputTypeCountStockCountItemsArgs
   invoiceItems?: boolean | ProductCountOutputTypeCountInvoiceItemsArgs
   costLayers?: boolean | ProductCountOutputTypeCountCostLayersArgs
   costEvents?: boolean | ProductCountOutputTypeCountCostEventsArgs
@@ -2382,8 +2979,22 @@ export type ProductCountOutputTypeCountPoItemsArgs<ExtArgs extends runtime.Types
 /**
  * ProductCountOutputType without action
  */
+export type ProductCountOutputTypeCountPurchaseRequisitionItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseRequisitionItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
 export type ProductCountOutputTypeCountGrnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.GoodsReceivedNoteItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountPurchaseReturnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseReturnItemWhereInput
 }
 
 /**
@@ -2412,6 +3023,13 @@ export type ProductCountOutputTypeCountStockTransferItemsArgs<ExtArgs extends ru
  */
 export type ProductCountOutputTypeCountStockAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StockAdjustmentWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountStockCountItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockCountItemWhereInput
 }
 
 /**
@@ -2458,11 +3076,14 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   balances?: boolean | Prisma.Product$balancesArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
   poItems?: boolean | Prisma.Product$poItemsArgs<ExtArgs>
+  purchaseRequisitionItems?: boolean | Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>
   grnItems?: boolean | Prisma.Product$grnItemsArgs<ExtArgs>
+  purchaseReturnItems?: boolean | Prisma.Product$purchaseReturnItemsArgs<ExtArgs>
   salesOrderItems?: boolean | Prisma.Product$salesOrderItemsArgs<ExtArgs>
   fulfillmentItems?: boolean | Prisma.Product$fulfillmentItemsArgs<ExtArgs>
   stockTransferItems?: boolean | Prisma.Product$stockTransferItemsArgs<ExtArgs>
   stockAdjustments?: boolean | Prisma.Product$stockAdjustmentsArgs<ExtArgs>
+  stockCountItems?: boolean | Prisma.Product$stockCountItemsArgs<ExtArgs>
   invoiceItems?: boolean | Prisma.Product$invoiceItemsArgs<ExtArgs>
   costLayers?: boolean | Prisma.Product$costLayersArgs<ExtArgs>
   costEvents?: boolean | Prisma.Product$costEventsArgs<ExtArgs>
@@ -2517,11 +3138,14 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   balances?: boolean | Prisma.Product$balancesArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
   poItems?: boolean | Prisma.Product$poItemsArgs<ExtArgs>
+  purchaseRequisitionItems?: boolean | Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>
   grnItems?: boolean | Prisma.Product$grnItemsArgs<ExtArgs>
+  purchaseReturnItems?: boolean | Prisma.Product$purchaseReturnItemsArgs<ExtArgs>
   salesOrderItems?: boolean | Prisma.Product$salesOrderItemsArgs<ExtArgs>
   fulfillmentItems?: boolean | Prisma.Product$fulfillmentItemsArgs<ExtArgs>
   stockTransferItems?: boolean | Prisma.Product$stockTransferItemsArgs<ExtArgs>
   stockAdjustments?: boolean | Prisma.Product$stockAdjustmentsArgs<ExtArgs>
+  stockCountItems?: boolean | Prisma.Product$stockCountItemsArgs<ExtArgs>
   invoiceItems?: boolean | Prisma.Product$invoiceItemsArgs<ExtArgs>
   costLayers?: boolean | Prisma.Product$costLayersArgs<ExtArgs>
   costEvents?: boolean | Prisma.Product$costEventsArgs<ExtArgs>
@@ -2542,11 +3166,14 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     balances: Prisma.$InventoryBalancePayload<ExtArgs>[]
     movements: Prisma.$StockMovementPayload<ExtArgs>[]
     poItems: Prisma.$PurchaseOrderItemPayload<ExtArgs>[]
+    purchaseRequisitionItems: Prisma.$PurchaseRequisitionItemPayload<ExtArgs>[]
     grnItems: Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>[]
+    purchaseReturnItems: Prisma.$PurchaseReturnItemPayload<ExtArgs>[]
     salesOrderItems: Prisma.$SalesOrderItemPayload<ExtArgs>[]
     fulfillmentItems: Prisma.$FulfillmentItemPayload<ExtArgs>[]
     stockTransferItems: Prisma.$StockTransferItemPayload<ExtArgs>[]
     stockAdjustments: Prisma.$StockAdjustmentPayload<ExtArgs>[]
+    stockCountItems: Prisma.$StockCountItemPayload<ExtArgs>[]
     invoiceItems: Prisma.$SupplierInvoiceItemPayload<ExtArgs>[]
     costLayers: Prisma.$InventoryCostLayerPayload<ExtArgs>[]
     costEvents: Prisma.$InventoryCostEventPayload<ExtArgs>[]
@@ -2961,11 +3588,14 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   balances<T extends Prisma.Product$balancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$balancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.Product$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   poItems<T extends Prisma.Product$poItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$poItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseRequisitionItems<T extends Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   grnItems<T extends Prisma.Product$grnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$grnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseReturnItems<T extends Prisma.Product$purchaseReturnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$purchaseReturnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesOrderItems<T extends Prisma.Product$salesOrderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$salesOrderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fulfillmentItems<T extends Prisma.Product$fulfillmentItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$fulfillmentItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FulfillmentItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockTransferItems<T extends Prisma.Product$stockTransferItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$stockTransferItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockAdjustments<T extends Prisma.Product$stockAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$stockAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockCountItems<T extends Prisma.Product$stockCountItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$stockCountItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceItems<T extends Prisma.Product$invoiceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   costLayers<T extends Prisma.Product$costLayersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$costLayersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryCostLayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   costEvents<T extends Prisma.Product$costEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$costEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryCostEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3482,6 +4112,30 @@ export type Product$poItemsArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Product.purchaseRequisitionItems
+ */
+export type Product$purchaseRequisitionItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequisitionItem
+   */
+  select?: Prisma.PurchaseRequisitionItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequisitionItem
+   */
+  omit?: Prisma.PurchaseRequisitionItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequisitionItemInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequisitionItemWhereInput
+  orderBy?: Prisma.PurchaseRequisitionItemOrderByWithRelationInput | Prisma.PurchaseRequisitionItemOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseRequisitionItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseRequisitionItemScalarFieldEnum | Prisma.PurchaseRequisitionItemScalarFieldEnum[]
+}
+
+/**
  * Product.grnItems
  */
 export type Product$grnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3503,6 +4157,30 @@ export type Product$grnItemsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.GoodsReceivedNoteItemScalarFieldEnum | Prisma.GoodsReceivedNoteItemScalarFieldEnum[]
+}
+
+/**
+ * Product.purchaseReturnItems
+ */
+export type Product$purchaseReturnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseReturnItem
+   */
+  select?: Prisma.PurchaseReturnItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseReturnItem
+   */
+  omit?: Prisma.PurchaseReturnItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseReturnItemInclude<ExtArgs> | null
+  where?: Prisma.PurchaseReturnItemWhereInput
+  orderBy?: Prisma.PurchaseReturnItemOrderByWithRelationInput | Prisma.PurchaseReturnItemOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseReturnItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseReturnItemScalarFieldEnum | Prisma.PurchaseReturnItemScalarFieldEnum[]
 }
 
 /**
@@ -3599,6 +4277,30 @@ export type Product$stockAdjustmentsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.StockAdjustmentScalarFieldEnum | Prisma.StockAdjustmentScalarFieldEnum[]
+}
+
+/**
+ * Product.stockCountItems
+ */
+export type Product$stockCountItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockCountItem
+   */
+  select?: Prisma.StockCountItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockCountItem
+   */
+  omit?: Prisma.StockCountItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockCountItemInclude<ExtArgs> | null
+  where?: Prisma.StockCountItemWhereInput
+  orderBy?: Prisma.StockCountItemOrderByWithRelationInput | Prisma.StockCountItemOrderByWithRelationInput[]
+  cursor?: Prisma.StockCountItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockCountItemScalarFieldEnum | Prisma.StockCountItemScalarFieldEnum[]
 }
 
 /**

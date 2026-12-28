@@ -2,11 +2,20 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, RefreshCw } from "lucide-react";
+import { apiRequest } from "@/lib/api-client";
+
+const LIVE_API_DATA_CHANGED_EVENT = "stockpilot:live-api-data-changed";
+
+export function invalidateLiveApiQueries(organizationId: string) {
+  if (typeof window === "undefined" || !organizationId) return;
+  window.dispatchEvent(
+    new CustomEvent(LIVE_API_DATA_CHANGED_EVENT, { detail: { organizationId } }),
+  );
+}
 
 export function useLiveApiQuery<T>(url: string | null) {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<{ url: string; data: T | null; error: string | null } | null>(null);
+  const [loadingUrl, setLoadingUrl] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
 
   const refetch = useCallback(() => setTick((n) => n + 1), []);
@@ -15,42 +24,54 @@ export function useLiveApiQuery<T>(url: string | null) {
     if (!url) {
       return;
     }
+    const requestUrl = url;
 
     const controller = new AbortController();
+    const refreshForOrganization = (event: Event) => {
+      const changedOrganizationId = (event as CustomEvent<{ organizationId?: string }>).detail
+        ?.organizationId;
+      if (!changedOrganizationId) return;
+
+      const queryOrganizationId = new URL(requestUrl, window.location.origin).searchParams.get(
+        "organizationId",
+      );
+      if (queryOrganizationId === changedOrganizationId) {
+        setTick((current) => current + 1);
+      }
+    };
+    window.addEventListener(LIVE_API_DATA_CHANGED_EVENT, refreshForOrganization);
+
     async function run() {
-      setLoading(true);
-      setError(null);
+      setLoadingUrl(requestUrl);
+      setResult({ url: requestUrl, data: null, error: null });
       try {
-        const res = await fetch(url!, {
-          credentials: "include",
+        const json = await apiRequest<T>(requestUrl, {
           signal: controller.signal,
         });
-        if (!res.ok) {
-          const body = (await res.json().catch(() => null)) as { error?: string } | null;
-          throw new Error(body?.error || `Request failed (${res.status})`);
-        }
-        const json = (await res.json()) as T;
         if (!controller.signal.aborted) {
-          setData(json);
+          setResult({ url: requestUrl, data: json, error: null });
         }
       } catch (err) {
         if (controller.signal.aborted) return;
-        setError(err instanceof Error ? err.message : "Unable to load live data.");
+        setResult({ url: requestUrl, data: null, error: err instanceof Error ? err.message : "Unable to load live data." });
       } finally {
         if (!controller.signal.aborted) {
-          setLoading(false);
+          setLoadingUrl((current) => current === requestUrl ? null : current);
         }
       }
     }
 
     void run();
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      window.removeEventListener(LIVE_API_DATA_CHANGED_EVENT, refreshForOrganization);
+    };
   }, [url, tick]);
 
   return {
-    data: url ? data : null,
-    loading: url ? loading : false,
-    error: url ? error : null,
+    data: url && result?.url === url ? result.data : null,
+    loading: Boolean(url && loadingUrl === url),
+    error: url && result?.url === url ? result.error : null,
     refetch,
   };
 }

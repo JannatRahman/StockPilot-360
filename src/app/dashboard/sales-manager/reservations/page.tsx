@@ -13,8 +13,11 @@ import {
 } from "@/components/dashboards/super-admin/ui";
 import { computeEligibleAvailableStock } from "@/lib/sales-manager/calculations";
 import type { StockReservation } from "@/types/sales-manager";
+import { apiRequest } from "@/lib/api-client";
+import { useOrganization } from "@/hooks/use-organization";
 
 export default function StockReservationsPage() {
+  const organization = useOrganization();
   const {
     reservations,
     stockBalances,
@@ -22,13 +25,14 @@ export default function StockReservationsPage() {
     getWarehouseName,
     getProductName,
     getProductSku,
-    releaseReservation,
   } = useSales();
 
   const [tab, setTab] = useState<"reservations" | "availability">("reservations");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [releaseTarget, setReleaseTarget] = useState<StockReservation | null>(null);
+  const [releaseError, setReleaseError] = useState<string | null>(null);
+  const [releaseSuccess, setReleaseSuccess] = useState<string | null>(null);
 
   const filteredReservations = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -69,6 +73,8 @@ export default function StockReservationsPage() {
         description="Monitor active stock allocations and distinguish physical on-hand stock from eligible available stock."
         badge={`${reservations.length} Records`}
       />
+      {releaseError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">{releaseError}</p> : null}
+      {releaseSuccess ? <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">{releaseSuccess}</p> : null}
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard
@@ -287,9 +293,16 @@ export default function StockReservationsPage() {
             : ""
         }
         confirmLabel="Release Reservation"
-        onConfirm={() => {
+        onConfirm={async () => {
           if (releaseTarget) {
-            releaseReservation(releaseTarget.id);
+            setReleaseError(null);
+            setReleaseSuccess(null);
+            try {
+              await apiRequest(`/api/v1/reservations?orderId=${encodeURIComponent(releaseTarget.orderId)}`, { method: "DELETE", headers: { "x-organization-id": organization.organizationId ?? "" } });
+              setReleaseSuccess(`Reservation released for ${releaseTarget.orderNumber}.`);
+            } catch (error) {
+              setReleaseError(error instanceof Error ? error.message : "Unable to release reservation.");
+            }
             setReleaseTarget(null);
           }
         }}

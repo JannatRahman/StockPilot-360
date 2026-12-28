@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
-import { requireBillingActor } from "@/lib/billing/authorization";
+import {
+  getTrustedBillingOrigin,
+  requireBillingActor,
+} from "@/lib/billing/authorization";
 import { getOrgSubscription } from "@/lib/billing/store";
 
 export async function POST(): Promise<NextResponse> {
@@ -24,10 +27,13 @@ export async function POST(): Promise<NextResponse> {
     }
 
     const headersList = await headers();
-    const origin =
-      headersList.get("origin") ||
-      process.env.BETTER_AUTH_URL ||
-      "http://localhost:3000";
+    const origin = getTrustedBillingOrigin(headersList.get("origin"));
+    if (!origin) {
+      return NextResponse.json(
+        { error: "Untrusted billing return URL origin." },
+        { status: 400 },
+      );
+    }
 
     const portalSession = await stripe.billingPortal.sessions.create({
       customer: orgSub.stripeCustomerId,

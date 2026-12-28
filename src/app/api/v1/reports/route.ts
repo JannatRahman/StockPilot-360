@@ -16,9 +16,9 @@ const REPORT_MUTATION_ROLES: ReadonlySet<RoleKey> = new Set<RoleKey>([
   "FINANCE_OFFICER",
 ]);
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   try {
-    const session = requireTenantSession(request);
+    const session = await requireTenantSession(request);
     const { batches } = listFulfillments(session.organizationId);
     const fifoTotal = INVENTORY_VALUATION_ITEMS.reduce((s, i) => s + i.fifoValue, 0);
     const wacTotal = INVENTORY_VALUATION_ITEMS.reduce((s, i) => s + i.wacValue, 0);
@@ -41,9 +41,9 @@ export function GET(request: Request) {
   }
 }
 
-function rejectIfReadOnlyOrUnauthorized(request: Request, method: string) {
+async function rejectIfReadOnlyOrUnauthorized(request: Request, method: string) {
   try {
-    const session = requireTenantSession(request);
+    const session = await requireTenantSession(request);
     if (isReadOnlyRole(session.role)) {
       appendAuditLog({
         organizationId: session.organizationId,
@@ -66,15 +66,15 @@ function rejectIfReadOnlyOrUnauthorized(request: Request, method: string) {
   }
 }
 
-export function POST(request: Request) {
+export async function POST(request: Request) {
   return rejectIfReadOnlyOrUnauthorized(request, "POST");
 }
-export function PUT(request: Request) {
+export async function PUT(request: Request) {
   return rejectIfReadOnlyOrUnauthorized(request, "PUT");
 }
-export function PATCH(request: Request) {
+export async function PATCH(request: Request) {
   return rejectIfReadOnlyOrUnauthorized(request, "PATCH");
 }
-export function DELETE(request: Request) {
+export async function DELETE(request: Request) {
   return rejectIfReadOnlyOrUnauthorized(request, "DELETE");
 }

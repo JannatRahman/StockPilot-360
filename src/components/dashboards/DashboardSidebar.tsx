@@ -5,6 +5,7 @@ import {usePathname} from "next/navigation";
 
 import {LayoutSideContentLeft, Bell, Envelope, Gear, House, Magnifier, Person} from "@gravity-ui/icons";
 import {Button, Drawer} from "@heroui/react";
+import { OrganizationSelector } from "@/components/shared/organization-provider";
 
 export function DashboardSidebar() {
   const pathname = usePathname();
@@ -48,6 +49,8 @@ export function DashboardSidebar() {
   return (
     <>
     <aside className="hidden w-64 shrink-0 border-r  border-default p-4 lg:block ">
+      <OrganizationSelector />
+      <div className="mb-4" />
       {navLinks}
     </aside>
     <Drawer>
@@ -63,6 +66,8 @@ export function DashboardSidebar() {
               <Drawer.Heading>Navigation</Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body>
+            <OrganizationSelector />
+            <div className="mb-4" />
             {navLinks}
             </Drawer.Body>
 

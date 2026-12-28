@@ -24,6 +24,7 @@ import type {
   StockCountSession,
   StockCountType,
 } from "@/types/warehouse-manager";
+import { PersistentStockCounts } from "./PersistentStockCounts";
 
 export default function WarehouseStockCountsPage() {
   const {
@@ -110,6 +111,8 @@ export default function WarehouseStockCountsPage() {
           </button>
         </div>
       ) : null}
+
+      <PersistentStockCounts />
 
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <KpiCard title="Total Sessions" value={summary.total} icon={ClipboardCheck} />

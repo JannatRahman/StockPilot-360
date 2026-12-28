@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
-import { requireBillingActor } from "@/lib/billing/authorization";
+import {
+  getTrustedBillingOrigin,
+  requireBillingActor,
+} from "@/lib/billing/authorization";
 import {
   getStripePriceIdForPlan,
   getTrustedPlan,
   type BillingCycle,
 } from "@/lib/billing/plans";
-import { getOrgSubscription, upsertOrgSubscription } from "@/lib/billing/store";
+import { createBillingRepository } from "@/lib/billing/repository";
 
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -53,25 +56,59 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
 
     const headersList = await headers();
-    const origin =
-      headersList.get("origin") ||
-      process.env.BETTER_AUTH_URL ||
-      "http://localhost:3000";
+    const origin = getTrustedBillingOrigin(headersList.get("origin"));
+    if (!origin) {
+      return NextResponse.json(
+        { error: "Untrusted billing return URL origin." },
+        { status: 400 },
+      );
+    }
 
-    const orgSub = getOrgSubscription(actor.organizationId);
-    let stripeCustomerId = orgSub.stripeCustomerId;
+    const billingRepository = createBillingRepository();
+    let stripeCustomerId = await billingRepository.findStripeCustomerIdForOrganization(
+      actor.organizationId,
+    );
 
-    if (!stripeCustomerId) {
-      const customer = await stripe.customers.create({
-        email: actor.email,
-        name: orgSub.organizationName,
-        metadata: {
-          organizationId: actor.organizationId,
-          ownerUserId: actor.userId,
-        },
-      });
+    if (stripeCustomerId) {
+      const mappedOrganizationId = await billingRepository.findOrganizationIdByStripeCustomerId(
+        stripeCustomerId,
+      );
+      if (mappedOrganizationId !== actor.organizationId) {
+        return NextResponse.json(
+          { error: "Stripe customer mapping does not belong to the authorized organization." },
+          { status: 409 },
+        );
+      }
+    } else {
+      let customer: Awaited<ReturnType<typeof stripe.customers.create>>;
+      try {
+        customer = await stripe.customers.create(
+          { metadata: { organizationId: actor.organizationId } },
+          { idempotencyKey: `stockpilot-org-customer-v1-${actor.organizationId}` },
+        );
+      } catch {
+        return NextResponse.json(
+          { error: "Unable to create Stripe customer." },
+          { status: 502 },
+        );
+      }
+
+      if (!customer.id) {
+        return NextResponse.json(
+          { error: "Stripe did not return a customer ID." },
+          { status: 502 },
+        );
+      }
       stripeCustomerId = customer.id;
-      upsertOrgSubscription(actor.organizationId, { stripeCustomerId });
+
+      try {
+        await billingRepository.associateStripeCustomerId(actor.organizationId, stripeCustomerId);
+      } catch {
+        return NextResponse.json(
+          { error: "Unable to persist the Stripe customer mapping." },
+          { status: 500 },
+        );
+      }
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -106,8 +143,6 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     return NextResponse.json({ url: session.url, sessionId: session.id });
   } catch (err: unknown) {
-    const message =
-      err instanceof Error ? err.message : "Failed to create checkout session.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: "Failed to create checkout session." }, { status: 500 });
   }
 }

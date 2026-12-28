@@ -1,460 +1,82 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  ArrowLeftRight,
-  CheckCircle2,
-  PackageCheck,
-  Send,
-  Truck,
-  X,
-} from "lucide-react";
-import { useWarehouse } from "@/components/dashboards/warehouse-manager/WarehouseContext";
-import {
-  KpiCard,
-  PageHeader,
-  StatusBadge,
-  formatDate,
-} from "@/components/dashboards/super-admin/ui";
-import { calculateTransferInTransit } from "@/lib/warehouse-manager/calculations";
-import type { WarehouseTransfer } from "@/types/warehouse-manager";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, ArrowLeftRight, CheckCircle2, PackageCheck, Send, Truck } from "lucide-react";
+import { KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
+import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
+
+type TransferItem = { id: string; productId: string; quantity: string; dispatchedQty: string; receivedQty: string; damagedQty: string; missingQty: string; product: { name: string; sku: string } };
+type Transfer = { id: string; transferNumber: string; transferDate: string; status: string; decisionReason: string | null; sourceWarehouse: { name: string; code: string }; destWarehouse: { name: string; code: string }; items: TransferItem[] };
+type TransferPage = { items: Transfer[]; total: number };
+type ReceiptForm = Record<string, { receivedQty: string; damagedQty: string; missingQty: string; reason: string }>;
 
 export default function WarehouseTransfersPage() {
-  const {
-    warehouses,
-    products,
-    transfers,
-    dispatchTransfer,
-    receiveTransfer,
-  } = useWarehouse();
-
-  const [tab, setTab] = useState<"outgoing" | "incoming" | "history">(
-    "outgoing"
-  );
-  const [dispatchTarget, setDispatchTarget] =
-    useState<WarehouseTransfer | null>(null);
-  const [dispatchQty, setDispatchQty] = useState("0");
-  const [dispatchNotes, setDispatchNotes] = useState("");
-
-  const [receiveTarget, setReceiveTarget] =
-    useState<WarehouseTransfer | null>(null);
-  const [accQty, setAccQty] = useState("0");
-  const [dmgQty, setDmgQty] = useState("0");
-  const [missQty, setMissQty] = useState("0");
-  const [receiveNotes, setReceiveNotes] = useState("");
-
+  const organization = useOrganization();
+  const [transfers, setTransfers] = useState<Transfer[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+  const [rejectReason, setRejectReason] = useState<Record<string, string>>({});
+  const [receiving, setReceiving] = useState<Transfer | null>(null);
+  const [receipt, setReceipt] = useState<ReceiptForm>({});
+  const [receiptKey, setReceiptKey] = useState("");
+  const orgId = organization.organizationId;
+  const has = (permission: string) => organization.organization?.permissions.includes(permission) ?? false;
 
-  const summary = useMemo(
-    () => ({
-      total: transfers.length,
-      approved: transfers.filter((t) => t.status === "Approved").length,
-      inTransit: transfers.filter((t) => t.status === "In Transit").length,
-      completed: transfers.filter((t) => t.status === "Completed").length,
-      discrepancy: transfers.filter((t) => t.status === "Discrepancy").length,
-    }),
-    [transfers]
-  );
+  const reload = useCallback(async () => {
+    if (!orgId) return;
+    setLoading(true); setError("");
+    try { setTransfers((await apiRequest<TransferPage>(`/api/v1/transfers?organizationId=${encodeURIComponent(orgId)}&page=1&pageSize=100`)).items); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load transfers."); }
+    finally { setLoading(false); }
+  }, [orgId]);
+  useEffect(() => { const id = window.setTimeout(() => void reload(), 0); return () => window.clearTimeout(id); }, [reload]);
 
-  const outgoing = transfers.filter((t) => t.status === "Approved");
-  const incoming = transfers.filter(
-    (t) => t.status === "In Transit" || t.status === "Partially Received"
-  );
-
-  const handleDispatchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!dispatchTarget) return;
-    const qty = Number(dispatchQty);
-    if (
-      Number.isNaN(qty) ||
-      qty <= 0 ||
-      qty > dispatchTarget.approvedQty
-    ) {
-      setError(
-        `Dispatch quantity must be between 1 and ${dispatchTarget.approvedQty}.`
-      );
-      return;
-    }
-    dispatchTransfer(dispatchTarget.id, qty, dispatchNotes);
-    setFeedback(
-      `Transfer dispatch recorded locally for ${dispatchTarget.id} (${qty} units now In Transit).`
-    );
-    setDispatchTarget(null);
-    setError("");
+  const act = async (transfer: Transfer, action: "SUBMIT" | "APPROVE" | "REJECT" | "DISPATCH") => {
+    if (!orgId) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      await apiRequest(`/api/v1/transfers/${transfer.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ organizationId: orgId, action, ...(action === "REJECT" ? { reason: rejectReason[transfer.id]?.trim() } : {}), ...(action === "DISPATCH" ? { items: transfer.items.map((item) => ({ itemId: item.id, quantity: item.quantity })) } : {}) }) });
+      const label = { SUBMIT: "submitted", APPROVE: "approved", REJECT: "rejected", DISPATCH: "dispatched" }[action];
+      setNotice(`${transfer.transferNumber}: ${label}.`); await reload();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Transfer action failed."); }
+    finally { setBusy(false); }
   };
 
-  const handleReceiveSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!receiveTarget) return;
-    const remaining = calculateTransferInTransit(receiveTarget);
-    const a = Number(accQty);
-    const d = Number(dmgQty);
-    const m = Number(missQty);
-
-    if (
-      Number.isNaN(a) ||
-      Number.isNaN(d) ||
-      Number.isNaN(m) ||
-      a < 0 ||
-      d < 0 ||
-      m < 0 ||
-      a + d + m <= 0 ||
-      a + d + m > remaining
-    ) {
-      setError(
-        `Accepted + Damaged + Missing must be between 1 and remaining in-transit quantity (${remaining}).`
-      );
-      return;
-    }
-
-    receiveTransfer(receiveTarget.id, a, d, m, receiveNotes);
-    setFeedback(
-      `Transfer receipt recorded locally for ${receiveTarget.id} (${a} accepted).`
-    );
-    setReceiveTarget(null);
-    setError("");
+  const openReceipt = (transfer: Transfer) => {
+    setReceiving(transfer);
+    setReceiptKey(globalThis.crypto.randomUUID());
+    setReceipt(Object.fromEntries(transfer.items.map((item) => {
+      const remaining = Math.max(0, Number(item.dispatchedQty) - Number(item.receivedQty) - Number(item.damagedQty) - Number(item.missingQty));
+      return [item.id, { receivedQty: String(remaining), damagedQty: "0", missingQty: "0", reason: "" }];
+    })));
+  };
+  const submitReceipt = async (event: React.FormEvent) => {
+    event.preventDefault(); if (!receiving || !orgId) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      await apiRequest(`/api/v1/transfers/${receiving.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ organizationId: orgId, action: "RECEIVE", idempotencyKey: receiptKey, items: receiving.items.map((item) => ({ itemId: item.id, ...receipt[item.id] })) }) });
+      setNotice(`${receiving.transferNumber}: receipt saved.`); setReceiving(null); await reload();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Receipt failed."); }
+    finally { setBusy(false); }
   };
 
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Warehouse Transfers"
-        description="Dispatch approved outgoing transfers and receive in-transit stock at destination warehouses."
-      />
+  const summary = useMemo(() => ({ total: transfers.length, approved: transfers.filter((item) => item.status === "APPROVED").length, transit: transfers.filter((item) => item.status === "IN_TRANSIT" || item.status === "PARTIALLY_RECEIVED").length, complete: transfers.filter((item) => item.status === "RECEIVED").length, discrepancies: transfers.reduce((sum, item) => sum + item.items.reduce((n, line) => n + Number(line.damagedQty) + Number(line.missingQty), 0), 0) }), [transfers]);
 
-      {feedback ? (
-        <div
-          role="status"
-          className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800"
-        >
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {feedback}
-          </span>
-          <button type="button" onClick={() => setFeedback(null)}>
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      ) : null}
-
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-        <KpiCard title="Total" value={summary.total} icon={ArrowLeftRight} />
-        <KpiCard title="Ready to Dispatch" value={summary.approved} icon={Send} />
-        <KpiCard title="In Transit" value={summary.inTransit} icon={Truck} />
-        <KpiCard title="Completed" value={summary.completed} icon={CheckCircle2} />
-        <KpiCard
-          title="Discrepancies"
-          value={summary.discrepancy}
-          icon={AlertTriangle}
-        />
-      </section>
-
-      <div className="flex flex-wrap gap-2 border-b border-[#D5CEA3] pb-3">
-        <button
-          type="button"
-          onClick={() => setTab("outgoing")}
-          className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
-            tab === "outgoing"
-              ? "bg-[#1A120B] text-white"
-              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
-          }`}
-        >
-          Outgoing Transfers ({outgoing.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab("incoming")}
-          className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
-            tab === "incoming"
-              ? "bg-[#1A120B] text-white"
-              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
-          }`}
-        >
-          Incoming Transfers ({incoming.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab("history")}
-          className={`rounded-lg px-3.5 py-2 text-xs font-medium ${
-            tab === "history"
-              ? "bg-[#1A120B] text-white"
-              : "border border-[#D5CEA3] bg-white text-[#1A120B]"
-          }`}
-        >
-          Transfer History ({transfers.length})
-        </button>
-      </div>
-
-      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-              <tr>
-                <th className="px-4 py-3.5 font-medium">Transfer ID</th>
-                <th className="px-3 py-3.5 font-medium">Route</th>
-                <th className="px-3 py-3.5 font-medium">Product</th>
-                <th className="px-3 py-3.5 font-medium">Approved / Disp / Recv</th>
-                <th className="px-3 py-3.5 font-medium">Status</th>
-                <th className="px-4 py-3.5 text-right font-medium">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#D5CEA3]/70">
-              {(tab === "outgoing"
-                ? outgoing
-                : tab === "incoming"
-                ? incoming
-                : transfers
-              ).map((t) => {
-                const src = warehouses.find((w) => w.id === t.sourceWarehouseId);
-                const dst = warehouses.find(
-                  (w) => w.id === t.destinationWarehouseId
-                );
-                const prod = products.find((p) => p.id === t.productId);
-                return (
-                  <tr key={t.id} className="hover:bg-[#FAF8F2]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
-                      {t.id}
-                    </td>
-                    <td className="px-3 py-3 text-slate-700">
-                      {src?.code} → {dst?.code}
-                    </td>
-                    <td className="px-3 py-3 font-medium text-[#1A120B]">
-                      {prod?.name}
-                    </td>
-                    <td className="px-3 py-3 font-medium text-[#1A120B]">
-                      {t.approvedQty} / {t.dispatchedQty} /{" "}
-                      {t.receivedAcceptedQty}
-                    </td>
-                    <td className="px-3 py-3">
-                      <StatusBadge
-                        status={
-                          t.status === "Completed"
-                            ? "active"
-                            : t.status === "Discrepancy"
-                            ? "suspended"
-                            : "trial"
-                        }
-                        label={t.status}
-                      />
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      {t.status === "Approved" ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDispatchTarget(t);
-                            setDispatchQty(String(t.approvedQty));
-                            setDispatchNotes("");
-                            setError("");
-                          }}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#1A120B] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#3C2A21]"
-                        >
-                          <Send className="h-3 w-3" />
-                          Dispatch
-                        </button>
-                      ) : t.status === "In Transit" ||
-                        t.status === "Partially Received" ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const rem = calculateTransferInTransit(t);
-                            setReceiveTarget(t);
-                            setAccQty(String(rem));
-                            setDmgQty("0");
-                            setMissQty("0");
-                            setReceiveNotes("");
-                            setError("");
-                          }}
-                          className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-emerald-700"
-                        >
-                          <PackageCheck className="h-3 w-3" />
-                          Receive
-                        </button>
-                      ) : (
-                        <span className="text-[11px] text-slate-400">
-                          {formatDate(t.receivingDate ?? t.requestedDate)}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Dispatch Modal */}
-      {dispatchTarget ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <form
-            onSubmit={handleDispatchSubmit}
-            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
-          >
-            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
-              <h2 className="text-base font-semibold text-[#1A120B]">
-                Dispatch Transfer {dispatchTarget.id}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setDispatchTarget(null)}
-                className="rounded-lg p-1 text-slate-400"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="mt-4 space-y-3 text-xs">
-              {error ? <p className="text-rose-600">{error}</p> : null}
-              <p className="text-slate-600">
-                Approved Quantity: <strong>{dispatchTarget.approvedQty}</strong>
-              </p>
-              <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
-                  Actual Dispatched Quantity
-                </label>
-                <input
-                  type="number"
-                  min={1}
-                  max={dispatchTarget.approvedQty}
-                  value={dispatchQty}
-                  onChange={(e) => setDispatchQty(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
-                  Dispatch Notes
-                </label>
-                <textarea
-                  rows={2}
-                  value={dispatchNotes}
-                  onChange={(e) => setDispatchNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
-                />
-              </div>
-            </div>
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setDispatchTarget(null)}
-                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white"
-              >
-                Confirm Dispatch
-              </button>
-            </div>
-          </form>
-        </div>
-      ) : null}
-
-      {/* Receive Transfer Modal */}
-      {receiveTarget ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <form
-            onSubmit={handleReceiveSubmit}
-            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
-          >
-            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
-              <h2 className="text-base font-semibold text-[#1A120B]">
-                Receive Transfer {receiveTarget.id}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setReceiveTarget(null)}
-                className="rounded-lg p-1 text-slate-400"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="mt-4 space-y-3 text-xs">
-              {error ? <p className="text-rose-600">{error}</p> : null}
-              <p className="text-slate-600">
-                Remaining In-Transit:{" "}
-                <strong>{calculateTransferInTransit(receiveTarget)}</strong>
-              </p>
-              <div className="grid grid-cols-3 gap-2">
-                <div>
-                  <label className="mb-1 block font-medium text-[#1A120B]">
-                    Accepted
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={accQty}
-                    onChange={(e) => setAccQty(e.target.value)}
-                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block font-medium text-[#1A120B]">
-                    Damaged
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={dmgQty}
-                    onChange={(e) => setDmgQty(e.target.value)}
-                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block font-medium text-[#1A120B]">
-                    Missing
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={missQty}
-                    onChange={(e) => setMissQty(e.target.value)}
-                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-sm text-[#1A120B]"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
-                  Notes
-                </label>
-                <textarea
-                  rows={2}
-                  value={receiveNotes}
-                  onChange={(e) => setReceiveNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-xs text-[#1A120B]"
-                />
-              </div>
-            </div>
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setReceiveTarget(null)}
-                className="rounded-lg border border-[#D5CEA3] px-4 py-2 text-xs font-medium"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-medium text-white"
-              >
-                Record Receipt
-              </button>
-            </div>
-          </form>
-        </div>
-      ) : null}
-    </div>
-  );
+  return <div className="space-y-6">
+    <PageHeader title="Warehouse Transfers" description="Approve, dispatch and receive transfers between organization warehouses." badge="Persistent transfer ledger" />
+    {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
+    {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+    <section className="grid grid-cols-2 gap-4 sm:grid-cols-5"><KpiCard title="Total" value={summary.total} icon={ArrowLeftRight} /><KpiCard title="Ready to Dispatch" value={summary.approved} icon={Send} /><KpiCard title="In Transit" value={summary.transit} icon={Truck} /><KpiCard title="Completed" value={summary.complete} icon={CheckCircle2} /><KpiCard title="Damaged / Missing" value={summary.discrepancies} icon={AlertTriangle} /></section>
+    <section className="space-y-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs"><div className="flex items-center justify-between"><h2 className="text-sm font-semibold">Persistent Transfers</h2><button type="button" onClick={() => void reload()} className="rounded border px-3 py-1.5 text-xs">Refresh</button></div>
+      {loading ? <p aria-live="polite">Loading transfers…</p> : transfers.length === 0 ? <p className="text-sm text-slate-600">No transfer requests found.</p> : transfers.map((transfer) => <article key={transfer.id} className="rounded-lg border border-[#D5CEA3]/70 p-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold">{transfer.transferNumber}</h3><p className="text-xs text-slate-600">{transfer.sourceWarehouse.name} ({transfer.sourceWarehouse.code}) → {transfer.destWarehouse.name} ({transfer.destWarehouse.code}) · {transfer.transferDate}</p></div><StatusBadge status={transfer.status} /></div>
+        {transfer.decisionReason && <p className="mt-2 text-xs text-rose-700">Decision: {transfer.decisionReason}</p>}
+        <div className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="text-slate-500"><th className="py-1">Product</th><th>Requested</th><th>Dispatched</th><th>Accepted</th><th>Damaged</th><th>Missing</th><th>Outstanding</th></tr></thead><tbody>{transfer.items.map((item) => <tr key={item.id} className="border-t"><td className="py-1.5">{item.product.name} ({item.product.sku})</td><td>{item.quantity}</td><td>{item.dispatchedQty}</td><td>{item.receivedQty}</td><td>{item.damagedQty}</td><td>{item.missingQty}</td><td>{Math.max(0, Number(item.dispatchedQty) - Number(item.receivedQty) - Number(item.damagedQty) - Number(item.missingQty))}</td></tr>)}</tbody></table></div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">{transfer.status === "DRAFT" && has("STOCK_TRANSFER_WRITE") && <button disabled={busy} onClick={() => void act(transfer, "SUBMIT")} className="rounded border px-2.5 py-1.5 text-xs">Submit for approval</button>}{transfer.status === "SUBMITTED" && has("STOCK_TRANSFER_APPROVE") && <><button disabled={busy} onClick={() => void act(transfer, "APPROVE")} className="rounded border px-2.5 py-1.5 text-xs">Approve</button><input aria-label={`Rejection reason ${transfer.transferNumber}`} className="rounded border p-1.5 text-xs" placeholder="Rejection reason" value={rejectReason[transfer.id] ?? ""} onChange={(event) => setRejectReason((prev) => ({ ...prev, [transfer.id]: event.target.value }))} /><button disabled={busy || !rejectReason[transfer.id]?.trim()} onClick={() => void act(transfer, "REJECT")} className="rounded border border-rose-300 px-2.5 py-1.5 text-xs text-rose-700">Reject</button></>}{transfer.status === "APPROVED" && has("STOCK_TRANSFER_DISPATCH") && <button disabled={busy} onClick={() => void act(transfer, "DISPATCH")} className="rounded bg-[#1A120B] px-2.5 py-1.5 text-xs text-white">Dispatch</button>}{(transfer.status === "IN_TRANSIT" || transfer.status === "PARTIALLY_RECEIVED") && has("STOCK_TRANSFER_RECEIVE") && <button disabled={busy} onClick={() => openReceipt(transfer)} className="rounded bg-emerald-700 px-2.5 py-1.5 text-xs text-white"><PackageCheck className="mr-1 inline h-3 w-3" />Record receipt</button>}</div>
+      </article>)}
+    </section>
+    {receiving && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"><form onSubmit={(event) => void submitReceipt(event)} className="max-h-[90vh] w-full max-w-2xl overflow-auto rounded-xl border border-[#D5CEA3] bg-white p-5"><h2 className="font-semibold">Receive {receiving.transferNumber}</h2><p className="mb-3 text-xs text-slate-600">For each line, accepted + damaged + missing cannot exceed outstanding dispatch.</p>{receiving.items.map((item) => <div key={item.id} className="mb-3 grid gap-2 rounded border p-3 md:grid-cols-4"><strong className="md:col-span-4">{item.product.sku} · {item.product.name}</strong>{(["receivedQty", "damagedQty", "missingQty"] as const).map((field) => <label key={field} className="text-xs">{field === "receivedQty" ? "Accepted" : field === "damagedQty" ? "Damaged" : "Missing"}<input type="number" min="0" step="0.0001" className="mt-1 w-full rounded border p-2" value={receipt[item.id]?.[field] ?? "0"} onChange={(event) => setReceipt((prev) => ({ ...prev, [item.id]: { ...prev[item.id], [field]: event.target.value } }))} /></label>)}<label className="text-xs">Reason<input className="mt-1 w-full rounded border p-2" value={receipt[item.id]?.reason ?? ""} onChange={(event) => setReceipt((prev) => ({ ...prev, [item.id]: { ...prev[item.id], reason: event.target.value } }))} /></label></div>)}<div className="flex justify-end gap-2"><button type="button" onClick={() => setReceiving(null)} className="rounded border px-3 py-2 text-xs">Cancel</button><button disabled={busy} className="rounded bg-emerald-700 px-3 py-2 text-xs text-white">{busy ? "Saving…" : "Save receipt"}</button></div></form></div>}
+  </div>;
 }

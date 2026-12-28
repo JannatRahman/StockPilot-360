@@ -28,10 +28,18 @@ export type AggregateStockTransferItem = {
 
 export type StockTransferItemAvgAggregateOutputType = {
   quantity: runtime.Decimal | null
+  dispatchedQty: runtime.Decimal | null
+  receivedQty: runtime.Decimal | null
+  damagedQty: runtime.Decimal | null
+  missingQty: runtime.Decimal | null
 }
 
 export type StockTransferItemSumAggregateOutputType = {
   quantity: runtime.Decimal | null
+  dispatchedQty: runtime.Decimal | null
+  receivedQty: runtime.Decimal | null
+  damagedQty: runtime.Decimal | null
+  missingQty: runtime.Decimal | null
 }
 
 export type StockTransferItemMinAggregateOutputType = {
@@ -40,6 +48,10 @@ export type StockTransferItemMinAggregateOutputType = {
   stockTransferId: string | null
   productId: string | null
   quantity: runtime.Decimal | null
+  dispatchedQty: runtime.Decimal | null
+  receivedQty: runtime.Decimal | null
+  damagedQty: runtime.Decimal | null
+  missingQty: runtime.Decimal | null
   createdAt: Date | null
 }
 
@@ -49,6 +61,10 @@ export type StockTransferItemMaxAggregateOutputType = {
   stockTransferId: string | null
   productId: string | null
   quantity: runtime.Decimal | null
+  dispatchedQty: runtime.Decimal | null
+  receivedQty: runtime.Decimal | null
+  damagedQty: runtime.Decimal | null
+  missingQty: runtime.Decimal | null
   createdAt: Date | null
 }
 
@@ -58,6 +74,10 @@ export type StockTransferItemCountAggregateOutputType = {
   stockTransferId: number
   productId: number
   quantity: number
+  dispatchedQty: number
+  receivedQty: number
+  damagedQty: number
+  missingQty: number
   createdAt: number
   _all: number
 }
@@ -65,10 +85,18 @@ export type StockTransferItemCountAggregateOutputType = {
 
 export type StockTransferItemAvgAggregateInputType = {
   quantity?: true
+  dispatchedQty?: true
+  receivedQty?: true
+  damagedQty?: true
+  missingQty?: true
 }
 
 export type StockTransferItemSumAggregateInputType = {
   quantity?: true
+  dispatchedQty?: true
+  receivedQty?: true
+  damagedQty?: true
+  missingQty?: true
 }
 
 export type StockTransferItemMinAggregateInputType = {
@@ -77,6 +105,10 @@ export type StockTransferItemMinAggregateInputType = {
   stockTransferId?: true
   productId?: true
   quantity?: true
+  dispatchedQty?: true
+  receivedQty?: true
+  damagedQty?: true
+  missingQty?: true
   createdAt?: true
 }
 
@@ -86,6 +118,10 @@ export type StockTransferItemMaxAggregateInputType = {
   stockTransferId?: true
   productId?: true
   quantity?: true
+  dispatchedQty?: true
+  receivedQty?: true
+  damagedQty?: true
+  missingQty?: true
   createdAt?: true
 }
 
@@ -95,6 +131,10 @@ export type StockTransferItemCountAggregateInputType = {
   stockTransferId?: true
   productId?: true
   quantity?: true
+  dispatchedQty?: true
+  receivedQty?: true
+  damagedQty?: true
+  missingQty?: true
   createdAt?: true
   _all?: true
 }
@@ -191,6 +231,10 @@ export type StockTransferItemGroupByOutputType = {
   stockTransferId: string
   productId: string
   quantity: runtime.Decimal
+  dispatchedQty: runtime.Decimal
+  receivedQty: runtime.Decimal
+  damagedQty: runtime.Decimal
+  missingQty: runtime.Decimal
   createdAt: Date
   _count: StockTransferItemCountAggregateOutputType | null
   _avg: StockTransferItemAvgAggregateOutputType | null
@@ -223,8 +267,13 @@ export type StockTransferItemWhereInput = {
   stockTransferId?: Prisma.StringFilter<"StockTransferItem"> | string
   productId?: Prisma.StringFilter<"StockTransferItem"> | string
   quantity?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"StockTransferItem"> | Date | string
   transfer?: Prisma.XOR<Prisma.StockTransferScalarRelationFilter, Prisma.StockTransferWhereInput>
+  receipts?: Prisma.StockTransferReceiptItemListRelationFilter
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }
 
@@ -234,8 +283,13 @@ export type StockTransferItemOrderByWithRelationInput = {
   stockTransferId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  dispatchedQty?: Prisma.SortOrder
+  receivedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
+  missingQty?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   transfer?: Prisma.StockTransferOrderByWithRelationInput
+  receipts?: Prisma.StockTransferReceiptItemOrderByRelationAggregateInput
   product?: Prisma.ProductOrderByWithRelationInput
 }
 
@@ -249,8 +303,13 @@ export type StockTransferItemWhereUniqueInput = Prisma.AtLeast<{
   stockTransferId?: Prisma.StringFilter<"StockTransferItem"> | string
   productId?: Prisma.StringFilter<"StockTransferItem"> | string
   quantity?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"StockTransferItem"> | Date | string
   transfer?: Prisma.XOR<Prisma.StockTransferScalarRelationFilter, Prisma.StockTransferWhereInput>
+  receipts?: Prisma.StockTransferReceiptItemListRelationFilter
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }, "id" | "organizationId_id">
 
@@ -260,6 +319,10 @@ export type StockTransferItemOrderByWithAggregationInput = {
   stockTransferId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  dispatchedQty?: Prisma.SortOrder
+  receivedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
+  missingQty?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.StockTransferItemCountOrderByAggregateInput
   _avg?: Prisma.StockTransferItemAvgOrderByAggregateInput
@@ -277,14 +340,23 @@ export type StockTransferItemScalarWhereWithAggregatesInput = {
   stockTransferId?: Prisma.StringWithAggregatesFilter<"StockTransferItem"> | string
   productId?: Prisma.StringWithAggregatesFilter<"StockTransferItem"> | string
   quantity?: Prisma.DecimalWithAggregatesFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalWithAggregatesFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalWithAggregatesFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalWithAggregatesFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalWithAggregatesFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StockTransferItem"> | Date | string
 }
 
 export type StockTransferItemCreateInput = {
   id?: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   transfer: Prisma.StockTransferCreateNestedOneWithoutItemsInput
+  receipts?: Prisma.StockTransferReceiptItemCreateNestedManyWithoutTransferItemInput
   product: Prisma.ProductCreateNestedOneWithoutStockTransferItemsInput
 }
 
@@ -294,14 +366,24 @@ export type StockTransferItemUncheckedCreateInput = {
   stockTransferId: string
   productId: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  receipts?: Prisma.StockTransferReceiptItemUncheckedCreateNestedManyWithoutTransferItemInput
 }
 
 export type StockTransferItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transfer?: Prisma.StockTransferUpdateOneRequiredWithoutItemsNestedInput
+  receipts?: Prisma.StockTransferReceiptItemUpdateManyWithoutTransferItemNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutStockTransferItemsNestedInput
 }
 
@@ -311,7 +393,12 @@ export type StockTransferItemUncheckedUpdateInput = {
   stockTransferId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receipts?: Prisma.StockTransferReceiptItemUncheckedUpdateManyWithoutTransferItemNestedInput
 }
 
 export type StockTransferItemCreateManyInput = {
@@ -320,12 +407,20 @@ export type StockTransferItemCreateManyInput = {
   stockTransferId: string
   productId: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
 }
 
 export type StockTransferItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -335,6 +430,10 @@ export type StockTransferItemUncheckedUpdateManyInput = {
   stockTransferId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -359,11 +458,19 @@ export type StockTransferItemCountOrderByAggregateInput = {
   stockTransferId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  dispatchedQty?: Prisma.SortOrder
+  receivedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
+  missingQty?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type StockTransferItemAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
+  dispatchedQty?: Prisma.SortOrder
+  receivedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
+  missingQty?: Prisma.SortOrder
 }
 
 export type StockTransferItemMaxOrderByAggregateInput = {
@@ -372,6 +479,10 @@ export type StockTransferItemMaxOrderByAggregateInput = {
   stockTransferId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  dispatchedQty?: Prisma.SortOrder
+  receivedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
+  missingQty?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -381,11 +492,24 @@ export type StockTransferItemMinOrderByAggregateInput = {
   stockTransferId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  dispatchedQty?: Prisma.SortOrder
+  receivedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
+  missingQty?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type StockTransferItemSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
+  dispatchedQty?: Prisma.SortOrder
+  receivedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
+  missingQty?: Prisma.SortOrder
+}
+
+export type StockTransferItemScalarRelationFilter = {
+  is?: Prisma.StockTransferItemWhereInput
+  isNot?: Prisma.StockTransferItemWhereInput
 }
 
 export type StockTransferItemCreateNestedManyWithoutProductInput = {
@@ -472,18 +596,42 @@ export type StockTransferItemUncheckedUpdateManyWithoutTransferNestedInput = {
   deleteMany?: Prisma.StockTransferItemScalarWhereInput | Prisma.StockTransferItemScalarWhereInput[]
 }
 
+export type StockTransferItemCreateNestedOneWithoutReceiptsInput = {
+  create?: Prisma.XOR<Prisma.StockTransferItemCreateWithoutReceiptsInput, Prisma.StockTransferItemUncheckedCreateWithoutReceiptsInput>
+  connectOrCreate?: Prisma.StockTransferItemCreateOrConnectWithoutReceiptsInput
+  connect?: Prisma.StockTransferItemWhereUniqueInput
+}
+
+export type StockTransferItemUpdateOneRequiredWithoutReceiptsNestedInput = {
+  create?: Prisma.XOR<Prisma.StockTransferItemCreateWithoutReceiptsInput, Prisma.StockTransferItemUncheckedCreateWithoutReceiptsInput>
+  connectOrCreate?: Prisma.StockTransferItemCreateOrConnectWithoutReceiptsInput
+  upsert?: Prisma.StockTransferItemUpsertWithoutReceiptsInput
+  connect?: Prisma.StockTransferItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockTransferItemUpdateToOneWithWhereWithoutReceiptsInput, Prisma.StockTransferItemUpdateWithoutReceiptsInput>, Prisma.StockTransferItemUncheckedUpdateWithoutReceiptsInput>
+}
+
 export type StockTransferItemCreateWithoutProductInput = {
   id?: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   transfer: Prisma.StockTransferCreateNestedOneWithoutItemsInput
+  receipts?: Prisma.StockTransferReceiptItemCreateNestedManyWithoutTransferItemInput
 }
 
 export type StockTransferItemUncheckedCreateWithoutProductInput = {
   id?: string
   stockTransferId: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  receipts?: Prisma.StockTransferReceiptItemUncheckedCreateNestedManyWithoutTransferItemInput
 }
 
 export type StockTransferItemCreateOrConnectWithoutProductInput = {
@@ -521,13 +669,22 @@ export type StockTransferItemScalarWhereInput = {
   stockTransferId?: Prisma.StringFilter<"StockTransferItem"> | string
   productId?: Prisma.StringFilter<"StockTransferItem"> | string
   quantity?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFilter<"StockTransferItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"StockTransferItem"> | Date | string
 }
 
 export type StockTransferItemCreateWithoutTransferInput = {
   id?: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  receipts?: Prisma.StockTransferReceiptItemCreateNestedManyWithoutTransferItemInput
   product: Prisma.ProductCreateNestedOneWithoutStockTransferItemsInput
 }
 
@@ -535,7 +692,12 @@ export type StockTransferItemUncheckedCreateWithoutTransferInput = {
   id?: string
   productId: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  receipts?: Prisma.StockTransferReceiptItemUncheckedCreateNestedManyWithoutTransferItemInput
 }
 
 export type StockTransferItemCreateOrConnectWithoutTransferInput = {
@@ -564,31 +726,115 @@ export type StockTransferItemUpdateManyWithWhereWithoutTransferInput = {
   data: Prisma.XOR<Prisma.StockTransferItemUpdateManyMutationInput, Prisma.StockTransferItemUncheckedUpdateManyWithoutTransferInput>
 }
 
+export type StockTransferItemCreateWithoutReceiptsInput = {
+  id?: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  transfer: Prisma.StockTransferCreateNestedOneWithoutItemsInput
+  product: Prisma.ProductCreateNestedOneWithoutStockTransferItemsInput
+}
+
+export type StockTransferItemUncheckedCreateWithoutReceiptsInput = {
+  id?: string
+  organizationId: string
+  stockTransferId: string
+  productId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+}
+
+export type StockTransferItemCreateOrConnectWithoutReceiptsInput = {
+  where: Prisma.StockTransferItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockTransferItemCreateWithoutReceiptsInput, Prisma.StockTransferItemUncheckedCreateWithoutReceiptsInput>
+}
+
+export type StockTransferItemUpsertWithoutReceiptsInput = {
+  update: Prisma.XOR<Prisma.StockTransferItemUpdateWithoutReceiptsInput, Prisma.StockTransferItemUncheckedUpdateWithoutReceiptsInput>
+  create: Prisma.XOR<Prisma.StockTransferItemCreateWithoutReceiptsInput, Prisma.StockTransferItemUncheckedCreateWithoutReceiptsInput>
+  where?: Prisma.StockTransferItemWhereInput
+}
+
+export type StockTransferItemUpdateToOneWithWhereWithoutReceiptsInput = {
+  where?: Prisma.StockTransferItemWhereInput
+  data: Prisma.XOR<Prisma.StockTransferItemUpdateWithoutReceiptsInput, Prisma.StockTransferItemUncheckedUpdateWithoutReceiptsInput>
+}
+
+export type StockTransferItemUpdateWithoutReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transfer?: Prisma.StockTransferUpdateOneRequiredWithoutItemsNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutStockTransferItemsNestedInput
+}
+
+export type StockTransferItemUncheckedUpdateWithoutReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  stockTransferId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type StockTransferItemCreateManyProductInput = {
   id?: string
   stockTransferId: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
 }
 
 export type StockTransferItemUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transfer?: Prisma.StockTransferUpdateOneRequiredWithoutItemsNestedInput
+  receipts?: Prisma.StockTransferReceiptItemUpdateManyWithoutTransferItemNestedInput
 }
 
 export type StockTransferItemUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stockTransferId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receipts?: Prisma.StockTransferReceiptItemUncheckedUpdateManyWithoutTransferItemNestedInput
 }
 
 export type StockTransferItemUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stockTransferId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -596,13 +842,22 @@ export type StockTransferItemCreateManyTransferInput = {
   id?: string
   productId: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
 }
 
 export type StockTransferItemUpdateWithoutTransferInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receipts?: Prisma.StockTransferReceiptItemUpdateManyWithoutTransferItemNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutStockTransferItemsNestedInput
 }
 
@@ -610,16 +865,54 @@ export type StockTransferItemUncheckedUpdateWithoutTransferInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receipts?: Prisma.StockTransferReceiptItemUncheckedUpdateManyWithoutTransferItemNestedInput
 }
 
 export type StockTransferItemUncheckedUpdateManyWithoutTransferInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dispatchedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  damagedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  missingQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type StockTransferItemCountOutputType
+ */
+
+export type StockTransferItemCountOutputType = {
+  receipts: number
+}
+
+export type StockTransferItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  receipts?: boolean | StockTransferItemCountOutputTypeCountReceiptsArgs
+}
+
+/**
+ * StockTransferItemCountOutputType without action
+ */
+export type StockTransferItemCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockTransferItemCountOutputType
+   */
+  select?: Prisma.StockTransferItemCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * StockTransferItemCountOutputType without action
+ */
+export type StockTransferItemCountOutputTypeCountReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockTransferReceiptItemWhereInput
+}
 
 
 export type StockTransferItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -628,9 +921,15 @@ export type StockTransferItemSelect<ExtArgs extends runtime.Types.Extensions.Int
   stockTransferId?: boolean
   productId?: boolean
   quantity?: boolean
+  dispatchedQty?: boolean
+  receivedQty?: boolean
+  damagedQty?: boolean
+  missingQty?: boolean
   createdAt?: boolean
   transfer?: boolean | Prisma.StockTransferDefaultArgs<ExtArgs>
+  receipts?: boolean | Prisma.StockTransferItem$receiptsArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.StockTransferItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockTransferItem"]>
 
 export type StockTransferItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -639,6 +938,10 @@ export type StockTransferItemSelectCreateManyAndReturn<ExtArgs extends runtime.T
   stockTransferId?: boolean
   productId?: boolean
   quantity?: boolean
+  dispatchedQty?: boolean
+  receivedQty?: boolean
+  damagedQty?: boolean
+  missingQty?: boolean
   createdAt?: boolean
   transfer?: boolean | Prisma.StockTransferDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -650,6 +953,10 @@ export type StockTransferItemSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   stockTransferId?: boolean
   productId?: boolean
   quantity?: boolean
+  dispatchedQty?: boolean
+  receivedQty?: boolean
+  damagedQty?: boolean
+  missingQty?: boolean
   createdAt?: boolean
   transfer?: boolean | Prisma.StockTransferDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -661,13 +968,19 @@ export type StockTransferItemSelectScalar = {
   stockTransferId?: boolean
   productId?: boolean
   quantity?: boolean
+  dispatchedQty?: boolean
+  receivedQty?: boolean
+  damagedQty?: boolean
+  missingQty?: boolean
   createdAt?: boolean
 }
 
-export type StockTransferItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "stockTransferId" | "productId" | "quantity" | "createdAt", ExtArgs["result"]["stockTransferItem"]>
+export type StockTransferItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "stockTransferId" | "productId" | "quantity" | "dispatchedQty" | "receivedQty" | "damagedQty" | "missingQty" | "createdAt", ExtArgs["result"]["stockTransferItem"]>
 export type StockTransferItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transfer?: boolean | Prisma.StockTransferDefaultArgs<ExtArgs>
+  receipts?: boolean | Prisma.StockTransferItem$receiptsArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.StockTransferItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StockTransferItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transfer?: boolean | Prisma.StockTransferDefaultArgs<ExtArgs>
@@ -682,6 +995,7 @@ export type $StockTransferItemPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "StockTransferItem"
   objects: {
     transfer: Prisma.$StockTransferPayload<ExtArgs>
+    receipts: Prisma.$StockTransferReceiptItemPayload<ExtArgs>[]
     product: Prisma.$ProductPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -690,6 +1004,10 @@ export type $StockTransferItemPayload<ExtArgs extends runtime.Types.Extensions.I
     stockTransferId: string
     productId: string
     quantity: runtime.Decimal
+    dispatchedQty: runtime.Decimal
+    receivedQty: runtime.Decimal
+    damagedQty: runtime.Decimal
+    missingQty: runtime.Decimal
     createdAt: Date
   }, ExtArgs["result"]["stockTransferItem"]>
   composites: {}
@@ -1086,6 +1404,7 @@ readonly fields: StockTransferItemFieldRefs;
 export interface Prisma__StockTransferItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   transfer<T extends Prisma.StockTransferDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockTransferDefaultArgs<ExtArgs>>): Prisma.Prisma__StockTransferClient<runtime.Types.Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  receipts<T extends Prisma.StockTransferItem$receiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockTransferItem$receiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferReceiptItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1121,6 +1440,10 @@ export interface StockTransferItemFieldRefs {
   readonly stockTransferId: Prisma.FieldRef<"StockTransferItem", 'String'>
   readonly productId: Prisma.FieldRef<"StockTransferItem", 'String'>
   readonly quantity: Prisma.FieldRef<"StockTransferItem", 'Decimal'>
+  readonly dispatchedQty: Prisma.FieldRef<"StockTransferItem", 'Decimal'>
+  readonly receivedQty: Prisma.FieldRef<"StockTransferItem", 'Decimal'>
+  readonly damagedQty: Prisma.FieldRef<"StockTransferItem", 'Decimal'>
+  readonly missingQty: Prisma.FieldRef<"StockTransferItem", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"StockTransferItem", 'DateTime'>
 }
     
@@ -1520,6 +1843,30 @@ export type StockTransferItemDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many StockTransferItems to delete.
    */
   limit?: number
+}
+
+/**
+ * StockTransferItem.receipts
+ */
+export type StockTransferItem$receiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockTransferReceiptItem
+   */
+  select?: Prisma.StockTransferReceiptItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockTransferReceiptItem
+   */
+  omit?: Prisma.StockTransferReceiptItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockTransferReceiptItemInclude<ExtArgs> | null
+  where?: Prisma.StockTransferReceiptItemWhereInput
+  orderBy?: Prisma.StockTransferReceiptItemOrderByWithRelationInput | Prisma.StockTransferReceiptItemOrderByWithRelationInput[]
+  cursor?: Prisma.StockTransferReceiptItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockTransferReceiptItemScalarFieldEnum | Prisma.StockTransferReceiptItemScalarFieldEnum[]
 }
 
 /**

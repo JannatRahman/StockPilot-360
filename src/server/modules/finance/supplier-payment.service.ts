@@ -83,7 +83,14 @@ export async function listSupplierPayments(
     where,
     include: {
       supplier: { select: { id: true, code: true, name: true } },
-      allocations: { orderBy: { allocatedAt: "asc" } },
+      allocations: {
+        include: {
+          invoice: {
+            select: { id: true, invoiceNumber: true, currencyCode: true, outstandingAmount: true },
+          },
+        },
+        orderBy: { allocatedAt: "asc" },
+      },
       reversal: true,
     },
     orderBy: [{ paymentDate: "desc" }, { createdAt: "desc" }, { id: "asc" }],

@@ -10,6 +10,8 @@ import {
 import { useProcurement } from "@/components/dashboards/procurement-officer/ProcurementContext";
 import { KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
 import { PROCUREMENT_MONTHLY_TRENDS } from "@/data/procurement-officer/workspace";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 import {
   computePoTotalCents,
   computeReturnTotalCents,
@@ -18,7 +20,43 @@ import {
   formatCents,
 } from "@/lib/procurement-officer/calculations";
 
+const LIVE_PURCHASE_HISTORY_PAGE_SIZE = 7;
+
+interface LivePurchaseOrder {
+  id: string;
+  poNumber: string;
+  status: string;
+  currencyCode: string;
+  orderDate: string;
+  expectedDate: string | null;
+  supplier: { name: string; code: string };
+  warehouse: { name: string; code: string };
+  itemCount: number;
+  items: Array<{
+    id: string;
+    productName: string;
+    productSku: string;
+    orderedQty: string;
+    receivedQty: string;
+    unitPrice: string;
+    taxRate: string;
+  }>;
+}
+
+interface LivePurchaseOrdersResponse {
+  items: LivePurchaseOrder[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 export default function ProcurementReportsPage() {
+  const organization = useOrganization();
+  const livePurchaseHistory = useLiveApiQuery<LivePurchaseOrdersResponse>(
+    organization.organizationId
+      ? `/api/v1/purchase-orders?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_PURCHASE_HISTORY_PAGE_SIZE}`
+      : null,
+  );
   const {
     suppliers,
     purchaseOrders,
@@ -121,6 +159,61 @@ export default function ProcurementReportsPage() {
           </button>
         }
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Purchase History</h2>
+          <span className="text-xs text-slate-500">
+            {livePurchaseHistory.data?.total ?? 0} total purchase orders
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="purchase history"
+          loading={organization.loading || livePurchaseHistory.loading}
+          error={organization.error || livePurchaseHistory.error}
+          empty={
+            !organization.loading &&
+            !livePurchaseHistory.loading &&
+            !organization.error &&
+            !livePurchaseHistory.error &&
+            (livePurchaseHistory.data?.total ?? 0) === 0
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            livePurchaseHistory.refetch();
+          }}
+          emptyMessage="No live purchase orders found for this organization."
+        />
+        {!organization.loading &&
+        !livePurchaseHistory.loading &&
+        !organization.error &&
+        !livePurchaseHistory.error &&
+        livePurchaseHistory.data?.items.length ? (
+          <div className="mt-3 space-y-3">
+            {livePurchaseHistory.data.items.map((po) => (
+              <article key={po.id} className="rounded-lg border border-[#D5CEA3]/70 p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-[#1A120B]">{po.poNumber}</h3>
+                  <span className="text-slate-600">
+                    {po.status} · Ordered {po.orderDate} · Expected {po.expectedDate ?? "—"}
+                  </span>
+                </div>
+                <p className="mt-1 text-slate-600">
+                  Supplier: {po.supplier.name} ({po.supplier.code}) · Warehouse: {po.warehouse.name} ({po.warehouse.code}) · Currency: {po.currencyCode} · {po.itemCount} items
+                </p>
+                <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
+                  {po.items.map((item) => (
+                    <li key={item.id} className="py-1.5 text-slate-600">
+                      {item.productName} ({item.productSku}) · Ordered {item.orderedQty} · Received {item.receivedQty} · Unit price {item.unitPrice} · Tax rate {item.taxRate}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : null}
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

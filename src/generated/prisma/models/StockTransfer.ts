@@ -35,6 +35,13 @@ export type StockTransferMinAggregateOutputType = {
   createdByUserId: string | null
   receivedByUserId: string | null
   receivedAt: Date | null
+  submittedByUserId: string | null
+  submittedAt: Date | null
+  decidedByUserId: string | null
+  decidedAt: Date | null
+  decisionReason: string | null
+  dispatchedByUserId: string | null
+  dispatchedAt: Date | null
   idempotencyKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -51,6 +58,13 @@ export type StockTransferMaxAggregateOutputType = {
   createdByUserId: string | null
   receivedByUserId: string | null
   receivedAt: Date | null
+  submittedByUserId: string | null
+  submittedAt: Date | null
+  decidedByUserId: string | null
+  decidedAt: Date | null
+  decisionReason: string | null
+  dispatchedByUserId: string | null
+  dispatchedAt: Date | null
   idempotencyKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -67,6 +81,13 @@ export type StockTransferCountAggregateOutputType = {
   createdByUserId: number
   receivedByUserId: number
   receivedAt: number
+  submittedByUserId: number
+  submittedAt: number
+  decidedByUserId: number
+  decidedAt: number
+  decisionReason: number
+  dispatchedByUserId: number
+  dispatchedAt: number
   idempotencyKey: number
   createdAt: number
   updatedAt: number
@@ -85,6 +106,13 @@ export type StockTransferMinAggregateInputType = {
   createdByUserId?: true
   receivedByUserId?: true
   receivedAt?: true
+  submittedByUserId?: true
+  submittedAt?: true
+  decidedByUserId?: true
+  decidedAt?: true
+  decisionReason?: true
+  dispatchedByUserId?: true
+  dispatchedAt?: true
   idempotencyKey?: true
   createdAt?: true
   updatedAt?: true
@@ -101,6 +129,13 @@ export type StockTransferMaxAggregateInputType = {
   createdByUserId?: true
   receivedByUserId?: true
   receivedAt?: true
+  submittedByUserId?: true
+  submittedAt?: true
+  decidedByUserId?: true
+  decidedAt?: true
+  decisionReason?: true
+  dispatchedByUserId?: true
+  dispatchedAt?: true
   idempotencyKey?: true
   createdAt?: true
   updatedAt?: true
@@ -117,6 +152,13 @@ export type StockTransferCountAggregateInputType = {
   createdByUserId?: true
   receivedByUserId?: true
   receivedAt?: true
+  submittedByUserId?: true
+  submittedAt?: true
+  decidedByUserId?: true
+  decidedAt?: true
+  decisionReason?: true
+  dispatchedByUserId?: true
+  dispatchedAt?: true
   idempotencyKey?: true
   createdAt?: true
   updatedAt?: true
@@ -206,6 +248,13 @@ export type StockTransferGroupByOutputType = {
   createdByUserId: string
   receivedByUserId: string | null
   receivedAt: Date | null
+  submittedByUserId: string | null
+  submittedAt: Date | null
+  decidedByUserId: string | null
+  decidedAt: Date | null
+  decisionReason: string | null
+  dispatchedByUserId: string | null
+  dispatchedAt: Date | null
   idempotencyKey: string | null
   createdAt: Date
   updatedAt: Date
@@ -243,6 +292,13 @@ export type StockTransferWhereInput = {
   createdByUserId?: Prisma.StringFilter<"StockTransfer"> | string
   receivedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   receivedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  submittedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  submittedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  decidedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  decidedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  decisionReason?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  dispatchedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  dispatchedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
@@ -250,6 +306,8 @@ export type StockTransferWhereInput = {
   sourceWarehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   destWarehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   items?: Prisma.StockTransferItemListRelationFilter
+  history?: Prisma.StockTransferHistoryListRelationFilter
+  receipts?: Prisma.StockTransferReceiptListRelationFilter
 }
 
 export type StockTransferOrderByWithRelationInput = {
@@ -263,6 +321,13 @@ export type StockTransferOrderByWithRelationInput = {
   createdByUserId?: Prisma.SortOrder
   receivedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   receivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  decidedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  decisionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  dispatchedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dispatchedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -270,6 +335,8 @@ export type StockTransferOrderByWithRelationInput = {
   sourceWarehouse?: Prisma.WarehouseOrderByWithRelationInput
   destWarehouse?: Prisma.WarehouseOrderByWithRelationInput
   items?: Prisma.StockTransferItemOrderByRelationAggregateInput
+  history?: Prisma.StockTransferHistoryOrderByRelationAggregateInput
+  receipts?: Prisma.StockTransferReceiptOrderByRelationAggregateInput
 }
 
 export type StockTransferWhereUniqueInput = Prisma.AtLeast<{
@@ -289,6 +356,13 @@ export type StockTransferWhereUniqueInput = Prisma.AtLeast<{
   createdByUserId?: Prisma.StringFilter<"StockTransfer"> | string
   receivedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   receivedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  submittedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  submittedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  decidedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  decidedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  decisionReason?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  dispatchedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  dispatchedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
@@ -296,6 +370,8 @@ export type StockTransferWhereUniqueInput = Prisma.AtLeast<{
   sourceWarehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   destWarehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   items?: Prisma.StockTransferItemListRelationFilter
+  history?: Prisma.StockTransferHistoryListRelationFilter
+  receipts?: Prisma.StockTransferReceiptListRelationFilter
 }, "id" | "organizationId_transferNumber" | "organizationId_id" | "organizationId_idempotencyKey">
 
 export type StockTransferOrderByWithAggregationInput = {
@@ -309,6 +385,13 @@ export type StockTransferOrderByWithAggregationInput = {
   createdByUserId?: Prisma.SortOrder
   receivedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   receivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  decidedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  decisionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  dispatchedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dispatchedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -331,6 +414,13 @@ export type StockTransferScalarWhereWithAggregatesInput = {
   createdByUserId?: Prisma.StringWithAggregatesFilter<"StockTransfer"> | string
   receivedByUserId?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
   receivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
+  submittedByUserId?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
+  submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
+  decidedByUserId?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
+  decidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
+  decisionReason?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
+  dispatchedByUserId?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
+  dispatchedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
   idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StockTransfer"> | Date | string
@@ -344,6 +434,13 @@ export type StockTransferCreateInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -351,6 +448,8 @@ export type StockTransferCreateInput = {
   sourceWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersOutInput
   destWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersInInput
   items?: Prisma.StockTransferItemCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferUncheckedCreateInput = {
@@ -364,10 +463,19 @@ export type StockTransferUncheckedCreateInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryUncheckedCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptUncheckedCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferUpdateInput = {
@@ -378,6 +486,13 @@ export type StockTransferUpdateInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -385,6 +500,8 @@ export type StockTransferUpdateInput = {
   sourceWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersOutNestedInput
   destWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersInNestedInput
   items?: Prisma.StockTransferItemUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateInput = {
@@ -398,10 +515,19 @@ export type StockTransferUncheckedUpdateInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.StockTransferItemUncheckedUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUncheckedUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUncheckedUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferCreateManyInput = {
@@ -415,6 +541,13 @@ export type StockTransferCreateManyInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -428,6 +561,13 @@ export type StockTransferUpdateManyMutationInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -444,6 +584,13 @@ export type StockTransferUncheckedUpdateManyInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -485,6 +632,13 @@ export type StockTransferCountOrderByAggregateInput = {
   createdByUserId?: Prisma.SortOrder
   receivedByUserId?: Prisma.SortOrder
   receivedAt?: Prisma.SortOrder
+  submittedByUserId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  decidedByUserId?: Prisma.SortOrder
+  decidedAt?: Prisma.SortOrder
+  decisionReason?: Prisma.SortOrder
+  dispatchedByUserId?: Prisma.SortOrder
+  dispatchedAt?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -501,6 +655,13 @@ export type StockTransferMaxOrderByAggregateInput = {
   createdByUserId?: Prisma.SortOrder
   receivedByUserId?: Prisma.SortOrder
   receivedAt?: Prisma.SortOrder
+  submittedByUserId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  decidedByUserId?: Prisma.SortOrder
+  decidedAt?: Prisma.SortOrder
+  decisionReason?: Prisma.SortOrder
+  dispatchedByUserId?: Prisma.SortOrder
+  dispatchedAt?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -517,6 +678,13 @@ export type StockTransferMinOrderByAggregateInput = {
   createdByUserId?: Prisma.SortOrder
   receivedByUserId?: Prisma.SortOrder
   receivedAt?: Prisma.SortOrder
+  submittedByUserId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  decidedByUserId?: Prisma.SortOrder
+  decidedAt?: Prisma.SortOrder
+  decisionReason?: Prisma.SortOrder
+  dispatchedByUserId?: Prisma.SortOrder
+  dispatchedAt?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -671,6 +839,34 @@ export type StockTransferUpdateOneRequiredWithoutItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StockTransferUpdateToOneWithWhereWithoutItemsInput, Prisma.StockTransferUpdateWithoutItemsInput>, Prisma.StockTransferUncheckedUpdateWithoutItemsInput>
 }
 
+export type StockTransferCreateNestedOneWithoutHistoryInput = {
+  create?: Prisma.XOR<Prisma.StockTransferCreateWithoutHistoryInput, Prisma.StockTransferUncheckedCreateWithoutHistoryInput>
+  connectOrCreate?: Prisma.StockTransferCreateOrConnectWithoutHistoryInput
+  connect?: Prisma.StockTransferWhereUniqueInput
+}
+
+export type StockTransferUpdateOneRequiredWithoutHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.StockTransferCreateWithoutHistoryInput, Prisma.StockTransferUncheckedCreateWithoutHistoryInput>
+  connectOrCreate?: Prisma.StockTransferCreateOrConnectWithoutHistoryInput
+  upsert?: Prisma.StockTransferUpsertWithoutHistoryInput
+  connect?: Prisma.StockTransferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockTransferUpdateToOneWithWhereWithoutHistoryInput, Prisma.StockTransferUpdateWithoutHistoryInput>, Prisma.StockTransferUncheckedUpdateWithoutHistoryInput>
+}
+
+export type StockTransferCreateNestedOneWithoutReceiptsInput = {
+  create?: Prisma.XOR<Prisma.StockTransferCreateWithoutReceiptsInput, Prisma.StockTransferUncheckedCreateWithoutReceiptsInput>
+  connectOrCreate?: Prisma.StockTransferCreateOrConnectWithoutReceiptsInput
+  connect?: Prisma.StockTransferWhereUniqueInput
+}
+
+export type StockTransferUpdateOneRequiredWithoutReceiptsNestedInput = {
+  create?: Prisma.XOR<Prisma.StockTransferCreateWithoutReceiptsInput, Prisma.StockTransferUncheckedCreateWithoutReceiptsInput>
+  connectOrCreate?: Prisma.StockTransferCreateOrConnectWithoutReceiptsInput
+  upsert?: Prisma.StockTransferUpsertWithoutReceiptsInput
+  connect?: Prisma.StockTransferWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockTransferUpdateToOneWithWhereWithoutReceiptsInput, Prisma.StockTransferUpdateWithoutReceiptsInput>, Prisma.StockTransferUncheckedUpdateWithoutReceiptsInput>
+}
+
 export type StockTransferCreateWithoutOrganizationInput = {
   id?: string
   transferNumber: string
@@ -679,12 +875,21 @@ export type StockTransferCreateWithoutOrganizationInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sourceWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersOutInput
   destWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersInInput
   items?: Prisma.StockTransferItemCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferUncheckedCreateWithoutOrganizationInput = {
@@ -697,10 +902,19 @@ export type StockTransferUncheckedCreateWithoutOrganizationInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryUncheckedCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptUncheckedCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferCreateOrConnectWithoutOrganizationInput = {
@@ -743,6 +957,13 @@ export type StockTransferScalarWhereInput = {
   createdByUserId?: Prisma.StringFilter<"StockTransfer"> | string
   receivedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   receivedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  submittedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  submittedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  decidedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  decidedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+  decisionReason?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  dispatchedByUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
+  dispatchedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
@@ -756,12 +977,21 @@ export type StockTransferCreateWithoutSourceWarehouseInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutStockTransfersInput
   destWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersInInput
   items?: Prisma.StockTransferItemCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferUncheckedCreateWithoutSourceWarehouseInput = {
@@ -773,10 +1003,19 @@ export type StockTransferUncheckedCreateWithoutSourceWarehouseInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryUncheckedCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptUncheckedCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferCreateOrConnectWithoutSourceWarehouseInput = {
@@ -797,12 +1036,21 @@ export type StockTransferCreateWithoutDestWarehouseInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutStockTransfersInput
   sourceWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersOutInput
   items?: Prisma.StockTransferItemCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferUncheckedCreateWithoutDestWarehouseInput = {
@@ -814,10 +1062,19 @@ export type StockTransferUncheckedCreateWithoutDestWarehouseInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryUncheckedCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptUncheckedCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferCreateOrConnectWithoutDestWarehouseInput = {
@@ -870,12 +1127,21 @@ export type StockTransferCreateWithoutItemsInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutStockTransfersInput
   sourceWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersOutInput
   destWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersInInput
+  history?: Prisma.StockTransferHistoryCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferUncheckedCreateWithoutItemsInput = {
@@ -889,9 +1155,18 @@ export type StockTransferUncheckedCreateWithoutItemsInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  history?: Prisma.StockTransferHistoryUncheckedCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptUncheckedCreateNestedManyWithoutTransferInput
 }
 
 export type StockTransferCreateOrConnectWithoutItemsInput = {
@@ -918,12 +1193,21 @@ export type StockTransferUpdateWithoutItemsInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockTransfersNestedInput
   sourceWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersOutNestedInput
   destWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersInNestedInput
+  history?: Prisma.StockTransferHistoryUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateWithoutItemsInput = {
@@ -937,9 +1221,250 @@ export type StockTransferUncheckedUpdateWithoutItemsInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  history?: Prisma.StockTransferHistoryUncheckedUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUncheckedUpdateManyWithoutTransferNestedInput
+}
+
+export type StockTransferCreateWithoutHistoryInput = {
+  id?: string
+  transferNumber: string
+  transferDate: Date | string
+  status?: $Enums.StockTransferStatus
+  createdByUserId: string
+  receivedByUserId?: string | null
+  receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutStockTransfersInput
+  sourceWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersOutInput
+  destWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersInInput
+  items?: Prisma.StockTransferItemCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptCreateNestedManyWithoutTransferInput
+}
+
+export type StockTransferUncheckedCreateWithoutHistoryInput = {
+  id?: string
+  organizationId: string
+  transferNumber: string
+  sourceWarehouseId: string
+  destWarehouseId: string
+  transferDate: Date | string
+  status?: $Enums.StockTransferStatus
+  createdByUserId: string
+  receivedByUserId?: string | null
+  receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutTransferInput
+  receipts?: Prisma.StockTransferReceiptUncheckedCreateNestedManyWithoutTransferInput
+}
+
+export type StockTransferCreateOrConnectWithoutHistoryInput = {
+  where: Prisma.StockTransferWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockTransferCreateWithoutHistoryInput, Prisma.StockTransferUncheckedCreateWithoutHistoryInput>
+}
+
+export type StockTransferUpsertWithoutHistoryInput = {
+  update: Prisma.XOR<Prisma.StockTransferUpdateWithoutHistoryInput, Prisma.StockTransferUncheckedUpdateWithoutHistoryInput>
+  create: Prisma.XOR<Prisma.StockTransferCreateWithoutHistoryInput, Prisma.StockTransferUncheckedCreateWithoutHistoryInput>
+  where?: Prisma.StockTransferWhereInput
+}
+
+export type StockTransferUpdateToOneWithWhereWithoutHistoryInput = {
+  where?: Prisma.StockTransferWhereInput
+  data: Prisma.XOR<Prisma.StockTransferUpdateWithoutHistoryInput, Prisma.StockTransferUncheckedUpdateWithoutHistoryInput>
+}
+
+export type StockTransferUpdateWithoutHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  transferNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  transferDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockTransfersNestedInput
+  sourceWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersOutNestedInput
+  destWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersInNestedInput
+  items?: Prisma.StockTransferItemUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUpdateManyWithoutTransferNestedInput
+}
+
+export type StockTransferUncheckedUpdateWithoutHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  transferNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceWarehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  destWarehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  transferDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.StockTransferItemUncheckedUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUncheckedUpdateManyWithoutTransferNestedInput
+}
+
+export type StockTransferCreateWithoutReceiptsInput = {
+  id?: string
+  transferNumber: string
+  transferDate: Date | string
+  status?: $Enums.StockTransferStatus
+  createdByUserId: string
+  receivedByUserId?: string | null
+  receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutStockTransfersInput
+  sourceWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersOutInput
+  destWarehouse: Prisma.WarehouseCreateNestedOneWithoutTransfersInInput
+  items?: Prisma.StockTransferItemCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryCreateNestedManyWithoutTransferInput
+}
+
+export type StockTransferUncheckedCreateWithoutReceiptsInput = {
+  id?: string
+  organizationId: string
+  transferNumber: string
+  sourceWarehouseId: string
+  destWarehouseId: string
+  transferDate: Date | string
+  status?: $Enums.StockTransferStatus
+  createdByUserId: string
+  receivedByUserId?: string | null
+  receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutTransferInput
+  history?: Prisma.StockTransferHistoryUncheckedCreateNestedManyWithoutTransferInput
+}
+
+export type StockTransferCreateOrConnectWithoutReceiptsInput = {
+  where: Prisma.StockTransferWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockTransferCreateWithoutReceiptsInput, Prisma.StockTransferUncheckedCreateWithoutReceiptsInput>
+}
+
+export type StockTransferUpsertWithoutReceiptsInput = {
+  update: Prisma.XOR<Prisma.StockTransferUpdateWithoutReceiptsInput, Prisma.StockTransferUncheckedUpdateWithoutReceiptsInput>
+  create: Prisma.XOR<Prisma.StockTransferCreateWithoutReceiptsInput, Prisma.StockTransferUncheckedCreateWithoutReceiptsInput>
+  where?: Prisma.StockTransferWhereInput
+}
+
+export type StockTransferUpdateToOneWithWhereWithoutReceiptsInput = {
+  where?: Prisma.StockTransferWhereInput
+  data: Prisma.XOR<Prisma.StockTransferUpdateWithoutReceiptsInput, Prisma.StockTransferUncheckedUpdateWithoutReceiptsInput>
+}
+
+export type StockTransferUpdateWithoutReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  transferNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  transferDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockTransfersNestedInput
+  sourceWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersOutNestedInput
+  destWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersInNestedInput
+  items?: Prisma.StockTransferItemUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUpdateManyWithoutTransferNestedInput
+}
+
+export type StockTransferUncheckedUpdateWithoutReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  transferNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceWarehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  destWarehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  transferDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.StockTransferItemUncheckedUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUncheckedUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferCreateManyOrganizationInput = {
@@ -952,6 +1477,13 @@ export type StockTransferCreateManyOrganizationInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -965,12 +1497,21 @@ export type StockTransferUpdateWithoutOrganizationInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sourceWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersOutNestedInput
   destWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersInNestedInput
   items?: Prisma.StockTransferItemUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateWithoutOrganizationInput = {
@@ -983,10 +1524,19 @@ export type StockTransferUncheckedUpdateWithoutOrganizationInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.StockTransferItemUncheckedUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUncheckedUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUncheckedUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateManyWithoutOrganizationInput = {
@@ -999,6 +1549,13 @@ export type StockTransferUncheckedUpdateManyWithoutOrganizationInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1013,6 +1570,13 @@ export type StockTransferCreateManySourceWarehouseInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1027,6 +1591,13 @@ export type StockTransferCreateManyDestWarehouseInput = {
   createdByUserId: string
   receivedByUserId?: string | null
   receivedAt?: Date | string | null
+  submittedByUserId?: string | null
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  dispatchedByUserId?: string | null
+  dispatchedAt?: Date | string | null
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1040,12 +1611,21 @@ export type StockTransferUpdateWithoutSourceWarehouseInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockTransfersNestedInput
   destWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersInNestedInput
   items?: Prisma.StockTransferItemUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateWithoutSourceWarehouseInput = {
@@ -1057,10 +1637,19 @@ export type StockTransferUncheckedUpdateWithoutSourceWarehouseInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.StockTransferItemUncheckedUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUncheckedUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUncheckedUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateManyWithoutSourceWarehouseInput = {
@@ -1072,6 +1661,13 @@ export type StockTransferUncheckedUpdateManyWithoutSourceWarehouseInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1085,12 +1681,21 @@ export type StockTransferUpdateWithoutDestWarehouseInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockTransfersNestedInput
   sourceWarehouse?: Prisma.WarehouseUpdateOneRequiredWithoutTransfersOutNestedInput
   items?: Prisma.StockTransferItemUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateWithoutDestWarehouseInput = {
@@ -1102,10 +1707,19 @@ export type StockTransferUncheckedUpdateWithoutDestWarehouseInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.StockTransferItemUncheckedUpdateManyWithoutTransferNestedInput
+  history?: Prisma.StockTransferHistoryUncheckedUpdateManyWithoutTransferNestedInput
+  receipts?: Prisma.StockTransferReceiptUncheckedUpdateManyWithoutTransferNestedInput
 }
 
 export type StockTransferUncheckedUpdateManyWithoutDestWarehouseInput = {
@@ -1117,6 +1731,13 @@ export type StockTransferUncheckedUpdateManyWithoutDestWarehouseInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   receivedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1129,10 +1750,14 @@ export type StockTransferUncheckedUpdateManyWithoutDestWarehouseInput = {
 
 export type StockTransferCountOutputType = {
   items: number
+  history: number
+  receipts: number
 }
 
 export type StockTransferCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | StockTransferCountOutputTypeCountItemsArgs
+  history?: boolean | StockTransferCountOutputTypeCountHistoryArgs
+  receipts?: boolean | StockTransferCountOutputTypeCountReceiptsArgs
 }
 
 /**
@@ -1152,6 +1777,20 @@ export type StockTransferCountOutputTypeCountItemsArgs<ExtArgs extends runtime.T
   where?: Prisma.StockTransferItemWhereInput
 }
 
+/**
+ * StockTransferCountOutputType without action
+ */
+export type StockTransferCountOutputTypeCountHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockTransferHistoryWhereInput
+}
+
+/**
+ * StockTransferCountOutputType without action
+ */
+export type StockTransferCountOutputTypeCountReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockTransferReceiptWhereInput
+}
+
 
 export type StockTransferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1164,6 +1803,13 @@ export type StockTransferSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdByUserId?: boolean
   receivedByUserId?: boolean
   receivedAt?: boolean
+  submittedByUserId?: boolean
+  submittedAt?: boolean
+  decidedByUserId?: boolean
+  decidedAt?: boolean
+  decisionReason?: boolean
+  dispatchedByUserId?: boolean
+  dispatchedAt?: boolean
   idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1171,6 +1817,8 @@ export type StockTransferSelect<ExtArgs extends runtime.Types.Extensions.Interna
   sourceWarehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   destWarehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   items?: boolean | Prisma.StockTransfer$itemsArgs<ExtArgs>
+  history?: boolean | Prisma.StockTransfer$historyArgs<ExtArgs>
+  receipts?: boolean | Prisma.StockTransfer$receiptsArgs<ExtArgs>
   _count?: boolean | Prisma.StockTransferCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockTransfer"]>
 
@@ -1185,6 +1833,13 @@ export type StockTransferSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   createdByUserId?: boolean
   receivedByUserId?: boolean
   receivedAt?: boolean
+  submittedByUserId?: boolean
+  submittedAt?: boolean
+  decidedByUserId?: boolean
+  decidedAt?: boolean
+  decisionReason?: boolean
+  dispatchedByUserId?: boolean
+  dispatchedAt?: boolean
   idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1204,6 +1859,13 @@ export type StockTransferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   createdByUserId?: boolean
   receivedByUserId?: boolean
   receivedAt?: boolean
+  submittedByUserId?: boolean
+  submittedAt?: boolean
+  decidedByUserId?: boolean
+  decidedAt?: boolean
+  decisionReason?: boolean
+  dispatchedByUserId?: boolean
+  dispatchedAt?: boolean
   idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1223,17 +1885,26 @@ export type StockTransferSelectScalar = {
   createdByUserId?: boolean
   receivedByUserId?: boolean
   receivedAt?: boolean
+  submittedByUserId?: boolean
+  submittedAt?: boolean
+  decidedByUserId?: boolean
+  decidedAt?: boolean
+  decisionReason?: boolean
+  dispatchedByUserId?: boolean
+  dispatchedAt?: boolean
   idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StockTransferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "transferNumber" | "sourceWarehouseId" | "destWarehouseId" | "transferDate" | "status" | "createdByUserId" | "receivedByUserId" | "receivedAt" | "idempotencyKey" | "createdAt" | "updatedAt", ExtArgs["result"]["stockTransfer"]>
+export type StockTransferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "transferNumber" | "sourceWarehouseId" | "destWarehouseId" | "transferDate" | "status" | "createdByUserId" | "receivedByUserId" | "receivedAt" | "submittedByUserId" | "submittedAt" | "decidedByUserId" | "decidedAt" | "decisionReason" | "dispatchedByUserId" | "dispatchedAt" | "idempotencyKey" | "createdAt" | "updatedAt", ExtArgs["result"]["stockTransfer"]>
 export type StockTransferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   sourceWarehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   destWarehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   items?: boolean | Prisma.StockTransfer$itemsArgs<ExtArgs>
+  history?: boolean | Prisma.StockTransfer$historyArgs<ExtArgs>
+  receipts?: boolean | Prisma.StockTransfer$receiptsArgs<ExtArgs>
   _count?: boolean | Prisma.StockTransferCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StockTransferIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1254,6 +1925,8 @@ export type $StockTransferPayload<ExtArgs extends runtime.Types.Extensions.Inter
     sourceWarehouse: Prisma.$WarehousePayload<ExtArgs>
     destWarehouse: Prisma.$WarehousePayload<ExtArgs>
     items: Prisma.$StockTransferItemPayload<ExtArgs>[]
+    history: Prisma.$StockTransferHistoryPayload<ExtArgs>[]
+    receipts: Prisma.$StockTransferReceiptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1266,6 +1939,13 @@ export type $StockTransferPayload<ExtArgs extends runtime.Types.Extensions.Inter
     createdByUserId: string
     receivedByUserId: string | null
     receivedAt: Date | null
+    submittedByUserId: string | null
+    submittedAt: Date | null
+    decidedByUserId: string | null
+    decidedAt: Date | null
+    decisionReason: string | null
+    dispatchedByUserId: string | null
+    dispatchedAt: Date | null
     idempotencyKey: string | null
     createdAt: Date
     updatedAt: Date
@@ -1667,6 +2347,8 @@ export interface Prisma__StockTransferClient<T, Null = never, ExtArgs extends ru
   sourceWarehouse<T extends Prisma.WarehouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseClient<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   destWarehouse<T extends Prisma.WarehouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseClient<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.StockTransfer$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockTransfer$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  history<T extends Prisma.StockTransfer$historyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockTransfer$historyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receipts<T extends Prisma.StockTransfer$receiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockTransfer$receiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1706,6 +2388,13 @@ export interface StockTransferFieldRefs {
   readonly createdByUserId: Prisma.FieldRef<"StockTransfer", 'String'>
   readonly receivedByUserId: Prisma.FieldRef<"StockTransfer", 'String'>
   readonly receivedAt: Prisma.FieldRef<"StockTransfer", 'DateTime'>
+  readonly submittedByUserId: Prisma.FieldRef<"StockTransfer", 'String'>
+  readonly submittedAt: Prisma.FieldRef<"StockTransfer", 'DateTime'>
+  readonly decidedByUserId: Prisma.FieldRef<"StockTransfer", 'String'>
+  readonly decidedAt: Prisma.FieldRef<"StockTransfer", 'DateTime'>
+  readonly decisionReason: Prisma.FieldRef<"StockTransfer", 'String'>
+  readonly dispatchedByUserId: Prisma.FieldRef<"StockTransfer", 'String'>
+  readonly dispatchedAt: Prisma.FieldRef<"StockTransfer", 'DateTime'>
   readonly idempotencyKey: Prisma.FieldRef<"StockTransfer", 'String'>
   readonly createdAt: Prisma.FieldRef<"StockTransfer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"StockTransfer", 'DateTime'>
@@ -2131,6 +2820,54 @@ export type StockTransfer$itemsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.StockTransferItemScalarFieldEnum | Prisma.StockTransferItemScalarFieldEnum[]
+}
+
+/**
+ * StockTransfer.history
+ */
+export type StockTransfer$historyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockTransferHistory
+   */
+  select?: Prisma.StockTransferHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockTransferHistory
+   */
+  omit?: Prisma.StockTransferHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockTransferHistoryInclude<ExtArgs> | null
+  where?: Prisma.StockTransferHistoryWhereInput
+  orderBy?: Prisma.StockTransferHistoryOrderByWithRelationInput | Prisma.StockTransferHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.StockTransferHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockTransferHistoryScalarFieldEnum | Prisma.StockTransferHistoryScalarFieldEnum[]
+}
+
+/**
+ * StockTransfer.receipts
+ */
+export type StockTransfer$receiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockTransferReceipt
+   */
+  select?: Prisma.StockTransferReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockTransferReceipt
+   */
+  omit?: Prisma.StockTransferReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockTransferReceiptInclude<ExtArgs> | null
+  where?: Prisma.StockTransferReceiptWhereInput
+  orderBy?: Prisma.StockTransferReceiptOrderByWithRelationInput | Prisma.StockTransferReceiptOrderByWithRelationInput[]
+  cursor?: Prisma.StockTransferReceiptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockTransferReceiptScalarFieldEnum | Prisma.StockTransferReceiptScalarFieldEnum[]
 }
 
 /**

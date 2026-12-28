@@ -93,6 +93,16 @@ export type StockMovement = Prisma.StockMovementModel
  */
 export type OrganizationSubscription = Prisma.OrganizationSubscriptionModel
 /**
+ * Model CheckoutAttempt
+ * 
+ */
+export type CheckoutAttempt = Prisma.CheckoutAttemptModel
+/**
+ * Model CheckoutAttemptReconciliation
+ * 
+ */
+export type CheckoutAttemptReconciliation = Prisma.CheckoutAttemptReconciliationModel
+/**
  * Model SubscriptionPayment
  * 
  */
@@ -107,6 +117,31 @@ export type StripeWebhookEvent = Prisma.StripeWebhookEventModel
  * 
  */
 export type Supplier = Prisma.SupplierModel
+/**
+ * Model PurchaseRequisition
+ * 
+ */
+export type PurchaseRequisition = Prisma.PurchaseRequisitionModel
+/**
+ * Model PurchaseRequisitionItem
+ * 
+ */
+export type PurchaseRequisitionItem = Prisma.PurchaseRequisitionItemModel
+/**
+ * Model SupplierQuotation
+ * 
+ */
+export type SupplierQuotation = Prisma.SupplierQuotationModel
+/**
+ * Model SupplierQuotationItem
+ * 
+ */
+export type SupplierQuotationItem = Prisma.SupplierQuotationItemModel
+/**
+ * Model PurchaseRequisitionHistory
+ * 
+ */
+export type PurchaseRequisitionHistory = Prisma.PurchaseRequisitionHistoryModel
 /**
  * Model PurchaseOrder
  * 
@@ -127,6 +162,26 @@ export type GoodsReceivedNote = Prisma.GoodsReceivedNoteModel
  * 
  */
 export type GoodsReceivedNoteItem = Prisma.GoodsReceivedNoteItemModel
+/**
+ * Model PurchaseReturn
+ * 
+ */
+export type PurchaseReturn = Prisma.PurchaseReturnModel
+/**
+ * Model PurchaseReturnItem
+ * 
+ */
+export type PurchaseReturnItem = Prisma.PurchaseReturnItemModel
+/**
+ * Model PurchaseReturnInspection
+ * 
+ */
+export type PurchaseReturnInspection = Prisma.PurchaseReturnInspectionModel
+/**
+ * Model PurchaseReturnHistory
+ * 
+ */
+export type PurchaseReturnHistory = Prisma.PurchaseReturnHistoryModel
 /**
  * Model SalesOrder
  * 
@@ -157,6 +212,36 @@ export type StockTransfer = Prisma.StockTransferModel
  * 
  */
 export type StockTransferItem = Prisma.StockTransferItemModel
+/**
+ * Model StockTransferHistory
+ * 
+ */
+export type StockTransferHistory = Prisma.StockTransferHistoryModel
+/**
+ * Model StockTransferReceipt
+ * 
+ */
+export type StockTransferReceipt = Prisma.StockTransferReceiptModel
+/**
+ * Model StockTransferReceiptItem
+ * 
+ */
+export type StockTransferReceiptItem = Prisma.StockTransferReceiptItemModel
+/**
+ * Model StockCount
+ * 
+ */
+export type StockCount = Prisma.StockCountModel
+/**
+ * Model StockCountItem
+ * 
+ */
+export type StockCountItem = Prisma.StockCountItemModel
+/**
+ * Model StockCountHistory
+ * 
+ */
+export type StockCountHistory = Prisma.StockCountHistoryModel
 /**
  * Model StockAdjustment
  * 

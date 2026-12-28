@@ -19,15 +19,26 @@ import { createSupplier } from "@/server/modules/finance/supplier.service";
 import { seedCurrencies } from "../../../prisma/seeds/currencies.seed";
 import {
   FINANCE_PERMISSION_KEYS,
+  PURCHASE_ORDER_PERMISSION_KEYS,
   seedPermissions,
 } from "../../../prisma/seeds/permissions.seed";
+import { transitionPurchaseOrder } from "@/server/modules/approvals/purchase-order.service";
 
 function loadTestDbUrl(): string {
-  const raw = fs.readFileSync("D:/StockPilot-360/.env", "utf8");
-  for (const line of raw.split(/\r?\n/)) {
-    const m = line.match(/^\s*TEST_DATABASE_URL\s*=\s*(.*)\s*$/);
-    if (!m) continue;
-    let val = m[1].trim();
+  const candidates: string[] = [];
+  if (process.env.TEST_DATABASE_URL?.trim()) {
+    candidates.push(process.env.TEST_DATABASE_URL.trim());
+  }
+  for (const envPath of [".env", "D:/StockPilot-360/.env"]) {
+    if (!fs.existsSync(envPath)) continue;
+    const raw = fs.readFileSync(envPath, "utf8");
+    for (const line of raw.split(/\r?\n/)) {
+      const m = line.match(/^\s*TEST_DATABASE_URL\s*=\s*(.*)\s*$/);
+      if (m) candidates.push(m[1].trim());
+    }
+  }
+  for (const candidate of candidates) {
+    let val = candidate;
     if (
       (val.startsWith('"') && val.endsWith('"')) ||
       (val.startsWith("'") && val.endsWith("'"))
@@ -187,6 +198,64 @@ describe("Phase 5F-6 FIFO Costing & COGS Backend (real PostgreSQL on stockpilot_
   afterAll(async () => {
     await prisma.$disconnect();
   });
+
+  async function createPurchaseOrderFixture(
+    suffix: string,
+    orderedQty: string,
+    receivedQty = "0.0000",
+    status: "DRAFT" | "APPROVED" = "APPROVED",
+  ) {
+    return prisma.purchaseOrder.create({
+      data: {
+        organizationId: orgA,
+        poNumber: `PO-GRN-${suffix}-${runId}`,
+        supplierId,
+        warehouseId: wh1Id,
+        currencyCode: "BDT",
+        orderDate: new Date("2026-12-01"),
+        status,
+        createdByUserId: ownerA.userId,
+        items: {
+          create: {
+            productId: prodAId,
+            orderedQty,
+            receivedQty,
+            unitPrice: "120.000000",
+          },
+        },
+      },
+      include: { items: true },
+    });
+  }
+
+  async function createDraftReceipt(
+    suffix: string,
+    purchaseOrderId: string,
+    poItemId: string,
+    receivedQty: string,
+  ) {
+    return prisma.goodsReceivedNote.create({
+      data: {
+        organizationId: orgA,
+        grnNumber: `GRN-GUARD-${suffix}-${runId}`,
+        supplierId,
+        warehouseId: wh1Id,
+        purchaseOrderId,
+        receivedDate: new Date("2026-12-12"),
+        receivedByUserId: ownerA.userId,
+        items: {
+          create: {
+            productId: prodAId,
+            poItemId,
+            receivedQty,
+            estimatedUnitCost: "120.000000",
+            currencyCode: "BDT",
+          },
+        },
+      },
+      include: { items: true },
+    });
+  }
 
   it("handles opening layer, GRN posting, landed cost allocation, duplicate guard, and closed period", async () => {
     // Closed period blocked
@@ -451,6 +520,95 @@ describe("Phase 5F-6 FIFO Costing & COGS Backend (real PostgreSQL on stockpilot_
     expect(finalBal!.quantity.toString()).toBe("3"); // 15 - 12 + 4 - 4 - 2 + 2 = 3
   });
 
+  it("persists PO submission, approval, rejection, send, cancellation, and serialized decisions", async () => {
+    const poWriter = makeActor({
+      userId: `po-writer-${runId}`,
+      organizationId: orgA,
+      permissions: new Set([...FINANCE_PERMISSION_KEYS, "PURCHASE_ORDER_WRITE"]),
+    });
+    const poApprover = makeActor({
+      userId: `po-approver-${runId}`,
+      organizationId: orgA,
+      permissions: new Set([...FINANCE_PERMISSION_KEYS, ...PURCHASE_ORDER_PERMISSION_KEYS]),
+    });
+    const draft = await createPurchaseOrderFixture("WORKFLOW", "10.0000", "0.0000", "DRAFT");
+
+    await expect(
+      transitionPurchaseOrder(prisma, poApprover, draft.id, { action: "APPROVE" }),
+    ).rejects.toMatchObject({ status: 409, code: "INVALID_PURCHASE_ORDER_TRANSITION" });
+    await transitionPurchaseOrder(prisma, poWriter, draft.id, { action: "SUBMIT_FOR_APPROVAL" });
+    await expect(
+      transitionPurchaseOrder(prisma, poWriter, draft.id, { action: "APPROVE" }),
+    ).rejects.toMatchObject({ status: 403, code: "PERMISSION_DENIED" });
+    await transitionPurchaseOrder(prisma, poApprover, draft.id, {
+      action: "REJECT",
+      reason: "Please correct the delivery date.",
+    });
+
+    const rejection = await prisma.auditLog.findFirstOrThrow({
+      where: {
+        organizationId: orgA,
+        resourceType: "PurchaseOrder",
+        resourceId: draft.id,
+        action: "REJECT_PURCHASE_ORDER",
+      },
+    });
+    expect(rejection.reason).toBe("Please correct the delivery date.");
+    expect(rejection.actorUserId).toBe(poApprover.userId);
+    expect(rejection.createdAt).toBeInstanceOf(Date);
+
+    const writerInOtherOrg = makeActor({
+      userId: `other-po-writer-${runId}`,
+      organizationId: orgB,
+      permissions: new Set([...FINANCE_PERMISSION_KEYS, "PURCHASE_ORDER_WRITE"]),
+    });
+    await expect(
+      transitionPurchaseOrder(prisma, writerInOtherOrg, draft.id, { action: "SUBMIT_FOR_APPROVAL" }),
+    ).rejects.toMatchObject({ status: 404, code: "PURCHASE_ORDER_NOT_FOUND" });
+
+    await transitionPurchaseOrder(prisma, poWriter, draft.id, { action: "SUBMIT_FOR_APPROVAL" });
+    await transitionPurchaseOrder(prisma, poApprover, draft.id, { action: "APPROVE" });
+    const sent = await transitionPurchaseOrder(prisma, poWriter, draft.id, { action: "SEND_TO_SUPPLIER" });
+    expect(sent.purchaseOrder.status).toBe("SENT_TO_SUPPLIER");
+    await expect(
+      transitionPurchaseOrder(prisma, poWriter, draft.id, { action: "CANCEL" }),
+    ).rejects.toMatchObject({ status: 409, code: "INVALID_PURCHASE_ORDER_TRANSITION" });
+
+    const cancelledDraft = await createPurchaseOrderFixture("CANCEL", "3.0000", "0.0000", "DRAFT");
+    const cancelled = await transitionPurchaseOrder(prisma, poWriter, cancelledDraft.id, {
+      action: "CANCEL",
+      reason: "Duplicate request",
+    });
+    expect(cancelled.purchaseOrder.status).toBe("CANCELLED");
+    await expect(
+      transitionPurchaseOrder(prisma, poWriter, cancelledDraft.id, { action: "SUBMIT_FOR_APPROVAL" }),
+    ).rejects.toMatchObject({ status: 409, code: "INVALID_PURCHASE_ORDER_TRANSITION" });
+
+    const concurrentDraft = await createPurchaseOrderFixture("DECISION-RACE", "5.0000", "0.0000", "DRAFT");
+    await transitionPurchaseOrder(prisma, poWriter, concurrentDraft.id, { action: "SUBMIT_FOR_APPROVAL" });
+    const decisions = await Promise.allSettled([
+      transitionPurchaseOrder(prisma, poApprover, concurrentDraft.id, { action: "APPROVE" }),
+      transitionPurchaseOrder(prisma, poApprover, concurrentDraft.id, {
+        action: "REJECT",
+        reason: "Concurrent rejection attempt",
+      }),
+    ]);
+    expect(decisions.filter((decision) => decision.status === "fulfilled")).toHaveLength(1);
+    const failedDecision = decisions.find((decision) => decision.status === "rejected");
+    expect(failedDecision).toMatchObject({
+      reason: { status: 409, code: "INVALID_PURCHASE_ORDER_TRANSITION" },
+    });
+    const decisionAudits = await prisma.auditLog.findMany({
+      where: {
+        organizationId: orgA,
+        resourceType: "PurchaseOrder",
+        resourceId: concurrentDraft.id,
+        action: { in: ["APPROVE_PURCHASE_ORDER", "REJECT_PURCHASE_ORDER"] },
+      },
+    });
+    expect(decisionAudits).toHaveLength(1);
+  });
+
   it("serializes concurrent FIFO stock consumptions without negative inventory or double-spend", async () => {
     await createOpeningInventoryCostLayer(prisma, ownerA, {
       warehouseId: wh1Id,
@@ -498,5 +656,84 @@ describe("Phase 5F-6 FIFO Costing & COGS Backend (real PostgreSQL on stockpilot_
       },
     });
     expect(bal!.quantity.toString()).toBe("3");
+  });
+
+  it("rejects invalid PO item links and excess quantities, and serializes concurrent GRN receipts", async () => {
+    const linkedPo = await createPurchaseOrderFixture("LINKED", "10.0000");
+    const otherPo = await createPurchaseOrderFixture("OTHER", "10.0000");
+    const wrongLinkGrn = await createDraftReceipt(
+      "WRONG-ITEM",
+      linkedPo.id,
+      otherPo.items[0].id,
+      "2.0000",
+    );
+
+    await expect(postGrnToCostLayers(prisma, ownerA, wrongLinkGrn.id)).rejects.toMatchObject({
+      status: 422,
+      code: "PO_ITEM_LINK_MISMATCH",
+    });
+    expect(
+      (await prisma.goodsReceivedNote.findUniqueOrThrow({
+        where: { organizationId_id: { organizationId: orgA, id: wrongLinkGrn.id } },
+      })).status,
+    ).toBe("DRAFT");
+    expect(
+      (await prisma.purchaseOrderItem.findUniqueOrThrow({
+        where: { organizationId_id: { organizationId: orgA, id: linkedPo.items[0].id } },
+      })).receivedQty.toString(),
+    ).toBe("0");
+
+    const nearlyReceivedPo = await createPurchaseOrderFixture("EXCESS", "10.0000", "8.0000");
+    const excessiveGrn = await createDraftReceipt(
+      "EXCESS",
+      nearlyReceivedPo.id,
+      nearlyReceivedPo.items[0].id,
+      "3.0000",
+    );
+    await expect(postGrnToCostLayers(prisma, ownerA, excessiveGrn.id)).rejects.toMatchObject({
+      status: 422,
+      code: "PO_RECEIPT_EXCEEDS_OUTSTANDING",
+    });
+    expect(
+      (await prisma.purchaseOrderItem.findUniqueOrThrow({
+        where: { organizationId_id: { organizationId: orgA, id: nearlyReceivedPo.items[0].id } },
+      })).receivedQty.toString(),
+    ).toBe("8");
+
+    const concurrentPo = await createPurchaseOrderFixture("RACE", "10.0000");
+    const concurrentGrnA = await createDraftReceipt(
+      "RACE-A",
+      concurrentPo.id,
+      concurrentPo.items[0].id,
+      "6.0000",
+    );
+    const concurrentGrnB = await createDraftReceipt(
+      "RACE-B",
+      concurrentPo.id,
+      concurrentPo.items[0].id,
+      "6.0000",
+    );
+    const results = await Promise.allSettled([
+      postGrnToCostLayers(prisma, ownerA, concurrentGrnA.id),
+      postGrnToCostLayers(prisma, ownerA, concurrentGrnB.id),
+    ]);
+
+    expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    const rejected = results.filter((result) => result.status === "rejected");
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0]).toMatchObject({
+      reason: { status: 422, code: "PO_RECEIPT_EXCEEDS_OUTSTANDING" },
+    });
+    expect(
+      (await prisma.purchaseOrderItem.findUniqueOrThrow({
+        where: { organizationId_id: { organizationId: orgA, id: concurrentPo.items[0].id } },
+      })).receivedQty.toString(),
+    ).toBe("6");
+    const concurrentStatuses = await prisma.goodsReceivedNote.findMany({
+      where: { organizationId: orgA, id: { in: [concurrentGrnA.id, concurrentGrnB.id] } },
+      select: { status: true },
+    });
+    expect(concurrentStatuses.filter((grn) => grn.status === "POSTED")).toHaveLength(1);
+    expect(concurrentStatuses.filter((grn) => grn.status === "DRAFT")).toHaveLength(1);
   });
 });

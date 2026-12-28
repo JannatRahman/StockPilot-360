@@ -28,6 +28,46 @@ import {
   TransferActivityChart,
 } from "@/components/dashboards/warehouse-manager/WarehouseCharts";
 import { calculatePOQuantities } from "@/lib/warehouse-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+const LIVE_SNAPSHOT_PAGE_SIZE = 7;
+
+interface LiveInventoryRecord {
+  productId: string;
+  productName: string;
+  productSku: string;
+  productStatus: string;
+  warehouseName: string;
+  warehouseCode: string;
+  quantity: string;
+  updatedAt: string;
+}
+
+interface LiveInventoryResponse {
+  items: LiveInventoryRecord[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+interface LiveGrnRecord {
+  id: string;
+  grnNumber: string;
+  status: string;
+  receivedDate: string;
+  supplier: { name: string; code: string };
+  warehouse: { name: string; code: string };
+  purchaseOrder: { poNumber: string } | null;
+  itemCount: number;
+}
+
+interface LiveGrnResponse {
+  items: LiveGrnRecord[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 const MONTHLY_FLOW = [
   { period: "Jul", received: 210, dispatched: 175 },
@@ -39,6 +79,17 @@ const MONTHLY_FLOW = [
 ];
 
 export default function WarehouseDashboardPage() {
+  const organization = useOrganization();
+  const liveInventory = useLiveApiQuery<LiveInventoryResponse>(
+    organization.organizationId
+      ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_SNAPSHOT_PAGE_SIZE}`
+      : null,
+  );
+  const liveGrns = useLiveApiQuery<LiveGrnResponse>(
+    organization.organizationId
+      ? `/api/v1/goods-received-notes?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_SNAPSHOT_PAGE_SIZE}`
+      : null,
+  );
   const {
     warehouses,
     products,
@@ -214,6 +265,109 @@ export default function WarehouseDashboardPage() {
           </div>
         }
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Warehouse Snapshot</h2>
+          <span className="text-xs text-slate-500">
+            {organization.organization?.name ?? "Selected organization"}
+          </span>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-lg border border-[#D5CEA3]/70 p-3">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold text-[#1A120B]">Inventory Balances</h3>
+              <span className="text-[11px] text-slate-500">
+                {liveInventory.data?.total ?? 0} total records
+              </span>
+            </div>
+            <LiveDataStatusStrip
+              label="inventory balances"
+              loading={organization.loading || liveInventory.loading}
+              error={organization.error || liveInventory.error}
+              empty={
+                !organization.loading &&
+                !liveInventory.loading &&
+                !organization.error &&
+                !liveInventory.error &&
+                (liveInventory.data?.total ?? 0) === 0
+              }
+              organizationName={organization.organization?.name}
+              onRefresh={() => {
+                organization.refetch();
+                liveInventory.refetch();
+              }}
+              emptyMessage="No live inventory balance records found."
+            />
+            {!organization.loading &&
+            !liveInventory.loading &&
+            !organization.error &&
+            !liveInventory.error &&
+            liveInventory.data?.items.length ? (
+              <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
+                {liveInventory.data.items.slice(0, 3).map((item) => (
+                  <li key={`${item.warehouseCode}:${item.productId}`} className="py-2 text-xs">
+                    <p className="font-medium text-[#1A120B]">
+                      {item.productName} ({item.productSku}) · {item.productStatus}
+                    </p>
+                    <p className="mt-0.5 text-slate-600">
+                      {item.warehouseName} ({item.warehouseCode}) · Quantity {item.quantity}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+
+          <div className="rounded-lg border border-[#D5CEA3]/70 p-3">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold text-[#1A120B]">Goods Received Notes</h3>
+              <span className="text-[11px] text-slate-500">
+                {liveGrns.data?.total ?? 0} total GRNs
+              </span>
+            </div>
+            <LiveDataStatusStrip
+              label="goods received notes"
+              loading={organization.loading || liveGrns.loading}
+              error={organization.error || liveGrns.error}
+              empty={
+                !organization.loading &&
+                !liveGrns.loading &&
+                !organization.error &&
+                !liveGrns.error &&
+                (liveGrns.data?.total ?? 0) === 0
+              }
+              organizationName={organization.organization?.name}
+              onRefresh={() => {
+                organization.refetch();
+                liveGrns.refetch();
+              }}
+              emptyMessage="No live goods received notes found."
+            />
+            {!organization.loading &&
+            !liveGrns.loading &&
+            !organization.error &&
+            !liveGrns.error &&
+            liveGrns.data?.items.length ? (
+              <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
+                {liveGrns.data.items.slice(0, 3).map((grn) => (
+                  <li key={grn.id} className="py-2 text-xs">
+                    <p className="font-medium text-[#1A120B]">
+                      {grn.grnNumber} · {grn.status} · Received {grn.receivedDate}
+                    </p>
+                    <p className="mt-0.5 text-slate-600">
+                      {grn.supplier.name} ({grn.supplier.code}) · {grn.warehouse.name} ({grn.warehouse.code}) · {grn.itemCount} items
+                    </p>
+                    {grn.purchaseOrder ? (
+                      <p className="mt-0.5 text-slate-600">PO: {grn.purchaseOrder.poNumber}</p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </div>
+      </section>
 
       {/* Quick Actions */}
       <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">

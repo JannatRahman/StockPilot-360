@@ -9,9 +9,9 @@ import type { RoleKey } from "@/types/role";
 
 const EMPTY_ROLES: ReadonlySet<RoleKey> = new Set<RoleKey>();
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   try {
-    const session = requireTenantSession(request);
+    const session = await requireTenantSession(request);
     const url = new URL(request.url);
     const data = listAuditLogs(session.organizationId, {
       search: url.searchParams.get("search"),
@@ -29,9 +29,9 @@ export function GET(request: Request) {
   }
 }
 
-function rejectAuditMutation(request: Request, method: string) {
+async function rejectAuditMutation(request: Request, method: string) {
   try {
-    const session = requireTenantSession(request);
+    const session = await requireTenantSession(request);
     appendAuditLog({
       organizationId: session.organizationId,
       user: session.userName,
@@ -49,15 +49,15 @@ function rejectAuditMutation(request: Request, method: string) {
   }
 }
 
-export function POST(request: Request) {
+export async function POST(request: Request) {
   return rejectAuditMutation(request, "POST");
 }
-export function PUT(request: Request) {
+export async function PUT(request: Request) {
   return rejectAuditMutation(request, "PUT");
 }
-export function PATCH(request: Request) {
+export async function PATCH(request: Request) {
   return rejectAuditMutation(request, "PATCH");
 }
-export function DELETE(request: Request) {
+export async function DELETE(request: Request) {
   return rejectAuditMutation(request, "DELETE");
 }

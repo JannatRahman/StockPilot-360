@@ -327,6 +327,8 @@ export type StockAdjustmentWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionListRelationFilter
+  countItems?: Prisma.StockCountItemListRelationFilter
 }
 
 export type StockAdjustmentOrderByWithRelationInput = {
@@ -351,6 +353,8 @@ export type StockAdjustmentOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   warehouse?: Prisma.WarehouseOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionOrderByRelationAggregateInput
+  countItems?: Prisma.StockCountItemOrderByRelationAggregateInput
 }
 
 export type StockAdjustmentWhereUniqueInput = Prisma.AtLeast<{
@@ -381,6 +385,8 @@ export type StockAdjustmentWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionListRelationFilter
+  countItems?: Prisma.StockCountItemListRelationFilter
 }, "id" | "organizationId_adjustmentNumber" | "organizationId_id" | "organizationId_idempotencyKey">
 
 export type StockAdjustmentOrderByWithAggregationInput = {
@@ -452,6 +458,8 @@ export type StockAdjustmentCreateInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutStockAdjustmentsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutStockAdjustmentsInput
   product: Prisma.ProductCreateNestedOneWithoutStockAdjustmentsInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentUncheckedCreateInput = {
@@ -473,6 +481,8 @@ export type StockAdjustmentUncheckedCreateInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentUpdateInput = {
@@ -494,6 +504,8 @@ export type StockAdjustmentUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockAdjustmentsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutStockAdjustmentsNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentUncheckedUpdateInput = {
@@ -515,6 +527,8 @@ export type StockAdjustmentUncheckedUpdateInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentCreateManyInput = {
@@ -585,6 +599,11 @@ export type StockAdjustmentListRelationFilter = {
 
 export type StockAdjustmentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type StockAdjustmentNullableScalarRelationFilter = {
+  is?: Prisma.StockAdjustmentWhereInput | null
+  isNot?: Prisma.StockAdjustmentWhereInput | null
 }
 
 export type StockAdjustmentOrganizationIdAdjustmentNumberCompoundUniqueInput = {
@@ -801,6 +820,38 @@ export type StockAdjustmentUncheckedUpdateManyWithoutWarehouseNestedInput = {
   deleteMany?: Prisma.StockAdjustmentScalarWhereInput | Prisma.StockAdjustmentScalarWhereInput[]
 }
 
+export type StockAdjustmentCreateNestedOneWithoutPurchaseReturnInspectionsInput = {
+  create?: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutPurchaseReturnInspectionsInput, Prisma.StockAdjustmentUncheckedCreateWithoutPurchaseReturnInspectionsInput>
+  connectOrCreate?: Prisma.StockAdjustmentCreateOrConnectWithoutPurchaseReturnInspectionsInput
+  connect?: Prisma.StockAdjustmentWhereUniqueInput
+}
+
+export type StockAdjustmentUpdateOneWithoutPurchaseReturnInspectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutPurchaseReturnInspectionsInput, Prisma.StockAdjustmentUncheckedCreateWithoutPurchaseReturnInspectionsInput>
+  connectOrCreate?: Prisma.StockAdjustmentCreateOrConnectWithoutPurchaseReturnInspectionsInput
+  upsert?: Prisma.StockAdjustmentUpsertWithoutPurchaseReturnInspectionsInput
+  disconnect?: Prisma.StockAdjustmentWhereInput | boolean
+  delete?: Prisma.StockAdjustmentWhereInput | boolean
+  connect?: Prisma.StockAdjustmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockAdjustmentUpdateToOneWithWhereWithoutPurchaseReturnInspectionsInput, Prisma.StockAdjustmentUpdateWithoutPurchaseReturnInspectionsInput>, Prisma.StockAdjustmentUncheckedUpdateWithoutPurchaseReturnInspectionsInput>
+}
+
+export type StockAdjustmentCreateNestedOneWithoutCountItemsInput = {
+  create?: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutCountItemsInput, Prisma.StockAdjustmentUncheckedCreateWithoutCountItemsInput>
+  connectOrCreate?: Prisma.StockAdjustmentCreateOrConnectWithoutCountItemsInput
+  connect?: Prisma.StockAdjustmentWhereUniqueInput
+}
+
+export type StockAdjustmentUpdateOneWithoutCountItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutCountItemsInput, Prisma.StockAdjustmentUncheckedCreateWithoutCountItemsInput>
+  connectOrCreate?: Prisma.StockAdjustmentCreateOrConnectWithoutCountItemsInput
+  upsert?: Prisma.StockAdjustmentUpsertWithoutCountItemsInput
+  disconnect?: Prisma.StockAdjustmentWhereInput | boolean
+  delete?: Prisma.StockAdjustmentWhereInput | boolean
+  connect?: Prisma.StockAdjustmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockAdjustmentUpdateToOneWithWhereWithoutCountItemsInput, Prisma.StockAdjustmentUpdateWithoutCountItemsInput>, Prisma.StockAdjustmentUncheckedUpdateWithoutCountItemsInput>
+}
+
 export type EnumStockAdjustmentTypeFieldUpdateOperationsInput = {
   set?: $Enums.StockAdjustmentType
 }
@@ -827,6 +878,8 @@ export type StockAdjustmentCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   warehouse: Prisma.WarehouseCreateNestedOneWithoutStockAdjustmentsInput
   product: Prisma.ProductCreateNestedOneWithoutStockAdjustmentsInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentUncheckedCreateWithoutOrganizationInput = {
@@ -847,6 +900,8 @@ export type StockAdjustmentUncheckedCreateWithoutOrganizationInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentCreateOrConnectWithoutOrganizationInput = {
@@ -917,6 +972,8 @@ export type StockAdjustmentCreateWithoutProductInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutStockAdjustmentsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutStockAdjustmentsInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentUncheckedCreateWithoutProductInput = {
@@ -936,6 +993,8 @@ export type StockAdjustmentUncheckedCreateWithoutProductInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentCreateOrConnectWithoutProductInput = {
@@ -982,6 +1041,8 @@ export type StockAdjustmentCreateWithoutWarehouseInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutStockAdjustmentsInput
   product: Prisma.ProductCreateNestedOneWithoutStockAdjustmentsInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentUncheckedCreateWithoutWarehouseInput = {
@@ -1001,6 +1062,8 @@ export type StockAdjustmentUncheckedCreateWithoutWarehouseInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedCreateNestedManyWithoutStockAdjustmentInput
+  countItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutAdjustmentInput
 }
 
 export type StockAdjustmentCreateOrConnectWithoutWarehouseInput = {
@@ -1027,6 +1090,214 @@ export type StockAdjustmentUpdateWithWhereUniqueWithoutWarehouseInput = {
 export type StockAdjustmentUpdateManyWithWhereWithoutWarehouseInput = {
   where: Prisma.StockAdjustmentScalarWhereInput
   data: Prisma.XOR<Prisma.StockAdjustmentUpdateManyMutationInput, Prisma.StockAdjustmentUncheckedUpdateManyWithoutWarehouseInput>
+}
+
+export type StockAdjustmentCreateWithoutPurchaseReturnInspectionsInput = {
+  id?: string
+  adjustmentNumber: string
+  type: $Enums.StockAdjustmentType
+  quantityDelta: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
+  reason: string
+  adjustmentDate: Date | string
+  status?: $Enums.StockAdjustmentStatus
+  createdByUserId: string
+  postedByUserId?: string | null
+  postedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutStockAdjustmentsInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutStockAdjustmentsInput
+  product: Prisma.ProductCreateNestedOneWithoutStockAdjustmentsInput
+  countItems?: Prisma.StockCountItemCreateNestedManyWithoutAdjustmentInput
+}
+
+export type StockAdjustmentUncheckedCreateWithoutPurchaseReturnInspectionsInput = {
+  id?: string
+  organizationId: string
+  adjustmentNumber: string
+  warehouseId: string
+  productId: string
+  type: $Enums.StockAdjustmentType
+  quantityDelta: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
+  reason: string
+  adjustmentDate: Date | string
+  status?: $Enums.StockAdjustmentStatus
+  createdByUserId: string
+  postedByUserId?: string | null
+  postedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  countItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutAdjustmentInput
+}
+
+export type StockAdjustmentCreateOrConnectWithoutPurchaseReturnInspectionsInput = {
+  where: Prisma.StockAdjustmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutPurchaseReturnInspectionsInput, Prisma.StockAdjustmentUncheckedCreateWithoutPurchaseReturnInspectionsInput>
+}
+
+export type StockAdjustmentUpsertWithoutPurchaseReturnInspectionsInput = {
+  update: Prisma.XOR<Prisma.StockAdjustmentUpdateWithoutPurchaseReturnInspectionsInput, Prisma.StockAdjustmentUncheckedUpdateWithoutPurchaseReturnInspectionsInput>
+  create: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutPurchaseReturnInspectionsInput, Prisma.StockAdjustmentUncheckedCreateWithoutPurchaseReturnInspectionsInput>
+  where?: Prisma.StockAdjustmentWhereInput
+}
+
+export type StockAdjustmentUpdateToOneWithWhereWithoutPurchaseReturnInspectionsInput = {
+  where?: Prisma.StockAdjustmentWhereInput
+  data: Prisma.XOR<Prisma.StockAdjustmentUpdateWithoutPurchaseReturnInspectionsInput, Prisma.StockAdjustmentUncheckedUpdateWithoutPurchaseReturnInspectionsInput>
+}
+
+export type StockAdjustmentUpdateWithoutPurchaseReturnInspectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumStockAdjustmentTypeFieldUpdateOperationsInput | $Enums.StockAdjustmentType
+  quantityDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockAdjustmentStatusFieldUpdateOperationsInput | $Enums.StockAdjustmentStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  postedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  countItems?: Prisma.StockCountItemUpdateManyWithoutAdjustmentNestedInput
+}
+
+export type StockAdjustmentUncheckedUpdateWithoutPurchaseReturnInspectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumStockAdjustmentTypeFieldUpdateOperationsInput | $Enums.StockAdjustmentType
+  quantityDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockAdjustmentStatusFieldUpdateOperationsInput | $Enums.StockAdjustmentStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  postedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  countItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutAdjustmentNestedInput
+}
+
+export type StockAdjustmentCreateWithoutCountItemsInput = {
+  id?: string
+  adjustmentNumber: string
+  type: $Enums.StockAdjustmentType
+  quantityDelta: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
+  reason: string
+  adjustmentDate: Date | string
+  status?: $Enums.StockAdjustmentStatus
+  createdByUserId: string
+  postedByUserId?: string | null
+  postedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutStockAdjustmentsInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutStockAdjustmentsInput
+  product: Prisma.ProductCreateNestedOneWithoutStockAdjustmentsInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionCreateNestedManyWithoutStockAdjustmentInput
+}
+
+export type StockAdjustmentUncheckedCreateWithoutCountItemsInput = {
+  id?: string
+  organizationId: string
+  adjustmentNumber: string
+  warehouseId: string
+  productId: string
+  type: $Enums.StockAdjustmentType
+  quantityDelta: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: string | null
+  reason: string
+  adjustmentDate: Date | string
+  status?: $Enums.StockAdjustmentStatus
+  createdByUserId: string
+  postedByUserId?: string | null
+  postedAt?: Date | string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedCreateNestedManyWithoutStockAdjustmentInput
+}
+
+export type StockAdjustmentCreateOrConnectWithoutCountItemsInput = {
+  where: Prisma.StockAdjustmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutCountItemsInput, Prisma.StockAdjustmentUncheckedCreateWithoutCountItemsInput>
+}
+
+export type StockAdjustmentUpsertWithoutCountItemsInput = {
+  update: Prisma.XOR<Prisma.StockAdjustmentUpdateWithoutCountItemsInput, Prisma.StockAdjustmentUncheckedUpdateWithoutCountItemsInput>
+  create: Prisma.XOR<Prisma.StockAdjustmentCreateWithoutCountItemsInput, Prisma.StockAdjustmentUncheckedCreateWithoutCountItemsInput>
+  where?: Prisma.StockAdjustmentWhereInput
+}
+
+export type StockAdjustmentUpdateToOneWithWhereWithoutCountItemsInput = {
+  where?: Prisma.StockAdjustmentWhereInput
+  data: Prisma.XOR<Prisma.StockAdjustmentUpdateWithoutCountItemsInput, Prisma.StockAdjustmentUncheckedUpdateWithoutCountItemsInput>
+}
+
+export type StockAdjustmentUpdateWithoutCountItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumStockAdjustmentTypeFieldUpdateOperationsInput | $Enums.StockAdjustmentType
+  quantityDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockAdjustmentStatusFieldUpdateOperationsInput | $Enums.StockAdjustmentStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  postedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUpdateManyWithoutStockAdjustmentNestedInput
+}
+
+export type StockAdjustmentUncheckedUpdateWithoutCountItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumStockAdjustmentTypeFieldUpdateOperationsInput | $Enums.StockAdjustmentType
+  quantityDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  adjustmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStockAdjustmentStatusFieldUpdateOperationsInput | $Enums.StockAdjustmentStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  postedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedUpdateManyWithoutStockAdjustmentNestedInput
 }
 
 export type StockAdjustmentCreateManyOrganizationInput = {
@@ -1067,6 +1338,8 @@ export type StockAdjustmentUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutStockAdjustmentsNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentUncheckedUpdateWithoutOrganizationInput = {
@@ -1087,6 +1360,8 @@ export type StockAdjustmentUncheckedUpdateWithoutOrganizationInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1146,6 +1421,8 @@ export type StockAdjustmentUpdateWithoutProductInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockAdjustmentsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentUncheckedUpdateWithoutProductInput = {
@@ -1165,6 +1442,8 @@ export type StockAdjustmentUncheckedUpdateWithoutProductInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentUncheckedUpdateManyWithoutProductInput = {
@@ -1223,6 +1502,8 @@ export type StockAdjustmentUpdateWithoutWarehouseInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutStockAdjustmentsNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutStockAdjustmentsNestedInput
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentUncheckedUpdateWithoutWarehouseInput = {
@@ -1242,6 +1523,8 @@ export type StockAdjustmentUncheckedUpdateWithoutWarehouseInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseReturnInspections?: Prisma.PurchaseReturnInspectionUncheckedUpdateManyWithoutStockAdjustmentNestedInput
+  countItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutAdjustmentNestedInput
 }
 
 export type StockAdjustmentUncheckedUpdateManyWithoutWarehouseInput = {
@@ -1263,6 +1546,44 @@ export type StockAdjustmentUncheckedUpdateManyWithoutWarehouseInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type StockAdjustmentCountOutputType
+ */
+
+export type StockAdjustmentCountOutputType = {
+  purchaseReturnInspections: number
+  countItems: number
+}
+
+export type StockAdjustmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  purchaseReturnInspections?: boolean | StockAdjustmentCountOutputTypeCountPurchaseReturnInspectionsArgs
+  countItems?: boolean | StockAdjustmentCountOutputTypeCountCountItemsArgs
+}
+
+/**
+ * StockAdjustmentCountOutputType without action
+ */
+export type StockAdjustmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockAdjustmentCountOutputType
+   */
+  select?: Prisma.StockAdjustmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * StockAdjustmentCountOutputType without action
+ */
+export type StockAdjustmentCountOutputTypeCountPurchaseReturnInspectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseReturnInspectionWhereInput
+}
+
+/**
+ * StockAdjustmentCountOutputType without action
+ */
+export type StockAdjustmentCountOutputTypeCountCountItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockCountItemWhereInput
+}
 
 
 export type StockAdjustmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1287,6 +1608,9 @@ export type StockAdjustmentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchaseReturnInspections?: boolean | Prisma.StockAdjustment$purchaseReturnInspectionsArgs<ExtArgs>
+  countItems?: boolean | Prisma.StockAdjustment$countItemsArgs<ExtArgs>
+  _count?: boolean | Prisma.StockAdjustmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockAdjustment"]>
 
 export type StockAdjustmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1363,6 +1687,9 @@ export type StockAdjustmentInclude<ExtArgs extends runtime.Types.Extensions.Inte
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchaseReturnInspections?: boolean | Prisma.StockAdjustment$purchaseReturnInspectionsArgs<ExtArgs>
+  countItems?: boolean | Prisma.StockAdjustment$countItemsArgs<ExtArgs>
+  _count?: boolean | Prisma.StockAdjustmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StockAdjustmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1381,6 +1708,8 @@ export type $StockAdjustmentPayload<ExtArgs extends runtime.Types.Extensions.Int
     organization: Prisma.$OrganizationPayload<ExtArgs>
     warehouse: Prisma.$WarehousePayload<ExtArgs>
     product: Prisma.$ProductPayload<ExtArgs>
+    purchaseReturnInspections: Prisma.$PurchaseReturnInspectionPayload<ExtArgs>[]
+    countItems: Prisma.$StockCountItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1798,6 +2127,8 @@ export interface Prisma__StockAdjustmentClient<T, Null = never, ExtArgs extends 
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   warehouse<T extends Prisma.WarehouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseClient<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  purchaseReturnInspections<T extends Prisma.StockAdjustment$purchaseReturnInspectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockAdjustment$purchaseReturnInspectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnInspectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  countItems<T extends Prisma.StockAdjustment$countItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockAdjustment$countItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2243,6 +2574,54 @@ export type StockAdjustmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many StockAdjustments to delete.
    */
   limit?: number
+}
+
+/**
+ * StockAdjustment.purchaseReturnInspections
+ */
+export type StockAdjustment$purchaseReturnInspectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseReturnInspection
+   */
+  select?: Prisma.PurchaseReturnInspectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseReturnInspection
+   */
+  omit?: Prisma.PurchaseReturnInspectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseReturnInspectionInclude<ExtArgs> | null
+  where?: Prisma.PurchaseReturnInspectionWhereInput
+  orderBy?: Prisma.PurchaseReturnInspectionOrderByWithRelationInput | Prisma.PurchaseReturnInspectionOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseReturnInspectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseReturnInspectionScalarFieldEnum | Prisma.PurchaseReturnInspectionScalarFieldEnum[]
+}
+
+/**
+ * StockAdjustment.countItems
+ */
+export type StockAdjustment$countItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockCountItem
+   */
+  select?: Prisma.StockCountItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockCountItem
+   */
+  omit?: Prisma.StockCountItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockCountItemInclude<ExtArgs> | null
+  where?: Prisma.StockCountItemWhereInput
+  orderBy?: Prisma.StockCountItemOrderByWithRelationInput | Prisma.StockCountItemOrderByWithRelationInput[]
+  cursor?: Prisma.StockCountItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockCountItemScalarFieldEnum | Prisma.StockCountItemScalarFieldEnum[]
 }
 
 /**

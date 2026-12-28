@@ -39,6 +39,8 @@ import {
   formatCentsCompact,
 } from "@/lib/inventory-manager/calculations";
 import type { CostingMethod } from "@/types/inventory-manager";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 
 type ReportTab =
   | "summary"
@@ -52,6 +54,12 @@ type ReportTab =
   | "velocity";
 
 export default function InventoryReportsPage() {
+  const org = useOrganization();
+  const liveBalances = useLiveApiQuery<{ total: number; items: Array<{ productId: string; productName: string; productSku: string; productStatus: string; warehouseId: string; warehouseName: string; warehouseCode: string; quantity: string; updatedAt: string }> }>(
+    org.organizationId
+      ? `/api/v1/inventory?organizationId=${encodeURIComponent(org.organizationId)}&page=1&pageSize=8`
+      : null,
+  );
   const {
     warehouses,
     categories,
@@ -324,6 +332,42 @@ export default function InventoryReportsPage() {
           value={summary.expiredBatches}
           icon={CalendarClock}
         />
+      </section>
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Inventory Balances</h2>
+          <span className="text-xs text-slate-500">{liveBalances.data?.total ?? 0} total balances</span>
+        </div>
+        <LiveDataStatusStrip
+          label="Inventory balances"
+          loading={org.loading || liveBalances.loading}
+          error={org.error || liveBalances.error}
+          empty={!org.loading && !liveBalances.loading && !org.error && !liveBalances.error && (liveBalances.data?.total ?? 0) === 0}
+          organizationName={org.organization?.name}
+          onRefresh={() => { org.refetch(); liveBalances.refetch(); }}
+          emptyMessage="No live inventory balances found for this organization."
+        />
+        {!org.loading && !liveBalances.loading && !org.error && !liveBalances.error && liveBalances.data?.items.length ? (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
+                <tr><th className="px-3 py-2">Product</th><th className="px-3 py-2">Warehouse</th><th className="px-3 py-2">Quantity</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Updated</th></tr>
+              </thead>
+              <tbody className="divide-y divide-[#D5CEA3]/70">
+                {liveBalances.data.items.map((balance) => (
+                  <tr key={`${balance.productId}:${balance.warehouseId}`}>
+                    <td className="px-3 py-2"><span className="font-medium">{balance.productName}</span><span className="ml-2 font-mono text-slate-500">{balance.productSku}</span></td>
+                    <td className="px-3 py-2">{balance.warehouseName} ({balance.warehouseCode})</td>
+                    <td className="px-3 py-2">{balance.quantity}</td>
+                    <td className="px-3 py-2">{balance.productStatus}</td>
+                    <td className="px-3 py-2">{new Date(balance.updatedAt).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
       </section>
 
       {/* Report Tabs */}

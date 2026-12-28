@@ -1,5 +1,8 @@
 ﻿import { READ_ONLY_ROLES, VALID_ROLES, type RoleKey, type TenantSession } from "@/types/role";
 
+import { requireVerifiedOrgMember } from "@/server/modules/core/auth-session";
+import { FinanceAuthError, type VerifiedFinanceActor } from "@/server/modules/finance/auth";
+
 export class SecurityError extends Error {
   readonly status: 401 | 403 | 400 | 404 | 422;
   readonly code: string;
@@ -27,19 +30,22 @@ export function resolveRole(raw: string | null): RoleKey | null {
   return normalized as RoleKey;
 }
 
-/**
- * Resolves tenant session context from request headers.
- * NOTE: Once Better Auth + PostgreSQL sessions are connected, replace header
- * extraction with verified server-side database session & membership lookup.
- * Requests without organizationId or a valid role fail closed (401/403).
- */
-export function requireTenantSession(request: Request): TenantSession {
-  const organizationId = request.headers.get("x-organization-id")?.trim();
-  const userId = request.headers.get("x-user-id")?.trim();
-  const userName = request.headers.get("x-user-name")?.trim() || "Authenticated User";
-  const role = resolveRole(request.headers.get("x-user-role"));
+type ResolveVerifiedOrgMember = (
+  headers: Headers,
+  organizationId: string,
+) => Promise<VerifiedFinanceActor>;
 
-  if (!organizationId || !userId || !role) {
+/**
+ * Uses x-organization-id only to select the requested tenant. Identity and
+ * effective role always come from a verified Better Auth session and an active
+ * database membership in that tenant.
+ */
+export async function requireTenantSession(
+  request: Request,
+  resolveMember: ResolveVerifiedOrgMember = requireVerifiedOrgMember,
+): Promise<TenantSession> {
+  const organizationId = request.headers.get("x-organization-id")?.trim();
+  if (!organizationId) {
     throw new SecurityError(
       401,
       "UNAUTHORIZED",
@@ -47,10 +53,28 @@ export function requireTenantSession(request: Request): TenantSession {
     );
   }
 
+  let actor: VerifiedFinanceActor;
+  try {
+    actor = await resolveMember(request.headers, organizationId);
+  } catch (error) {
+    if (error instanceof FinanceAuthError) {
+      throw new SecurityError(error.status, error.code, error.message);
+    }
+    throw error;
+  }
+
+  const roles = actor.roleKeys
+    .map((key) => resolveRole(key))
+    .filter((role): role is RoleKey => role !== null);
+  if (roles.length === 0) {
+    throw new SecurityError(403, "ROLE_REQUIRED", "An active organization role is required.");
+  }
+
+  const role = roles.find((candidate) => !READ_ONLY_ROLES.has(candidate)) ?? roles[0];
   return {
-    userId,
-    userName,
-    organizationId,
+    userId: actor.userId,
+    userName: actor.name,
+    organizationId: actor.organizationId,
     role,
   };
 }

@@ -33,10 +33,43 @@ import {
   formatNumber,
 } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
+import {
+  LiveDataStatusStrip,
+  useLiveApiQuery,
+} from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 
 type ReportTab = "inventory" | "alerts" | "valuation";
+const LIVE_VALUATION_PAGE_SIZE = 7;
+
+interface LiveInventoryValuation {
+  warehouseName: string;
+  warehouseCode: string;
+  productName: string;
+  productSku: string;
+  currencyCode: string;
+  quantityOnHand: string;
+  totalValuation: string;
+  weightedAvgUnitCost: string;
+  openLayerCount: number;
+}
+
+interface LiveInventoryValuationResponse {
+  asOfDate: string;
+  mode: string;
+  items: LiveInventoryValuation[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 export function AuditorReportsView() {
+  const organization = useOrganization();
+  const liveValuation = useLiveApiQuery<LiveInventoryValuationResponse>(
+    organization.organizationId
+      ? `/api/v1/finance/reports/inventory-valuation?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_VALUATION_PAGE_SIZE}`
+      : null,
+  );
   const [activeTab, setActiveTab] = useState<ReportTab>("valuation");
 
   const valuationSummary = useMemo(() => {
@@ -127,6 +160,69 @@ export function AuditorReportsView() {
           </button>
         }
       />
+
+      <PanelCard
+        title="Live Inventory Valuation"
+        subtitle={`${liveValuation.data?.total ?? 0} persistent valuation rows${liveValuation.data ? ` · ${liveValuation.data.mode} · As of ${liveValuation.data.asOfDate}` : ""}`}
+      >
+        <div className="p-4">
+          <LiveDataStatusStrip
+            label="inventory valuation"
+            loading={organization.loading || liveValuation.loading}
+            error={organization.error || liveValuation.error}
+            empty={
+              !organization.loading &&
+              !liveValuation.loading &&
+              !organization.error &&
+              !liveValuation.error &&
+              (liveValuation.data?.total ?? 0) === 0
+            }
+            organizationName={organization.organization?.name}
+            onRefresh={() => {
+              organization.refetch();
+              liveValuation.refetch();
+            }}
+            emptyMessage="No persistent inventory valuation rows were returned for this organization."
+          />
+          {!organization.loading &&
+          !liveValuation.loading &&
+          !organization.error &&
+          !liveValuation.error &&
+          (liveValuation.data?.items.length ?? 0) > 0 ? (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[880px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#e5eae5] bg-[#fbfcfa] text-[11px] font-semibold uppercase tracking-wider text-[#697870] dark:border-[#24352e] dark:bg-[#192621] dark:text-[#91a59b]">
+                    <th className="px-4 py-3">Warehouse</th>
+                    <th className="px-4 py-3">Product / SKU</th>
+                    <th className="px-4 py-3">Currency</th>
+                    <th className="px-4 py-3 text-right">Quantity</th>
+                    <th className="px-4 py-3 text-right">Valuation</th>
+                    <th className="px-4 py-3 text-right">Weighted Avg Unit Cost</th>
+                    <th className="px-4 py-3 text-right">Open Layers</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#edf0ed] dark:divide-[#1d2c26]">
+                  {liveValuation.data?.items.map((row) => (
+                    <tr key={`${row.warehouseCode}-${row.productSku}-${row.currencyCode}`}>
+                      <td className="px-4 py-3 text-xs">{row.warehouseName} ({row.warehouseCode})</td>
+                      <td className="px-4 py-3 text-xs">
+                        <p className="font-semibold text-[#17231f] dark:text-[#e8f0ec]">{row.productName}</p>
+                        <p className="text-[#697870] dark:text-[#91a59b]">{row.productSku}</p>
+                      </td>
+                      <td className="px-4 py-3 text-xs">{row.currencyCode}</td>
+                      <td className="px-4 py-3 text-right font-mono text-xs">{row.quantityOnHand}</td>
+                      <td className="px-4 py-3 text-right font-mono text-xs">{row.totalValuation}</td>
+                      <td className="px-4 py-3 text-right font-mono text-xs">{row.weightedAvgUnitCost}</td>
+                      <td className="px-4 py-3 text-right text-xs">{row.openLayerCount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </div>
+      </PanelCard>
 
       <div
         role="tablist"

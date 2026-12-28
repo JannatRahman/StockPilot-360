@@ -67,6 +67,18 @@ export const BillingInterval = {
 export type BillingInterval = (typeof BillingInterval)[keyof typeof BillingInterval]
 
 
+export const CheckoutAttemptStatus = {
+  SESSION_CREATING: 'SESSION_CREATING',
+  SESSION_CREATED: 'SESSION_CREATED',
+  COMPLETED: 'COMPLETED',
+  EXPIRED: 'EXPIRED',
+  RECONCILIATION_REQUIRED: 'RECONCILIATION_REQUIRED',
+  NO_SESSION_CONFIRMED: 'NO_SESSION_CONFIRMED'
+} as const
+
+export type CheckoutAttemptStatus = (typeof CheckoutAttemptStatus)[keyof typeof CheckoutAttemptStatus]
+
+
 export const SupplierStatus = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
@@ -80,12 +92,45 @@ export const PurchaseOrderStatus = {
   DRAFT: 'DRAFT',
   SUBMITTED: 'SUBMITTED',
   APPROVED: 'APPROVED',
+  SENT_TO_SUPPLIER: 'SENT_TO_SUPPLIER',
   PARTIALLY_RECEIVED: 'PARTIALLY_RECEIVED',
   RECEIVED: 'RECEIVED',
   CANCELLED: 'CANCELLED'
 } as const
 
 export type PurchaseOrderStatus = (typeof PurchaseOrderStatus)[keyof typeof PurchaseOrderStatus]
+
+
+export const PurchaseRequisitionStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CONVERTED: 'CONVERTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PurchaseRequisitionStatus = (typeof PurchaseRequisitionStatus)[keyof typeof PurchaseRequisitionStatus]
+
+
+export const PurchaseReturnStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type PurchaseReturnStatus = (typeof PurchaseReturnStatus)[keyof typeof PurchaseReturnStatus]
+
+
+export const PurchaseReturnDisposition = {
+  RESTOCK: 'RESTOCK',
+  QUARANTINE: 'QUARANTINE',
+  DAMAGED: 'DAMAGED'
+} as const
+
+export type PurchaseReturnDisposition = (typeof PurchaseReturnDisposition)[keyof typeof PurchaseReturnDisposition]
 
 
 export const GoodsReceivedNoteStatus = {
@@ -121,7 +166,11 @@ export type FulfillmentStatus = (typeof FulfillmentStatus)[keyof typeof Fulfillm
 
 export const StockTransferStatus = {
   DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
   IN_TRANSIT: 'IN_TRANSIT',
+  PARTIALLY_RECEIVED: 'PARTIALLY_RECEIVED',
   RECEIVED: 'RECEIVED',
   CANCELLED: 'CANCELLED'
 } as const
@@ -146,6 +195,17 @@ export const StockAdjustmentStatus = {
 } as const
 
 export type StockAdjustmentStatus = (typeof StockAdjustmentStatus)[keyof typeof StockAdjustmentStatus]
+
+
+export const StockCountStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  APPLIED: 'APPLIED'
+} as const
+
+export type StockCountStatus = (typeof StockCountStatus)[keyof typeof StockCountStatus]
 
 
 export const AuditLogStatus = {

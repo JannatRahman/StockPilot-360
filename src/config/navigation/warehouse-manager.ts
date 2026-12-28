@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   PackageCheck,
   PackageOpen,
+  RotateCcw,
   Truck,
   Warehouse,
 } from "lucide-react";
@@ -37,6 +38,11 @@ export const WAREHOUSE_MANAGER_NAV_CONFIG: RoleSidebarConfig = {
       label: "Receiving",
       href: "/dashboard/warehouse-manager/receiving",
       icon: PackageCheck,
+    },
+    {
+      label: "Return Inspections",
+      href: "/dashboard/warehouse-manager/returns",
+      icon: RotateCcw,
     },
     {
       label: "Transfers",

@@ -15,7 +15,10 @@ import {
   type VerifiedFinanceActor,
 } from "@/server/modules/finance/auth";
 import { ISO_4217_CURRENCIES } from "../../../prisma/seeds/currencies.seed";
-import { FINANCE_PERMISSION_KEYS } from "../../../prisma/seeds/permissions.seed";
+import {
+  FINANCE_PERMISSION_KEYS,
+  ORGANIZATION_PERMISSION_KEYS,
+} from "../../../prisma/seeds/permissions.seed";
 import { DEFAULT_ORG_ROLE_TEMPLATES } from "../../../prisma/seeds/roles.seed";
 
 describe("Decimal-safe arithmetic (zero floating point drift)", () => {
@@ -106,16 +109,26 @@ describe("Currencies & RBAC permission policy definitions", () => {
     expect(ISO_4217_CURRENCIES.find((c) => c.code === "KWD")?.minorUnits).toBe(3);
   });
 
-  it("defines exactly 17 financial permissions and zero SUPER_ADMIN roles", () => {
+  it("defines 17 financial permissions, 2 discrete PO permissions, and zero SUPER_ADMIN roles", () => {
     expect(FINANCE_PERMISSION_KEYS.length).toBe(17);
+    expect(ORGANIZATION_PERMISSION_KEYS.length).toBe(19);
     const roleKeys = DEFAULT_ORG_ROLE_TEMPLATES.map((r) => r.key);
     expect(roleKeys).not.toContain("SUPER_ADMIN");
     expect(
       DEFAULT_ORG_ROLE_TEMPLATES.find((r) => r.key === "OWNER")?.defaultPermissions.length,
-    ).toBe(17);
+    ).toBe(ORGANIZATION_PERMISSION_KEYS.length);
     expect(
       DEFAULT_ORG_ROLE_TEMPLATES.find((r) => r.key === "FINANCE_OFFICER")?.defaultPermissions.length,
     ).toBe(0);
+
+    const procurement = DEFAULT_ORG_ROLE_TEMPLATES.find((r) => r.key === "PROCUREMENT_OFFICER");
+    expect(procurement?.defaultPermissions).toContain("PURCHASE_ORDER_WRITE");
+    expect(procurement?.defaultPermissions).not.toContain("PURCHASE_ORDER_APPROVE");
+    for (const readOnlyKey of ["VIEWER", "AUDITOR"]) {
+      const template = DEFAULT_ORG_ROLE_TEMPLATES.find((r) => r.key === readOnlyKey);
+      expect(template?.defaultPermissions).not.toContain("PURCHASE_ORDER_WRITE");
+      expect(template?.defaultPermissions).not.toContain("PURCHASE_ORDER_APPROVE");
+    }
   });
 
   it("blocks mutations for AUDITOR even if write permission is mistakenly present", () => {

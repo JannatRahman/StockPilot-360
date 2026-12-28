@@ -535,14 +535,6 @@ export type SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   deleteMany?: Prisma.SubscriptionPaymentScalarWhereInput | Prisma.SubscriptionPaymentScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type SubscriptionPaymentCreateWithoutOrganizationInput = {
   id?: string
   stripeCustomerId?: string | null

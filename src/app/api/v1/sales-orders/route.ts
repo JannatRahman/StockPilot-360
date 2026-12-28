@@ -1,133 +1,49 @@
-﻿import {
-  assertCanMutate,
-  isReadOnlyRole,
-  requireTenantSession,
-  securityErrorResponse,
-} from "@/server/middleware/authorize";
-import { ensurePayloadTenant } from "@/server/middleware/tenant-context";
-import { appendAuditLog } from "@/server/modules/audit/store";
-import {
-  createSalesOrder,
-  listSalesOrders,
-  transitionSalesOrderStatus,
-} from "@/server/modules/sales/store";
+import { assertCanMutate, requireTenantSession, securityErrorResponse, SecurityError } from "@/server/middleware/authorize";
 import { SALES_MUTATION_ROLES } from "@/types/role";
-import type { SalesOrderStatus } from "@/types/sales";
+import { cancelPersistentSalesOrder, createPersistentSalesOrder, listPersistentSalesOrders, reservePersistentSalesOrder } from "@/server/modules/sales/persistent.service";
+import { financeErrorResponse } from "@/server/modules/finance/errors";
+import { requireVerifiedOrgMember } from "@/server/modules/core/auth-session";
 
-export function GET(request: Request) {
+const salesErrorResponse = (error: unknown) => error instanceof SecurityError ? securityErrorResponse(error) : financeErrorResponse(error);
+
+export async function GET(request: Request) {
   try {
-    const session = requireTenantSession(request);
     const url = new URL(request.url);
-    const data = listSalesOrders(session.organizationId, {
-      search: url.searchParams.get("search"),
-      status: url.searchParams.get("status"),
-    });
-    return Response.json({
-      organizationId: session.organizationId,
-      data,
-    });
-  } catch (error) {
-    return securityErrorResponse(error);
-  }
+    const actor = await requireVerifiedOrgMember(request.headers, url.searchParams.get("organizationId") ?? request.headers.get("x-organization-id") ?? "");
+    const data = await listPersistentSalesOrders(actor.organizationId, url.searchParams.get("search")?.trim() || undefined);
+    return Response.json({ organizationId: actor.organizationId, data });
+  } catch (error) { return securityErrorResponse(error); }
 }
 
 export async function POST(request: Request) {
+  let session;
   try {
-    const session = requireTenantSession(request);
-    if (isReadOnlyRole(session.role)) {
-      appendAuditLog({
-        organizationId: session.organizationId,
-        user: session.userName,
-        role: session.role,
-        action: "ACCESS_DENIED",
-        resource: "Sales Order",
-        resourceId: "POST /api/v1/sales-orders",
-        status: "FAILED",
-        details: `403 Forbidden: ${session.role} attempted to create a sales order.`,
-      });
-    }
+    session = await requireTenantSession(request);
     assertCanMutate(session, SALES_MUTATION_ROLES, "create sales orders");
-
-    const body = (await request.json()) as Record<string, unknown>;
-    ensurePayloadTenant(session, body.organizationId);
-
-    const created = createSalesOrder(session, {
-      customerName: String(body.customerName ?? ""),
-      customerEmail:
-        typeof body.customerEmail === "string" ? body.customerEmail : undefined,
-      productId: String(body.productId ?? ""),
-      quantity: Number(body.quantity),
-      unitPrice:
-        typeof body.unitPrice === "number" ? body.unitPrice : undefined,
-      oversellPolicy:
-        body.oversellPolicy === "ALLOW_BACKORDER"
-          ? "ALLOW_BACKORDER"
-          : "STRICT_BLOCK",
-      notes: typeof body.notes === "string" ? body.notes : undefined,
-    });
+    const body = await request.json() as Record<string, unknown>;
+    const lines = Array.isArray(body.items) ? body.items as Array<Record<string, unknown>> : [{ productId: body.productId, quantity: body.quantity, unitPrice: body.unitPrice }];
+    const created = await createPersistentSalesOrder(session, { customerName: String(body.customerName ?? ""), customerEmail: typeof body.customerEmail === "string" ? body.customerEmail : undefined, warehouseId: String(body.warehouseId ?? ""), notes: typeof body.notes === "string" ? body.notes : undefined, reserve: body.reserve === true, items: lines.map((line) => ({ productId: String(line.productId ?? ""), quantity: String(line.quantity ?? ""), unitPrice: String(line.unitPrice ?? "0") })) });
     return Response.json({ data: created }, { status: 201 });
-  } catch (error) {
-    return securityErrorResponse(error);
-  }
+  } catch (error) { return session ? salesErrorResponse(error) : securityErrorResponse(error); }
 }
 
 export async function PATCH(request: Request) {
+  let session;
   try {
-    const session = requireTenantSession(request);
-    if (isReadOnlyRole(session.role)) {
-      appendAuditLog({
-        organizationId: session.organizationId,
-        user: session.userName,
-        role: session.role,
-        action: "ACCESS_DENIED",
-        resource: "Sales Order",
-        resourceId: "PATCH /api/v1/sales-orders",
-        status: "FAILED",
-        details: `403 Forbidden: ${session.role} attempted to update a sales order.`,
-      });
-    }
+    session = await requireTenantSession(request);
     assertCanMutate(session, SALES_MUTATION_ROLES, "update sales orders");
-
-    const body = (await request.json()) as Record<string, unknown>;
-    ensurePayloadTenant(session, body.organizationId);
-
-    const updated = transitionSalesOrderStatus(
-      session,
-      String(body.orderId ?? ""),
-      String(body.status ?? "") as SalesOrderStatus,
-    );
-    return Response.json({ data: updated });
-  } catch (error) {
-    return securityErrorResponse(error);
-  }
-}
-
-export function PUT(request: Request) {
-  return PATCH(request);
+    const body = await request.json() as Record<string, unknown>;
+    if (body.status === "RESERVED") return Response.json({ data: await reservePersistentSalesOrder(session, String(body.orderId ?? "")) });
+    return Response.json({ error: "Unsupported sales order transition.", code: "INVALID_STATUS_TRANSITION" }, { status: 409 });
+  } catch (error) { return session ? salesErrorResponse(error) : securityErrorResponse(error); }
 }
 
 export async function DELETE(request: Request) {
+  let session;
   try {
-    const session = requireTenantSession(request);
-    if (isReadOnlyRole(session.role)) {
-      appendAuditLog({
-        organizationId: session.organizationId,
-        user: session.userName,
-        role: session.role,
-        action: "ACCESS_DENIED",
-        resource: "Sales Order",
-        resourceId: "DELETE /api/v1/sales-orders",
-        status: "FAILED",
-        details: `403 Forbidden: ${session.role} attempted to cancel/delete a sales order.`,
-      });
-    }
+    session = await requireTenantSession(request);
     assertCanMutate(session, SALES_MUTATION_ROLES, "cancel sales orders");
-
-    const url = new URL(request.url);
-    const orderId = url.searchParams.get("orderId") ?? "";
-    const cancelled = transitionSalesOrderStatus(session, orderId, "CANCELLED");
-    return Response.json({ data: cancelled });
-  } catch (error) {
-    return securityErrorResponse(error);
-  }
+    const orderId = new URL(request.url).searchParams.get("orderId") ?? "";
+    return Response.json({ data: await cancelPersistentSalesOrder(session, orderId) });
+  } catch (error) { return session ? salesErrorResponse(error) : securityErrorResponse(error); }
 }

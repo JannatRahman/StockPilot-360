@@ -6,8 +6,40 @@ import { useProcurement } from "@/components/dashboards/procurement-officer/Proc
 import { EmptyState, KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
 import { formatCents } from "@/lib/procurement-officer/calculations";
 import type { SupplierPayment } from "@/types/procurement-officer";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+const LIVE_INVOICE_PAGE_SIZE = 7;
+
+interface LiveSupplierInvoice {
+  id: string;
+  invoiceNumber: string;
+  currencyCode: string;
+  subtotal: string;
+  totalAmount: string;
+  settledAmount: string;
+  outstandingAmount: string;
+  invoiceDate: string;
+  dueDate: string;
+  status: string;
+  supplier: { id: string; code: string; name: string };
+  items: Array<{ id: string; description: string; quantity: string; unitPrice: string; lineTotal: string }>;
+}
+
+interface LiveSupplierInvoicesResponse {
+  items: LiveSupplierInvoice[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 export default function SupplierPaymentsPage() {
+  const organization = useOrganization();
+  const liveInvoices = useLiveApiQuery<LiveSupplierInvoicesResponse>(
+    organization.organizationId
+      ? `/api/v1/supplier-invoices?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_INVOICE_PAGE_SIZE}`
+      : null,
+  );
   const { payments, getSupplierName, recordSimulatedPayment } = useProcurement();
 
   const [search, setSearch] = useState("");
@@ -43,6 +75,42 @@ export default function SupplierPaymentsPage() {
         description="Track supplier invoices linked to purchase orders and monitor settlement status (simulated prototype)."
         badge="Demo Ledger"
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Supplier Invoices</h2>
+          <span className="text-xs text-slate-500">{liveInvoices.data?.total ?? 0} total invoices</span>
+        </div>
+        <LiveDataStatusStrip
+          label="Supplier invoices"
+          loading={organization.loading || liveInvoices.loading}
+          error={organization.error || liveInvoices.error}
+          empty={!organization.loading && !liveInvoices.loading && !organization.error && !liveInvoices.error && (liveInvoices.data?.total ?? 0) === 0}
+          organizationName={organization.organization?.name}
+          onRefresh={() => { organization.refetch(); liveInvoices.refetch(); }}
+          emptyMessage="No live supplier invoices found for this organization."
+        />
+        {!organization.loading && !liveInvoices.loading && !organization.error && !liveInvoices.error && liveInvoices.data?.items.length ? (
+          <div className="mt-3 space-y-3">
+            {liveInvoices.data.items.map((invoice) => (
+              <article key={invoice.id} className="rounded-lg border border-[#D5CEA3]/70 p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-[#1A120B]">{invoice.invoiceNumber}</h3>
+                  <span className="text-slate-600">{invoice.status} · Invoice {invoice.invoiceDate} · Due {invoice.dueDate}</span>
+                </div>
+                <p className="mt-1 text-slate-600">Supplier: {invoice.supplier.name} ({invoice.supplier.code}) · Currency: {invoice.currencyCode}</p>
+                <p className="mt-1 text-slate-600">Total: {invoice.totalAmount} · Settled amount: {invoice.settledAmount} · Outstanding: {invoice.outstandingAmount}</p>
+                <p className="mt-1 text-[11px] text-slate-500">Settled amount is an invoice field, not an individual payment record.</p>
+                <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
+                  {invoice.items.map((item) => (
+                    <li key={item.id} className="py-1.5 text-slate-600">{item.description} · Quantity {item.quantity} · Unit price {item.unitPrice} · Line total {item.lineTotal} {invoice.currencyCode}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : null}
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

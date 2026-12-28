@@ -25,8 +25,45 @@ import type {
   GoodsReceivedNote,
   PendingPurchaseOrder,
 } from "@/types/warehouse-manager";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+const LIVE_GRN_PAGE_SIZE = 7;
+
+interface LiveGrn {
+  id: string;
+  grnNumber: string;
+  status: string;
+  receivedDate: string;
+  supplier: { name: string; code: string };
+  warehouse: { name: string; code: string };
+  purchaseOrder: { poNumber: string } | null;
+  itemCount: number;
+  items: Array<{
+    id: string;
+    productSku: string;
+    productName: string;
+    receivedQty: string;
+    invoicedQty: string;
+    estimatedUnitCost: string;
+    currencyCode: string;
+  }>;
+}
+
+interface LiveGrnResponse {
+  items: LiveGrn[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 export default function WarehouseReceivingPage() {
+  const organization = useOrganization();
+  const liveGrns = useLiveApiQuery<LiveGrnResponse>(
+    organization.organizationId
+      ? `/api/v1/goods-received-notes?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_GRN_PAGE_SIZE}`
+      : null,
+  );
   const {
     warehouses,
     locations,
@@ -160,6 +197,62 @@ export default function WarehouseReceivingPage() {
         title="Goods Receiving & GRNs"
         description="Verify incoming purchase order deliveries, record accepted/damaged/rejected quantities, and issue mock GRNs."
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Goods Received Notes</h2>
+          <span className="text-xs text-slate-500">
+            {liveGrns.data?.total ?? 0} total GRNs
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="goods received notes"
+          loading={organization.loading || liveGrns.loading}
+          error={organization.error || liveGrns.error}
+          empty={
+            !organization.loading &&
+            !liveGrns.loading &&
+            !organization.error &&
+            !liveGrns.error &&
+            (liveGrns.data?.total ?? 0) === 0
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            liveGrns.refetch();
+          }}
+          emptyMessage="No live goods received notes found for this organization."
+        />
+        {!organization.loading &&
+        !liveGrns.loading &&
+        !organization.error &&
+        !liveGrns.error &&
+        liveGrns.data?.items.length ? (
+          <div className="mt-3 space-y-3">
+            {liveGrns.data.items.map((grn) => (
+              <article key={grn.id} className="rounded-lg border border-[#D5CEA3]/70 p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-[#1A120B]">{grn.grnNumber}</h3>
+                  <span className="text-slate-600">
+                    {grn.status} · Received {grn.receivedDate}
+                  </span>
+                </div>
+                <p className="mt-1 text-slate-600">
+                  Supplier: {grn.supplier.name} ({grn.supplier.code}) · Warehouse: {grn.warehouse.name} ({grn.warehouse.code}) · PO: {grn.purchaseOrder?.poNumber ?? "—"}
+                </p>
+                <p className="mt-2 font-medium text-slate-700">{grn.itemCount} items</p>
+                <ul className="mt-1 divide-y divide-[#D5CEA3]/50">
+                  {grn.items.map((item) => (
+                    <li key={item.id} className="py-1.5 text-slate-600">
+                      {item.productName} ({item.productSku}) · Received {item.receivedQty} · Invoiced {item.invoicedQty} · Estimated cost {item.estimatedUnitCost} {item.currencyCode}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : null}
+      </section>
 
       {feedback ? (
         <div

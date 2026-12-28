@@ -16,6 +16,8 @@ import {
 interface VerifyResponse {
   verified: boolean;
   webhookSynced: boolean;
+  verificationMessage: string | null;
+  checkoutSessionStatus: string | null;
   paymentStatus: string | null;
   stripeSubscriptionStatus: string | null;
   organizationId: string;
@@ -138,13 +140,16 @@ function BillingSuccessContent() {
               <div>
                 <h1 className="text-xl font-bold text-[#1A120B] dark:text-[#F8F5ED]">
                   {data.verified
-                    ? "Subscription Checkout Verified"
-                    : "Payment Processing"}
+                    ? "Subscription Confirmed"
+                    : "Subscription Not Confirmed"}
                 </h1>
                 <p className="mt-1 text-xs text-[#6E5D53] dark:text-[#BDB5AA]">
-                  {data.webhookSynced
-                    ? "Your organization subscription is active and synchronized."
-                    : "Checkout completed. Waiting for Stripe webhook confirmation to finalize activation."}
+                  {data.verified
+                    ? data.webhookSynced
+                      ? "Stripe confirms this subscription and its billing record is synchronized."
+                      : "Stripe confirms this subscription. Billing record synchronization is pending."
+                    : data.verificationMessage ??
+                      "Stripe has not confirmed an active or trialing subscription."}
                 </p>
               </div>
             </div>
@@ -164,6 +169,23 @@ function BillingSuccessContent() {
                   </dd>
                 </div>
                 <div>
+                  <dt className="text-[#6E5D53] dark:text-[#BDB5AA]">Subscription Status</dt>
+                  <dd className="mt-0.5 font-semibold capitalize text-[#1A120B] dark:text-[#F8F5ED]">
+                    {data.verified
+                      ? data.stripeSubscriptionStatus ?? "unknown"
+                      : data.stripeSubscriptionStatus === "active" ||
+                          data.stripeSubscriptionStatus === "trialing"
+                        ? "Not confirmed"
+                        : data.stripeSubscriptionStatus ?? "Not confirmed"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[#6E5D53] dark:text-[#BDB5AA]">Checkout Status</dt>
+                  <dd className="mt-0.5 font-semibold capitalize text-[#1A120B] dark:text-[#F8F5ED]">
+                    {data.checkoutSessionStatus ?? "unknown"}
+                  </dd>
+                </div>
+                <div>
                   <dt className="text-[#6E5D53] dark:text-[#BDB5AA]">Payment Status</dt>
                   <dd className="mt-0.5 font-semibold capitalize text-[#1A120B] dark:text-[#F8F5ED]">
                     {data.paymentStatus ?? "pending"}
@@ -172,13 +194,17 @@ function BillingSuccessContent() {
                 <div>
                   <dt className="text-[#6E5D53] dark:text-[#BDB5AA]">Webhook Sync</dt>
                   <dd className="mt-0.5 font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
-                    {data.webhookSynced ? "Confirmed" : "Pending Webhook"}
+                    {!data.verified
+                      ? "Not applicable"
+                      : data.webhookSynced
+                        ? "Synchronized"
+                        : "Sync pending"}
                   </dd>
                 </div>
               </dl>
             </div>
 
-            {!data.webhookSynced && (
+            {data.verified && !data.webhookSynced && (
               <button
                 type="button"
                 onClick={verifySession}

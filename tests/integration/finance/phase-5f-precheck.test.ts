@@ -14,6 +14,8 @@ import {
 } from "../../../prisma/seeds/currencies.seed";
 import {
   FINANCE_PERMISSION_KEYS,
+  ORGANIZATION_PERMISSION_KEYS,
+  PURCHASE_ORDER_PERMISSION_KEYS,
   seedPermissions,
 } from "../../../prisma/seeds/permissions.seed";
 import { seedOrganizationRoles } from "../../../prisma/seeds/roles.seed";
@@ -70,7 +72,7 @@ describe("Phase 5F pre-implementation PostgreSQL integration tests (stockpilot_3
     await prisma.$disconnect();
   });
 
-  it("seeds ISO 4217 currencies and 17 financial permissions idempotently", async () => {
+  it("seeds ISO 4217 currencies and organization permissions idempotently", async () => {
     const c1 = await seedCurrencies(prisma);
     const c2 = await seedCurrencies(prisma);
     expect(c1).toBe(ISO_4217_CURRENCIES.length);
@@ -83,13 +85,17 @@ describe("Phase 5F pre-implementation PostgreSQL integration tests (stockpilot_3
 
     const p1 = await seedPermissions(prisma);
     const p2 = await seedPermissions(prisma);
-    expect(p1).toBe(17);
-    expect(p2).toBe(17);
+    expect(p1).toBe(ORGANIZATION_PERMISSION_KEYS.length);
+    expect(p2).toBe(ORGANIZATION_PERMISSION_KEYS.length);
 
     const dbPerms = await prisma.permission.count({
       where: { key: { in: [...FINANCE_PERMISSION_KEYS] } },
     });
     expect(dbPerms).toBe(17);
+    const dbPoPerms = await prisma.permission.count({
+      where: { key: { in: [...PURCHASE_ORDER_PERMISSION_KEYS] } },
+    });
+    expect(dbPoPerms).toBe(2);
   });
 
   it("seeds org-scoped roles idempotently and verifies strict FinanceActor RBAC + tenant isolation", async () => {
@@ -184,7 +190,7 @@ describe("Phase 5F pre-implementation PostgreSQL integration tests (stockpilot_3
       }),
     ).rejects.toMatchObject({ status: 403, code: "MEMBERSHIP_REQUIRED" });
 
-    // 4. Verified OWNER gets all 17 permissions
+    // 4. Verified OWNER gets all organization permissions (17 finance + 2 purchase-order)
     const ownerActor = await resolveFinanceActor(new Headers(), orgAId, {
       prisma,
       getSessionUser: async () => ({
@@ -193,7 +199,7 @@ describe("Phase 5F pre-implementation PostgreSQL integration tests (stockpilot_3
         name: "Owner A",
       }),
     });
-    expect(ownerActor.permissions.size).toBe(17);
+    expect(ownerActor.permissions.size).toBe(ORGANIZATION_PERMISSION_KEYS.length);
     expect(ownerActor.isReadOnly).toBe(false);
     expect(() =>
       assertFinancePermission(ownerActor, "SUPPLIER_PAYMENT_REVERSE", {
