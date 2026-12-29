@@ -7,6 +7,9 @@ export const listPurchaseOrdersQuerySchema = v.object({
   status: v.optional(
     v.enum([
       "DRAFT",
+      "SUBMITTED",
+      "APPROVED",
+      "SENT_TO_SUPPLIER",
       "ORDERED",
       "PARTIALLY_RECEIVED",
       "RECEIVED",
@@ -16,6 +19,18 @@ export const listPurchaseOrdersQuerySchema = v.object({
   supplierId: v.optional(v.string({ minLength: 1, maxLength: 64 })),
   warehouseId: v.optional(v.string({ minLength: 1, maxLength: 64 })),
   search: v.optional(v.string({ maxLength: 100 })),
+});
+
+export const purchaseOrderTransitionSchema = v.object({
+  purchaseOrderId: v.string({ minLength: 1, maxLength: 64 }),
+  action: v.enum([
+    "SUBMIT_FOR_APPROVAL",
+    "APPROVE",
+    "REJECT",
+    "SEND_TO_SUPPLIER",
+    "CANCEL",
+  ]),
+  reason: v.optional(v.nullable(v.string({ maxLength: 1000 }))),
 });
 
 export const purchaseOrderItemInputSchema = v.object({

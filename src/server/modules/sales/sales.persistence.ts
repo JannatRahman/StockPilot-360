@@ -1,6 +1,6 @@
-import type { SalesOrderStatus } from "../../../generated/prisma-client/enums.ts";
-import type { Decimal } from "../../../generated/prisma-client/internal/prismaNamespace.ts";
-import type { Prisma } from "../../../generated/prisma-client/client.ts";
+import type { SalesOrderStatus } from "../../../generated/prisma/enums.ts";
+import type { Decimal } from "../../../generated/prisma/internal/prismaNamespace.ts";
+import type { Prisma } from "../../../generated/prisma/client.ts";
 import type { TransactionClient } from "../../shared/transactions/index.ts";
 import type { AuditLogWriter } from "../audit/audit.service.ts";
 import { createPrismaReservationTx, type ReservationTx } from "../reservations/reservations.persistence.ts";

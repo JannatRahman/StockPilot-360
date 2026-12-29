@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Eye, FileText, Plus, Search, Send, Trash2, XCircle } from "lucide-react";
+import { Eye, FileText, Plus, Search, Trash2 } from "lucide-react";
 import { useProcurement } from "@/components/dashboards/procurement-officer/ProcurementContext";
 import {
   ConfirmDialog,
@@ -20,6 +20,61 @@ import {
   isPoOverdue,
 } from "@/lib/procurement-officer/calculations";
 import type { PurchaseOrder } from "@/types/procurement-officer";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
+
+const LIVE_PO_PAGE_SIZE = 7;
+
+interface LivePurchaseOrder {
+  id: string;
+  poNumber: string;
+  status: string;
+  currencyCode: string;
+  orderDate: string;
+  expectedDate: string | null;
+  supplier: { name: string; code: string };
+  warehouse: { name: string; code: string };
+  itemCount: number;
+  items: Array<{ id: string; productId: string; productName: string; productSku: string; orderedQty: string; receivedQty: string; unitPrice: string; taxRate: string }>;
+}
+
+interface LivePurchaseOrdersResponse {
+  items: LivePurchaseOrder[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+type LivePurchaseOrderAction =
+  | "SUBMIT_FOR_APPROVAL"
+  | "APPROVE"
+  | "REJECT"
+  | "SEND_TO_SUPPLIER"
+  | "CANCEL";
+
+const LIVE_PO_ACTION_STATUS: Record<LivePurchaseOrderAction, string> = {
+  SUBMIT_FOR_APPROVAL: "SUBMITTED",
+  APPROVE: "APPROVED",
+  REJECT: "DRAFT",
+  SEND_TO_SUPPLIER: "SENT_TO_SUPPLIER",
+  CANCEL: "CANCELLED",
+};
+
+interface LiveSupplierOptionsResponse {
+  items: Array<{ id: string; name: string; code: string; status: string }>;
+  total: number;
+}
+
+interface LiveWarehouseOptionsResponse {
+  items: Array<{ id: string; name: string; code: string }>;
+  total: number;
+}
+
+interface LiveProductOptionsResponse {
+  items: Array<{ id: string; name: string; sku: string; status: string }>;
+  total: number;
+}
 
 interface PoLineDraft {
   id: string;
@@ -29,34 +84,75 @@ interface PoLineDraft {
 }
 
 export default function PurchaseOrdersPage() {
+  const organization = useOrganization();
+  const [createOpen, setCreateOpen] = useState(false);
+  const [livePoPagination, setLivePoPagination] = useState<{ orgId: string | null; page: number }>({
+    orgId: null,
+    page: 1,
+  });
+  const currentLivePoPage =
+    livePoPagination.orgId === organization.organizationId ? livePoPagination.page : 1;
+  const livePurchaseOrders = useLiveApiQuery<LivePurchaseOrdersResponse>(
+    organization.organizationId
+      ? `/api/v1/purchase-orders?organizationId=${encodeURIComponent(organization.organizationId)}&page=${currentLivePoPage}&pageSize=${LIVE_PO_PAGE_SIZE}`
+      : null,
+  );
+  const liveSuppliers = useLiveApiQuery<LiveSupplierOptionsResponse>(
+    createOpen && organization.organizationId
+      ? `/api/v1/suppliers?organizationId=${encodeURIComponent(organization.organizationId)}&status=ACTIVE&page=1&pageSize=100`
+      : null,
+  );
+  const liveWarehouses = useLiveApiQuery<LiveWarehouseOptionsResponse>(
+    createOpen && organization.organizationId
+      ? `/api/v1/warehouses?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100`
+      : null,
+  );
+  const liveProducts = useLiveApiQuery<LiveProductOptionsResponse>(
+    createOpen && organization.organizationId
+      ? `/api/v1/products?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100`
+      : null,
+  );
   const {
     purchaseOrders,
-    suppliers,
-    warehouses,
-    products,
     requisitions,
     grns,
     getSupplierName,
     getWarehouseName,
     getProductName,
     getProductSku,
-    createPurchaseOrder,
-    submitPoForApproval,
-    sendPoToSupplier,
-    cancelPurchaseOrder,
   } = useProcurement();
 
   const [tab, setTab] = useState<"all" | "pending" | "partial" | "overdue">("all");
   const [search, setSearch] = useState("");
-  const [createOpen, setCreateOpen] = useState(false);
   const [selectedPo, setSelectedPo] = useState<PurchaseOrder | null>(null);
-  const [cancelTarget, setCancelTarget] = useState<PurchaseOrder | null>(null);
+  const [liveCancelTarget, setLiveCancelTarget] = useState<LivePurchaseOrder | null>(null);
+  const [decisionTarget, setDecisionTarget] = useState<LivePurchaseOrder | null>(null);
+  const [decisionReason, setDecisionReason] = useState("");
+  const [transitioningPoId, setTransitioningPoId] = useState<string | null>(null);
+  const [poNumber, setPoNumber] = useState("");
+  const [createError, setCreateError] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [actionNotice, setActionNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
-  const activeSuppliers = suppliers.filter((s) => s.status === "Active");
+  const roleKeys = organization.organization?.roleKeys ?? [];
+  const isReadOnlyMember =
+    roleKeys.length > 0 && roleKeys.every((key) => key === "VIEWER" || key === "AUDITOR");
+  const canWritePurchaseOrders =
+    !isReadOnlyMember &&
+    (organization.organization?.permissions.includes("PURCHASE_ORDER_WRITE") ?? false);
+  const canApprovePurchaseOrders =
+    !isReadOnlyMember &&
+    (organization.organization?.permissions.includes("PURCHASE_ORDER_APPROVE") ?? false);
   const approvedRequisitions = requisitions.filter((r) => r.status === "Approved");
+  const liveOptionsError = organization.error || liveSuppliers.error || liveWarehouses.error || liveProducts.error;
+  const liveOptionsLoading =
+    organization.loading ||
+    (!liveOptionsError &&
+      (liveSuppliers.loading || liveWarehouses.loading || liveProducts.loading ||
+        !liveSuppliers.data || !liveWarehouses.data || !liveProducts.data));
 
-  const [supplierId, setSupplierId] = useState(activeSuppliers[0]?.id ?? "sup-uline");
-  const [warehouseId, setWarehouseId] = useState(warehouses[0]?.id ?? "wh-chi");
+  const [supplierId, setSupplierId] = useState("");
+  const [warehouseId, setWarehouseId] = useState("");
   const [requisitionId, setRequisitionId] = useState<string>("");
   const [expectedDeliveryDate, setExpectedDeliveryDate] = useState("2027-01-08");
   const [paymentTerms, setPaymentTerms] = useState("Net 30");
@@ -66,11 +162,25 @@ export default function PurchaseOrdersPage() {
   const [lines, setLines] = useState<PoLineDraft[]>([
     {
       id: "pol-1",
-      productId: products[0]?.id ?? "prod-1",
+      productId: "",
       orderedQty: 15,
-      unitCostCents: products[0]?.costPriceCents ?? 34000,
+      unitCostCents: 0,
     },
   ]);
+
+  const supplierOptions = liveSuppliers.data?.items ?? [];
+  const warehouseOptions = liveWarehouses.data?.items ?? [];
+  const productOptions = liveProducts.data?.items ?? [];
+  const selectedSupplierId = supplierOptions.some((item) => item.id === supplierId)
+    ? supplierId
+    : (supplierOptions[0]?.id ?? "");
+  const selectedWarehouseId = warehouseOptions.some((item) => item.id === warehouseId)
+    ? warehouseId
+    : (warehouseOptions[0]?.id ?? "");
+  const resolveLineProductId = (productId: string) =>
+    productOptions.some((item) => item.id === productId)
+      ? productId
+      : (productOptions[0]?.id ?? "");
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -131,36 +241,173 @@ export default function PurchaseOrdersPage() {
   const draftDiscountCents = Math.max(0, Math.round((Number(discountDollars) || 0) * 100));
   const draftTaxCents = Math.max(0, Math.round((Number(taxDollars) || 0) * 100));
   const draftTotalCents = Math.max(0, draftSubtotalCents - draftDiscountCents + draftTaxCents);
+  const formatDraftCurrency = (cents: number) => {
+    const currencyCode = organization.organization?.baseCurrencyCode;
+    if (!currencyCode) return formatCents(cents);
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency: currencyCode,
+      }).format(cents / 100);
+    } catch {
+      return `${currencyCode} ${(cents / 100).toFixed(2)}`;
+    }
+  };
 
-  const handleCreatePo = (submitForApproval: boolean) => {
-    if (lines.length === 0) return;
-    createPurchaseOrder(
-      {
-        supplierId,
-        warehouseId,
-        requisitionId: requisitionId || null,
-        orderDate: "2026-12-25",
-        expectedDeliveryDate,
-        status: submitForApproval ? "Pending Approval" : "Draft",
-        paymentTerms,
-        discountCents: draftDiscountCents,
-        taxCents: draftTaxCents,
-        notes: notes.trim(),
-        items: lines.map((l) => ({
-          id: l.id,
-          productId: l.productId,
-          orderedQty: Math.max(1, Number(l.orderedQty) || 1),
-          acceptedQty: 0,
-          damagedQty: 0,
-          rejectedQty: 0,
-          unitCostCents: Math.max(0, Number(l.unitCostCents) || 0),
-        })),
-      },
-      submitForApproval
-    );
-    setCreateOpen(false);
-    setNotes("");
-    setRequisitionId("");
+  const handleCreatePo = async (submitForApproval: boolean) => {
+    setCreateError(null);
+    if (!canWritePurchaseOrders) {
+      setCreateError("Your organization membership does not include PURCHASE_ORDER_WRITE.");
+      return;
+    }
+    if (!organization.organizationId) {
+      setCreateError("Select an active organization before saving a purchase order.");
+      return;
+    }
+    if (!poNumber.trim()) {
+      setCreateError("Enter a purchase order number.");
+      return;
+    }
+    if (!organization.organization?.baseCurrencyCode) {
+      setCreateError("This organization has no base currency, and the purchase order API requires a currency code.");
+      return;
+    }
+    if (requisitionId) {
+      setCreateError("The persistent purchase order API does not support linking a requisition yet. Clear the requisition selection to save this draft.");
+      return;
+    }
+    if (draftDiscountCents > 0 || draftTaxCents > 0) {
+      setCreateError("The persistent purchase order API does not support aggregate discounts or tax. Set both values to zero to save this draft.");
+      return;
+    }
+
+    if (!selectedSupplierId || !supplierOptions.some((item) => item.id === selectedSupplierId)) {
+      setCreateError("No active persistent supplier is available for this organization.");
+      return;
+    }
+    if (!selectedWarehouseId || !warehouseOptions.some((item) => item.id === selectedWarehouseId)) {
+      setCreateError("Choose a warehouse returned for the selected organization.");
+      return;
+    }
+    if (lines.length === 0 || lines.some((line) => !productOptions.some((item) => item.id === resolveLineProductId(line.productId)))) {
+      setCreateError("Choose a persistent product for every purchase order line.");
+      return;
+    }
+    if (lines.some((line) => !Number.isFinite(line.orderedQty) || line.orderedQty <= 0 || !Number.isFinite(line.unitCostCents) || line.unitCostCents < 0)) {
+      setCreateError("Enter a valid positive quantity and non-negative unit price for every line.");
+      return;
+    }
+
+    setCreating(true);
+    try {
+      const created = await apiRequest<{ purchaseOrder: { id: string; poNumber: string; status: string } }>("/api/v1/purchase-orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          organizationId: organization.organizationId,
+          poNumber: poNumber.trim(),
+          supplierId: selectedSupplierId,
+          warehouseId: selectedWarehouseId,
+          currencyCode: organization.organization.baseCurrencyCode,
+          orderDate: new Date().toISOString().slice(0, 10),
+          expectedDate: expectedDeliveryDate || null,
+          notes: notes.trim() || null,
+          items: lines.map((line) => ({
+            productId: resolveLineProductId(line.productId),
+            orderedQty: Number(line.orderedQty).toFixed(4),
+            unitPrice: (Number(line.unitCostCents) / 100).toFixed(2),
+          })),
+        }),
+      });
+
+      if (submitForApproval) {
+        try {
+          const submitted = await apiRequest<{
+            purchaseOrder: { id: string; poNumber: string; status: string };
+          }>("/api/v1/purchase-orders", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              organizationId: organization.organizationId,
+              purchaseOrderId: created.purchaseOrder.id,
+              action: "SUBMIT_FOR_APPROVAL",
+            }),
+          });
+          if (submitted.purchaseOrder.status !== LIVE_PO_ACTION_STATUS.SUBMIT_FOR_APPROVAL) {
+            throw new Error("The backend did not confirm submission for approval.");
+          }
+          setActionNotice({
+            tone: "success",
+            text: `Purchase order ${submitted.purchaseOrder.poNumber} was submitted for approval.`,
+          });
+        } catch (error) {
+          setActionNotice({
+            tone: "error",
+            text: `Purchase order ${created.purchaseOrder.poNumber} was saved as a persistent draft, but approval submission failed: ${error instanceof Error ? error.message : "request failed"}`,
+          });
+        }
+      } else {
+        setActionNotice({
+          tone: "success",
+          text: `Purchase order ${created.purchaseOrder.poNumber} was saved as a persistent draft. Payment terms are not stored by the current API.`,
+        });
+      }
+      livePurchaseOrders.refetch();
+      setCreateOpen(false);
+      setPoNumber("");
+      setNotes("");
+      setRequisitionId("");
+    } catch (error) {
+      setCreateError(error instanceof Error ? error.message : "Unable to save the purchase order.");
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const handleLivePurchaseOrderAction = async (
+    purchaseOrder: LivePurchaseOrder,
+    action: LivePurchaseOrderAction,
+    reason?: string,
+  ) => {
+    if (!organization.organizationId) {
+      setActionNotice({ tone: "error", text: "Select an active organization before changing a purchase order." });
+      return;
+    }
+    if (transitioningPoId) return;
+    setLiveCancelTarget(null);
+    setDecisionTarget(null);
+    setDecisionReason("");
+    setTransitioningPoId(purchaseOrder.id);
+    setActionNotice(null);
+    try {
+      const result = await apiRequest<{
+        purchaseOrder: { id: string; poNumber: string; status: string };
+      }>("/api/v1/purchase-orders", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          organizationId: organization.organizationId,
+          purchaseOrderId: purchaseOrder.id,
+          action,
+          ...(reason ? { reason } : {}),
+        }),
+      });
+      if (result.purchaseOrder.id !== purchaseOrder.id || result.purchaseOrder.status !== LIVE_PO_ACTION_STATUS[action]) {
+        throw new Error("The backend response did not confirm the requested purchase-order status.");
+      }
+      setActionNotice({
+        tone: "success",
+        text: `${result.purchaseOrder.poNumber} is now ${result.purchaseOrder.status.replaceAll("_", " ")}.`,
+      });
+      livePurchaseOrders.refetch();
+    } catch (error) {
+      setActionNotice({
+        tone: "error",
+        text: error instanceof Error ? error.message : "Unable to update the purchase order.",
+      });
+    } finally {
+      setTransitioningPoId(null);
+    }
   };
 
   return (
@@ -168,18 +415,143 @@ export default function PurchaseOrdersPage() {
       <PageHeader
         title="Purchase Orders"
         description="Create vendor orders, track approval & dispatch, and monitor partial receiving progress."
-        badge={`${purchaseOrders.length} Orders`}
+        badge={`${livePurchaseOrders.data?.total ?? 0} Live Orders`}
         actions={
           <button
             type="button"
-            onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21]"
+            onClick={() => {
+              setCreateError(null);
+              setActionNotice(null);
+              setCreateOpen(true);
+            }}
+            disabled={!canWritePurchaseOrders || organization.loading}
+            title={!canWritePurchaseOrders ? "Requires PURCHASE_ORDER_WRITE permission" : undefined}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" />
             Create Purchase Order
           </button>
         }
       />
+
+      {actionNotice ? (
+        <div
+          role="status"
+          className={`rounded-lg border px-3 py-2 text-xs ${
+            actionNotice.tone === "success"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+              : "border-amber-300 bg-amber-50 text-amber-900"
+          }`}
+        >
+          {actionNotice.text}
+        </div>
+      ) : null}
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Purchase Orders</h2>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+            <span>{livePurchaseOrders.data?.total ?? 0} total purchase orders</span>
+            {(livePurchaseOrders.data?.total ?? 0) > LIVE_PO_PAGE_SIZE ? (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={currentLivePoPage <= 1 || livePurchaseOrders.loading}
+                  onClick={() =>
+                    setLivePoPagination({
+                      orgId: organization.organizationId,
+                      page: Math.max(1, currentLivePoPage - 1),
+                    })
+                  }
+                  className="rounded border border-[#D5CEA3] px-2 py-1 font-semibold text-[#3C2A21] disabled:opacity-50"
+                >
+                  Prev
+                </button>
+                <span>
+                  Page {currentLivePoPage} /{" "}
+                  {Math.max(1, Math.ceil((livePurchaseOrders.data?.total ?? 0) / LIVE_PO_PAGE_SIZE))}
+                </span>
+                <button
+                  type="button"
+                  disabled={
+                    currentLivePoPage >=
+                      Math.max(1, Math.ceil((livePurchaseOrders.data?.total ?? 0) / LIVE_PO_PAGE_SIZE)) ||
+                    livePurchaseOrders.loading
+                  }
+                  onClick={() =>
+                    setLivePoPagination({
+                      orgId: organization.organizationId,
+                      page: currentLivePoPage + 1,
+                    })
+                  }
+                  className="rounded border border-[#D5CEA3] px-2 py-1 font-semibold text-[#3C2A21] disabled:opacity-50"
+                >
+                  Next
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <LiveDataStatusStrip
+          label="Purchase orders"
+          loading={organization.loading || livePurchaseOrders.loading}
+          error={organization.error || livePurchaseOrders.error}
+          empty={!organization.loading && !livePurchaseOrders.loading && !organization.error && !livePurchaseOrders.error && (livePurchaseOrders.data?.total ?? 0) === 0}
+          organizationName={organization.organization?.name}
+          onRefresh={() => { organization.refetch(); livePurchaseOrders.refetch(); }}
+          emptyMessage="No live purchase orders found for this organization."
+        />
+        {!organization.loading && !livePurchaseOrders.loading && !organization.error && !livePurchaseOrders.error && livePurchaseOrders.data?.items.length ? (
+          <div className="mt-3 space-y-3">
+            {livePurchaseOrders.data.items.map((po) => (
+              <article key={po.id} className="rounded-lg border border-[#D5CEA3]/70 p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-[#1A120B]">{po.poNumber}</h3>
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    <span className="text-slate-600">{po.status.replaceAll("_", " ")} · Ordered {po.orderDate} · Expected {po.expectedDate ?? "—"}</span>
+                    {po.status === "DRAFT" && canWritePurchaseOrders ? (
+                      <>
+                        <button type="button" disabled={transitioningPoId === po.id} onClick={() => void handleLivePurchaseOrderAction(po, "SUBMIT_FOR_APPROVAL")} className="rounded-md border border-[#D5CEA3] px-2.5 py-1.5 font-semibold text-[#3C2A21] hover:bg-[#FAF8F2] disabled:opacity-50">Submit for approval</button>
+                        <button type="button" disabled={transitioningPoId === po.id} onClick={() => setLiveCancelTarget(po)} className="rounded-md border border-rose-200 px-2.5 py-1.5 font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50">Cancel</button>
+                      </>
+                    ) : null}
+                    {po.status === "SUBMITTED" ? (
+                      <>
+                        {canApprovePurchaseOrders ? (
+                          <>
+                            <button type="button" disabled={transitioningPoId === po.id} onClick={() => void handleLivePurchaseOrderAction(po, "APPROVE")} className="rounded-md bg-emerald-700 px-2.5 py-1.5 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">Approve</button>
+                            <button type="button" disabled={transitioningPoId === po.id} onClick={() => { setDecisionReason(""); setDecisionTarget(po); }} className="rounded-md border border-rose-200 px-2.5 py-1.5 font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50">Reject</button>
+                          </>
+                        ) : null}
+                        {canWritePurchaseOrders ? <button type="button" disabled={transitioningPoId === po.id} onClick={() => setLiveCancelTarget(po)} className="rounded-md border border-rose-200 px-2.5 py-1.5 font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50">Cancel</button> : null}
+                      </>
+                    ) : null}
+                    {po.status === "APPROVED" && canWritePurchaseOrders ? (
+                      <button type="button" disabled={transitioningPoId === po.id} onClick={() => void handleLivePurchaseOrderAction(po, "SEND_TO_SUPPLIER")} className="rounded-md bg-[#3C2A21]/10 px-2.5 py-1.5 font-semibold text-[#3C2A21] hover:bg-[#3C2A21]/20 disabled:opacity-50">Send PO</button>
+                    ) : null}
+                    {transitioningPoId === po.id ? <span className="text-slate-500">Updating…</span> : null}
+                  </div>
+                </div>
+                <p className="mt-1 text-slate-600">Supplier: {po.supplier.name} ({po.supplier.code}) · Warehouse: {po.warehouse.name} ({po.warehouse.code}) · Currency: {po.currencyCode} · {po.itemCount} items</p>
+                <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
+                  {po.items.map((item) => (
+                    <li key={item.id} className="py-1.5 text-slate-600">
+                      {item.productName} ({item.productSku}) · Ordered {item.orderedQty} · Received {item.receivedQty} · Unit price {item.unitPrice} · Tax rate {item.taxRate}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : null}
+      </section>
+
+      <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
+        <p className="font-semibold">Local demo workspace (browser-only sample data)</p>
+        <p className="mt-0.5">
+          The KPIs and table below use sample procurement state, not your organization database. Use Live Purchase Orders above for persisted create, submit, approve, reject, send, and cancel actions.
+        </p>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard
@@ -299,35 +671,6 @@ export default function PurchaseOrdersPage() {
                           >
                             <Eye className="h-3.5 w-3.5" />
                           </button>
-                          {po.status === "Draft" && (
-                            <button
-                              type="button"
-                              onClick={() => submitPoForApproval(po.id)}
-                              className="rounded-md p-1.5 text-[#3C2A21] hover:bg-blue-50"
-                              title="Submit for approval"
-                            >
-                              <Send className="h-3.5 w-3.5" />
-                            </button>
-                          )}
-                          {po.status === "Approved" && (
-                            <button
-                              type="button"
-                              onClick={() => sendPoToSupplier(po.id)}
-                              className="rounded-md bg-[#3C2A21]/10 px-2 py-1 text-[11px] font-semibold text-[#3C2A21] hover:bg-[#3C2A21]/20"
-                            >
-                              Send PO
-                            </button>
-                          )}
-                          {(po.status === "Draft" || po.status === "Pending Approval") && (
-                            <button
-                              type="button"
-                              onClick={() => setCancelTarget(po)}
-                              className="rounded-md p-1.5 text-red-600 hover:bg-red-50"
-                              title="Cancel PO"
-                            >
-                              <XCircle className="h-3.5 w-3.5" />
-                            </button>
-                          )}
                         </div>
                       </td>
                     </tr>
@@ -345,9 +688,39 @@ export default function PurchaseOrdersPage() {
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl text-xs">
             <h2 className="text-base font-semibold text-[#1A120B]">Create Purchase Order</h2>
             <p className="mt-1 text-slate-500">
-              Line totals, discounts, and tax are calculated in integer cents (local demo state).
+              Persistent drafts use the selected organization’s suppliers, warehouses, and products. Payment terms remain local because the current API has no field for them.
             </p>
             <div className="mt-4 space-y-4">
+              <LiveDataStatusStrip
+                label="purchase order options"
+                loading={liveOptionsLoading}
+                error={liveOptionsError}
+                empty={Boolean(liveSuppliers.data && liveWarehouses.data && liveProducts.data && (!liveSuppliers.data.items.length || !liveWarehouses.data.items.length || !liveProducts.data.items.length))}
+                organizationName={organization.organization?.name}
+                onRefresh={() => {
+                  organization.refetch();
+                  liveSuppliers.refetch();
+                  liveWarehouses.refetch();
+                  liveProducts.refetch();
+                }}
+                emptyMessage="A persistent supplier, warehouse, and product are required before a draft can be saved."
+              />
+              {createError ? (
+                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+                  {createError}
+                </p>
+              ) : null}
+              <div>
+                <label className="mb-1 block font-semibold text-[#1A120B]">PO Number</label>
+                <input
+                  type="text"
+                  value={poNumber}
+                  onChange={(event) => setPoNumber(event.target.value)}
+                  maxLength={100}
+                  required
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
+                />
+              </div>
               {approvedRequisitions.length > 0 && (
                 <div>
                   <label className="mb-1 block font-semibold text-[#1A120B]">
@@ -372,13 +745,13 @@ export default function PurchaseOrdersPage() {
                 <div>
                   <label className="mb-1 block font-semibold text-[#1A120B]">Supplier</label>
                   <select
-                    value={supplierId}
+                    value={selectedSupplierId}
                     onChange={(e) => setSupplierId(e.target.value)}
                     className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
                   >
-                    {activeSuppliers.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name} ({s.paymentTerms})
+                    {supplierOptions.map((supplier) => (
+                      <option key={supplier.id} value={supplier.id}>
+                        {supplier.name} ({supplier.code})
                       </option>
                     ))}
                   </select>
@@ -386,13 +759,13 @@ export default function PurchaseOrdersPage() {
                 <div>
                   <label className="mb-1 block font-semibold text-[#1A120B]">Destination Warehouse</label>
                   <select
-                    value={warehouseId}
+                    value={selectedWarehouseId}
                     onChange={(e) => setWarehouseId(e.target.value)}
                     className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
                   >
-                    {warehouses.map((w) => (
-                      <option key={w.id} value={w.id}>
-                        {w.name}
+                    {warehouseOptions.map((warehouse) => (
+                      <option key={warehouse.id} value={warehouse.id}>
+                        {warehouse.name} ({warehouse.code})
                       </option>
                     ))}
                   </select>
@@ -419,7 +792,9 @@ export default function PurchaseOrdersPage() {
 
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-semibold text-[#1A120B]">Order Lines</span>
+                  <span className="font-semibold text-[#1A120B]">
+                    Order Lines · Unit price in {organization.organization?.baseCurrencyCode ?? "organization currency"}
+                  </span>
                   <button
                     type="button"
                     onClick={() =>
@@ -427,9 +802,9 @@ export default function PurchaseOrdersPage() {
                         ...prev,
                         {
                           id: `pol-${Date.now()}`,
-                          productId: products[0]?.id ?? "prod-1",
+                          productId: liveProducts.data?.items[0]?.id ?? "",
                           orderedQty: 10,
-                          unitCostCents: products[0]?.costPriceCents ?? 1000,
+                          unitCostCents: 0,
                         },
                       ])
                     }
@@ -445,26 +820,25 @@ export default function PurchaseOrdersPage() {
                       className="grid grid-cols-12 items-center gap-2 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-2"
                     >
                       <select
-                        value={line.productId}
+                        value={resolveLineProductId(line.productId)}
                         onChange={(e) => {
-                          const p = products.find((prod) => prod.id === e.target.value);
                           setLines((prev) =>
                             prev.map((l) =>
                               l.id === line.id
                                 ? {
                                     ...l,
                                     productId: e.target.value,
-                                    unitCostCents: p?.costPriceCents ?? l.unitCostCents,
+                                    unitCostCents: 0,
                                   }
                                 : l
                             )
                           );
                         }}
-                        className="col-span-6 rounded border border-[#D5CEA3] bg-white px-2 py-1.5"
+                        className="col-span-4 rounded border border-[#D5CEA3] bg-white px-2 py-1.5"
                       >
-                        {products.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.sku} — {p.name}
+                        {productOptions.map((product) => (
+                          <option key={product.id} value={product.id}>
+                            {product.sku} — {product.name}
                           </option>
                         ))}
                       </select>
@@ -481,8 +855,27 @@ export default function PurchaseOrdersPage() {
                         }
                         className="col-span-2 rounded border border-[#D5CEA3] bg-white px-2 py-1.5 text-right"
                       />
+                      <label className="col-span-2">
+                        <span className="sr-only">Unit price in {organization.organization?.baseCurrencyCode ?? "base currency"}</span>
+                        <input
+                          type="number"
+                          min={0}
+                          step="0.01"
+                          value={(line.unitCostCents / 100).toFixed(2)}
+                          onChange={(event) =>
+                            setLines((prev) =>
+                              prev.map((item) =>
+                                item.id === line.id
+                                  ? { ...item, unitCostCents: Math.round((Number(event.target.value) || 0) * 100) }
+                                  : item,
+                              ),
+                            )
+                          }
+                          className="w-full rounded border border-[#D5CEA3] bg-white px-2 py-1.5 text-right"
+                        />
+                      </label>
                       <div className="col-span-3 text-right font-semibold text-[#1A120B]">
-                        {formatCents(line.orderedQty * line.unitCostCents)}
+                        {formatDraftCurrency(line.orderedQty * line.unitCostCents)}
                       </div>
                       <button
                         type="button"
@@ -499,6 +892,10 @@ export default function PurchaseOrdersPage() {
                   ))}
                 </div>
               </div>
+
+              <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                The backend does not persist payment terms, requisition links, or aggregate discount/tax. Requisition linking and non-zero discount or tax are blocked for persistent draft creation.
+              </p>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
@@ -526,9 +923,9 @@ export default function PurchaseOrdersPage() {
               </div>
 
               <div className="rounded-xl border border-[#D5CEA3] bg-[#FAF8F2] p-3 text-right">
-                <div className="text-slate-600">Subtotal: {formatCents(draftSubtotalCents)}</div>
+                <div className="text-slate-600">Subtotal: {formatDraftCurrency(draftSubtotalCents)}</div>
                 <div className="text-sm font-bold text-[#1A120B]">
-                  PO Total: {formatCents(draftTotalCents)}
+                  PO Total: {formatDraftCurrency(draftTotalCents)}
                 </div>
               </div>
 
@@ -552,14 +949,16 @@ export default function PurchaseOrdersPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleCreatePo(false)}
+                  disabled={creating || !organization.organizationId || !canWritePurchaseOrders}
+                  onClick={() => void handleCreatePo(false)}
                   className="rounded-lg border border-[#1A120B] px-4 py-2 font-semibold text-[#1A120B] hover:bg-[#FAF8F2]"
                 >
-                  Save Draft
+                  {creating ? "Saving…" : "Save Draft"}
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleCreatePo(true)}
+                  disabled={creating || !organization.organizationId || !canWritePurchaseOrders}
+                  onClick={() => void handleCreatePo(true)}
                   className="rounded-lg bg-[#1A120B] px-4 py-2 font-semibold text-white hover:bg-[#3C2A21]"
                 >
                   Submit for Approval
@@ -679,23 +1078,33 @@ export default function PurchaseOrdersPage() {
       )}
 
       <ConfirmDialog
-        open={Boolean(cancelTarget)}
+        open={Boolean(liveCancelTarget)}
         title="Cancel Purchase Order"
-        description={
-          cancelTarget
-            ? `Cancel ${cancelTarget.poNumber}? This updates the local demo status to Cancelled.`
-            : ""
-        }
+        description={liveCancelTarget ? `Cancel persistent purchase order ${liveCancelTarget.poNumber}? This transition is limited to draft or submitted orders and will be recorded in the organization audit log.` : ""}
         confirmLabel="Cancel PO"
         confirmTone="danger"
         onConfirm={() => {
-          if (cancelTarget) {
-            cancelPurchaseOrder(cancelTarget.id);
-            setCancelTarget(null);
-          }
+          if (liveCancelTarget) void handleLivePurchaseOrderAction(liveCancelTarget, "CANCEL");
         }}
-        onClose={() => setCancelTarget(null)}
+        onClose={() => setLiveCancelTarget(null)}
       />
+
+      {decisionTarget ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
+          <section role="dialog" aria-modal="true" aria-labelledby="reject-po-title" className="w-full max-w-md rounded-2xl border border-[#D5CEA3] bg-white p-5 shadow-xl">
+            <h2 id="reject-po-title" className="text-base font-semibold text-[#1A120B]">Reject {decisionTarget.poNumber}</h2>
+            <p className="mt-1 text-xs text-slate-600">A rejection returns the order to DRAFT for revision. The reason, actor, and timestamp are saved in the persistent audit log.</p>
+            <label className="mt-4 block text-xs font-semibold text-[#1A120B]">
+              Rejection reason
+              <textarea rows={3} required value={decisionReason} onChange={(event) => setDecisionReason(event.target.value)} className="mt-1 w-full rounded-lg border border-[#D5CEA3] px-3 py-2 font-normal" />
+            </label>
+            <div className="mt-4 flex justify-end gap-2">
+              <button type="button" onClick={() => setDecisionTarget(null)} className="rounded-lg border border-[#D5CEA3] px-3.5 py-2 text-xs font-semibold text-slate-600">Keep submitted</button>
+              <button type="button" disabled={!decisionReason.trim() || transitioningPoId === decisionTarget.id} onClick={() => void handleLivePurchaseOrderAction(decisionTarget, "REJECT", decisionReason.trim())} className="rounded-lg bg-rose-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-800 disabled:cursor-not-allowed disabled:opacity-50">Reject PO</button>
+            </div>
+          </section>
+        </div>
+      ) : null}
     </div>
   );
 }

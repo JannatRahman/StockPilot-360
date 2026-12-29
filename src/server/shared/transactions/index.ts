@@ -1,4 +1,4 @@
-import type { Prisma } from "../../../generated/prisma-client/client.ts";
+import type { Prisma } from "../../../generated/prisma/client.ts";
 
 export type TransactionClient = Prisma.TransactionClient;
 

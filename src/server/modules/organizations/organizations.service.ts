@@ -1,4 +1,4 @@
-import type { OrganizationStatus } from "../../../generated/prisma-client/enums.ts";
+import type { OrganizationStatus } from "../../../generated/prisma/enums.ts";
 import { BadRequestError, NotFoundError } from "../../shared/errors/app-error.ts";
 import { runInTransaction } from "../../shared/transactions/index.ts";
 import { recordAuditLog, type AuditLogWriter } from "../audit/audit.service.ts";
@@ -217,6 +217,11 @@ export async function listUserOrganizations(userId: string) {
               id: true,
               key: true,
               name: true,
+              permissions: {
+                select: {
+                  permission: { select: { key: true } },
+                },
+              },
             },
           },
         },
@@ -224,14 +229,23 @@ export async function listUserOrganizations(userId: string) {
     },
   });
 
-  return memberships.map((membership) => ({
-    ...membership.organization,
-    membership: {
-      id: membership.id,
-      status: membership.status,
-      roles: membership.roles.map((mr) => mr.role),
-    },
-  }));
+  return memberships.map((membership) => {
+    const roles = membership.roles.map((membershipRole) => membershipRole.role);
+    return {
+      membershipId: membership.id,
+      organizationId: membership.organization.id,
+      name: membership.organization.name,
+      slug: membership.organization.slug,
+      status: membership.organization.status,
+      baseCurrencyCode: membership.organization.baseCurrencyCode,
+      timezone: membership.organization.timezone,
+      defaultLandedCostMethod: membership.organization.defaultLandedCostMethod,
+      roleKeys: roles.map((role) => role.key),
+      permissions: [...new Set(
+        roles.flatMap((role) => role.permissions.map(({ permission }) => permission.key)),
+      )],
+    };
+  });
 }
 
 export async function createOrganization(

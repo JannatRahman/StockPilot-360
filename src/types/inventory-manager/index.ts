@@ -49,8 +49,9 @@ export interface ProductCategory {
   id: string;
   name: string;
   description: string;
-  parentId: string | null;
-  status: CategoryStatus;
+  /** undefined means hierarchy is unavailable; null means confirmed top-level. */
+  parentId?: string | null;
+  status: CategoryStatus | null;
   createdAt: string;
 }
 

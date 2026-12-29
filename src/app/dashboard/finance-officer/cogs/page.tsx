@@ -14,8 +14,47 @@ import {
 } from "../_data/mock-finance";
 import { formatTaka, formatTakaCompact } from "../_lib/currency";
 import { buildSalesFinancialRows } from "../_lib/financial-calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+const LIVE_COGS_PAGE_SIZE = 7;
+
+interface LiveCogsConsumption {
+  consumptionId: string;
+  dispatchDate: string;
+  fulfillmentNo: string | null;
+  salesOrderNumber: string | null;
+  warehouseCode: string;
+  productSku: string;
+  productName: string;
+  currencyCode: string;
+  quantityConsumed: string;
+  unitCost: string;
+  totalCost: string;
+}
+
+interface LiveCogsCurrencySummary {
+  currencyCode: string;
+  totalQuantitySold: string;
+  totalCogs: string;
+  consumptionLines: number;
+}
+
+interface LiveCogsResponse {
+  items: LiveCogsConsumption[];
+  total: number;
+  page: number;
+  pageSize: number;
+  currencySummaries: LiveCogsCurrencySummary[];
+}
 
 export default function CogsPage() {
+  const organization = useOrganization();
+  const liveCogs = useLiveApiQuery<LiveCogsResponse>(
+    organization.organizationId
+      ? `/api/v1/finance/reports/cogs?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_COGS_PAGE_SIZE}`
+      : null,
+  );
   const { valuationMethod, setValuationMethod } = useFinance();
   const [search, setSearch] = useState("");
   const [warehouseFilter, setWarehouseFilter] = useState("all");
@@ -90,6 +129,98 @@ export default function CogsPage() {
         description="Read-only COGS computed directly from chronological inventory cost layers (FIFO) or moving Weighted Average Cost (WAC)."
         badge={`Method: ${valuationMethod}`}
       />
+
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+            Live COGS
+          </h2>
+          <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">
+            {liveCogs.data?.total ?? 0} total FIFO consumption records
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="COGS records"
+          loading={organization.loading || liveCogs.loading}
+          error={organization.error || liveCogs.error}
+          empty={
+            !organization.loading &&
+            !liveCogs.loading &&
+            !organization.error &&
+            !liveCogs.error &&
+            (liveCogs.data?.total ?? 0) === 0
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            liveCogs.refetch();
+          }}
+          emptyMessage="No persistent FIFO consumption records found for this organization."
+        />
+
+        {!organization.loading &&
+        !liveCogs.loading &&
+        !organization.error &&
+        !liveCogs.error &&
+        liveCogs.data?.currencySummaries.length ? (
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+            {liveCogs.data.currencySummaries.map((summary) => (
+              <div
+                key={summary.currencyCode}
+                className="rounded-xl border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs dark:border-[#4A382C] dark:bg-[#2B2019]"
+              >
+                <h3 className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+                  {summary.currencyCode} · Backend COGS Summary
+                </h3>
+                <p className="mt-1 text-slate-600 dark:text-[#BDB5AA]">
+                  Total COGS: {summary.totalCogs} · Quantity sold: {summary.totalQuantitySold} · Consumption lines: {summary.consumptionLines}
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        {!organization.loading &&
+        !liveCogs.loading &&
+        !organization.error &&
+        !liveCogs.error &&
+        liveCogs.data?.items.length ? (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500 dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#BDB5AA]">
+                <tr>
+                  <th className="px-3 py-2">Dispatch date</th>
+                  <th className="px-3 py-2">Fulfillment / Sales order</th>
+                  <th className="px-3 py-2">Warehouse</th>
+                  <th className="px-3 py-2">Product</th>
+                  <th className="px-3 py-2">Currency</th>
+                  <th className="px-3 py-2 text-right">Quantity</th>
+                  <th className="px-3 py-2 text-right">Unit cost</th>
+                  <th className="px-3 py-2 text-right">COGS</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#D5CEA3]/60 dark:divide-[#4A382C]">
+                {liveCogs.data.items.map((record) => (
+                  <tr key={record.consumptionId}>
+                    <td className="px-3 py-2">{record.dispatchDate}</td>
+                    <td className="px-3 py-2">
+                      {record.fulfillmentNo ?? "—"} / {record.salesOrderNumber ?? "—"}
+                    </td>
+                    <td className="px-3 py-2">{record.warehouseCode}</td>
+                    <td className="px-3 py-2">
+                      {record.productName} ({record.productSku})
+                    </td>
+                    <td className="px-3 py-2">{record.currencyCode}</td>
+                    <td className="px-3 py-2 text-right">{record.quantityConsumed}</td>
+                    <td className="px-3 py-2 text-right">{record.unitCost}</td>
+                    <td className="px-3 py-2 text-right">{record.totalCost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard

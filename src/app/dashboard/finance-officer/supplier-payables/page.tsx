@@ -1,302 +1,85 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { AlertTriangle, Eye, FileSpreadsheet, Search } from "lucide-react";
-import {
-  KpiCard,
-  PageHeader,
-  StatusBadge,
-} from "@/components/dashboards/super-admin/ui";
-import {
-  MOCK_FINANCE_PAYMENTS,
-  MOCK_FINANCE_SUPPLIERS,
-} from "../_data/mock-finance";
-import type { FinanceSupplier } from "../_data/types";
-import { formatTaka, formatTakaCompact } from "../_lib/currency";
-import { buildSupplierPayableRows } from "../_lib/financial-calculations";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { CreditCard, Search } from "lucide-react";
+import { KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
+import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
+
+type Invoice = { id: string; invoiceNumber: string; supplierId: string; supplierName: string; supplierCode: string; currencyCode: string; dueDate: string; totalAmount: string; settledAmount: string; outstandingAmount: string; paymentStatus: string; isOverdue: boolean };
+type Payment = { id: string; paymentNumber: string; supplierId: string; currencyCode: string; amount: string; paymentMethod: string; paymentReference: string; paymentDate: string; status: string; supplier: { name: string }; allocations: Array<{ invoice: { invoiceNumber: string }; invoiceCurrencyAmount: string; paymentCurrencyAmount: string; allocatedAt: string }> };
+type Page<T> = { items: T[]; total: number };
 
 export default function SupplierPayablesPage() {
-  const rows = useMemo(() => buildSupplierPayableRows(), []);
+  const org = useOrganization();
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [selectedSupplier, setSelectedSupplier] = useState<FinanceSupplier | null>(null);
+  const [invoiceId, setInvoiceId] = useState("");
+  const [amount, setAmount] = useState("");
+  const [method, setMethod] = useState("BANK_TRANSFER");
+  const [reference, setReference] = useState("");
+  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const orgId = org.organizationId;
+  const canWrite = org.organization?.permissions.includes("SUPPLIER_PAYMENT_WRITE") && org.organization?.permissions.includes("SUPPLIER_PAYMENT_POST");
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return rows.filter((r) => {
-      if (statusFilter !== "all" && r.status !== statusFilter) return false;
-      if (
-        q &&
-        !r.invoiceNumber.toLowerCase().includes(q) &&
-        !r.poNumber.toLowerCase().includes(q) &&
-        !r.supplierName.toLowerCase().includes(q)
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [rows, search, statusFilter]);
+  const reload = useCallback(async () => {
+    if (!orgId) return;
+    setLoading(true); setError("");
+    try {
+      const [ap, paymentPage] = await Promise.all([
+        apiRequest<Page<Invoice>>(`/api/v1/accounts-payable/invoices?organizationId=${encodeURIComponent(orgId)}&openOnly=true&pageSize=100`),
+        apiRequest<Page<Payment>>(`/api/v1/supplier-payments?organizationId=${encodeURIComponent(orgId)}&pageSize=100`),
+      ]);
+      setInvoices(ap.items); setPayments(paymentPage.items);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load supplier payables."); }
+    finally { setLoading(false); }
+  }, [orgId]);
+  useEffect(() => { const timer = window.setTimeout(() => { void reload(); }, 0); return () => window.clearTimeout(timer); }, [reload]);
 
-  const totalPayablesMinor = rows.reduce((s, r) => s + r.amountMinor, 0);
-  const paidMinor = rows.reduce((s, r) => s + r.paidMinor, 0);
-  const outstandingMinor = rows.reduce((s, r) => s + r.outstandingMinor, 0);
-  const partialOutstandingMinor = rows
-    .filter((r) => r.status === "Partially Paid")
-    .reduce((s, r) => s + r.outstandingMinor, 0);
-  const unpaidMinor = rows
-    .filter((r) => r.status === "Unpaid")
-    .reduce((s, r) => s + r.outstandingMinor, 0);
-  const overdueMinor = rows
-    .filter((r) => r.status === "Overdue")
-    .reduce((s, r) => s + r.outstandingMinor, 0);
-  const outstandingCount = rows.filter((r) => r.outstandingMinor > 0).length;
+  const selected = invoices.find((item) => item.id === invoiceId);
+  const filtered = useMemo(() => invoices.filter((item) => `${item.invoiceNumber} ${item.supplierName} ${item.supplierCode}`.toLowerCase().includes(search.toLowerCase())), [invoices, search]);
+  const outstanding = invoices.reduce((sum, item) => sum + Number(item.outstandingAmount), 0);
+  const submitPayment = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!orgId || !selected) return;
+    setBusy(true); setError(""); setNotice("");
+    const requestKey = globalThis.crypto.randomUUID();
+    let paymentId: string | undefined;
+    try {
+      const created = await apiRequest<{ data: { id: string } }>("/api/v1/supplier-payments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ organizationId: orgId, supplierId: selected.supplierId, paymentNumber: `PAY-${Date.now()}-${requestKey.slice(0, 8)}`, currencyCode: selected.currencyCode, amount, paymentMethod: method, paymentReference: reference.trim(), paymentDate: date, idempotencyKey: requestKey }) });
+      paymentId = created.data.id;
+      await apiRequest(`/api/v1/supplier-payments/${paymentId}/post`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ organizationId: orgId }) });
+      await apiRequest(`/api/v1/supplier-payments/${paymentId}/allocations`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ organizationId: orgId, idempotencyKey: requestKey, allocations: [{ invoiceId: selected.id, paymentCurrencyAmount: amount }] }) });
+      setNotice(`Payment recorded and allocated to ${selected.invoiceNumber}.`); setInvoiceId(""); setAmount(""); setReference(""); await reload();
+    } catch (caught) {
+      setError(`${caught instanceof Error ? caught.message : "Payment could not be completed."}${paymentId ? ` Payment ${paymentId} may be posted; review payment history before retrying.` : ""}`);
+    } finally { setBusy(false); }
+  };
 
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Supplier Payables"
-        description="Read-only monitoring of supplier invoices, payment histories, and overdue liabilities."
-        badge="Read-Only Ledger (No Live Payments)"
-      />
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
-          title="Total Invoiced"
-          value={formatTakaCompact(totalPayablesMinor)}
-          icon={FileSpreadsheet}
-          subtitle={`${rows.length} invoices`}
-        />
-        <KpiCard
-          title="Outstanding Balance"
-          value={formatTakaCompact(outstandingMinor)}
-          icon={FileSpreadsheet}
-          subtitle={`${outstandingCount} open invoices`}
-        />
-        <KpiCard
-          title="Paid Amount"
-          value={formatTakaCompact(paidMinor)}
-          icon={FileSpreadsheet}
-          subtitle="Cleared payments"
-        />
-        <KpiCard
-          title="Overdue Amount"
-          value={formatTakaCompact(overdueMinor)}
-          icon={AlertTriangle}
-          trend={overdueMinor > 0 ? "down" : "neutral"}
-          delta={overdueMinor > 0 ? "Action required" : "None overdue"}
-        />
-        <KpiCard
-          title="Partially Paid Due"
-          value={formatTakaCompact(partialOutstandingMinor)}
-          icon={FileSpreadsheet}
-          subtitle="Remaining balance"
-        />
-        <KpiCard
-          title="Unpaid Amount"
-          value={formatTakaCompact(unpaidMinor)}
-          icon={FileSpreadsheet}
-          subtitle="Not yet settled"
-        />
-        <KpiCard
-          title="Outstanding Invoices"
-          value={String(outstandingCount)}
-          icon={FileSpreadsheet}
-          subtitle="Awaiting settlement"
-        />
-      </div>
-
-      {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
-        <div className="relative min-w-[210px] flex-1">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#8A735D]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search invoice #, PO #, or supplier..."
-            className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pr-3 pl-9 text-xs text-[#1A120B] outline-none"
-          />
-        </div>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B]"
-        >
-          <option value="all">All Statuses</option>
-          <option value="Paid">Paid</option>
-          <option value="Partially Paid">Partially Paid</option>
-          <option value="Unpaid">Unpaid</option>
-          <option value="Overdue">Overdue</option>
-        </select>
-      </div>
-
-      {/* Supplier Invoice Table */}
-      <div className="sp-card-surface overflow-hidden rounded-2xl border border-[#D5CEA3]/75 bg-white dark:border-[#4A382C] dark:bg-[#241A14]">
-        <div className="border-b border-[#D5CEA3]/70 px-5 py-3.5 dark:border-[#4A382C]">
-          <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
-            Supplier Invoices
-          </h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#D5CEA3]/70 bg-[#FAF8F2] text-[#6E5D53] dark:border-[#4A382C] dark:bg-[#2B2019]">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Invoice ID</th>
-                <th className="px-4 py-3 font-semibold">Supplier</th>
-                <th className="px-4 py-3 font-semibold">PO #</th>
-                <th className="px-4 py-3 font-semibold">Invoice / Due</th>
-                <th className="px-4 py-3 font-semibold text-right">Amount</th>
-                <th className="px-4 py-3 font-semibold text-right">Paid</th>
-                <th className="px-4 py-3 font-semibold text-right">Outstanding</th>
-                <th className="px-4 py-3 font-semibold">Status</th>
-                <th className="px-4 py-3 font-semibold text-right">Supplier</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#D5CEA3]/40">
-              {filtered.map((r) => {
-                const sup = MOCK_FINANCE_SUPPLIERS.find((s) => s.id === r.supplierId);
-                return (
-                  <tr key={r.invoiceId}>
-                    <td className="px-4 py-3 font-semibold">{r.invoiceNumber}</td>
-                    <td className="px-4 py-3">{r.supplierName}</td>
-                    <td className="px-4 py-3 text-[#6E5D53]">{r.poNumber}</td>
-                    <td className="px-4 py-3 text-[11px] text-[#6E5D53]">
-                      <div>Inv: {r.invoiceDate}</div>
-                      <div>Due: {r.dueDate}</div>
-                    </td>
-                    <td className="px-4 py-3 text-right">{formatTaka(r.amountMinor)}</td>
-                    <td className="px-4 py-3 text-right text-emerald-700">
-                      {formatTaka(r.paidMinor)}
-                    </td>
-                    <td className="px-4 py-3 text-right font-semibold">
-                      {formatTaka(r.outstandingMinor)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={r.status} />
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      {sup && (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedSupplier(sup)}
-                          className="rounded-md p-1.5 text-[#6E5D53] hover:bg-[#EFEBD6] hover:text-[#1A120B]"
-                          title="Inspect supplier payable profile"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Payment History Table */}
-      <div className="sp-card-surface overflow-hidden rounded-2xl border border-[#D5CEA3]/75 bg-white dark:border-[#4A382C] dark:bg-[#241A14]">
-        <div className="border-b border-[#D5CEA3]/70 px-5 py-3.5 dark:border-[#4A382C]">
-          <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
-            Recorded Payment History (Read-Only)
-          </h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#D5CEA3]/70 bg-[#FAF8F2] text-[#6E5D53] dark:border-[#4A382C] dark:bg-[#2B2019]">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Payment ID</th>
-                <th className="px-4 py-3 font-semibold">Supplier</th>
-                <th className="px-4 py-3 font-semibold">Invoice</th>
-                <th className="px-4 py-3 font-semibold">Date</th>
-                <th className="px-4 py-3 font-semibold">Method & Reference</th>
-                <th className="px-4 py-3 font-semibold text-right">Amount</th>
-                <th className="px-4 py-3 font-semibold">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#D5CEA3]/40">
-              {MOCK_FINANCE_PAYMENTS.map((p) => {
-                const sup = MOCK_FINANCE_SUPPLIERS.find((s) => s.id === p.supplierId);
-                const inv = rows.find((r) => r.invoiceId === p.invoiceId);
-                return (
-                  <tr key={p.id}>
-                    <td className="px-4 py-3 font-semibold">{p.paymentNumber}</td>
-                    <td className="px-4 py-3">{sup?.name ?? p.supplierId}</td>
-                    <td className="px-4 py-3 text-[#6E5D53]">
-                      {inv?.invoiceNumber ?? p.invoiceId}
-                    </td>
-                    <td className="px-4 py-3 text-[#6E5D53]">{p.paymentDate}</td>
-                    <td className="px-4 py-3">
-                      <div>{p.method}</div>
-                      <div className="text-[11px] text-[#6E5D53]">{p.reference}</div>
-                    </td>
-                    <td className="px-4 py-3 text-right font-semibold text-emerald-700">
-                      {formatTaka(p.amountMinor)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={p.status} />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Supplier Payable Detail Modal */}
-      {selectedSupplier && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A120B]/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-[#D5CEA3] bg-[#FAF8F2] p-6 shadow-xl text-xs">
-            <div className="flex items-start justify-between">
-              <div>
-                <h2 className="text-base font-semibold text-[#1A120B]">
-                  {selectedSupplier.name}
-                </h2>
-                <p className="text-[#6E5D53]">
-                  {selectedSupplier.code} · {selectedSupplier.paymentTerms} ·{" "}
-                  {selectedSupplier.email}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedSupplier(null)}
-                className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 font-semibold"
-              >
-                Close
-              </button>
-            </div>
-            {(() => {
-              const supInvoices = rows.filter(
-                (r) => r.supplierId === selectedSupplier.id
-              );
-              const invTotal = supInvoices.reduce((s, r) => s + r.amountMinor, 0);
-              const paidTotal = supInvoices.reduce((s, r) => s + r.paidMinor, 0);
-              const outTotal = supInvoices.reduce((s, r) => s + r.outstandingMinor, 0);
-              return (
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  <div className="rounded-xl border border-[#D5CEA3] bg-white p-3">
-                    <div className="text-[#6E5D53]">Invoiced</div>
-                    <div className="mt-1 font-bold">{formatTaka(invTotal)}</div>
-                  </div>
-                  <div className="rounded-xl border border-[#D5CEA3] bg-white p-3">
-                    <div className="text-[#6E5D53]">Paid</div>
-                    <div className="mt-1 font-bold text-emerald-700">
-                      {formatTaka(paidTotal)}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-[#D5CEA3] bg-white p-3">
-                    <div className="text-[#6E5D53]">Outstanding</div>
-                    <div className="mt-1 font-bold text-amber-800">
-                      {formatTaka(outTotal)}
-                    </div>
-                  </div>
-                </div>
-              );
-            })()}
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  return <main className="space-y-6">
+    <PageHeader title="Supplier Payables" description="Review open supplier invoices, record payments, and inspect persisted payment allocations." badge="Live Accounts Payable" />
+    {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+    {notice && <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+    <div className="grid gap-4 sm:grid-cols-2"><KpiCard title="Open invoices" value={String(invoices.length)} icon={CreditCard} /><KpiCard title="Outstanding total" value={`${invoices[0]?.currencyCode ?? ""} ${outstanding.toFixed(2)}`} icon={CreditCard} subtitle="Shown in the first listed currency; invoice rows retain their own currency." /></div>
+    <section className="rounded-xl border border-[#D5CEA3] bg-white p-4"><h2 className="font-semibold">Record supplier payment</h2>
+      {!canWrite && <p className="mt-2 text-sm text-slate-600">Your role can view payables but does not have both payment write and post permissions.</p>}
+      {canWrite && <form onSubmit={(event) => void submitPayment(event)} className="mt-3 grid gap-3 md:grid-cols-3">
+        <select aria-label="Open supplier invoice" required className="rounded border p-2" value={invoiceId} onChange={(event) => { setInvoiceId(event.target.value); const invoice = invoices.find((item) => item.id === event.target.value); setAmount(invoice?.outstandingAmount ?? ""); }}><option value="">Select open invoice</option>{invoices.map((item) => <option key={item.id} value={item.id}>{item.invoiceNumber} · {item.supplierName} · due {item.currencyCode} {item.outstandingAmount}</option>)}</select>
+        <input aria-label="Payment amount" required type="number" min="0.0001" step="0.0001" max={selected?.outstandingAmount} className="rounded border p-2" placeholder="Payment amount" value={amount} onChange={(event) => setAmount(event.target.value)} />
+        <select aria-label="Payment method" className="rounded border p-2" value={method} onChange={(event) => setMethod(event.target.value)}><option value="BANK_TRANSFER">Bank transfer</option><option value="CASH">Cash</option><option value="CHEQUE">Cheque</option><option value="MOBILE_FINANCIAL_SERVICE">Mobile financial service</option></select>
+        <input aria-label="Payment reference" required className="rounded border p-2" placeholder="Payment reference" value={reference} onChange={(event) => setReference(event.target.value)} />
+        <input aria-label="Payment date" required type="date" className="rounded border p-2" value={date} onChange={(event) => setDate(event.target.value)} />
+        <button disabled={busy || !selected} className="rounded bg-[#1A120B] px-3 py-2 text-white disabled:opacity-50">{busy ? "Recording…" : "Record and allocate"}</button>
+      </form>}
+      <p className="mt-2 text-xs text-slate-500">Payment amount cannot exceed the invoice balance. The server validates the current balance when allocating.</p>
+    </section>
+    <label className="relative block"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input aria-label="Search invoices" className="w-full rounded border bg-white p-2 pl-9" placeholder="Search invoice or supplier" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+    <section className="rounded-xl border border-[#D5CEA3] bg-white p-4"><h2 className="font-semibold">Outstanding invoices</h2>{loading ? <p className="mt-3" aria-live="polite">Loading payables…</p> : filtered.length === 0 ? <p className="mt-3 text-sm text-slate-600">No outstanding invoices found.</p> : <div className="mt-3 space-y-2">{filtered.map((item) => <article key={item.id} className="rounded border p-3"><div className="flex justify-between gap-2"><strong>{item.invoiceNumber} · {item.supplierName}</strong><StatusBadge status={item.paymentStatus} /></div><p className="text-xs text-slate-600">Due {item.dueDate}{item.isOverdue ? " · Overdue" : ""} · {item.currencyCode}</p><p className="mt-1 text-sm">Invoice {item.totalAmount} · Settled {item.settledAmount} · Outstanding {item.outstandingAmount}</p></article>)}</div>}</section>
+    <section className="rounded-xl border border-[#D5CEA3] bg-white p-4"><h2 className="font-semibold">Payment history</h2>{loading ? <p className="mt-3">Loading payment history…</p> : payments.length === 0 ? <p className="mt-3 text-sm text-slate-600">No supplier payments recorded.</p> : <div className="mt-3 space-y-2">{payments.map((payment) => <article key={payment.id} className="rounded border p-3 text-sm"><div className="flex flex-wrap justify-between gap-2"><strong>{payment.paymentNumber} · {payment.supplier.name}</strong><StatusBadge status={payment.status} /></div><p>{payment.paymentDate} · {payment.paymentMethod} · {payment.paymentReference} · {payment.currencyCode} {payment.amount}</p><ul className="text-xs text-slate-600">{payment.allocations.map((allocation, index) => <li key={`${payment.id}-${index}`}>{allocation.invoice.invoiceNumber}: {allocation.invoiceCurrencyAmount} {payment.currencyCode}</li>)}</ul></article>)}</div>}</section>
+  </main>;
 }

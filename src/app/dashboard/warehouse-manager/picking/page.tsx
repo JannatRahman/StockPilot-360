@@ -9,9 +9,23 @@ import {
   StatusBadge,
 } from "@/components/dashboards/super-admin/ui";
 import type { FulfillmentOrder } from "@/types/warehouse-manager";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { apiRequest } from "@/lib/api-client";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveSalesOrder {
+  id: string; orderNumber: string; customerName: string; warehouseId: string; status: string;
+  items: Array<{ id: string; productId: string; orderedQty: string; reservedQty: string; pickedQty: string; dispatchedQty: string; product: { name: string } }>;
+}
+interface LiveSalesOrderResponse { data: LiveSalesOrder[] }
 
 export default function WarehousePickingPage() {
-  const { warehouses, products, fulfillments, recordPicking } = useWarehouse();
+  const { warehouses, products } = useWarehouse();
+  const organization = useOrganization();
+  const ordersQuery = useLiveApiQuery<LiveSalesOrderResponse>(organization.organizationId ? `/api/v1/sales-orders?organizationId=${encodeURIComponent(organization.organizationId)}` : null);
+  const fulfillments = (ordersQuery.data?.data ?? []).flatMap((order) => order.items
+    .filter((item) => (order.status === "RESERVED" || order.status === "PACKED") && Number(item.reservedQty) > Number(item.dispatchedQty))
+    .map((item) => ({ id: order.id, salesOrderItemId: item.id, orderNumber: order.orderNumber, customer: order.customerName, warehouseId: order.warehouseId, productId: item.productId, locationCode: "—", requiredQty: Number(item.orderedQty) - Number(item.dispatchedQty), reservedQty: Number(item.reservedQty) - Number(item.dispatchedQty), pickedQty: Number(item.pickedQty), packedQty: 0, dispatchedQty: Number(item.dispatchedQty), orderDate: "", priority: "Standard" as const, status: Number(item.pickedQty) > 0 ? "Picking" as const : "Pending Picking" as const, notes: item.product.name })));
 
   const [search, setSearch] = useState("");
   const [warehouseFilter, setWarehouseFilter] = useState("all");
@@ -34,21 +48,22 @@ export default function WarehousePickingPage() {
     return matchesSearch && matchesWh;
   });
 
-  const handlePickSubmit = (e: React.FormEvent) => {
+  const handlePickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeOrder) return;
     const qty = Number(pickedQty);
     const maxAllowed = Math.min(activeOrder.requiredQty, activeOrder.reservedQty);
-    if (Number.isNaN(qty) || qty < 0 || qty > maxAllowed) {
-      setError(`Picked quantity must be between 0 and ${maxAllowed}.`);
+    if (Number.isNaN(qty) || qty <= 0 || qty > maxAllowed) {
+      setError(`Picked quantity must be between 1 and ${maxAllowed}.`);
       return;
     }
-    recordPicking(activeOrder.id, qty, notes);
-    setFeedback(
-      `Picking updated locally for ${activeOrder.orderNumber} (${qty}/${activeOrder.requiredQty} picked).`
-    );
-    setActiveOrder(null);
-    setError("");
+    try {
+      await apiRequest("/api/v1/fulfillments", { method: "POST", headers: { "Content-Type": "application/json", "x-organization-id": organization.organizationId ?? "" }, body: JSON.stringify({ action: "PICK", orderId: activeOrder.id, salesOrderItemId: (activeOrder as FulfillmentOrder & { salesOrderItemId: string }).salesOrderItemId, quantity: qty }) });
+      setFeedback(`Picking saved for ${activeOrder.orderNumber} (${qty} units).`);
+      ordersQuery.refetch();
+      setActiveOrder(null);
+      setError("");
+    } catch (err) { setError(err instanceof Error ? err.message : "Unable to save picking."); }
   };
 
   return (
@@ -57,6 +72,7 @@ export default function WarehousePickingPage() {
         title="Order Picking"
         description="Execute warehouse picking tasks and record short-pick exceptions without exceeding reserved quantities."
       />
+      <LiveDataStatusStrip label="reserved sales order lines" loading={ordersQuery.loading} error={ordersQuery.error} empty={!ordersQuery.loading && !ordersQuery.error && fulfillments.length === 0} onRefresh={ordersQuery.refetch} emptyMessage="No reserved quantities are waiting for picking." />
 
       {feedback ? (
         <div
@@ -85,7 +101,7 @@ export default function WarehousePickingPage() {
         />
         <KpiCard
           title="Picked"
-          value={fulfillments.filter((f) => f.status === "Picked").length}
+          value={fulfillments.filter((f) => f.pickedQty > 0).length}
           icon={CheckCircle2}
         />
         <KpiCard

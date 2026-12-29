@@ -1,5 +1,5 @@
-import type { PurchaseOrderStatus } from "../../../generated/prisma-client/enums.ts";
-import { Decimal } from "../../../generated/prisma-client/internal/prismaNamespace.ts";
+import type { PurchaseOrderStatus } from "../../../generated/prisma/enums.ts";
+import { Decimal } from "../../../generated/prisma/internal/prismaNamespace.ts";
 import { PERMISSIONS } from "../../../lib/permissions.ts";
 import type { PaginatedResult, PaginationParams } from "../../../types/api.ts";
 import type { TenantContext } from "../../../types/auth.ts";
@@ -86,6 +86,18 @@ export interface CreateGoodsReceivedNoteInput {
   note?: string | null;
   idempotencyKey?: string | null;
   items: ReceiveGoodsItemInput[];
+}
+
+export type PurchaseOrderTransitionAction =
+  | "SUBMIT_FOR_APPROVAL"
+  | "APPROVE"
+  | "REJECT"
+  | "SEND_TO_SUPPLIER"
+  | "CANCEL";
+
+export interface PurchaseOrderTransitionInput {
+  action: PurchaseOrderTransitionAction;
+  reason?: string | null;
 }
 
 export interface GoodsReceivedNoteListQuery extends PaginationParams {
@@ -627,33 +639,23 @@ export async function submitPurchaseOrderWithRunner(
     "purchaseOrderId",
     "purchaseOrderId",
   );
-
   return runner.runTransaction(async (tx) => {
     const locked = await tx.lockPurchaseOrderById(organizationId, purchaseOrderId);
-    if (!locked) {
-      throw new NotFoundError("Purchase order not found in this organization.");
-    }
+    if (!locked) throw new NotFoundError("Purchase order not found in this organization.");
     if (locked.status !== "DRAFT") {
-      throw new ConflictError(
-        `Cannot submit purchase order with status ${locked.status}.`,
-      );
+      throw new ConflictError(`Cannot submit purchase order with status ${locked.status}.`);
     }
     if (locked.items.length === 0) {
-      throw new ConflictError(
-        "Purchase order must have at least one item before submitting.",
-      );
+      throw new ConflictError("Purchase order must have at least one item before submitting.");
     }
-
     const supplier = await tx.findSupplier(organizationId, locked.supplierId);
     if (!supplier || !supplier.isActive) {
       throw new ConflictError("Supplier must be active before submitting purchase order.");
     }
-
     const updated = await tx.updatePurchaseOrder(organizationId, purchaseOrderId, {
       status: "ORDERED",
       orderedAt: new Date(),
     });
-
     await recordAuditLog(tx, {
       organizationId,
       actorUserId,
@@ -662,7 +664,91 @@ export async function submitPurchaseOrderWithRunner(
       entityId: purchaseOrderId,
       metadata: { orderNumber: updated.orderNumber },
     });
+    return formatPoDto(updated);
+  });
+}
 
+export async function transitionPurchaseOrderWithRunner(
+  runner: ProcurementRunner,
+  organizationId: string,
+  actorUserId: string,
+  purchaseOrderIdInput: string,
+  input: PurchaseOrderTransitionInput,
+): Promise<PurchaseOrderDto> {
+  const purchaseOrderId = requireIdentifier(
+    purchaseOrderIdInput,
+    "purchaseOrderId",
+    "purchaseOrderId",
+  );
+  const reason = normalizeOptionalText(input.reason);
+  if (input.action === "REJECT" && !reason) {
+    throw new ValidationError("A reason is required when rejecting a purchase order.", [
+      { field: "reason", message: "A rejection reason is required.", code: "REJECTION_REASON_REQUIRED" },
+    ]);
+  }
+
+  return runner.runTransaction(async (tx) => {
+    const locked = await tx.lockPurchaseOrderById(organizationId, purchaseOrderId);
+    if (!locked) throw new NotFoundError("Purchase order not found in this organization.");
+
+    let nextStatus: PurchaseOrderStatus;
+    let auditAction: string;
+    let cancelledAt: Date | null | undefined;
+    switch (input.action) {
+      case "SUBMIT_FOR_APPROVAL":
+        if (locked.status !== "DRAFT") throw new ConflictError(`Cannot submit purchase order with status ${locked.status}.`);
+        if (locked.items.length === 0) throw new ConflictError("Purchase order must have at least one item before submitting.");
+        {
+          const supplier = await tx.findSupplier(organizationId, locked.supplierId);
+          if (!supplier || !supplier.isActive) throw new ConflictError("Supplier must be active before submitting purchase order.");
+        }
+        nextStatus = "SUBMITTED";
+        auditAction = "procurement.purchase_order.submitted_for_approval";
+        break;
+      case "APPROVE":
+        if (locked.status !== "SUBMITTED") throw new ConflictError(`Cannot approve purchase order with status ${locked.status}.`);
+        nextStatus = "APPROVED";
+        auditAction = "procurement.purchase_order.approved";
+        break;
+      case "REJECT":
+        if (locked.status !== "SUBMITTED") throw new ConflictError(`Cannot reject purchase order with status ${locked.status}.`);
+        nextStatus = "DRAFT";
+        auditAction = "procurement.purchase_order.rejected";
+        break;
+      case "SEND_TO_SUPPLIER":
+        if (locked.status !== "APPROVED") throw new ConflictError(`Cannot send purchase order with status ${locked.status}.`);
+        nextStatus = "SENT_TO_SUPPLIER";
+        auditAction = "procurement.purchase_order.sent_to_supplier";
+        break;
+      case "CANCEL":
+        if (locked.status !== "DRAFT" && locked.status !== "SUBMITTED") {
+          throw new ConflictError(`Cannot cancel purchase order with status ${locked.status}.`);
+        }
+        nextStatus = "CANCELLED";
+        cancelledAt = new Date();
+        auditAction = "procurement.purchase_order.cancelled";
+        break;
+    }
+
+    const updated = await tx.updatePurchaseOrder(
+      organizationId,
+      purchaseOrderId,
+      { status: nextStatus, ...(cancelledAt ? { cancelledAt } : {}) },
+    );
+    await recordAuditLog(tx, {
+      organizationId,
+      actorUserId,
+      action: auditAction,
+      entityType: "PurchaseOrder",
+      entityId: purchaseOrderId,
+      metadata: {
+        orderNumber: locked.orderNumber,
+        fromStatus: locked.status,
+        toStatus: nextStatus,
+        transitionAt: new Date().toISOString(),
+        ...(reason ? { reason } : {}),
+      },
+    });
     return formatPoDto(updated);
   });
 }
@@ -851,6 +937,8 @@ export async function receiveGoodsWithRunner(
       }
       if (
         lockedPo.status !== "ORDERED" &&
+        lockedPo.status !== "APPROVED" &&
+        lockedPo.status !== "SENT_TO_SUPPLIER" &&
         lockedPo.status !== "PARTIALLY_RECEIVED"
       ) {
         throw new ConflictError(
@@ -1237,6 +1325,25 @@ export async function submitPurchaseOrderForTenant(
     tenant.organization.id,
     tenant.user.id,
     purchaseOrderId,
+  );
+}
+
+export async function transitionPurchaseOrderForTenant(
+  tenant: TenantContext,
+  purchaseOrderId: string,
+  input: PurchaseOrderTransitionInput,
+): Promise<PurchaseOrderDto> {
+  const permission = input.action === "APPROVE" || input.action === "REJECT"
+    ? "PURCHASE_ORDER_APPROVE"
+    : PERMISSIONS.PROCUREMENT_WRITE;
+  assertPermission(tenant, permission);
+  const runner = await createPrismaProcurementRunner();
+  return transitionPurchaseOrderWithRunner(
+    runner,
+    tenant.organization.id,
+    tenant.user.id,
+    purchaseOrderId,
+    input,
   );
 }
 

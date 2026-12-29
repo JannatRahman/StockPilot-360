@@ -1,7 +1,7 @@
 import type {
   StockMovementDirection,
   StockMovementType,
-} from "../../../generated/prisma-client/enums.ts";
+} from "../../../generated/prisma/enums.ts";
 import { v } from "../../middleware/validate-request.ts";
 import { ValidationError } from "../../shared/errors/app-error.ts";
 import { validateInput } from "../../middleware/validate-request.ts";

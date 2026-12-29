@@ -3,7 +3,7 @@ import type {
   InvitationStatus,
   MembershipStatus,
   OrganizationStatus,
-} from "../../../generated/prisma-client/enums.ts";
+} from "../../../generated/prisma/enums.ts";
 import type { PaginatedResult, PaginationParams } from "../../../types/api.ts";
 import {
   ConflictError,

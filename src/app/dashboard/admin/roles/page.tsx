@@ -20,6 +20,35 @@ import {
 import { OWNER_ROLE_DEFINITIONS } from "@/data/owner/workspace";
 import type { AdminAssignableRole } from "@/types/admin";
 import type { RoleDefinition } from "@/types/owner";
+import {
+  LiveDataStatusStrip,
+  useLiveApiQuery,
+} from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveRole {
+  id: string;
+  key: string;
+  name: string;
+  memberCount: number;
+  permissions: Array<{ key: string; description: string }>;
+}
+
+interface LiveRolesResponse {
+  items: LiveRole[];
+  total: number;
+}
+
+interface PermissionDefinition {
+  id: string;
+  key: string;
+  description: string;
+}
+
+interface LivePermissionsResponse {
+  items: PermissionDefinition[];
+  total: number;
+}
 
 const ACCESS_BADGE: Record<string, string> = {
   Manage: "bg-[#1A120B] text-white",
@@ -29,6 +58,15 @@ const ACCESS_BADGE: Record<string, string> = {
 };
 
 export default function AdminRolesPage() {
+  const organization = useOrganization();
+  const liveRoles = useLiveApiQuery<LiveRolesResponse>(
+    organization.organizationId
+      ? `/api/v1/roles?organizationId=${encodeURIComponent(organization.organizationId)}`
+      : null,
+  );
+  const livePermissions = useLiveApiQuery<LivePermissionsResponse>(
+    "/api/v1/permissions",
+  );
   const { members, assignOperationalRole } = useAdmin();
   const [selectedRole, setSelectedRole] = useState<RoleDefinition>(
     OWNER_ROLE_DEFINITIONS[2]
@@ -115,6 +153,111 @@ export default function AdminRolesPage() {
           {feedback.message}
         </div>
       ) : null}
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#D5CEA3] pb-3 dark:border-[#4A382C]">
+          <div>
+            <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+              Live Roles & Permissions
+            </h2>
+            <p className="mt-1 text-xs text-slate-500 dark:text-[#BDB5AA]">
+              Read-only definitions from the authenticated organization APIs.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              organization.refetch();
+              liveRoles.refetch();
+              livePermissions.refetch();
+            }}
+            className="rounded-lg border border-[#D5CEA3] px-3 py-1.5 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2] dark:text-[#F8F5ED]"
+          >
+            Refresh live data
+          </button>
+        </div>
+
+        <div className="grid gap-4 xl:grid-cols-2">
+          <div>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Organization Roles
+              </h3>
+              <span className="text-xs text-slate-500">{liveRoles.data?.total ?? 0} total</span>
+            </div>
+            <LiveDataStatusStrip
+              label="organization roles"
+              loading={organization.loading || liveRoles.loading}
+              error={organization.error || liveRoles.error}
+              empty={
+                !organization.loading &&
+                !liveRoles.loading &&
+                !organization.error &&
+                !liveRoles.error &&
+                (liveRoles.data?.total ?? 0) === 0
+              }
+              organizationName={organization.organization?.name}
+              onRefresh={() => {
+                organization.refetch();
+                liveRoles.refetch();
+              }}
+              emptyMessage="No organization roles were returned for this membership."
+            />
+            {!organization.loading && !liveRoles.loading && !organization.error && !liveRoles.error ? (
+              <div className="mt-3 space-y-2">
+                {liveRoles.data?.items.map((role) => (
+                  <article key={role.id} className="rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs dark:border-[#4A382C] dark:bg-[#2B2019]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">{role.name}</p>
+                      <span className="text-slate-600 dark:text-[#BDB5AA]">{role.memberCount} members</span>
+                    </div>
+                    <p className="mt-1 font-mono text-[11px] text-slate-500 dark:text-[#BDB5AA]">{role.key}</p>
+                    {role.permissions.length ? (
+                      <ul className="mt-2 space-y-1 border-t border-[#D5CEA3]/60 pt-2 dark:border-[#4A382C]">
+                        {role.permissions.map((permission) => (
+                          <li key={permission.key}>
+                            <span className="font-medium">{permission.key}</span>
+                            {permission.description ? ` · ${permission.description}` : ""}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-2 text-slate-500 dark:text-[#BDB5AA]">No permissions returned.</p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Permission Definitions
+              </h3>
+              <span className="text-xs text-slate-500">{livePermissions.data?.total ?? 0} total</span>
+            </div>
+            <LiveDataStatusStrip
+              label="permission definitions"
+              loading={livePermissions.loading}
+              error={livePermissions.error}
+              empty={!livePermissions.loading && !livePermissions.error && (livePermissions.data?.total ?? 0) === 0}
+              onRefresh={() => livePermissions.refetch()}
+              emptyMessage="No permission definitions were returned."
+            />
+            {!livePermissions.loading && !livePermissions.error ? (
+              <div className="mt-3 max-h-[28rem] space-y-2 overflow-y-auto">
+                {livePermissions.data?.items.map((permission) => (
+                  <article key={permission.id} className="rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs dark:border-[#4A382C] dark:bg-[#2B2019]">
+                    <p className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">{permission.key}</p>
+                    <p className="mt-1 text-slate-600 dark:text-[#BDB5AA]">{permission.description}</p>
+                  </article>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Role List */}

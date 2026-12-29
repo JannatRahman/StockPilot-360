@@ -28,3 +28,28 @@ export function getStripeClient(): Stripe {
 
   return cachedStripeClient;
 }
+
+function bindLazyStripeValue<T>(target: T): T {
+  if (typeof target !== "object" || target === null) return target;
+  return new Proxy(target as object, {
+    get(current, property) {
+      const value = Reflect.get(current, property, current) as unknown;
+      if (typeof value === "function") return value.bind(current);
+      return typeof value === "object" && value !== null
+        ? bindLazyStripeValue(value)
+        : value;
+    },
+  }) as T;
+}
+
+/** Compatibility view for existing Stripe imports, backed by the lazy singleton. */
+export const stripe = new Proxy({} as Stripe, {
+  get(_target, property) {
+    const client = getStripeClient();
+    const value = Reflect.get(client, property, client) as unknown;
+    if (typeof value === "function") return value.bind(client);
+    return typeof value === "object" && value !== null
+      ? bindLazyStripeValue(value)
+      : value;
+  },
+});

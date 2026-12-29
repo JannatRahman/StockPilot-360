@@ -5,6 +5,8 @@ import type {
 } from "../../types/permission.ts";
 import { ForbiddenError, AppError } from "../shared/errors/app-error.ts";
 import type { TenantResolutionInput } from "./tenant-context.ts";
+import { requireVerifiedOrgMember } from "../modules/core/auth-session.ts";
+import { FinanceAuthError, type VerifiedFinanceActor } from "../modules/finance/auth.ts";
 import {
   READ_ONLY_ROLES,
   VALID_ROLES,
@@ -15,9 +17,8 @@ import {
 export { extractPermissionsFromMembership } from "./tenant-context.ts";
 
 /**
- * Error used by the legacy synchronous sales routes. Request identity must be
- * resolved asynchronously through Better Auth and the database-backed tenant
- * context, so these routes fail closed until they use authorizeRequest.
+ * Compatibility session for existing routes. Tenant context is selected by
+ * header, while the identity, active membership, and role are DB verified.
  */
 export class SecurityError extends Error {
   readonly status: 401 | 403 | 400 | 404 | 422;
@@ -152,13 +153,36 @@ export function resolveRole(raw: string | null): RoleKey | null {
  * verified Better Auth session and tenant require async server/database work,
  * so this helper deliberately rejects instead of trusting client headers.
  */
-export function requireTenantSession(request: Request): TenantSession {
-  void request;
-  throw new SecurityError(
-    401,
-    "UNAUTHORIZED",
-    "Use the authenticated tenant context for this request.",
-  );
+export async function requireTenantSession(
+  request: Request,
+  resolveMember: (headers: Headers, organizationId: string) => Promise<VerifiedFinanceActor> = requireVerifiedOrgMember,
+): Promise<TenantSession> {
+  const organizationId = request.headers.get("x-organization-id")?.trim();
+  if (!organizationId) {
+    throw new SecurityError(401, "UNAUTHORIZED", "Authentication and active organization context are required.");
+  }
+  let actor;
+  try {
+    actor = await resolveMember(request.headers, organizationId);
+  } catch (error) {
+    if (error instanceof FinanceAuthError) {
+      throw new SecurityError(error.status, error.code, error.message);
+    }
+    throw error;
+  }
+  const roles = actor.roleKeys
+    .map((key) => resolveRole(key))
+    .filter((role): role is RoleKey => role !== null);
+  if (roles.length === 0) {
+    throw new SecurityError(403, "ROLE_REQUIRED", "An active organization role is required.");
+  }
+  const role = roles.find((candidate) => !READ_ONLY_ROLES.has(candidate)) ?? roles[0];
+  return {
+    userId: actor.userId,
+    userName: actor.name,
+    organizationId: actor.organizationId,
+    role,
+  };
 }
 
 /** Checks mutation policy after the caller has obtained trusted role context. */

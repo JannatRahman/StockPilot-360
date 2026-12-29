@@ -24,8 +24,81 @@ import {
   formatDate,
 } from "@/components/dashboards/super-admin/ui";
 import type { StockAdjustmentRequest } from "@/types/inventory-manager";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+import { PersistentStockCounts } from "@/app/dashboard/warehouse-manager/stock-counts/PersistentStockCounts";
 
 const PAGE_SIZE = 7;
+
+interface LiveStockAdjustment {
+  id: string;
+  adjustmentNumber: string;
+  type: string;
+  quantityDelta: string;
+  reason: string;
+  adjustmentDate: string;
+  status: string;
+  product: { name: string; sku: string };
+  warehouse: { name: string; code: string };
+}
+
+interface LiveStockAdjustmentsResponse {
+  items: LiveStockAdjustment[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+function LiveStockAdjustments() {
+  const org = useOrganization();
+  const response = useLiveApiQuery<LiveStockAdjustmentsResponse>(
+    org.organizationId
+      ? `/api/v1/stock-adjustments?organizationId=${encodeURIComponent(org.organizationId)}&page=1&pageSize=7`
+      : null,
+  );
+  const loading = org.loading || response.loading;
+  const error = org.error || response.error;
+
+  return (
+    <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold text-[#1A120B]">Live Stock Adjustments</h2>
+        <span className="text-xs text-slate-500">{response.data?.total ?? 0} total adjustments</span>
+      </div>
+      <LiveDataStatusStrip
+        label="Stock adjustments"
+        loading={loading}
+        error={error}
+        empty={!loading && !error && (response.data?.total ?? 0) === 0}
+        organizationName={org.organization?.name}
+        onRefresh={() => { org.refetch(); response.refetch(); }}
+        emptyMessage="No live stock adjustments found for this organization."
+      />
+      {!loading && !error && response.data?.items.length ? (
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
+              <tr><th className="px-3 py-2">Adjustment</th><th className="px-3 py-2">Product</th><th className="px-3 py-2">Warehouse</th><th className="px-3 py-2">Quantity Delta</th><th className="px-3 py-2">Reason</th><th className="px-3 py-2">Date</th><th className="px-3 py-2">Status</th></tr>
+            </thead>
+            <tbody className="divide-y divide-[#D5CEA3]/70">
+              {response.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td className="px-3 py-2"><span className="font-medium">{item.adjustmentNumber}</span><span className="ml-1 text-slate-500">{item.type}</span></td>
+                  <td className="px-3 py-2">{item.product.name} <span className="font-mono text-slate-500">{item.product.sku}</span></td>
+                  <td className="px-3 py-2">{item.warehouse.name} ({item.warehouse.code})</td>
+                  <td className="px-3 py-2">{item.quantityDelta}</td>
+                  <td className="px-3 py-2">{item.reason}</td>
+                  <td className="px-3 py-2">{item.adjustmentDate}</td>
+                  <td className="px-3 py-2">{item.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </section>
+  );
+}
 
 export default function InventoryAdjustmentsPage() {
   const {
@@ -109,6 +182,9 @@ export default function InventoryAdjustmentsPage() {
           </button>
         }
       />
+
+      <LiveStockAdjustments />
+      <PersistentStockCounts />
 
       {feedback ? (
         <div

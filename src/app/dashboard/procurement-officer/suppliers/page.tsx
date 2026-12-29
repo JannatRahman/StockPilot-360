@@ -13,8 +13,28 @@ import {
 } from "@/components/dashboards/super-admin/ui";
 import { computeSupplierPerformance, formatCents } from "@/lib/procurement-officer/calculations";
 import type { Supplier, SupplierStatus } from "@/types/procurement-officer";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 
 const PAGE_SIZE = 6;
+const LIVE_SUPPLIER_PAGE_SIZE = 7;
+
+interface LiveSupplier {
+  id: string;
+  code: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  status: string;
+  createdAt: string;
+}
+
+interface LiveSuppliersResponse {
+  items: LiveSupplier[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 interface SupplierFormState {
   name: string;
@@ -49,6 +69,12 @@ const EMPTY_FORM: SupplierFormState = {
 };
 
 export default function SuppliersPage() {
+  const organization = useOrganization();
+  const liveSuppliers = useLiveApiQuery<LiveSuppliersResponse>(
+    organization.organizationId
+      ? `/api/v1/suppliers?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_SUPPLIER_PAGE_SIZE}`
+      : null,
+  );
   const {
     suppliers,
     purchaseOrders,
@@ -210,6 +236,42 @@ export default function SuppliersPage() {
           </button>
         }
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Suppliers</h2>
+          <span className="text-xs text-slate-500">{liveSuppliers.data?.total ?? 0} total suppliers</span>
+        </div>
+        <LiveDataStatusStrip
+          label="Suppliers"
+          loading={organization.loading || liveSuppliers.loading}
+          error={organization.error || liveSuppliers.error}
+          empty={!organization.loading && !liveSuppliers.loading && !organization.error && !liveSuppliers.error && (liveSuppliers.data?.total ?? 0) === 0}
+          organizationName={organization.organization?.name}
+          onRefresh={() => { organization.refetch(); liveSuppliers.refetch(); }}
+          emptyMessage="No live suppliers found for this organization."
+        />
+        {!organization.loading && !liveSuppliers.loading && !organization.error && !liveSuppliers.error && liveSuppliers.data?.items.length ? (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
+                <tr><th className="px-3 py-2">Supplier</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Phone</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Created</th></tr>
+              </thead>
+              <tbody className="divide-y divide-[#D5CEA3]/70">
+                {liveSuppliers.data.items.map((supplier) => (
+                  <tr key={supplier.id}>
+                    <td className="px-3 py-2"><span className="font-medium">{supplier.name}</span><span className="ml-2 font-mono text-slate-500">{supplier.code}</span></td>
+                    <td className="px-3 py-2">{supplier.email ?? "—"}</td>
+                    <td className="px-3 py-2">{supplier.phone ?? "—"}</td>
+                    <td className="px-3 py-2">{supplier.status}</td>
+                    <td className="px-3 py-2">{new Date(supplier.createdAt).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

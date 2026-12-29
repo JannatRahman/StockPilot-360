@@ -1,3 +1,3 @@
 import "server-only";
 
-export { prisma } from "../../../lib/prisma.ts";
+export { getPrisma, prisma } from "../../../lib/prisma.ts";

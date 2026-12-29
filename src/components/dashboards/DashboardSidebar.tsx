@@ -17,6 +17,7 @@ import {
 import { Menu } from "lucide-react";
 import { V22_EASE, V22_SPRING } from "@/components/shared/dashboard";
 import { SidebarHeader } from "@/components/shared/sidebar/sidebar-header";
+import { OrganizationSelector } from "@/components/shared/organization-provider";
 
 export function DashboardSidebar() {
   const pathname = usePathname();
@@ -208,6 +209,7 @@ export function DashboardSidebar() {
           collapsed={collapsed}
           onToggleCollapse={() => setCollapsed((prev) => !prev)}
         />
+        {!collapsed ? <div className="px-3 pt-3"><OrganizationSelector /></div> : null}
         {renderLinks(false, "sp-viewer-sidebar-active")}
       </motion.aside>
 
@@ -253,6 +255,7 @@ export function DashboardSidebar() {
                 homeHref={homeHref}
                 onCloseMobile={() => setMobileOpen(false)}
               />
+              <div className="px-3 pt-3"><OrganizationSelector /></div>
               {renderLinks(true, "sp-viewer-mobile-sidebar-active")}
             </motion.aside>
           </div>

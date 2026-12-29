@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Decimal } from "../../../src/generated/prisma-client/internal/prismaNamespace.ts";
+import { Decimal } from "../../../src/generated/prisma/internal/prismaNamespace.ts";
 import {
   cancelPurchaseOrderWithRunner,
   createPurchaseOrderWithRunner,

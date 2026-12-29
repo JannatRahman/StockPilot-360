@@ -28,10 +28,30 @@ import {
   formatCents,
   formatCentsCompact,
 } from "@/lib/sales-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveSalesAnalyticsResponse {
+  organizationId: string;
+  counts: {
+    products: number;
+    warehouses: number;
+    suppliers: number;
+    openPurchaseOrders: number;
+    openSalesOrders: number;
+  };
+  financialSummary: unknown | null;
+}
 
 type DateRangePreset = "7d" | "30d" | "90d" | "custom";
 
 export default function SalesManagerDashboardPage() {
+  const organization = useOrganization();
+  const liveSalesAnalytics = useLiveApiQuery<LiveSalesAnalyticsResponse>(
+    organization.organizationId
+      ? `/api/v1/analytics?organizationId=${encodeURIComponent(organization.organizationId)}`
+      : null,
+  );
   const {
     customers,
     orders,
@@ -178,6 +198,55 @@ export default function SalesManagerDashboardPage() {
           </div>
         }
       />
+
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+            Live Sales Snapshot
+          </h2>
+          <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">
+            {organization.organization?.name ?? "Selected organization"}
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="sales analytics"
+          loading={organization.loading || liveSalesAnalytics.loading}
+          error={
+            organization.error ||
+            (!organization.loading && !organization.organizationId
+              ? "Select an organization to load live sales data."
+              : liveSalesAnalytics.error)
+          }
+          empty={
+            Boolean(
+              !organization.loading &&
+                !liveSalesAnalytics.loading &&
+                !organization.error &&
+                liveSalesAnalytics.data &&
+                liveSalesAnalytics.data.counts.openSalesOrders === 0,
+            )
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            liveSalesAnalytics.refetch();
+          }}
+          emptyMessage="No open sales orders found in the live database."
+        />
+        {!organization.loading &&
+        !liveSalesAnalytics.loading &&
+        !organization.error &&
+        liveSalesAnalytics.data ? (
+          <div className="mt-3 rounded-xl border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 dark:border-[#4A382C] dark:bg-[#2B2019]">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#BDB5AA]">
+              Open sales orders · Live database count
+            </p>
+            <p className="mt-1 text-2xl font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+              {liveSalesAnalytics.data.counts.openSalesOrders}
+            </p>
+          </div>
+        ) : null}
+      </section>
 
       {/* Date Range Filter */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">

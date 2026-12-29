@@ -1,4 +1,4 @@
-import { Decimal } from "../../generated/prisma-client/internal/prismaNamespace.ts";
+import { Decimal } from "../../generated/prisma/internal/prismaNamespace.ts";
 import type { ApiErrorDetail } from "../../types/api.ts";
 import { BadRequestError, ValidationError } from "../shared/errors/app-error.ts";
 

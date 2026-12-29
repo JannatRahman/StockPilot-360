@@ -4,3 +4,4 @@ const handlers = createProcurementRouteHandlers();
 
 export const GET = handlers.getPurchaseOrders;
 export const POST = handlers.postPurchaseOrder;
+export const PATCH = handlers.patchPurchaseOrderTransition;

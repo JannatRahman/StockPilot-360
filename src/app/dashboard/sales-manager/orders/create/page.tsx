@@ -10,6 +10,46 @@ import {
   computeOrderTotalsCents,
   formatCents,
 } from "@/lib/sales-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
+
+const LIVE_CATALOG_PAGE_SIZE = 100;
+
+interface LiveProduct {
+  id: string;
+  sku: string;
+  name: string;
+  description: string | null;
+  status: string;
+}
+
+interface LiveProductsResponse {
+  items: LiveProduct[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+interface LiveInventoryRecord {
+  productId: string;
+  productSku: string;
+  productName: string;
+  productStatus: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  quantity: string;
+  updatedAt: string;
+}
+
+interface LiveInventoryResponse {
+  items: LiveInventoryRecord[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+interface LiveWarehousesResponse { items: Array<{ id: string; code: string; name: string; isActive: boolean }>; total: number }
 
 interface OrderLineDraft {
   id: string;
@@ -21,24 +61,38 @@ interface OrderLineDraft {
 
 export default function CreateSalesOrderPage() {
   const router = useRouter();
+  const organization = useOrganization();
+  const liveProducts = useLiveApiQuery<LiveProductsResponse>(
+    organization.organizationId
+      ? `/api/v1/products?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_CATALOG_PAGE_SIZE}`
+      : null,
+  );
+  const liveInventory = useLiveApiQuery<LiveInventoryResponse>(
+    organization.organizationId
+      ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_CATALOG_PAGE_SIZE}`
+      : null,
+  );
+  const liveWarehouses = useLiveApiQuery<LiveWarehousesResponse>(
+    organization.organizationId
+      ? `/api/v1/warehouses?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100`
+      : null,
+  );
   const {
     customers,
-    warehouses,
-    products,
     permissions,
-    getAvailableStock,
-    createOrder,
   } = useSales();
 
   const activeCustomers = customers.filter((c) => c.status === "Active");
-  const activeProducts = products.filter((p) => p.status === "Active");
-
+  const activeProducts = (liveProducts.data?.items ?? []).filter((p) => p.status === "ACTIVE").map((p) => ({ ...p, sellingPriceCents: 0 }));
+  const warehouses = (liveWarehouses.data?.items ?? []).filter((w) => w.isActive);
   const [customerId, setCustomerId] = useState(activeCustomers[0]?.id ?? "");
-  const [warehouseId, setWarehouseId] = useState(warehouses[0]?.id ?? "wh-chi");
+  const [warehouseId, setWarehouseId] = useState("");
+  const activeWarehouseId = warehouseId || warehouses[0]?.id || "";
   const [expectedDispatchDate, setExpectedDispatchDate] = useState("2026-12-29");
   const [orderDiscountDollars, setOrderDiscountDollars] = useState("0");
   const [notes, setNotes] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const [lines, setLines] = useState<OrderLineDraft[]>([
     {
@@ -52,18 +106,15 @@ export default function CreateSalesOrderPage() {
 
   const selectedCustomer = customers.find((c) => c.id === customerId);
 
-  const lineAvailability = useMemo(
-    () =>
-      lines.map((line) => {
-        const available = getAvailableStock(line.productId, warehouseId);
+  const lineAvailability = lines.map((line) => {
+        const productId = activeProducts.some((product) => product.id === line.productId) ? line.productId : activeProducts[0]?.id ?? "";
+        const available = Number(liveInventory.data?.items.find((record) => record.productId === productId && record.warehouseId === activeWarehouseId)?.quantity ?? 0);
         return {
           lineId: line.id,
           available,
           insufficient: line.quantity > available,
         };
-      }),
-    [lines, warehouseId, getAvailableStock]
-  );
+      });
 
   const hasInsufficientStock = lineAvailability.some((a) => a.insufficient);
 
@@ -92,36 +143,32 @@ export default function CreateSalesOrderPage() {
     ]);
   };
 
-  const handleSubmit = (confirmAndReserve: boolean) => {
+  const handleSubmit = async (confirmAndReserve: boolean) => {
     setErrorMsg(null);
-    const extraDisc = permissions.canApplyDiscounts
-      ? Math.max(0, Math.round((Number(orderDiscountDollars) || 0) * 100))
-      : 0;
-
-    const res = createOrder(
-      {
-        customerId,
-        warehouseId,
-        expectedDispatchDate,
-        orderDiscountCents: extraDisc,
-        taxRateBps: 825,
-        notes,
-        items: lines.map((l) => ({
-          productId: l.productId,
-          quantity: Math.max(1, Math.round(l.quantity)),
-          unitPriceCents: l.unitPriceCents,
-          discountCents: l.discountCents,
-        })),
-      },
-      confirmAndReserve
-    );
-
-    if (!res.ok) {
-      setErrorMsg(res.error ?? "Unable to create order.");
+    if (!selectedCustomer || !activeWarehouseId || !organization.organizationId || submitting) {
+      setErrorMsg("Select a customer and warehouse before saving.");
       return;
     }
-
-    router.push(`/dashboard/sales-manager/orders/${res.orderId}`);
+    setSubmitting(true);
+    try {
+      const response = await apiRequest<{ data: { id: string } }>("/api/v1/sales-orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-organization-id": organization.organizationId ?? "" },
+        body: JSON.stringify({
+          customerName: selectedCustomer.name,
+          customerEmail: selectedCustomer.email,
+          warehouseId: activeWarehouseId,
+          notes: `${notes}${expectedDispatchDate ? `\nExpected dispatch: ${expectedDispatchDate}` : ""}`.trim(),
+          reserve: confirmAndReserve,
+          items: lines.map((line) => ({ productId: activeProducts.some((product) => product.id === line.productId) ? line.productId : activeProducts[0]?.id ?? "", quantity: line.quantity, unitPrice: (line.unitPriceCents / 100).toFixed(2) })),
+        }),
+      });
+      router.push(`/dashboard/sales-manager/orders/${response.data.id}`);
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : "Unable to save sales order.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -132,6 +179,106 @@ export default function CreateSalesOrderPage() {
         backHref="/dashboard/sales-manager/orders"
         backLabel="Back to Sales Orders"
       />
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+              Live Product Catalog
+            </h2>
+            <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">
+              {liveProducts.data?.total ?? 0} total products
+            </span>
+          </div>
+          <LiveDataStatusStrip
+            label="product catalog"
+            loading={organization.loading || liveProducts.loading}
+            error={organization.error || liveProducts.error}
+            empty={
+              !organization.loading &&
+              !liveProducts.loading &&
+              !organization.error &&
+              !liveProducts.error &&
+              (liveProducts.data?.total ?? 0) === 0
+            }
+            organizationName={organization.organization?.name}
+            onRefresh={() => {
+                organization.refetch();
+              liveProducts.refetch();
+                liveWarehouses.refetch();
+            }}
+            emptyMessage="No live products found for this organization."
+          />
+          {!organization.loading &&
+          !liveProducts.loading &&
+          !organization.error &&
+          !liveProducts.error &&
+          liveProducts.data?.items.length ? (
+            <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
+              {liveProducts.data.items.map((product) => (
+                <li key={product.id} className="py-2 text-xs">
+                  <p className="font-medium text-[#1A120B] dark:text-[#F8F5ED]">
+                    {product.name} ({product.sku}) · {product.status}
+                  </p>
+                  <p className="mt-0.5 text-slate-600 dark:text-[#BDB5AA]">
+                    {product.description ?? "No description provided."}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+
+        <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+              Live Inventory Availability
+            </h2>
+            <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">
+              {liveInventory.data?.total ?? 0} total balance records
+            </span>
+          </div>
+          <LiveDataStatusStrip
+            label="inventory records"
+            loading={organization.loading || liveInventory.loading}
+            error={organization.error || liveInventory.error}
+            empty={
+              !organization.loading &&
+              !liveInventory.loading &&
+              !organization.error &&
+              !liveInventory.error &&
+              (liveInventory.data?.total ?? 0) === 0
+            }
+            organizationName={organization.organization?.name}
+            onRefresh={() => {
+              organization.refetch();
+              liveInventory.refetch();
+            }}
+            emptyMessage="No live inventory balance records found for this organization."
+          />
+          {!organization.loading &&
+          !liveInventory.loading &&
+          !organization.error &&
+          !liveInventory.error &&
+          liveInventory.data?.items.length ? (
+            <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
+              {liveInventory.data.items.map((record) => (
+                <li key={`${record.warehouseId}:${record.productId}`} className="py-2 text-xs">
+                  <p className="font-medium text-[#1A120B] dark:text-[#F8F5ED]">
+                    {record.productName} ({record.productSku}) · {record.productStatus}
+                  </p>
+                  <p className="mt-0.5 text-slate-600 dark:text-[#BDB5AA]">
+                    {record.warehouseName} ({record.warehouseCode}) · Quantity {record.quantity}
+                  </p>
+                  <p className="mt-0.5 text-slate-500 dark:text-[#BDB5AA]">
+                    Updated: {record.updatedAt}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      </div>
 
       {errorMsg && (
         <div
@@ -168,11 +315,11 @@ export default function CreateSalesOrderPage() {
               <div>
                 <label className="mb-1 block font-semibold">Origin Warehouse</label>
                 <select
-                  value={warehouseId}
+                  value={activeWarehouseId}
                   onChange={(e) => setWarehouseId(e.target.value)}
                   className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-[#1A120B]"
                 >
-                  {warehouses.map((w) => (
+              {warehouses.map((w) => (
                     <option key={w.id} value={w.id}>
                       {w.name} ({w.code})
                     </option>
@@ -239,7 +386,7 @@ export default function CreateSalesOrderPage() {
                           Product (Catalog)
                         </label>
                         <select
-                          value={line.productId}
+                          value={activeProducts.some((product) => product.id === line.productId) ? line.productId : activeProducts[0]?.id ?? ""}
                           onChange={(e) => {
                             const p = activeProducts.find((prod) => prod.id === e.target.value);
                             setLines((prev) =>
@@ -347,7 +494,7 @@ export default function CreateSalesOrderPage() {
                       ) : (
                         <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          Eligible available stock: {avail?.available ?? 0} units
+                          On-hand quantity: {avail?.available ?? 0} units
                         </span>
                       )}
                     </div>
@@ -417,14 +564,15 @@ export default function CreateSalesOrderPage() {
           <div className="mt-5 space-y-2.5">
             <button
               type="button"
-              disabled={hasInsufficientStock || !permissions.canReserveStock}
+              disabled={submitting || !permissions.canReserveStock || !activeProducts.length || !activeWarehouseId}
               onClick={() => handleSubmit(true)}
               className="w-full rounded-xl bg-[#3C2A21] px-4 py-2.5 font-semibold text-[#E5E5CB] hover:bg-[#1A120B] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Confirm & Reserve Stock
+              {submitting ? "Saving…" : "Confirm & Reserve Stock"}
             </button>
             <button
               type="button"
+              disabled={submitting}
               onClick={() => handleSubmit(false)}
               className="w-full rounded-xl border border-[#D5CEA3] bg-[#FAF8F2] px-4 py-2.5 font-semibold text-[#1A120B] hover:bg-[#EFEBD6]"
             >
@@ -433,7 +581,7 @@ export default function CreateSalesOrderPage() {
           </div>
           {hasInsufficientStock && (
             <p className="mt-2.5 text-[11px] font-medium text-rose-700">
-              Cannot confirm & reserve while one or more lines exceed available stock.
+              On-hand quantity is below the requested quantity. The server will recheck reservations before confirming.
             </p>
           )}
         </div>

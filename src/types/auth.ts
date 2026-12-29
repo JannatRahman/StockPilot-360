@@ -1,7 +1,7 @@
 import type {
   MembershipStatus,
   OrganizationStatus,
-} from "../generated/prisma-client/enums.ts";
+} from "../generated/prisma/enums.ts";
 
 export interface AuthenticatedUser {
   id: string;

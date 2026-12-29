@@ -18,6 +18,7 @@ import {
   RevenueCogsProfitChart,
   SingleSeriesAreaChart,
 } from "./_components/FinanceCharts";
+import { FinanceLiveOverview } from "./_components/FinanceLiveOverview";
 import { useFinance } from "./_components/FinanceContext";
 import {
   FINANCE_REFERENCE_DATE,
@@ -206,8 +207,10 @@ export default function FinanceOfficerDashboardPage() {
       <PageHeader
         title="Financial Overview"
         description={`Monitor inventory valuation (${valuationMethod}), purchase costs, COGS, gross profit, and supplier payables.`}
-        badge="Demonstration Data (৳)"
+        badge="Live API + Demo Charts"
       />
+
+      <FinanceLiveOverview mode="summary" />
 
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">

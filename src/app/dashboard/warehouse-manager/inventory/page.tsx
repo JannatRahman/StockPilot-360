@@ -28,10 +28,34 @@ import {
   deriveBatchStatus,
   deriveStockStatus,
 } from "@/lib/inventory-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 
 const PAGE_SIZE = 8;
+const LIVE_BALANCE_PAGE_SIZE = 7;
+
+interface LiveInventoryBalance {
+  organizationId: string;
+  productId: string;
+  productSku: string;
+  productName: string;
+  productStatus: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  quantity: string;
+  updatedAt: string;
+}
+
+interface LiveInventoryResponse {
+  items: LiveInventoryBalance[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 export default function WarehouseInventoryPage() {
+  const organization = useOrganization();
   const {
     warehouses,
     products,
@@ -47,6 +71,11 @@ export default function WarehouseInventoryPage() {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
+  const liveBalances = useLiveApiQuery<LiveInventoryResponse>(
+    organization.organizationId
+      ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_BALANCE_PAGE_SIZE}${warehouseFilter !== "all" ? `&warehouseId=${encodeURIComponent(warehouseFilter)}` : ""}`
+      : null,
+  );
 
   const productMap = useMemo(
     () => new Map(products.map((p) => [p.id, p])),
@@ -165,6 +194,60 @@ export default function WarehouseInventoryPage() {
         title="Warehouse Inventory"
         description="Warehouse-level stock balances, read-only movement history, and batch expiry tracking."
       />
+
+      <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#1A120B]">Live Inventory Balances</h2>
+          <span className="text-xs text-slate-500">
+            {liveBalances.data?.total ?? 0} total balance records
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="inventory balances"
+          loading={organization.loading || liveBalances.loading}
+          error={organization.error || liveBalances.error}
+          empty={
+            !organization.loading &&
+            !liveBalances.loading &&
+            !organization.error &&
+            !liveBalances.error &&
+            (liveBalances.data?.total ?? 0) === 0
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            liveBalances.refetch();
+          }}
+          emptyMessage="No live inventory balances found for this organization and warehouse filter."
+        />
+        {!organization.loading &&
+        !liveBalances.loading &&
+        !organization.error &&
+        !liveBalances.error &&
+        liveBalances.data?.items.length ? (
+          <div className="mt-3 space-y-2">
+            {liveBalances.data.items.map((balance) => (
+              <article
+                key={`${balance.warehouseId}:${balance.productId}`}
+                className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-[#D5CEA3]/70 p-3 text-xs"
+              >
+                <div>
+                  <h3 className="font-semibold text-[#1A120B]">
+                    {balance.productName} ({balance.productSku})
+                  </h3>
+                  <p className="mt-1 text-slate-600">
+                    {balance.productStatus} · {balance.warehouseName} ({balance.warehouseCode})
+                  </p>
+                </div>
+                <div className="text-right text-slate-600">
+                  <p>Quantity: {balance.quantity}</p>
+                  <p>Updated: {balance.updatedAt}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : null}
+      </section>
 
       {/* 8 Overview Cards */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">

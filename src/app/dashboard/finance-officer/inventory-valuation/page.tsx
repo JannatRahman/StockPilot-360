@@ -17,10 +17,40 @@ import { useFinance } from "../_components/FinanceContext";
 import { MOCK_FINANCE_WAREHOUSES } from "../_data/mock-finance";
 import { formatTaka, formatTakaCompact } from "../_lib/currency";
 import { buildInventoryValuationRows } from "../_lib/financial-calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 
 const PAGE_SIZE = 5;
+const LIVE_VALUATION_PAGE_SIZE = 7;
+
+interface LiveInventoryValuation {
+  warehouseName: string;
+  warehouseCode: string;
+  productName: string;
+  productSku: string;
+  currencyCode: string;
+  quantityOnHand: string;
+  totalValuation: string;
+  weightedAvgUnitCost: string;
+  openLayerCount: number;
+}
+
+interface LiveInventoryValuationResponse {
+  asOfDate: string;
+  mode: string;
+  items: LiveInventoryValuation[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 export default function InventoryValuationPage() {
+  const organization = useOrganization();
+  const liveValuation = useLiveApiQuery<LiveInventoryValuationResponse>(
+    organization.organizationId
+      ? `/api/v1/finance/reports/inventory-valuation?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_VALUATION_PAGE_SIZE}`
+      : null,
+  );
   const { valuationMethod } = useFinance();
   const allRows = useMemo(() => buildInventoryValuationRows(), []);
 
@@ -112,6 +142,73 @@ export default function InventoryValuationPage() {
         description="Read-only stock valuation derived from chronological purchase cost layers (FIFO) and Weighted Average Cost (WAC)."
         badge={`Active Method: ${valuationMethod}`}
       />
+
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
+            Live Inventory Valuation
+          </h2>
+          <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">
+            {liveValuation.data?.total ?? 0} total valuation pools
+          </span>
+        </div>
+        <LiveDataStatusStrip
+          label="inventory valuation"
+          loading={organization.loading || liveValuation.loading}
+          error={organization.error || liveValuation.error}
+          empty={
+            !organization.loading &&
+            !liveValuation.loading &&
+            !organization.error &&
+            !liveValuation.error &&
+            (liveValuation.data?.total ?? 0) === 0
+          }
+          organizationName={organization.organization?.name}
+          onRefresh={() => {
+            organization.refetch();
+            liveValuation.refetch();
+          }}
+          emptyMessage="No live inventory valuation pools found for this organization."
+        />
+        {!organization.loading &&
+        !liveValuation.loading &&
+        !organization.error &&
+        !liveValuation.error &&
+        liveValuation.data?.items.length ? (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500 dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#BDB5AA]">
+                <tr>
+                  <th className="px-3 py-2">Warehouse</th>
+                  <th className="px-3 py-2">Product</th>
+                  <th className="px-3 py-2">Currency</th>
+                  <th className="px-3 py-2 text-right">Quantity</th>
+                  <th className="px-3 py-2 text-right">Valuation</th>
+                  <th className="px-3 py-2 text-right">Weighted average unit cost</th>
+                  <th className="px-3 py-2 text-right">Open layers</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#D5CEA3]/60 dark:divide-[#4A382C]">
+                {liveValuation.data.items.map((row) => (
+                  <tr key={`${row.warehouseCode}:${row.productSku}:${row.currencyCode}`}>
+                    <td className="px-3 py-2 text-[#1A120B] dark:text-[#F8F5ED]">
+                      {row.warehouseName} ({row.warehouseCode})
+                    </td>
+                    <td className="px-3 py-2 text-[#1A120B] dark:text-[#F8F5ED]">
+                      {row.productName} ({row.productSku})
+                    </td>
+                    <td className="px-3 py-2">{row.currencyCode}</td>
+                    <td className="px-3 py-2 text-right">{row.quantityOnHand}</td>
+                    <td className="px-3 py-2 text-right">{row.totalValuation}</td>
+                    <td className="px-3 py-2 text-right">{row.weightedAvgUnitCost}</td>
+                    <td className="px-3 py-2 text-right">{row.openLayerCount}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <KpiCard

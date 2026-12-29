@@ -21,8 +21,38 @@ import {
   INITIAL_STOCK_BATCHES,
 } from "@/components/modules/sales/mock-data";
 import { formatDateShort, formatNumber } from "@/lib/formatters";
+import {
+  LiveDataStatusStrip,
+  useLiveApiQuery,
+} from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+const LIVE_INVENTORY_PAGE_SIZE = 7;
+
+interface LiveInventoryBalance {
+  productName: string;
+  productSku: string;
+  productStatus: string;
+  warehouseName: string;
+  warehouseCode: string;
+  quantity: string;
+  updatedAt: string;
+}
+
+interface LiveInventoryResponse {
+  items: LiveInventoryBalance[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
 
 export function AuditorInventoryView() {
+  const organization = useOrganization();
+  const liveInventory = useLiveApiQuery<LiveInventoryResponse>(
+    organization.organizationId
+      ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_INVENTORY_PAGE_SIZE}`
+      : null,
+  );
   const [search, setSearch] = useState("");
   const [alertFilter, setAlertFilter] = useState("ALL");
 
@@ -65,6 +95,75 @@ export function AuditorInventoryView() {
         title="Inventory Summary & Alerts"
         description="Inspect stock batches, expired inventory, near-expiry lots, and dead stock idle over 90 days. Adjustments are disabled for your role."
       />
+
+      <PanelCard
+        title="Live Inventory Balances"
+        subtitle={`${liveInventory.data?.total ?? 0} persistent inventory balance records`}
+      >
+        <div className="p-4">
+          <LiveDataStatusStrip
+            label="inventory balances"
+            loading={organization.loading || liveInventory.loading}
+            error={organization.error || liveInventory.error}
+            empty={
+              !organization.loading &&
+              !liveInventory.loading &&
+              !organization.error &&
+              !liveInventory.error &&
+              (liveInventory.data?.total ?? 0) === 0
+            }
+            organizationName={organization.organization?.name}
+            onRefresh={() => {
+              organization.refetch();
+              liveInventory.refetch();
+            }}
+            emptyMessage="No persistent inventory balances were returned for this organization."
+          />
+          {!organization.loading &&
+          !liveInventory.loading &&
+          !organization.error &&
+          !liveInventory.error &&
+          (liveInventory.data?.items.length ?? 0) > 0 ? (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#edf0ed] bg-[#fbfcfa] text-[11px] font-semibold uppercase tracking-wider text-[#697870] dark:border-[#1d2c26] dark:bg-[#192621] dark:text-[#91a59b]">
+                    <th className="px-4 py-3">Product / SKU</th>
+                    <th className="px-4 py-3">Product Status</th>
+                    <th className="px-4 py-3">Warehouse</th>
+                    <th className="px-4 py-3 text-right">Quantity</th>
+                    <th className="px-4 py-3">Last Updated</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#edf0ed] dark:divide-[#1d2c26]">
+                  {liveInventory.data?.items.map((balance) => (
+                    <tr key={`${balance.warehouseCode}-${balance.productSku}`}>
+                      <td className="px-4 py-3 text-xs">
+                        <p className="font-semibold text-[#17231f] dark:text-[#e8f0ec]">
+                          {balance.productName}
+                        </p>
+                        <p className="text-[#697870] dark:text-[#91a59b]">
+                          {balance.productSku}
+                        </p>
+                      </td>
+                      <td className="px-4 py-3 text-xs">{balance.productStatus}</td>
+                      <td className="px-4 py-3 text-xs">
+                        {balance.warehouseName} ({balance.warehouseCode})
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono text-xs">
+                        {balance.quantity}
+                      </td>
+                      <td className="px-4 py-3 text-xs text-[#5a6962] dark:text-[#9db0a7]">
+                        {formatDateShort(balance.updatedAt)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </div>
+      </PanelCard>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard

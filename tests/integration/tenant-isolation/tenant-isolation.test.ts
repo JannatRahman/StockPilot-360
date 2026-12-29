@@ -4,7 +4,7 @@ import type {
   InvitationStatus,
   MembershipStatus,
   OrganizationStatus,
-} from "../../../src/generated/prisma-client/enums.ts";
+} from "../../../src/generated/prisma/enums.ts";
 import {
   resolveTenantContextWithDeps,
   type TenantMembershipRecord,

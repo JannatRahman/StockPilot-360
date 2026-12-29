@@ -1,5 +1,5 @@
-import type { SalesOrderStatus } from "../../../generated/prisma-client/enums.ts";
-import { Decimal } from "../../../generated/prisma-client/internal/prismaNamespace.ts";
+import type { SalesOrderStatus } from "../../../generated/prisma/enums.ts";
+import { Decimal } from "../../../generated/prisma/internal/prismaNamespace.ts";
 import { PERMISSIONS } from "../../../lib/permissions.ts";
 import type { PaginatedResult, PaginationParams } from "../../../types/api.ts";
 import type { TenantContext } from "../../../types/auth.ts";

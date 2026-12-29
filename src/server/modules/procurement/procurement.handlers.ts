@@ -18,6 +18,7 @@ import {
   apiSuccess,
   withErrorHandler,
 } from "../../shared/errors/error-handler.ts";
+import { BadRequestError } from "../../shared/errors/app-error.ts";
 import { parsePaginationParams } from "../../shared/utils/pagination.ts";
 import { resolveRequestIdempotencyKey } from "../inventory/inventory.schemas.ts";
 import {
@@ -25,6 +26,7 @@ import {
   createPurchaseOrderSchema,
   listGoodsReceivedNotesQuerySchema,
   listPurchaseOrdersQuerySchema,
+  purchaseOrderTransitionSchema,
   updatePurchaseOrderSchema,
 } from "./procurement.schemas.ts";
 import {
@@ -36,12 +38,14 @@ import {
   listPurchaseOrdersForTenant,
   receiveGoodsForTenant,
   submitPurchaseOrderForTenant,
+  transitionPurchaseOrderForTenant,
   updatePurchaseOrderForTenant,
   type CreateGoodsReceivedNoteInput,
   type CreatePurchaseOrderInput,
   type GoodsReceivedNoteListQuery,
   type PurchaseOrderListQuery,
   type UpdatePurchaseOrderInput,
+  type PurchaseOrderTransitionInput,
 } from "./procurement.service.ts";
 
 export interface ProcurementRouteDeps {
@@ -74,6 +78,11 @@ export interface ProcurementRouteDeps {
     tenant: TenantContext,
     purchaseOrderId: string,
   ) => Promise<PurchaseOrderDto>;
+  transitionPurchaseOrder: (
+    tenant: TenantContext,
+    purchaseOrderId: string,
+    input: PurchaseOrderTransitionInput,
+  ) => Promise<PurchaseOrderDto>;
   listGoodsReceivedNotes: (
     tenant: TenantContext,
     query: GoodsReceivedNoteListQuery,
@@ -96,6 +105,7 @@ const defaultDeps: ProcurementRouteDeps = {
   updatePurchaseOrder: updatePurchaseOrderForTenant,
   submitPurchaseOrder: submitPurchaseOrderForTenant,
   cancelPurchaseOrder: cancelPurchaseOrderForTenant,
+  transitionPurchaseOrder: transitionPurchaseOrderForTenant,
   listGoodsReceivedNotes: listGoodsReceivedNotesForTenant,
   getGoodsReceivedNote: getGoodsReceivedNoteForTenant,
   receiveGoods: receiveGoodsForTenant,
@@ -196,6 +206,25 @@ export function createProcurementRouteHandlers(
     },
   );
 
+  const patchPurchaseOrderTransition = withErrorHandler(async (request: Request) => {
+    const body = await parseJsonBody(request, purchaseOrderTransitionSchema);
+    if (body.action === "REJECT" && !body.reason?.trim()) {
+      throw new BadRequestError("A reason is required when rejecting a purchase order.");
+    }
+    const tenant = await deps.authorize(
+      body.action === "APPROVE" || body.action === "REJECT"
+        ? "PURCHASE_ORDER_APPROVE"
+        : PERMISSIONS.PROCUREMENT_WRITE,
+      { request },
+    );
+    const result = await deps.transitionPurchaseOrder(
+      tenant,
+      body.purchaseOrderId,
+      { action: body.action, reason: body.reason },
+    );
+    return Response.json({ purchaseOrder: result });
+  });
+
   const getGoodsReceivedNotes = withErrorHandler(async (request: Request) => {
     const tenant = await deps.authorize(PERMISSIONS.PROCUREMENT_READ, {
       request,
@@ -251,6 +280,7 @@ export function createProcurementRouteHandlers(
     patchPurchaseOrder,
     postSubmitPurchaseOrder,
     postCancelPurchaseOrder,
+    patchPurchaseOrderTransition,
     getGoodsReceivedNotes,
     postGoodsReceivedNote,
     getGoodsReceivedNoteById,

@@ -26,8 +26,10 @@ import type { ProductCategory } from "@/types/inventory-manager";
 
 export default function InventoryCategoriesPage() {
   const {
-    categories,
-    products,
+    catalogCategories: categories,
+    catalogProducts: products,
+    catalogLoading,
+    catalogError,
     addCategory,
     updateCategory,
     archiveCategory,
@@ -42,13 +44,13 @@ export default function InventoryCategoriesPage() {
     null
   );
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const productCountByCat = useMemo(() => {
     const map = new Map<string, number>();
     for (const p of products) {
-      map.set(p.categoryId, (map.get(p.categoryId) ?? 0) + 1);
-      if (p.subcategoryId) {
-        map.set(p.subcategoryId, (map.get(p.subcategoryId) ?? 0) + 1);
+      if (p.categoryId) {
+        map.set(p.categoryId, (map.get(p.categoryId) ?? 0) + 1);
       }
     }
     return map;
@@ -58,7 +60,7 @@ export default function InventoryCategoriesPage() {
     () => ({
       total: categories.length,
       active: categories.filter((c) => c.status === "Active").length,
-      archived: categories.filter((c) => c.status === "Archived").length,
+      unavailable: categories.filter((c) => c.status === null).length,
       assigned: products.length,
     }),
     [categories, products]
@@ -73,7 +75,10 @@ export default function InventoryCategoriesPage() {
           c.name.toLowerCase().includes(q) ||
           c.description.toLowerCase().includes(q);
         const matchesStatus =
-          statusFilter === "all" || c.status === statusFilter;
+          statusFilter === "all" ||
+          (statusFilter === "unavailable"
+            ? c.status === null
+            : c.status === statusFilter);
         return matchesSearch && matchesStatus;
       })
       .sort((a, b) => {
@@ -87,9 +92,9 @@ export default function InventoryCategoriesPage() {
     const prodCount = productCountByCat.get(cat.id) ?? 0;
     const childCount = categories.filter((c) => c.parentId === cat.id).length;
     if (prodCount > 0 || childCount > 0) {
-      return `Warning: "${cat.name}" has ${prodCount} assigned product(s) and ${childCount} subcategory(ies). Archiving preserves existing product references without deleting records.`;
+      return `Warning: "${cat.name}" has ${prodCount} assigned product(s) and ${childCount} subcategory(ies). The API blocks deletion while products still reference this category.`;
     }
-    return `Archive "${cat.name}" in local demo state?`;
+    return `Delete "${cat.name}" from the catalog?`;
   };
 
   return (
@@ -111,6 +116,10 @@ export default function InventoryCategoriesPage() {
           </button>
         }
       />
+
+      {catalogLoading ? <p role="status" className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-3 text-xs text-slate-600">Loading categories and products…</p> : null}
+      {catalogError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">Unable to load the catalog: {catalogError}</p> : null}
+      {actionError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">{actionError}</p> : null}
 
       {feedback ? (
         <div
@@ -140,8 +149,8 @@ export default function InventoryCategoriesPage() {
           icon={FolderTree}
         />
         <KpiCard
-          title="Archived Categories"
-          value={summary.archived}
+          title="Status Unavailable"
+          value={summary.unavailable}
           icon={Archive}
         />
         <KpiCard
@@ -171,6 +180,7 @@ export default function InventoryCategoriesPage() {
             className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Statuses</option>
+            <option value="unavailable">Not connected</option>
             <option value="Active">Active</option>
             <option value="Archived">Archived</option>
           </select>
@@ -210,9 +220,12 @@ export default function InventoryCategoriesPage() {
               </thead>
               <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filtered.map((cat) => {
-                  const parentName = cat.parentId
-                    ? categories.find((p) => p.id === cat.parentId)?.name ?? "—"
-                    : "Top-Level";
+                  const parentName =
+                    cat.parentId === undefined
+                      ? "Not connected"
+                      : cat.parentId
+                        ? categories.find((p) => p.id === cat.parentId)?.name ?? "—"
+                        : "Top-Level";
                   return (
                     <tr key={cat.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-5 py-3.5 font-semibold text-[#1A120B]">
@@ -228,12 +241,14 @@ export default function InventoryCategoriesPage() {
                         {productCountByCat.get(cat.id) ?? 0}
                       </td>
                       <td className="px-4 py-3.5">
-                        <StatusBadge
-                          status={
-                            cat.status === "Active" ? "active" : "disabled"
-                          }
-                          label={cat.status}
-                        />
+                        {cat.status === null ? (
+                          <span className="text-xs text-slate-500">Not connected</span>
+                        ) : (
+                          <StatusBadge
+                            status={cat.status === "Active" ? "active" : "disabled"}
+                            label={cat.status}
+                          />
+                        )}
                       </td>
                       <td className="px-4 py-3.5 text-slate-500">
                         {formatDate(cat.createdAt)}
@@ -251,16 +266,14 @@ export default function InventoryCategoriesPage() {
                             <Edit3 className="h-3 w-3" />
                             Edit
                           </button>
-                          {cat.status === "Active" ? (
-                            <button
-                              type="button"
-                              onClick={() => setArchiveTarget(cat)}
-                              className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800 hover:bg-amber-100"
-                            >
-                              <Archive className="h-3 w-3" />
-                              Archive
-                            </button>
-                          ) : null}
+                          <button
+                            type="button"
+                            onClick={() => setArchiveTarget(cat)}
+                            className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800 hover:bg-amber-100"
+                          >
+                            <Archive className="h-3 w-3" />
+                            Delete
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -277,27 +290,37 @@ export default function InventoryCategoriesPage() {
         initialCategory={editingCat}
         categories={categories}
         onClose={() => setFormOpen(false)}
-        onSave={(data) => {
+        onSave={async (data) => {
           if (editingCat) {
-            updateCategory(editingCat.id, data);
-            setFeedback(`Updated category "${data.name}" locally.`);
+            try {
+              await updateCategory(editingCat.id, data);
+              setFeedback(`Updated category "${data.name}" in the catalog. Name and description are persisted; hierarchy and status are not supported by the API.`);
+            } catch (error) {
+              setActionError(error instanceof Error ? error.message : "Unable to update category.");
+            }
           } else {
-            addCategory(data);
-            setFeedback(`Added category "${data.name}" to demo data.`);
+            try {
+              await addCategory(data);
+              setFeedback(`Added category "${data.name}" to the catalog. Name and description are persisted; hierarchy and status are not supported by the API.`);
+            } catch (error) {
+              setActionError(error instanceof Error ? error.message : "Unable to create category.");
+            }
           }
         }}
       />
 
       <ConfirmDialog
         open={Boolean(archiveTarget)}
-        title={`Archive ${archiveTarget?.name}?`}
+        title={`Delete ${archiveTarget?.name}?`}
         description={getArchiveWarning(archiveTarget)}
-        confirmLabel="Archive Category"
+        confirmLabel="Delete Category"
         confirmTone="danger"
         onConfirm={() => {
           if (!archiveTarget) return;
-          archiveCategory(archiveTarget.id);
-          setFeedback(`Archived category "${archiveTarget.name}" locally.`);
+          void archiveCategory(archiveTarget.id).then(
+            () => setFeedback(`Deleted category "${archiveTarget.name}" from the catalog.`),
+            (error: unknown) => setActionError(error instanceof Error ? error.message : "Unable to delete category."),
+          );
         }}
         onClose={() => setArchiveTarget(null)}
       />

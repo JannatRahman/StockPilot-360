@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -61,6 +61,7 @@ export default function OwnerSubscriptionPage() {
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [liveSub, setLiveSub] = useState<LiveSubscriptionRecord | null>(null);
   const [livePayments, setLivePayments] = useState<LivePaymentRecord[]>([]);
+  const checkoutIntentRef = useRef<{ intent: string; key: string } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -85,9 +86,16 @@ export default function OwnerSubscriptionPage() {
     setBusyAction("checkout");
 
     try {
+      const intent = `${upgradeTarget.id}:${billingCycle}`;
+      if (checkoutIntentRef.current?.intent !== intent) {
+        checkoutIntentRef.current = { intent, key: crypto.randomUUID() };
+      }
       const res = await fetch("/api/checkout-sessions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": checkoutIntentRef.current.key,
+        },
         credentials: "include",
         body: JSON.stringify({
           planId: upgradeTarget.id,
@@ -102,6 +110,7 @@ export default function OwnerSubscriptionPage() {
         return;
       }
       if (data.url) {
+        checkoutIntentRef.current = null;
         window.location.href = data.url;
         return;
       }
@@ -473,7 +482,7 @@ export default function OwnerSubscriptionPage() {
                       <span className="uppercase">{pay.currency}</span>
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      {formatDate(pay.paidAt)} · {pay.status}
+                      {formatDate(pay.paidAt)} Â· {pay.status}
                     </p>
                   </div>
                   {pay.invoiceUrl ? (
@@ -525,7 +534,10 @@ export default function OwnerSubscriptionPage() {
               </h2>
               <button
                 type="button"
-                onClick={() => setUpgradeTarget(null)}
+                onClick={() => {
+                  checkoutIntentRef.current = null;
+                  setUpgradeTarget(null);
+                }}
                 className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
               >
                 <X className="h-4 w-4" />
@@ -541,10 +553,11 @@ export default function OwnerSubscriptionPage() {
                 </label>
                 <select
                   value={billingCycle}
-                  onChange={(e) =>
-                    setBillingCycle(e.target.value as "monthly" | "annual")
-                  }
-                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
+                  onChange={(e) => {
+                    checkoutIntentRef.current = null;
+                    setBillingCycle(e.target.value as "monthly" | "annual");
+                  }}
+                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
                 >
                   <option value="monthly">
                     Monthly ({formatCurrency(upgradeTarget.monthlyPrice)}/mo)
@@ -558,8 +571,11 @@ export default function OwnerSubscriptionPage() {
             <div className="mt-6 flex justify-end gap-2.5">
               <button
                 type="button"
-                onClick={() => setUpgradeTarget(null)}
-                className="rounded-lg border border-[var(--sp-border)] bg-white px-4 py-2 text-xs font-medium text-[var(--foreground)]"
+                onClick={() => {
+                  checkoutIntentRef.current = null;
+                  setUpgradeTarget(null);
+                }}
+                className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
               >
                 Cancel
               </button>

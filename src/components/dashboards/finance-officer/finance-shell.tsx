@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { OrganizationSelector } from "@/components/shared/organization-provider";
 import {
   IconCalculator,
   IconFileBar,
@@ -302,6 +303,9 @@ export function FinanceShell({ children }: { children: ReactNode }) {
               </div>
 
               <div className="flex items-center gap-2.5 shrink-0">
+                <div className="max-w-[38vw] sm:max-w-none">
+                  <OrganizationSelector variant="finance" />
+                </div>
                 <button
                   type="button"
                   onClick={toggleTheme}

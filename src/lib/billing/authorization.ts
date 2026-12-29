@@ -1,118 +1,135 @@
 import "server-only";
 import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import {
+  requireVerifiedOrgMember,
+  requireVerifiedSessionUser,
+} from "@/server/modules/core/auth-session";
+import { FinanceAuthError } from "@/server/modules/finance/auth";
+import { getPrisma } from "@/server/shared/database/prisma";
 
 export interface BillingActor {
   userId: string;
   email: string;
   name: string;
-  role: string;
+  role: "OWNER";
   organizationId: string;
-  isDemoSession: boolean;
 }
 
-const BILLING_ALLOWED_ROLES = new Set([
-  "organization-owner",
-  "ORGANIZATION_OWNER",
-  "super-admin",
-  "SUPER_ADMIN",
-]);
-
-const FORBIDDEN_BILLING_ROLES = new Set([
-  "organization-admin",
-  "ORGANIZATION_ADMIN",
-  "inventory-manager",
-  "INVENTORY_MANAGER",
-  "warehouse-manager",
-  "WAREHOUSE_MANAGER",
-  "procurement-officer",
-  "PROCUREMENT_OFFICER",
-  "sales-manager",
-  "SALES_MANAGER",
-  "finance-officer",
-  "FINANCE_OFFICER",
-  "viewer-auditor",
-  "VIEWER_AUDITOR",
-]);
-
-export async function requireBillingActor(
-  requestedOrgId?: string | null
-): Promise<
+export type BillingAuthorizationResult =
   | { ok: true; actor: BillingActor }
-  | { ok: false; status: 401 | 403; error: string }
-> {
-  const reqHeaders = await headers();
-  const session = await auth.api
-    .getSession({ headers: reqHeaders })
-    .catch(() => null);
+  | { ok: false; status: 401 | 403 | 500; error: string };
 
-  if (session?.user) {
-    const user = session.user as {
-      id: string;
-      email: string;
-      name?: string | null;
-      role?: string | null;
-      organizationId?: string | null;
-    };
-    const role = user.role ?? "viewer-auditor";
+function denied(
+  status: 401 | 403 | 500,
+  error: string,
+): BillingAuthorizationResult {
+  return { ok: false, status, error };
+}
 
-    if (FORBIDDEN_BILLING_ROLES.has(role) || !BILLING_ALLOWED_ROLES.has(role)) {
-      return {
-        ok: false,
-        status: 403,
-        error:
-          "Forbidden: Only Organization Owners are authorized to manage organization subscriptions.",
-      };
+/**
+ * Billing routes have no explicit organization selector. Allow billing only
+ * when the verified user has exactly one active membership, then resolve that
+ * membership again through the shared organization authorization utility.
+ */
+export async function requireBillingActor(): Promise<BillingAuthorizationResult> {
+  const requestHeaders = await headers();
+
+  let user;
+  try {
+    user = await requireVerifiedSessionUser(requestHeaders);
+  } catch (error) {
+    if (error instanceof FinanceAuthError && error.status === 401) {
+      return denied(401, "Authentication required to manage organization billing.");
     }
-
-    const organizationId = user.organizationId || "org-101";
-    if (
-      requestedOrgId &&
-      requestedOrgId !== organizationId &&
-      role !== "super-admin" &&
-      role !== "SUPER_ADMIN"
-    ) {
-      return {
-        ok: false,
-        status: 403,
-        error: "Forbidden: Cross-organization billing access is not permitted.",
-      };
-    }
-
-    return {
-      ok: true,
-      actor: {
-        userId: user.id,
-        email: user.email,
-        name: user.name ?? "Organization Owner",
-        role,
-        organizationId,
-        isDemoSession: false,
-      },
-    };
+    return denied(500, "Unable to verify billing authorization.");
   }
 
-  // Fallback for pre-database frontend preview sessions on the Owner dashboard:
-  // Only allowed if no explicit forbidden role header is sent, and strictly scoped to org-101.
-  const referer = reqHeaders.get("referer") ?? "";
-  const isOwnerWorkspaceRequest = referer.includes("/dashboard/owner");
-  if (isOwnerWorkspaceRequest) {
-    return {
-      ok: true,
-      actor: {
-        userId: "owner-preview-1",
-        email: "m.vance@apexsupply.io",
-        name: "Marcus Vance",
-        role: "ORGANIZATION_OWNER",
-        organizationId: "org-101",
-        isDemoSession: true,
+  let activeMemberships: Array<{
+    organizationId: string;
+    organization: { name: string };
+  }>;
+  try {
+    activeMemberships = await getPrisma().membership.findMany({
+      where: { userId: user.id, status: "ACTIVE" },
+      select: {
+        organizationId: true,
+        organization: { select: { name: true } },
       },
-    };
+      orderBy: [{ organization: { name: "asc" } }, { id: "asc" }],
+    });
+  } catch {
+    return denied(500, "Unable to verify billing organization membership.");
+  }
+
+  if (activeMemberships.length === 0) {
+    return denied(403, "Active organization membership is required for billing.");
+  }
+  if (activeMemberships.length > 1) {
+    return denied(
+      403,
+      "Billing organization selection is required for users with multiple active memberships.",
+    );
+  }
+
+  const organizationId = activeMemberships[0].organizationId;
+  let actor;
+  try {
+    actor = await requireVerifiedOrgMember(requestHeaders, organizationId);
+  } catch (error) {
+    if (error instanceof FinanceAuthError) {
+      return denied(error.status, error.message);
+    }
+    return denied(500, "Unable to verify billing organization membership.");
+  }
+
+  if (!actor.roleKeys.includes("OWNER")) {
+    return denied(
+      403,
+      "Forbidden: Only an organization owner can manage organization billing.",
+    );
   }
 
   return {
-    ok: false,
-    status: 401,
-    error: "Authentication required to manage organization billing.",
+    ok: true,
+    actor: {
+      userId: actor.userId,
+      email: actor.email,
+      name: actor.name,
+      role: "OWNER",
+      organizationId: actor.organizationId,
+    },
   };
+}
+
+/** Returns only the configured app origin; request Origin can only be rejected. */
+export function getTrustedBillingOrigin(requestOrigin: string | null): string | null {
+  const configuredBaseUrl = process.env.BETTER_AUTH_URL ??
+    (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test"
+      ? "http://localhost:3000"
+      : null);
+  if (!configuredBaseUrl) return null;
+
+  let configuredUrl: URL;
+  try {
+    configuredUrl = new URL(configuredBaseUrl);
+  } catch {
+    return null;
+  }
+
+  if (configuredUrl.protocol !== "https:" && configuredUrl.protocol !== "http:") {
+    return null;
+  }
+
+  if (!requestOrigin) return configuredUrl.origin;
+
+  let suppliedOrigin: URL;
+  try {
+    suppliedOrigin = new URL(requestOrigin);
+  } catch {
+    return null;
+  }
+
+  return suppliedOrigin.origin === configuredUrl.origin
+    ? configuredUrl.origin
+    : null;
 }

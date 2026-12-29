@@ -7,10 +7,15 @@ import {
   normalizeAuthUserName,
   resolveGoogleDisplayName,
 } from "./auth-user-name";
-import { prisma } from "./prisma";
+import { getPrisma } from "@/server/shared/database/prisma";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+const databaseAdapter = process.env.DATABASE_URL
+  ? guardPrismaAdapterFactory(
+      prismaAdapter(getPrisma(), { provider: "postgresql" }),
+    )
+  : undefined;
 
 const socialProviders =
   googleClientId && googleClientSecret
@@ -22,45 +27,28 @@ const socialProviders =
             name?: unknown;
             given_name?: unknown;
             family_name?: unknown;
-          }) => ({
-            name: resolveGoogleDisplayName(profile),
-          }),
+          }) => ({ name: resolveGoogleDisplayName(profile) }),
         },
       }
     : {};
 
 export const auth = betterAuth({
-  database: guardPrismaAdapterFactory(
-    prismaAdapter(prisma, {
-      provider: "postgresql",
-    }),
-  ),
-  emailAndPassword: {
-    enabled: true,
-  },
+  ...(databaseAdapter ? { database: databaseAdapter } : {}),
+  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  secret: process.env.BETTER_AUTH_SECRET,
+  emailAndPassword: { enabled: true },
   socialProviders,
   databaseHooks: {
     user: {
       create: {
         before: async (user) => ({
-          data: {
-            ...user,
-            name: normalizeAuthUserName(user.name),
-          },
+          data: { ...user, name: normalizeAuthUserName(user.name) },
         }),
       },
       update: {
         before: async (user) => {
-          if (!Object.hasOwn(user, "name")) {
-            return;
-          }
-
-          return {
-            data: {
-              ...user,
-              name: normalizeAuthUserName(user.name),
-            },
-          };
+          if (!Object.hasOwn(user, "name")) return;
+          return { data: { ...user, name: normalizeAuthUserName(user.name) } };
         },
       },
     },

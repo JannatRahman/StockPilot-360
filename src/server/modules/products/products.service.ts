@@ -1,4 +1,4 @@
-import type { ProductStatus } from "../../../generated/prisma-client/enums.ts";
+import type { ProductStatus } from "../../../generated/prisma/enums.ts";
 import type { PaginatedResult, PaginationParams } from "../../../types/api.ts";
 import { ConflictError, NotFoundError } from "../../shared/errors/app-error.ts";
 import { runInTransaction } from "../../shared/transactions/index.ts";
@@ -12,6 +12,8 @@ export interface ProductRecord {
   sku: string;
   name: string;
   description: string | null;
+  weightKg?: unknown;
+  volumeM3?: unknown;
   status: ProductStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -24,6 +26,8 @@ export interface ProductRecord {
 
 export interface ProductListQuery extends PaginationParams {
   status?: ProductStatus;
+  weightKg?: string | null;
+  volumeM3?: string | null;
   categoryId?: string;
   search?: string;
 }
@@ -34,6 +38,8 @@ export interface CreateProductInput {
   description?: string | null;
   categoryId?: string | null;
   status?: ProductStatus;
+  weightKg?: string | null;
+  volumeM3?: string | null;
 }
 
 export interface UpdateProductInput {
@@ -42,6 +48,8 @@ export interface UpdateProductInput {
   description?: string | null;
   categoryId?: string | null;
   status?: ProductStatus;
+  weightKg?: string | null;
+  volumeM3?: string | null;
 }
 
 export interface ProductTx extends AuditLogWriter {
@@ -67,6 +75,8 @@ export interface ProductTx extends AuditLogWriter {
         name: string;
         description: string | null;
         status: ProductStatus;
+        weightKg: string | null;
+        volumeM3: string | null;
       };
     }): Promise<ProductRecord>;
     update(args: {
@@ -77,6 +87,8 @@ export interface ProductTx extends AuditLogWriter {
         name?: string;
         description?: string | null;
         status?: ProductStatus;
+        weightKg?: string | null;
+        volumeM3?: string | null;
       };
     }): Promise<ProductRecord>;
     delete(args: { where: { id: string } }): Promise<unknown>;
@@ -138,6 +150,8 @@ export async function createProductWithTx(
       name,
       description,
       status: input.status ?? "ACTIVE",
+      weightKg: input.weightKg ?? null,
+      volumeM3: input.volumeM3 ?? null,
     },
   });
 
@@ -178,6 +192,8 @@ export async function updateProductWithTx(
     name?: string;
     description?: string | null;
     status?: ProductStatus;
+    weightKg?: string | null;
+    volumeM3?: string | null;
   } = {};
 
   if (input.sku !== undefined) {
@@ -218,6 +234,8 @@ export async function updateProductWithTx(
   if (input.status !== undefined) {
     updateData.status = input.status;
   }
+  if (input.weightKg !== undefined) updateData.weightKg = input.weightKg;
+  if (input.volumeM3 !== undefined) updateData.volumeM3 = input.volumeM3;
 
   const updated = await tx.product.update({
     where: { id: productId },

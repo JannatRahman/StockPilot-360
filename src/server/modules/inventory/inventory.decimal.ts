@@ -1,4 +1,4 @@
-import { Decimal } from "../../../generated/prisma-client/internal/prismaNamespace.ts";
+import { Decimal } from "../../../generated/prisma/internal/prismaNamespace.ts";
 import { ValidationError } from "../../shared/errors/app-error.ts";
 
 export type DecimalInput = string | number | Decimal;

@@ -1,422 +1,91 @@
-"use client";
-
-import React, { useMemo, useState } from "react";
-import { Eye, Plus, RotateCcw, Search, Send, Truck } from "lucide-react";
-import { useProcurement } from "@/components/dashboards/procurement-officer/ProcurementContext";
+﻿"use client";
+import React, { useCallback, useEffect, useState } from "react";
+import { ClipboardList, PackageCheck, ShieldCheck } from "lucide-react";
 import { EmptyState, KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
-import {
-  computeReturnTotalCents,
-  computeReturnableQtyForPoItem,
-  formatCents,
-} from "@/lib/procurement-officer/calculations";
-import type { PurchaseReturn, ReturnItem } from "@/types/procurement-officer";
+import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
+
+type GrnItem = { id: string; productId: string; productName: string; productSku: string; receivedQty: string; estimatedUnitCost: string; currencyCode: string };
+type Grn = { id: string; grnNumber: string; status: string; supplierId: string; warehouseId: string; supplier: { name: string }; warehouse: { name: string }; purchaseOrder: { id: string; poNumber: string } | null; items: GrnItem[] };
+type ReturnItem = { id: string; productId: string; requestedQty: string; unitCost: string; currencyCode: string; reason: string; product: { sku: string; name: string }; inspections: Array<{ id: string; disposition: string; quantity: string; reason: string; inspectorUserId: string; inspectedAt: string }> };
+type PurchaseReturn = { id: string; returnNumber: string; status: string; reason: string; notes: string | null; decisionReason: string | null; supplier: { name: string }; warehouse: { name: string }; grn: { grnNumber: string; purchaseOrder: { poNumber: string } | null }; items: ReturnItem[] };
+type List<T> = { items: T[]; total: number };
 
 export default function PurchaseReturnsPage() {
-  const {
-    returns,
-    purchaseOrders,
-    grns,
-    getSupplierName,
-    getWarehouseName,
-    getProductName,
-    createReturn,
-    submitReturn,
-    markReturnDispatched,
-  } = useProcurement();
-
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [createOpen, setCreateOpen] = useState(false);
-  const [detailReturn, setDetailReturn] = useState<PurchaseReturn | null>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const eligiblePos = useMemo(
-    () =>
-      purchaseOrders.filter((po) =>
-        po.items.some((item) => item.acceptedQty + item.damagedQty + item.rejectedQty > 0)
-      ),
-    [purchaseOrders]
-  );
-
-  const [selectedPoId, setSelectedPoId] = useState(eligiblePos[0]?.id ?? "po-6");
-  const selectedPo = eligiblePos.find((p) => p.id === selectedPoId) ?? eligiblePos[0];
-  const selectedLine = selectedPo?.items[0];
-  const maxReturnable = selectedPo && selectedLine
-    ? computeReturnableQtyForPoItem(selectedPo.id, selectedLine.productId, purchaseOrders, returns)
-    : 0;
-
-  const [returnQty, setReturnQty] = useState(1);
-  const [condition, setCondition] = useState<ReturnItem["condition"]>("Damaged");
+  const organization = useOrganization();
+  const [returns, setReturns] = useState<PurchaseReturn[]>([]);
+  const [grns, setGrns] = useState<Grn[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [grnId, setGrnId] = useState("");
   const [reason, setReason] = useState("");
   const [notes, setNotes] = useState("");
+  const [qtyByItem, setQtyByItem] = useState<Record<string, string>>({});
+  const [decisionReason, setDecisionReason] = useState("");
+  const [search, setSearch] = useState("");
+  const canApprove = organization.organization?.permissions.includes("PURCHASE_RETURN_APPROVE") ?? false;
+  const orgId = organization.organizationId;
+  const postedGrns = grns.filter((grn) => grn.status === "POSTED");
+  const selectedGrn = postedGrns.find((grn) => grn.id === grnId) ?? postedGrns[0];
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return returns.filter((r) => {
-      if (statusFilter !== "all" && r.status !== statusFilter) return false;
-      if (
-        q &&
-        !r.returnNumber.toLowerCase().includes(q) &&
-        !r.poNumber.toLowerCase().includes(q) &&
-        !getSupplierName(r.supplierId).toLowerCase().includes(q)
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [returns, search, statusFilter, getSupplierName]);
+  const reload = useCallback(async () => {
+    if (!orgId) return;
+    setLoading(true); setError("");
+    try {
+      const [returnResponse, grnResponse] = await Promise.all([
+        apiRequest<List<PurchaseReturn>>(`/api/v1/purchase-returns?organizationId=${encodeURIComponent(orgId)}&pageSize=100`),
+        apiRequest<List<Grn>>(`/api/v1/goods-received-notes?organizationId=${encodeURIComponent(orgId)}&pageSize=100`),
+      ]);
+      setReturns(returnResponse.items); setGrns(grnResponse.items);
+      if (!grnId && grnResponse.items.some((item) => item.status === "POSTED")) setGrnId(grnResponse.items.find((item) => item.status === "POSTED")!.id);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load return data."); }
+    finally { setLoading(false); }
+  }, [orgId, grnId]);
+  useEffect(() => { const timer = window.setTimeout(() => { void reload(); }, 0); return () => window.clearTimeout(timer); }, [reload]);
 
-  const handleCreate = (submitImmediately: boolean) => {
-    if (!selectedPo || !selectedLine) return;
-    if (!reason.trim()) {
-      setErrorMsg("Please provide a return reason.");
-      return;
-    }
-    const linkedGrn = grns.find((g) => g.poId === selectedPo.id);
-    const res = createReturn(
-      {
-        poId: selectedPo.id,
-        poNumber: selectedPo.poNumber,
-        grnNumber: linkedGrn?.grnNumber ?? "GRN-LINKED",
-        supplierId: selectedPo.supplierId,
-        warehouseId: selectedPo.warehouseId,
-        reason: reason.trim(),
-        status: submitImmediately ? "Submitted" : "Draft",
-        notes: notes.trim(),
-        items: [
-          {
-            id: `reti-${Date.now()}`,
-            productId: selectedLine.productId,
-            returnQty: Number(returnQty) || 0,
-            unitCostCents: selectedLine.unitCostCents,
-            condition,
-          },
-        ],
-      },
-      submitImmediately
-    );
-
-    if (!res.ok) {
-      setErrorMsg(res.error ?? "Unable to create return.");
-      return;
-    }
-    setErrorMsg(null);
-    setCreateOpen(false);
-    setReason("");
-    setNotes("");
+  const callTransition = async (returnId: string, action: "SUBMIT" | "APPROVE" | "REJECT", decision?: string) => {
+    if (!orgId) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      await apiRequest("/api/v1/purchase-returns", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ organizationId: orgId, returnId, action, reason: decision }) });
+      setNotice(`Return ${action.toLowerCase()} action completed.`); setDecisionReason(""); await reload();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Return action failed."); }
+    finally { setBusy(false); }
+  };
+  const createReturn = async () => {
+    if (!orgId || !selectedGrn || !reason.trim()) return;
+    const items = selectedGrn.items.filter((item) => Number(qtyByItem[item.id] ?? 0) > 0).map((item) => ({ grnItemId: item.id, returnQty: qtyByItem[item.id], reason: reason.trim() }));
+    if (!items.length) { setError("Enter a positive return quantity for at least one received item."); return; }
+    setBusy(true); setError(""); setNotice("");
+    try {
+      await apiRequest("/api/v1/purchase-returns", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ organizationId: orgId, grnId: selectedGrn.id, reason: reason.trim(), notes: notes.trim() || null, items }) });
+      setNotice("Purchase return draft saved."); setReason(""); setNotes(""); setQtyByItem({}); await reload();
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not create purchase return."); }
+    finally { setBusy(false); }
   };
 
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Purchase Returns"
-        description="Initiate supplier return requests (RMAs) validated against received PO quantities."
-        badge={`${returns.length} Returns`}
-        actions={
-          <button
-            type="button"
-            onClick={() => {
-              setErrorMsg(null);
-              setCreateOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21]"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Create Return Request
-          </button>
-        }
-      />
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <KpiCard
-          title="Total Returns"
-          value={String(returns.length)}
-          icon={RotateCcw}
-          subtitle="All supplier RMA records"
-        />
-        <KpiCard
-          title="Approved / Pending Pickup"
-          value={String(returns.filter((r) => r.status === "Approved" || r.status === "Submitted").length)}
-          icon={RotateCcw}
-          subtitle="Active supplier return pipeline"
-        />
-        <KpiCard
-          title="Total Return Value"
-          value={formatCents(returns.reduce((s, r) => s + computeReturnTotalCents(r), 0))}
-          icon={RotateCcw}
-          subtitle="Expected credit / replacement value"
-        />
-      </div>
-
-      {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
-        <div className="relative min-w-[220px] flex-1">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search RMA #, PO #, or supplier..."
-            className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pr-3 pl-9 text-xs text-[#1A120B] outline-none focus:border-[#3C2A21]"
-          />
-        </div>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs font-medium text-[#1A120B]"
-        >
-          <option value="all">All Statuses</option>
-          <option value="Draft">Draft</option>
-          <option value="Submitted">Submitted</option>
-          <option value="Approved">Approved</option>
-          <option value="Dispatched">Dispatched</option>
-          <option value="Completed">Completed</option>
-        </select>
-      </div>
-
-      {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
-        {filtered.length === 0 ? (
-          <div className="p-8">
-            <EmptyState
-              title="No purchase returns found"
-              description="Try adjusting your filters or create a new return request."
-            />
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-                <tr>
-                  <th className="px-4 py-3 font-semibold">Return #</th>
-                  <th className="px-4 py-3 font-semibold">PO / GRN</th>
-                  <th className="px-4 py-3 font-semibold">Supplier</th>
-                  <th className="px-4 py-3 font-semibold">Warehouse</th>
-                  <th className="px-4 py-3 font-semibold">Requested</th>
-                  <th className="px-4 py-3 font-semibold text-right">Value</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filtered.map((ret) => (
-                  <tr key={ret.id} className="hover:bg-[#FAF8F2]">
-                    <td className="px-4 py-3 font-semibold text-[#1A120B]">{ret.returnNumber}</td>
-                    <td className="px-4 py-3">
-                      <div className="font-medium text-[#3C2A21]">{ret.poNumber}</div>
-                      <div className="text-[11px] text-slate-500">{ret.grnNumber}</div>
-                    </td>
-                    <td className="px-4 py-3 text-slate-700">{getSupplierName(ret.supplierId)}</td>
-                    <td className="px-4 py-3 text-slate-600">{getWarehouseName(ret.warehouseId)}</td>
-                    <td className="px-4 py-3 text-slate-600">{ret.requestedDate}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#1A120B]">
-                      {formatCents(computeReturnTotalCents(ret))}
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={ret.status} />
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="inline-flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setDetailReturn(ret)}
-                          className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#1A120B]"
-                          title="View return"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                        </button>
-                        {ret.status === "Draft" && (
-                          <button
-                            type="button"
-                            onClick={() => submitReturn(ret.id)}
-                            className="rounded-md p-1.5 text-[#3C2A21] hover:bg-blue-50"
-                            title="Submit return"
-                          >
-                            <Send className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                        {ret.status === "Approved" && (
-                          <button
-                            type="button"
-                            onClick={() => markReturnDispatched(ret.id)}
-                            className="rounded-md p-1.5 text-emerald-600 hover:bg-emerald-50"
-                            title="Mark Dispatched"
-                          >
-                            <Truck className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-
-      {/* Create Return Modal */}
-      {createOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl text-xs">
-            <h2 className="text-base font-semibold text-[#1A120B]">Create Purchase Return</h2>
-            <p className="mt-1 text-slate-500">
-              Quantity is validated against received minus previously returned units.
-            </p>
-            {errorMsg && (
-              <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-700">
-                {errorMsg}
-              </div>
-            )}
-            <div className="mt-4 space-y-3">
-              <div>
-                <label className="mb-1 block font-semibold text-[#1A120B]">Purchase Order</label>
-                <select
-                  value={selectedPoId}
-                  onChange={(e) => setSelectedPoId(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
-                >
-                  {eligiblePos.map((po) => (
-                    <option key={po.id} value={po.id}>
-                      {po.poNumber} — {getSupplierName(po.supplierId)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              {selectedLine && (
-                <div className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3">
-                  <div className="font-semibold text-[#1A120B]">
-                    {getProductName(selectedLine.productId)}
-                  </div>
-                  <div className="mt-0.5 text-slate-500">
-                    Available to return: <strong>{maxReturnable}</strong> units
-                  </div>
-                </div>
-              )}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block font-semibold text-[#1A120B]">Return Qty</label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={Math.max(1, maxReturnable)}
-                    value={returnQty}
-                    onChange={(e) => setReturnQty(Number(e.target.value))}
-                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-[#1A120B]">Condition</label>
-                  <select
-                    value={condition}
-                    onChange={(e) => setCondition(e.target.value as ReturnItem["condition"])}
-                    className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
-                  >
-                    <option value="Damaged">Damaged</option>
-                    <option value="Defective">Defective</option>
-                    <option value="Expired">Expired</option>
-                    <option value="Wrong Item">Wrong Item</option>
-                    <option value="Excess">Excess</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label className="mb-1 block font-semibold text-[#1A120B]">Return Reason *</label>
-                <input
-                  type="text"
-                  value={reason}
-                  onChange={(e) => setReason(e.target.value)}
-                  placeholder="Describe defect, damage, or discrepancy"
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block font-semibold text-[#1A120B]">Notes</label>
-                <textarea
-                  rows={2}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2"
-                />
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setCreateOpen(false)}
-                  className="rounded-lg border border-[#D5CEA3] px-4 py-2 font-semibold text-slate-600"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCreate(false)}
-                  className="rounded-lg border border-[#1A120B] px-4 py-2 font-semibold text-[#1A120B]"
-                >
-                  Save Draft
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCreate(true)}
-                  className="rounded-lg bg-[#1A120B] px-4 py-2 font-semibold text-white"
-                >
-                  Submit Return
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Detail Modal */}
-      {detailReturn && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-[#D5CEA3] bg-white p-6 shadow-xl text-xs">
-            <div className="flex items-start justify-between">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-base font-semibold text-[#1A120B]">
-                    {detailReturn.returnNumber}
-                  </h2>
-                  <StatusBadge status={detailReturn.status} />
-                </div>
-                <p className="text-slate-500">
-                  {detailReturn.poNumber} · {getSupplierName(detailReturn.supplierId)}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDetailReturn(null)}
-                className="rounded-lg border border-[#D5CEA3] px-3 py-1.5 font-medium text-slate-600"
-              >
-                Close
-              </button>
-            </div>
-            <p className="mt-4 rounded-xl border border-[#D5CEA3] bg-[#FAF8F2] p-3 text-slate-700">
-              <strong>Reason:</strong> {detailReturn.reason}
-            </p>
-            <div className="mt-3 space-y-2">
-              {detailReturn.items.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-between rounded-lg border border-[#D5CEA3] px-3 py-2"
-                >
-                  <div>
-                    <div className="font-semibold text-[#1A120B]">
-                      {getProductName(item.productId)}
-                    </div>
-                    <div className="text-[11px] text-slate-500">
-                      {item.returnQty} units · {item.condition}
-                    </div>
-                  </div>
-                  <div className="font-semibold text-[#1A120B]">
-                    {formatCents(item.returnQty * item.unitCostCents)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  const shown = returns.filter((item) => `${item.returnNumber} ${item.grn.grnNumber} ${item.supplier.name}`.toLowerCase().includes(search.toLowerCase()));
+  const totalValue = (record: PurchaseReturn) => record.items.reduce((sum, item) => sum + Number(item.requestedQty) * Number(item.unitCost), 0);
+  return <div className="space-y-6">
+    <PageHeader title="Purchase Returns" description="Create supplier returns from posted receipts, submit them for authorization, and track warehouse inspection." badge={`${returns.length} Returns`} />
+    {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+    {notice && <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+    <div className="grid gap-4 sm:grid-cols-3"><KpiCard title="Total Returns" value={String(returns.length)} icon={ClipboardList} /><KpiCard title="Awaiting Authorization" value={String(returns.filter((item) => item.status === "SUBMITTED").length)} icon={ShieldCheck} /><KpiCard title="Awaiting Inspection" value={String(returns.filter((item) => item.status === "APPROVED").length)} icon={PackageCheck} /></div>
+    <section className="rounded-xl border border-[#D5CEA3] bg-white p-4"><h2 className="font-semibold">Create return from posted GRN</h2>
+      {postedGrns.length === 0 ? <p className="mt-2 text-sm text-slate-600">No posted goods receipts are available for return.</p> : <>
+        <div className="mt-3 grid gap-3 md:grid-cols-2"><select aria-label="Posted goods receipt" className="rounded border p-2" value={selectedGrn?.id ?? ""} onChange={(event) => setGrnId(event.target.value)}>{postedGrns.map((grn) => <option key={grn.id} value={grn.id}>{grn.grnNumber} · {grn.supplier.name}{grn.purchaseOrder ? ` · ${grn.purchaseOrder.poNumber}` : ""}</option>)}</select><input aria-label="Return reason" className="rounded border p-2" placeholder="Return reason" value={reason} onChange={(event) => setReason(event.target.value)} /></div>
+        <div className="mt-3 space-y-2">{selectedGrn?.items.map((item) => <div key={item.id} className="grid items-center gap-2 rounded border p-2 sm:grid-cols-[1fr_10rem]"><span className="text-sm">{item.productSku} · {item.productName} · received {item.receivedQty}</span><input aria-label={`Return quantity ${item.productName}`} className="rounded border p-2" type="number" min="0" step="0.0001" value={qtyByItem[item.id] ?? ""} onChange={(event) => setQtyByItem((current) => ({ ...current, [item.id]: event.target.value }))} /></div>)}</div>
+        <textarea aria-label="Return notes" className="mt-3 w-full rounded border p-2" rows={2} placeholder="Notes" value={notes} onChange={(event) => setNotes(event.target.value)} />
+        <button type="button" disabled={busy || !reason.trim()} className="mt-3 rounded bg-[#1A120B] px-3 py-2 text-sm text-white disabled:opacity-50" onClick={() => void createReturn()}>Save draft</button>
+      </>}
+    </section>
+    <input aria-label="Search purchase returns" className="w-full rounded border bg-white p-2" placeholder="Search return, GRN, supplier" value={search} onChange={(event) => setSearch(event.target.value)} />
+    {loading ? <p aria-live="polite">Loading purchase returns…</p> : shown.length === 0 ? <EmptyState title="No purchase returns" description="Create a return from a posted goods receipt to begin." /> : <div className="space-y-3">{shown.map((record) => <article key={record.id} className="rounded-xl border border-[#D5CEA3] bg-white p-4"><div className="flex flex-wrap items-center justify-between gap-2"><div><strong>{record.returnNumber} · {record.supplier.name}</strong><div className="text-xs text-slate-500">{record.grn.grnNumber}{record.grn.purchaseOrder ? ` · ${record.grn.purchaseOrder.poNumber}` : ""} · {record.warehouse.name}</div></div><StatusBadge status={record.status} /></div><p className="mt-2 text-sm">{record.reason}</p><ul className="my-2 list-inside list-disc text-sm">{record.items.map((item) => <li key={item.id}>{item.product.sku} · {item.product.name} — {item.requestedQty} @ {item.currencyCode} {item.unitCost}</li>)}</ul>
+      {record.decisionReason && <p className="text-sm text-red-700">Decision: {record.decisionReason}</p>}
+      <div className="flex flex-wrap gap-2">{record.status === "DRAFT" && <button disabled={busy} className="rounded border px-3 py-1.5 text-sm" onClick={() => void callTransition(record.id, "SUBMIT")}>Submit for approval</button>}{canApprove && record.status === "SUBMITTED" && <><input aria-label="Rejection reason" className="rounded border p-1.5 text-sm" placeholder="Reason if rejecting" value={decisionReason} onChange={(event) => setDecisionReason(event.target.value)} /><button disabled={busy} className="rounded border px-3 py-1.5 text-sm" onClick={() => void callTransition(record.id, "APPROVE")}>Approve</button><button disabled={busy || !decisionReason.trim()} className="rounded border border-red-300 px-3 py-1.5 text-sm text-red-700" onClick={() => void callTransition(record.id, "REJECT", decisionReason)}>Reject</button></>}{record.status === "COMPLETED" && <span className="self-center text-xs text-slate-600">Inspected value: {totalValue(record).toFixed(2)}</span>}</div>
+      {record.items.some((item) => item.inspections.length > 0) && <ul className="mt-3 border-t pt-2 text-xs text-slate-600">{record.items.flatMap((item) => item.inspections.map((inspection) => <li key={inspection.id}>{item.product.name}: {inspection.quantity} {inspection.disposition} · {inspection.reason}</li>))}</ul>}
+    </article>)}</div>}
+  </div>;
 }

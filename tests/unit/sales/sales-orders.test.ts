@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Decimal } from "../../../src/generated/prisma-client/internal/prismaNamespace.ts";
+import { Decimal } from "../../../src/generated/prisma/internal/prismaNamespace.ts";
 import { assertPermissionRequirement } from "../../../src/server/middleware/authorize.ts";
 import { DEFAULT_TENANT_ROLE_TEMPLATES } from "../../../src/server/modules/permissions/permissions.service.ts";
 import { createSalesRouteHandlers } from "../../../src/server/modules/sales/sales.handlers.ts";

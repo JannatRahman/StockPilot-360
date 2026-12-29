@@ -8,6 +8,7 @@ import { V22_EASE } from "@/components/shared/dashboard";
 import { SidebarHeader } from "./sidebar-header";
 import { SidebarNavigation } from "./sidebar-navigation";
 import { SidebarFooter } from "./sidebar-footer";
+import { OrganizationSelector } from "@/components/shared/organization-provider";
 
 export interface AppSidebarProps {
   role: PlatformRole;
@@ -48,6 +49,7 @@ export function AppSidebar({
           collapsed={collapsed}
           onToggleCollapse={() => setCollapsed((prev) => !prev)}
         />
+        {!collapsed ? <div className="px-3 pt-3"><OrganizationSelector /></div> : null}
         <SidebarNavigation
           items={config.items}
           collapsed={collapsed}
@@ -113,6 +115,7 @@ export function AppSidebar({
                 homeHref={config.homeHref}
                 onCloseMobile={() => setMobileOpen(false)}
               />
+              <div className="px-3 pt-3"><OrganizationSelector /></div>
               <SidebarNavigation
                 items={config.items}
                 layoutGroupId={`sp-mobile-sidebar-${role}`}

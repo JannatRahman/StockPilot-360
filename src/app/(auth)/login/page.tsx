@@ -19,7 +19,9 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { authClient, signIn, signUp } from "@/lib/auth-client";
-import { getDashboardPath } from "@/lib/auth/role-redirect";
+import { getMembershipDashboardPath } from "@/lib/auth/role-redirect";
+import { apiRequest } from "@/lib/api-client";
+import type { ActiveOrganizationSummary } from "@/hooks/use-organization";
 
 type AuthMode = "signin" | "register";
 
@@ -150,20 +152,12 @@ export default function SignInPage() {
         }
       }
 
-      const response = await fetch("/api/auth/get-session", {
-        method: "GET",
-        credentials: "include",
+      const memberships = await apiRequest<ActiveOrganizationSummary[]>("/api/v1/organizations", {
         cache: "no-store",
       });
+      const dashboardPath = getMembershipDashboardPath(memberships);
 
-      if (!response.ok) {
-        throw new Error("Unable to retrieve your account information.");
-      }
-
-      const session = await response.json();
-      const dashboardPath = getDashboardPath(session?.user?.role);
-
-      router.replace(dashboardPath);
+      router.replace(dashboardPath ?? "/onboarding");
       router.refresh();
     } catch (err) {
       setError(
