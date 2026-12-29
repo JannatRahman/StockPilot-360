@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { INITIAL_STOCK_ADJUSTMENTS } from "@/data/inventory-manager/adjustments";
 import { INITIAL_INVENTORY_CATEGORIES } from "@/data/inventory-manager/categories";
 import { INITIAL_INVENTORY_PRODUCTS } from "@/data/inventory-manager/products";
@@ -8,6 +8,18 @@ import { INITIAL_STOCK_BALANCES } from "@/data/inventory-manager/stock-balances"
 import { INITIAL_STOCK_BATCHES } from "@/data/inventory-manager/stock-batches";
 import { INITIAL_STOCK_MOVEMENTS } from "@/data/inventory-manager/stock-movements";
 import { INVENTORY_WAREHOUSES } from "@/data/inventory-manager/warehouses";
+import {
+  archiveCatalogProduct,
+  createCatalogCategory,
+  createCatalogProduct,
+  deleteCatalogCategory,
+  listCatalogCategories,
+  listCatalogProducts,
+  updateCatalogCategory,
+  updateCatalogProduct,
+  type CatalogCategory,
+  type CatalogProduct,
+} from "@/lib/inventory-catalog-api";
 import {
   INVENTORY_REFERENCE_DATE,
   calculateAdjustmentDifference,
@@ -28,6 +40,10 @@ interface InventoryContextValue {
   warehouses: InventoryWarehouse[];
   categories: ProductCategory[];
   products: Product[];
+  catalogCategories: ProductCategory[];
+  catalogProducts: CatalogProduct[];
+  catalogLoading: boolean;
+  catalogError: string | null;
   balances: StockBalance[];
   movements: StockMovement[];
   batches: StockBatch[];
@@ -36,21 +52,21 @@ interface InventoryContextValue {
   setCostingMethod: (method: CostingMethod) => void;
   addProduct: (
     product: Omit<Product, "id" | "createdAt" | "updatedAt">
-  ) => Product;
+  ) => Promise<CatalogProduct>;
   updateProduct: (
     productId: string,
     updates: Partial<Omit<Product, "id" | "createdAt">>
-  ) => void;
-  archiveProduct: (productId: string) => void;
+  ) => Promise<void>;
+  archiveProduct: (productId: string) => Promise<void>;
   importProducts: (
     items: Omit<Product, "id" | "createdAt" | "updatedAt">[]
-  ) => number;
-  addCategory: (category: Omit<ProductCategory, "id" | "createdAt">) => void;
+  ) => Promise<number>;
+  addCategory: (category: Omit<ProductCategory, "id" | "createdAt">) => Promise<void>;
   updateCategory: (
     categoryId: string,
     updates: Partial<Omit<ProductCategory, "id" | "createdAt">>
-  ) => void;
-  archiveCategory: (categoryId: string) => void;
+  ) => Promise<void>;
+  archiveCategory: (categoryId: string) => Promise<void>;
   createAdjustmentRequest: (input: {
     productId: string;
     warehouseId: string;
@@ -66,17 +82,21 @@ interface InventoryContextValue {
 
 const InventoryContext = createContext<InventoryContextValue | null>(null);
 
+export function toInventoryCategory(row: CatalogCategory): ProductCategory {
+  return { id: row.id, name: row.name, description: row.description ?? "", createdAt: row.createdAt, status: null };
+}
 export function InventoryProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [categories, setCategories] = useState<ProductCategory[]>(
-    INITIAL_INVENTORY_CATEGORIES
-  );
-  const [products, setProducts] = useState<Product[]>(
-    INITIAL_INVENTORY_PRODUCTS
-  );
+  // Keep the existing demo inventory collections separate from API catalog rows.
+  const [categories] = useState<ProductCategory[]>(INITIAL_INVENTORY_CATEGORIES);
+  const [products, setProducts] = useState<Product[]>(INITIAL_INVENTORY_PRODUCTS);
+  const [catalogCategories, setCatalogCategories] = useState<ProductCategory[]>([]);
+  const [catalogProducts, setCatalogProducts] = useState<CatalogProduct[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
   const [balances] = useState<StockBalance[]>(INITIAL_STOCK_BALANCES);
   const [movements] = useState<StockMovement[]>(INITIAL_STOCK_MOVEMENTS);
   const [batches] = useState<StockBatch[]>(INITIAL_STOCK_BATCHES);
@@ -87,47 +107,62 @@ export function InventoryProvider({
     "Weighted Average Cost (WAC)"
   );
 
-  const addProduct = (
+  const refreshCatalog = async () => {
+    setCatalogLoading(true);
+    setCatalogError(null);
+    try {
+      const [productRows, categoryRows] = await Promise.all([
+        listCatalogProducts(),
+        listCatalogCategories(),
+      ]);
+      setCatalogProducts(productRows);
+      setCatalogCategories(categoryRows.map(toInventoryCategory));
+    } catch (error) {
+      setCatalogError(error instanceof Error ? error.message : "Unable to load catalog.");
+    } finally {
+      setCatalogLoading(false);
+    }
+  };
+  useEffect(() => { void refreshCatalog(); }, []);
+
+  const addProduct = async (
     data: Omit<Product, "id" | "createdAt" | "updatedAt">
-  ): Product => {
-    const newProd: Product = {
-      ...data,
-      id: `prod-${Date.now()}`,
-      createdAt: INVENTORY_REFERENCE_DATE,
-      updatedAt: INVENTORY_REFERENCE_DATE,
-    };
-    setProducts((prev) => [newProd, ...prev]);
-    return newProd;
+  ): Promise<CatalogProduct> => {
+    const created = await createCatalogProduct({
+      sku: data.sku,
+      name: data.name,
+      description: data.description || null,
+      categoryId: data.categoryId || null,
+      status: data.status === "Archived" ? "Archived" : "Active",
+    });
+    setCatalogProducts((prev) => [created, ...prev]);
+    return created;
   };
 
-  const updateProduct = (
+  const updateProduct = async (
     productId: string,
     updates: Partial<Omit<Product, "id" | "createdAt">>
-  ) => {
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === productId
-          ? { ...p, ...updates, updatedAt: INVENTORY_REFERENCE_DATE }
-          : p
-      )
-    );
+  ): Promise<void> => {
+    const updated = await updateCatalogProduct(productId, {
+        ...(updates.sku !== undefined ? { sku: updates.sku } : {}),
+        ...(updates.name !== undefined ? { name: updates.name } : {}),
+        ...(updates.description !== undefined ? { description: updates.description || null } : {}),
+        ...(updates.categoryId !== undefined ? { categoryId: updates.categoryId || null } : {}),
+        ...(updates.status !== undefined ? { status: updates.status === "Archived" ? "Archived" : "Active" } : {}),
+    });
+    setCatalogProducts((prev) => prev.map((p) => p.id === productId ? updated : p));
   };
 
-  const archiveProduct = (productId: string) => {
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === productId
-          ? { ...p, status: "Archived", updatedAt: INVENTORY_REFERENCE_DATE }
-          : p
-      )
-    );
+  const archiveProduct = async (productId: string) => {
+    const archived = await archiveCatalogProduct(productId);
+    setCatalogProducts((prev) => prev.map((p) => p.id === productId ? archived : p));
   };
 
-  const importProducts = (
+  const importProducts = async (
     items: Omit<Product, "id" | "createdAt" | "updatedAt">[]
-  ): number => {
+  ): Promise<number> => {
     const now = Date.now();
-    const created: Product[] = items.map((item, idx) => ({
+    const created = items.map((item, idx) => ({
       ...item,
       id: `prod-imp-${now}-${idx}`,
       createdAt: INVENTORY_REFERENCE_DATE,
@@ -137,28 +172,28 @@ export function InventoryProvider({
     return created.length;
   };
 
-  const addCategory = (data: Omit<ProductCategory, "id" | "createdAt">) => {
-    const newCat: ProductCategory = {
-      ...data,
-      id: `cat-${Date.now()}`,
-      createdAt: INVENTORY_REFERENCE_DATE,
-    };
-    setCategories((prev) => [newCat, ...prev]);
+  const addCategory = async (data: Omit<ProductCategory, "id" | "createdAt">) => {
+    const row = await createCatalogCategory({
+      name: data.name,
+      description: data.description || null,
+    });
+    setCatalogCategories((prev) => [toInventoryCategory(row), ...prev]);
   };
 
-  const updateCategory = (
+  const updateCategory = async (
     categoryId: string,
     updates: Partial<Omit<ProductCategory, "id" | "createdAt">>
   ) => {
-    setCategories((prev) =>
-      prev.map((c) => (c.id === categoryId ? { ...c, ...updates } : c))
-    );
+    const row = await updateCatalogCategory(categoryId, {
+        ...(updates.name !== undefined ? { name: updates.name } : {}),
+        ...(updates.description !== undefined ? { description: updates.description || null } : {}),
+    });
+    setCatalogCategories((prev) => prev.map((c) => c.id === categoryId ? toInventoryCategory(row) : c));
   };
 
-  const archiveCategory = (categoryId: string) => {
-    setCategories((prev) =>
-      prev.map((c) => (c.id === categoryId ? { ...c, status: "Archived" } : c))
-    );
+  const archiveCategory = async (categoryId: string) => {
+    await deleteCatalogCategory(categoryId);
+    setCatalogCategories((prev) => prev.filter((c) => c.id !== categoryId));
   };
 
   const createAdjustmentRequest = (input: {
@@ -220,6 +255,10 @@ export function InventoryProvider({
         warehouses: INVENTORY_WAREHOUSES,
         categories,
         products,
+        catalogCategories,
+        catalogProducts,
+        catalogLoading,
+        catalogError,
         balances,
         movements,
         batches,

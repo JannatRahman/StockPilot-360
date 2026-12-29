@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { X } from "lucide-react";
-import type { CategoryStatus, ProductCategory } from "@/types/inventory-manager";
+import type { ProductCategory } from "@/types/inventory-manager";
 
 interface CategoryFormModalProps {
   open: boolean;
@@ -14,25 +14,14 @@ interface CategoryFormModalProps {
 
 function CategoryFormBody({
   initialCategory,
-  categories,
   onClose,
   onSave,
-}: Omit<CategoryFormModalProps, "open">) {
+}: Omit<CategoryFormModalProps, "open" | "categories">) {
   const [name, setName] = useState(initialCategory?.name ?? "");
   const [description, setDescription] = useState(
     initialCategory?.description ?? ""
   );
-  const [parentId, setParentId] = useState<string>(
-    initialCategory?.parentId ?? ""
-  );
-  const [status, setStatus] = useState<CategoryStatus>(
-    initialCategory?.status ?? "Active"
-  );
   const [error, setError] = useState("");
-
-  const availableParents = categories.filter(
-    (c) => c.parentId === null && c.id !== initialCategory?.id
-  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,8 +32,8 @@ function CategoryFormBody({
     onSave({
       name: name.trim(),
       description: description.trim(),
-      parentId: parentId || null,
-      status,
+      parentId: null,
+      status: "Active",
     });
     onClose();
   };
@@ -98,38 +87,9 @@ function CategoryFormBody({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
-                Parent Category
-              </label>
-              <select
-                value={parentId}
-                onChange={(e) => setParentId(e.target.value)}
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
-              >
-                <option value="">None (Top-Level)</option>
-                {availableParents.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
-                Status
-              </label>
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value as CategoryStatus)}
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
-              >
-                <option value="Active">Active</option>
-                <option value="Archived">Archived</option>
-              </select>
-            </div>
-          </div>
+          <p className="rounded-lg bg-[#FAF8F2] p-3 text-[11px] text-slate-600">
+            The catalog API currently stores category name and description. Parent categories and category status are not supported.
+          </p>
         </div>
 
         <div className="mt-6 flex justify-end gap-2.5 border-t border-[#D5CEA3] pt-4">
@@ -164,7 +124,6 @@ export function CategoryFormModal({
     <CategoryFormBody
       key={initialCategory?.id ?? "new-cat"}
       initialCategory={initialCategory}
-      categories={categories}
       onClose={onClose}
       onSave={onSave}
     />

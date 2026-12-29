@@ -15,7 +15,10 @@ import {
   X,
 } from "lucide-react";
 import { useInventory } from "@/components/dashboards/inventory-manager/InventoryContext";
-import { ProductFormModal } from "@/components/dashboards/inventory-manager/ProductFormModal";
+import {
+  getSelectableProductCategories,
+  ProductFormModal,
+} from "@/components/dashboards/inventory-manager/ProductFormModal";
 import { ProductDetailsModal } from "@/components/dashboards/inventory-manager/ProductDetailsModal";
 import { InventoryLivePanel } from "@/components/dashboards/inventory-manager/InventoryLivePanel";
 import {
@@ -25,21 +28,20 @@ import {
   PaginationControls,
   StatusBadge,
   formatDate,
-  formatNumber,
 } from "@/components/dashboards/super-admin/ui";
 import {
   exportToCsv,
-  formatCents,
 } from "@/lib/inventory-manager/calculations";
+import type { CatalogProduct } from "@/lib/inventory-catalog-api";
 import type { Product } from "@/types/inventory-manager";
 
 export default function InventoryProductsPage() {
   const {
-    products,
-    categories,
-    warehouses,
-    balances,
-    movements,
+    catalogProducts,
+    catalogCategories,
+    categories: demoCategories,
+    catalogLoading,
+    catalogError,
     addProduct,
     updateProduct,
     archiveProduct,
@@ -56,36 +58,27 @@ export default function InventoryProductsPage() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const [formOpen, setFormOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
-  const [detailProduct, setDetailProduct] = useState<Product | null>(null);
-  const [archiveTarget, setArchiveTarget] = useState<Product | null>(null);
+  const [editingProduct, setEditingProduct] = useState<CatalogProduct | null>(null);
+  const [detailProduct, setDetailProduct] = useState<CatalogProduct | null>(null);
+  const [archiveTarget, setArchiveTarget] = useState<CatalogProduct | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [csvText, setCsvText] = useState(
     "SKU-9901,8909901000011,Demo Thermal Sensor,Electronics & IoT,Standard,45.00,72.00"
   );
   const [feedback, setFeedback] = useState<string | null>(null);
-
-  const onHandByProduct = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const b of balances) {
-      map.set(b.productId, (map.get(b.productId) ?? 0) + b.onHandQty);
-    }
-    return map;
-  }, [balances]);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return products
+    return catalogProducts
       .filter((p) => {
         const matchesSearch =
           !q ||
           p.name.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
-          p.barcode.toLowerCase().includes(q);
+          p.sku.toLowerCase().includes(q);
         const matchesCat =
           categoryFilter === "all" || p.categoryId === categoryFilter;
-        const matchesType =
-          typeFilter === "all" || p.productType === typeFilter;
+        const matchesType = typeFilter === "all";
         const matchesStatus =
           statusFilter === "all" || p.status === statusFilter;
         return matchesSearch && matchesCat && matchesType && matchesStatus;
@@ -93,11 +86,11 @@ export default function InventoryProductsPage() {
       .sort((a, b) => {
         let cmp = 0;
         if (sortBy === "name") cmp = a.name.localeCompare(b.name);
-        else if (sortBy === "cost") cmp = a.costPriceCents - b.costPriceCents;
+        else if (sortBy === "cost") cmp = 0;
         else cmp = a.updatedAt.localeCompare(b.updatedAt);
         return sortDir === "asc" ? cmp : -cmp;
       });
-  }, [products, search, categoryFilter, typeFilter, statusFilter, sortBy, sortDir]);
+  }, [catalogProducts, search, categoryFilter, typeFilter, statusFilter, sortBy, sortDir]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(currentPage, totalPages);
@@ -131,21 +124,21 @@ export default function InventoryProductsPage() {
       ],
       filtered.map((p) => [
         p.sku,
-        p.barcode,
+        "",
         p.name,
-        categories.find((c) => c.id === p.categoryId)?.name ?? "",
-        p.productType,
-        p.unitOfMeasurement,
-        (p.costPriceCents / 100).toFixed(2),
-        (p.sellingPriceCents / 100).toFixed(2),
-        onHandByProduct.get(p.id) ?? 0,
+        catalogCategories.find((c) => c.id === p.categoryId)?.name ?? "",
+        "",
+        "",
+        "",
+        "",
+        "",
         p.status,
       ])
     );
-    setFeedback("Exported filtered mock product catalog to CSV.");
+    setFeedback("Exported filtered product catalog to CSV.");
   };
 
-  const handleImportSubmit = (e: React.FormEvent) => {
+  const handleImportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const lines = csvText
       .split("\n")
@@ -156,9 +149,9 @@ export default function InventoryProductsPage() {
         .split(",")
         .map((s) => s.trim());
       const cat =
-        categories.find(
+        demoCategories.find(
           (c) => c.name.toLowerCase() === (catName ?? "").toLowerCase()
-        ) ?? categories[0];
+        ) ?? demoCategories[0];
       return {
         sku: sku || `SKU-${Date.now()}`,
         barcode: barcode || "8900000000000",
@@ -183,9 +176,9 @@ export default function InventoryProductsPage() {
         variants: [],
       };
     });
-    const count = importProducts(parsed);
+    const count = await importProducts(parsed);
     setImportOpen(false);
-    setFeedback(`Added ${count} product(s) to local demo catalog.`);
+    setFeedback(`Added ${count} product(s) to local demo catalog. CSV import is not available in the API.`);
   };
 
   const resetFilters = () => {
@@ -200,8 +193,8 @@ export default function InventoryProductsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Products"
-        description="Manage your organization's product catalog, pricing, and thresholds."
-        badge={`${products.length} SKUs`}
+        description="Manage your organization's product catalog. Pricing, thresholds, and stock data are not connected yet."
+        badge={`${catalogProducts.length} SKUs`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -237,6 +230,10 @@ export default function InventoryProductsPage() {
 
       <InventoryLivePanel />
 
+      {catalogLoading ? <p role="status" className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-3 text-xs text-slate-600">Loading products and categories…</p> : null}
+      {catalogError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">Unable to load the product catalog: {catalogError}</p> : null}
+      {actionError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">{actionError}</p> : null}
+
       {feedback ? (
         <div
           role="status"
@@ -264,7 +261,7 @@ export default function InventoryProductsPage() {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              placeholder="Search by name, SKU, or barcode..."
+              placeholder="Search by name or SKU..."
               className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
@@ -279,8 +276,7 @@ export default function InventoryProductsPage() {
             className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Categories</option>
-            {categories
-              .filter((c) => c.parentId === null)
+            {getSelectableProductCategories(catalogCategories)
               .map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -289,19 +285,12 @@ export default function InventoryProductsPage() {
           </select>
 
           <select
-            aria-label="Filter by product type"
+            aria-label="Filter by product type (not connected)"
             value={typeFilter}
-            onChange={(e) => {
-              setTypeFilter(e.target.value);
-              setCurrentPage(1);
-            }}
+            disabled
             className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
-            <option value="all">All Types</option>
-            <option value="Standard">Standard</option>
-            <option value="Perishable">Perishable</option>
-            <option value="Serialized">Serialized</option>
-            <option value="Variant">Variant</option>
+            <option value="all">Product type not connected</option>
           </select>
 
           <select
@@ -315,7 +304,6 @@ export default function InventoryProductsPage() {
           >
             <option value="all">All Statuses</option>
             <option value="Active">Active</option>
-            <option value="Draft">Draft</option>
             <option value="Archived">Archived</option>
           </select>
 
@@ -381,10 +369,11 @@ export default function InventoryProductsPage() {
                   <th className="px-3 py-3.5 font-medium">
                     <button
                       type="button"
-                      onClick={() => handleSort("cost")}
-                      className="inline-flex items-center gap-1 hover:text-[#1A120B]"
+                      disabled
+                      aria-label="Cost and selling price are not connected"
+                      className="inline-flex cursor-not-allowed items-center gap-1"
                     >
-                      Cost / Sell <ArrowUpDown className="h-3 w-3" />
+                      Cost / Sell —
                     </button>
                   </th>
                   <th className="px-3 py-3.5 font-medium">On-Hand</th>
@@ -404,8 +393,8 @@ export default function InventoryProductsPage() {
               <tbody className="divide-y divide-[#D5CEA3]/70">
                 {paginated.map((p) => {
                   const catName =
-                    categories.find((c) => c.id === p.categoryId)?.name ?? "—";
-                  const totalOnHand = onHandByProduct.get(p.id) ?? 0;
+                    catalogCategories.find((c) => c.id === p.categoryId)?.name ?? "—";
+
 
                   return (
                     <tr key={p.id} className="hover:bg-[#FAF8F2]">
@@ -419,7 +408,7 @@ export default function InventoryProductsPage() {
                               {p.name}
                             </p>
                             <p className="text-[11px] text-slate-500">
-                              {p.brand}
+                              —
                             </p>
                           </div>
                         </div>
@@ -429,33 +418,27 @@ export default function InventoryProductsPage() {
                           {p.sku}
                         </p>
                         <p className="font-mono text-[10px] text-slate-400">
-                          {p.barcode}
+                          Not connected
                         </p>
                       </td>
                       <td className="px-3 py-3 text-slate-700">{catName}</td>
                       <td className="px-3 py-3 text-slate-600">
-                        {p.productType} • {p.unitOfMeasurement}
+                          Not connected
                       </td>
                       <td className="px-3 py-3">
                         <p className="font-medium text-[#1A120B]">
-                          {formatCents(p.costPriceCents)}
+                          Not connected
                         </p>
                         <p className="text-[11px] text-slate-500">
-                          Sell: {formatCents(p.sellingPriceCents)}
+                          Selling price not connected
                         </p>
                       </td>
                       <td className="px-3 py-3 font-semibold text-[#1A120B]">
-                        {formatNumber(totalOnHand)}
+                        Not connected
                       </td>
                       <td className="px-3 py-3">
                         <StatusBadge
-                          status={
-                            p.status === "Active"
-                              ? "active"
-                              : p.status === "Draft"
-                              ? "trial"
-                              : "disabled"
-                          }
+                          status={p.status === "Active" ? "active" : "disabled"}
                           label={p.status}
                         />
                       </td>
@@ -514,44 +497,48 @@ export default function InventoryProductsPage() {
       <ProductFormModal
         open={formOpen}
         initialProduct={editingProduct}
-        categories={categories}
+        categories={catalogCategories}
         onClose={() => setFormOpen(false)}
-        onSave={(data) => {
+        onSave={async (data) => {
           if (editingProduct) {
-            updateProduct(editingProduct.id, data);
-            setFeedback(`Updated "${data.name}" in local demo state.`);
+            try {
+              await updateProduct(editingProduct.id, data);
+              setFeedback(`Updated "${data.name}" in the product catalog. API-supported fields are saved; pricing and other UI-only fields are not persisted.`);
+            } catch (error) {
+              setActionError(error instanceof Error ? error.message : "Unable to update product.");
+            }
           } else {
-            addProduct(data);
-            setFeedback(`Added "${data.name}" to local demo catalog.`);
+            try {
+              await addProduct(data);
+              setFeedback(`Added "${data.name}" to the product catalog. API-supported fields are saved; pricing and other UI-only fields are not persisted.`);
+            } catch (error) {
+              setActionError(error instanceof Error ? error.message : "Unable to create product.");
+            }
           }
         }}
       />
 
       <ProductDetailsModal
         product={detailProduct}
-        categories={categories}
-        warehouses={warehouses}
-        balances={balances}
-        movements={movements}
+        categories={catalogCategories}
+        warehouses={[]}
+        balances={[]}
+        movements={[]}
         onClose={() => setDetailProduct(null)}
       />
 
       <ConfirmDialog
         open={Boolean(archiveTarget)}
         title={`Archive ${archiveTarget?.name}?`}
-        description={
-          (onHandByProduct.get(archiveTarget?.id ?? "") ?? 0) > 0
-            ? `Warning: This product currently has ${onHandByProduct.get(
-                archiveTarget?.id ?? ""
-              )} on-hand unit(s) across warehouses. Archiving hides it from active catalog selection without deleting historical records.`
-            : "Archiving marks this product as Archived in local demo state."
-        }
+        description="Archiving marks this product as Archived in the API catalog. Stock quantities are not available in this catalog view."
         confirmLabel="Archive Product"
         confirmTone="danger"
         onConfirm={() => {
           if (!archiveTarget) return;
-          archiveProduct(archiveTarget.id);
-          setFeedback(`Archived "${archiveTarget.name}" locally.`);
+          void archiveProduct(archiveTarget.id).then(
+            () => setFeedback(`Archived "${archiveTarget.name}" in the product catalog.`),
+            (error: unknown) => setActionError(error instanceof Error ? error.message : "Unable to archive product."),
+          );
         }}
         onClose={() => setArchiveTarget(null)}
       />

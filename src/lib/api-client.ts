@@ -15,6 +15,19 @@ export interface ApiRequestOptions extends Omit<RequestInit, "method" | "headers
   body?: BodyInit | null;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function errorMessage(payload: unknown): string | undefined {
+  if (!isRecord(payload)) return undefined;
+  if (typeof payload.error === "string") return payload.error;
+  if (isRecord(payload.error) && typeof payload.error.message === "string") {
+    return payload.error.message;
+  }
+  return typeof payload.message === "string" ? payload.message : undefined;
+}
+
 export async function apiRequest<T>(
   path: string,
   options: ApiRequestOptions = {},
@@ -41,15 +54,27 @@ export async function apiRequest<T>(
     try {
       payload = JSON.parse(text);
     } catch {
-      payload = undefined;
+      throw new ApiError(
+        `The server returned an invalid JSON response (${response.status}).`,
+        response.status,
+      );
     }
   }
 
-  if (!response.ok) {
-    const serverMessage = payload && typeof payload === "object" && "error" in payload && typeof payload.error === "string"
-      ? payload.error
-      : undefined;
-    throw new ApiError(serverMessage || `Request failed (${response.status})`, response.status);
+  if (!response.ok || (isRecord(payload) && payload.ok === false)) {
+    throw new ApiError(errorMessage(payload) || `Request failed (${response.status})`, response.status);
   }
+
+  // Only unwrap the explicit backend success envelope. Direct JSON responses,
+  // including legacy `{ data: ... }` responses, remain unchanged.
+  if (isRecord(payload) && payload.ok === true && Object.hasOwn(payload, "data")) {
+    // Paginated backend routes put their list in `data` and page details in
+    // `meta`; retain the established frontend `{ items, ...meta }` shape.
+    if (Array.isArray(payload.data) && isRecord(payload.meta)) {
+      return { items: payload.data, ...payload.meta } as T;
+    }
+    return payload.data as T;
+  }
+
   return payload as T;
 }

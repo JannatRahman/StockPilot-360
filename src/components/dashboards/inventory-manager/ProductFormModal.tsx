@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Plus, Trash2, X } from "lucide-react";
+import type { CatalogProduct } from "@/lib/inventory-catalog-api";
 import type {
   Product,
   ProductCategory,
@@ -10,9 +11,15 @@ import type {
   ProductVariant,
 } from "@/types/inventory-manager";
 
+export function getSelectableProductCategories(
+  categories: readonly ProductCategory[],
+): ProductCategory[] {
+  return categories.filter((category) => category.parentId === undefined || category.parentId === null);
+}
+
 interface ProductFormModalProps {
   open: boolean;
-  initialProduct?: Product | null;
+  initialProduct?: Product | CatalogProduct | null;
   categories: ProductCategory[];
   onClose: () => void;
   onSave: (data: Omit<Product, "id" | "createdAt" | "updatedAt">) => void;
@@ -35,50 +42,58 @@ function ProductFormBody({
   onClose,
   onSave,
 }: Omit<ProductFormModalProps, "open">) {
-  const parentCategories = categories.filter((c) => c.parentId === null);
+  const parentCategories = getSelectableProductCategories(categories);
 
   const [name, setName] = useState(initialProduct?.name ?? "");
   const [sku, setSku] = useState(initialProduct?.sku ?? "");
-  const [barcode, setBarcode] = useState(initialProduct?.barcode ?? "");
+  const [barcode, setBarcode] = useState(
+    initialProduct && "barcode" in initialProduct ? initialProduct.barcode : ""
+  );
   const [description, setDescription] = useState(
     initialProduct?.description ?? ""
   );
-  const [imageUrl, setImageUrl] = useState(initialProduct?.imageUrl ?? "");
+  const [imageUrl, setImageUrl] = useState(
+    initialProduct && "imageUrl" in initialProduct ? initialProduct.imageUrl : ""
+  );
   const [categoryId, setCategoryId] = useState(
     initialProduct?.categoryId ?? parentCategories[0]?.id ?? ""
   );
   const [subcategoryId, setSubcategoryId] = useState<string>(
-    initialProduct?.subcategoryId ?? ""
+    initialProduct && "subcategoryId" in initialProduct ? initialProduct.subcategoryId ?? "" : ""
   );
   const [productType, setProductType] = useState<ProductType>(
-    initialProduct?.productType ?? "Standard"
+    initialProduct && "productType" in initialProduct ? initialProduct.productType : "Standard"
   );
-  const [brand, setBrand] = useState(initialProduct?.brand ?? "");
+  const [brand, setBrand] = useState(
+    initialProduct && "brand" in initialProduct ? initialProduct.brand : ""
+  );
   const [unitOfMeasurement, setUnitOfMeasurement] = useState(
-    initialProduct?.unitOfMeasurement ?? "Unit"
+    initialProduct && "unitOfMeasurement" in initialProduct ? initialProduct.unitOfMeasurement : ""
   );
   const [costPrice, setCostPrice] = useState(
-    initialProduct ? (initialProduct.costPriceCents / 100).toFixed(2) : "25.00"
+    initialProduct && "costPriceCents" in initialProduct
+      ? (initialProduct.costPriceCents / 100).toFixed(2)
+      : ""
   );
   const [sellingPrice, setSellingPrice] = useState(
-    initialProduct
+    initialProduct && "sellingPriceCents" in initialProduct
       ? (initialProduct.sellingPriceCents / 100).toFixed(2)
-      : "40.00"
+      : ""
   );
   const [minStockLevel, setMinStockLevel] = useState(
-    String(initialProduct?.minStockLevel ?? 20)
+    initialProduct && "minStockLevel" in initialProduct ? String(initialProduct.minStockLevel) : ""
   );
   const [maxStockLevel, setMaxStockLevel] = useState(
-    String(initialProduct?.maxStockLevel ?? 100)
+    initialProduct && "maxStockLevel" in initialProduct ? String(initialProduct.maxStockLevel) : ""
   );
   const [reorderLevel, setReorderLevel] = useState(
-    String(initialProduct?.reorderLevel ?? 30)
+    initialProduct && "reorderLevel" in initialProduct ? String(initialProduct.reorderLevel) : ""
   );
   const [status, setStatus] = useState<ProductStatus>(
     initialProduct?.status ?? "Active"
   );
   const [variants, setVariants] = useState<ProductVariant[]>(
-    initialProduct?.variants ?? []
+    initialProduct && "variants" in initialProduct ? initialProduct.variants : []
   );
   const [errors, setErrors] = useState<Errors>({});
 
@@ -101,7 +116,6 @@ function ProductFormBody({
     const nextErrors: Errors = {};
     if (!name.trim()) nextErrors.name = "Product name is required.";
     if (!sku.trim()) nextErrors.sku = "SKU is required.";
-    if (!barcode.trim()) nextErrors.barcode = "Barcode is required.";
     if (!categoryId) nextErrors.categoryId = "Category is required.";
 
     const cp = Number(costPrice);
@@ -109,13 +123,13 @@ function ProductFormBody({
     const minS = Number(minStockLevel);
     const maxS = Number(maxStockLevel);
 
-    if (Number.isNaN(cp) || cp < 0)
+    if (costPrice && (Number.isNaN(cp) || cp < 0))
       nextErrors.costPrice = "Enter a valid non-negative cost price.";
-    if (Number.isNaN(sp) || sp < 0)
+    if (sellingPrice && (Number.isNaN(sp) || sp < 0))
       nextErrors.sellingPrice = "Enter a valid non-negative selling price.";
-    if (Number.isNaN(minS) || minS < 0)
+    if (minStockLevel && (Number.isNaN(minS) || minS < 0))
       nextErrors.minStock = "Minimum stock must be 0 or greater.";
-    if (Number.isNaN(maxS) || maxS < minS)
+    if (maxStockLevel && (Number.isNaN(maxS) || maxS < minS))
       nextErrors.maxStock = "Maximum stock must be >= minimum stock.";
 
     setErrors(nextErrors);
@@ -165,6 +179,9 @@ function ProductFormBody({
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-xs">
+          <p className="rounded-lg bg-[#FAF8F2] p-3 text-[11px] text-slate-600">
+            The catalog API persists SKU, name, description, category, and status. Barcode, pricing, stock thresholds, variants, and other fields shown here are not persisted yet.
+          </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block font-medium text-[#1A120B]">
@@ -298,7 +315,6 @@ function ProductFormBody({
                 className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
               >
                 <option value="Active">Active</option>
-                <option value="Draft">Draft</option>
                 <option value="Archived">Archived</option>
               </select>
             </div>

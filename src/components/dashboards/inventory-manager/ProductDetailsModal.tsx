@@ -8,13 +8,12 @@ import {
   deriveStockStatus,
   formatCents,
 } from "@/lib/inventory-manager/calculations";
-import type {
-  InventoryWarehouse,
-  Product,
-  ProductCategory,
-  StockBalance,
-  StockMovement,
-} from "@/types/inventory-manager";
+import type { CatalogProduct } from "@/lib/inventory-catalog-api";
+import type { InventoryWarehouse, Product, ProductCategory, StockBalance, StockMovement } from "@/types/inventory-manager";
+
+function isApiCatalogProduct(product: Product | CatalogProduct): product is CatalogProduct {
+  return !("barcode" in product);
+}
 
 export function ProductDetailsModal({
   product,
@@ -24,7 +23,7 @@ export function ProductDetailsModal({
   movements,
   onClose,
 }: {
-  product: Product | null;
+  product: Product | CatalogProduct | null;
   categories: ProductCategory[];
   warehouses: InventoryWarehouse[];
   balances: StockBalance[];
@@ -34,11 +33,11 @@ export function ProductDetailsModal({
   if (!product) return null;
 
   const categoryName =
-    categories.find((c) => c.id === product.categoryId)?.name ?? "Uncategorized";
-  const productBalances = balances.filter((b) => b.productId === product.id);
-  const productMovements = movements
-    .filter((m) => m.productId === product.id)
-    .slice(0, 5);
+    categories.find((category) => category.id === product.categoryId)?.name ??
+    "Uncategorized";
+  const apiProduct = isApiCatalogProduct(product);
+  const productBalances = apiProduct ? [] : balances.filter((balance) => balance.productId === product.id);
+  const productMovements = apiProduct ? [] : movements.filter((movement) => movement.productId === product.id).slice(0, 5);
 
   return (
     <div
@@ -53,7 +52,7 @@ export function ProductDetailsModal({
               {product.name}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              {product.sku} • Barcode: {product.barcode} • {categoryName}
+              {product.sku} · Barcode: {apiProduct ? "Not connected" : product.barcode} · {categoryName}
             </p>
           </div>
           <button
@@ -67,137 +66,36 @@ export function ProductDetailsModal({
         </div>
 
         <div className="mt-4 space-y-5 text-xs">
-          <p className="text-slate-600">{product.description}</p>
+          <p className="text-slate-600">{product.description || "No description"}</p>
 
           <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#FAF8F2] p-3.5 sm:grid-cols-4">
-            <div>
-              <dt className="text-slate-500">Cost Price</dt>
-              <dd className="mt-0.5 font-semibold text-[#1A120B]">
-                {formatCents(product.costPriceCents)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-slate-500">Selling Price</dt>
-              <dd className="mt-0.5 font-semibold text-[#1A120B]">
-                {formatCents(product.sellingPriceCents)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-slate-500">Min / Max</dt>
-              <dd className="mt-0.5 font-medium text-[#1A120B]">
-                {product.minStockLevel} / {product.maxStockLevel}
-              </dd>
-            </div>
+            <div><dt className="text-slate-500">Cost Price</dt><dd className="mt-0.5 font-semibold text-[#1A120B]">{apiProduct ? "Not connected" : formatCents(product.costPriceCents)}</dd></div>
+            <div><dt className="text-slate-500">Selling Price</dt><dd className="mt-0.5 font-semibold text-[#1A120B]">{apiProduct ? "Not connected" : formatCents(product.sellingPriceCents)}</dd></div>
+            <div><dt className="text-slate-500">Min / Max</dt><dd className="mt-0.5 font-medium text-[#1A120B]">{apiProduct ? "Not connected" : `${product.minStockLevel} / ${product.maxStockLevel}`}</dd></div>
             <div>
               <dt className="text-slate-500">Status</dt>
-              <dd className="mt-0.5">
-                <StatusBadge
-                  status={
-                    product.status === "Active"
-                      ? "active"
-                      : product.status === "Draft"
-                      ? "trial"
-                      : "disabled"
-                  }
-                  label={product.status}
-                />
-              </dd>
+              <dd className="mt-0.5"><StatusBadge status={product.status === "Active" ? "active" : !apiProduct && product.status === "Draft" ? "trial" : "disabled"} label={product.status} /></dd>
             </div>
           </dl>
 
           <div>
-            <h3 className="mb-2 font-semibold text-[#1A120B]">
-              Stock by Warehouse
-            </h3>
-            {productBalances.length === 0 ? (
-              <p className="text-slate-500">No warehouse balances recorded.</p>
-            ) : (
+            <h3 className="mb-2 font-semibold text-[#1A120B]">Stock by Warehouse</h3>
+            {apiProduct ? <p className="text-slate-500">Stock data is not connected for this catalog product.</p> : productBalances.length === 0 ? <p className="text-slate-500">No warehouse balances recorded.</p> : (
               <div className="overflow-x-auto rounded-lg border border-[#D5CEA3]">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FAF8F2] text-slate-500">
-                    <tr>
-                      <th className="px-3 py-2 font-medium">Warehouse</th>
-                      <th className="px-3 py-2 font-medium">On-Hand</th>
-                      <th className="px-3 py-2 font-medium">Reserved</th>
-                      <th className="px-3 py-2 font-medium">Eligible Avail.</th>
-                      <th className="px-3 py-2 font-medium">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#D5CEA3]/70">
-                    {productBalances.map((b) => {
-                      const whName =
-                        warehouses.find((w) => w.id === b.warehouseId)?.name ??
-                        b.warehouseId;
-                      const eligible = calculateEligibleAvailableStock(b);
-                      const status = deriveStockStatus(
-                        b,
-                        product.minStockLevel,
-                        product.maxStockLevel
-                      );
-                      return (
-                        <tr key={b.id}>
-                          <td className="px-3 py-2 font-medium text-[#1A120B]">
-                            {whName}
-                          </td>
-                          <td className="px-3 py-2">{b.onHandQty}</td>
-                          <td className="px-3 py-2">{b.reservedQty}</td>
-                          <td className="px-3 py-2 font-semibold text-[#1A120B]">
-                            {eligible}
-                          </td>
-                          <td className="px-3 py-2">
-                            <StatusBadge
-                              status={
-                                status === "In Stock"
-                                  ? "active"
-                                  : status === "Low Stock"
-                                  ? "warning"
-                                  : "suspended"
-                              }
-                              label={status}
-                            />
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
+                <table className="w-full text-left text-xs"><thead className="bg-[#FAF8F2] text-slate-500"><tr><th className="px-3 py-2 font-medium">Warehouse</th><th className="px-3 py-2 font-medium">On-Hand</th><th className="px-3 py-2 font-medium">Reserved</th><th className="px-3 py-2 font-medium">Eligible Avail.</th><th className="px-3 py-2 font-medium">Status</th></tr></thead>
+                  <tbody className="divide-y divide-[#D5CEA3]/70">{productBalances.map((balance) => {
+                    const whName = warehouses.find((warehouse) => warehouse.id === balance.warehouseId)?.name ?? balance.warehouseId;
+                    const eligible = calculateEligibleAvailableStock(balance);
+                    const status = deriveStockStatus(balance, product.minStockLevel, product.maxStockLevel);
+                    return <tr key={balance.id}><td className="px-3 py-2 font-medium text-[#1A120B]">{whName}</td><td className="px-3 py-2">{balance.onHandQty}</td><td className="px-3 py-2">{balance.reservedQty}</td><td className="px-3 py-2 font-semibold text-[#1A120B]">{eligible}</td><td className="px-3 py-2"><StatusBadge status={status === "In Stock" ? "active" : status === "Low Stock" ? "warning" : "suspended"} label={status} /></td></tr>;
+                  })}</tbody>
                 </table>
               </div>
             )}
           </div>
-
           <div>
-            <h3 className="mb-2 font-semibold text-[#1A120B]">
-              Recent Stock Movements
-            </h3>
-            {productMovements.length === 0 ? (
-              <p className="text-slate-500">No recent movements recorded.</p>
-            ) : (
-              <div className="space-y-1.5">
-                {productMovements.map((m) => (
-                  <div
-                    key={m.id}
-                    className="flex items-center justify-between rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] px-3 py-2"
-                  >
-                    <div>
-                      <span className="font-semibold text-[#1A120B]">
-                        {m.movementType}
-                      </span>{" "}
-                      <span className="text-slate-500">({m.reference})</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`font-semibold ${
-                          m.quantity >= 0 ? "text-emerald-600" : "text-rose-600"
-                        }`}
-                      >
-                        {m.quantity >= 0 ? `+${m.quantity}` : m.quantity}
-                      </span>
-                      <span className="text-slate-400">{formatDate(m.date)}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+            <h3 className="mb-2 font-semibold text-[#1A120B]">Recent Stock Movements</h3>
+            {apiProduct ? <p className="text-slate-500">Stock movement data is not connected for this catalog product.</p> : productMovements.length === 0 ? <p className="text-slate-500">No recent movements recorded.</p> : <div className="space-y-1.5">{productMovements.map((movement) => <div key={movement.id} className="flex items-center justify-between rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] px-3 py-2"><span className="font-semibold text-[#1A120B]">{movement.movementType} <span className="font-normal text-slate-500">({movement.reference})</span></span><span className="text-slate-400">{movement.quantity >= 0 ? `+${movement.quantity}` : movement.quantity} · {formatDate(movement.date)}</span></div>)}</div>}
           </div>
 
           <div className="flex justify-between border-t border-[#D5CEA3] pt-3 text-[11px] text-slate-500">

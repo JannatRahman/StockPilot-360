@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { ApiError, apiRequest } from "@/lib/api-client";
 import {
   OrganizationContext,
   type ActiveOrganizationSummary,
@@ -18,10 +19,70 @@ import {
 
 const SELECTED_ORGANIZATION_KEY = "stockpilot-selected-organization";
 
-interface OrganizationsApiResponse {
-  user: { id: string; email: string; name: string | null };
-  items: ActiveOrganizationSummary[];
-  total: number;
+export type OrganizationListLoadResult =
+  | { status: "ready" | "empty"; organizations: ActiveOrganizationSummary[]; error: null }
+  | { status: "unauthenticated" | "error"; organizations: []; error: string };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function parseOrganizationList(value: unknown): ActiveOrganizationSummary[] {
+  if (
+    !Array.isArray(value) ||
+    !value.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.membershipId === "string" &&
+        typeof item.organizationId === "string" &&
+        typeof item.name === "string" &&
+        typeof item.slug === "string" &&
+        typeof item.status === "string" &&
+        (typeof item.baseCurrencyCode === "string" || item.baseCurrencyCode === null) &&
+        typeof item.timezone === "string" &&
+        typeof item.defaultLandedCostMethod === "string" &&
+        Array.isArray(item.roleKeys) &&
+        item.roleKeys.every((key) => typeof key === "string") &&
+        Array.isArray(item.permissions) &&
+        item.permissions.every((permission) => typeof permission === "string"),
+    )
+  ) {
+    throw new Error("The organization response was not in the expected format.");
+  }
+  return value as ActiveOrganizationSummary[];
+}
+
+export async function loadOrganizationList(
+  signal?: AbortSignal,
+): Promise<OrganizationListLoadResult> {
+  try {
+    const response = await apiRequest<unknown>("/api/v1/organizations", {
+      signal,
+      cache: "no-store",
+    });
+    const organizations = parseOrganizationList(response);
+    return {
+      status: organizations.length > 0 ? "ready" : "empty",
+      organizations,
+      error: null,
+    };
+  } catch (loadError) {
+    if (loadError instanceof ApiError && loadError.status === 401) {
+      return {
+        status: "unauthenticated",
+        organizations: [],
+        error: "Sign in to load your organizations.",
+      };
+    }
+    return {
+      status: "error",
+      organizations: [],
+      error:
+        loadError instanceof Error
+          ? loadError.message
+          : "Failed to load organization context.",
+    };
+  }
 }
 
 export function resolveOrganizationSelection(
@@ -91,39 +152,37 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
       setStatus("loading");
 
       try {
-        const response = await fetch("/api/v1/organizations", {
-          credentials: "include",
-          signal: controller.signal,
-          cache: "no-store",
-        });
+        const result = await loadOrganizationList(controller.signal);
+        if (controller.signal.aborted) return;
 
-        if (response.status === 401) {
+        if (result.status === "unauthenticated") {
           organizationsRef.current = [];
           selectedIdRef.current = null;
           setOrganizations([]);
           setOrganizationIdState(null);
           setUserEmail(null);
           setStatus("unauthenticated");
-          setError("Sign in to load your organizations.");
+          setError(result.error);
           return;
         }
 
-        if (!response.ok) {
-          const payload = (await response.json().catch(() => null)) as
-            | { error?: string }
-            | null;
-          throw new Error(payload?.error || `Failed to load organizations (${response.status})`);
+        if (result.status === "error") {
+          organizationsRef.current = [];
+          selectedIdRef.current = null;
+          setOrganizations([]);
+          setOrganizationIdState(null);
+          setUserEmail(null);
+          setStatus("error");
+          setError(result.error);
+          return;
         }
 
-        const data = (await response.json()) as OrganizationsApiResponse;
-        if (controller.signal.aborted) return;
-        if (!Array.isArray(data.items)) {
-          throw new Error("The organization response was not in the expected format.");
-        }
-
-        organizationsRef.current = data.items;
-        setOrganizations(data.items);
-        setUserEmail(data.user?.email ?? null);
+        const organizationList = result.organizations;
+        organizationsRef.current = organizationList;
+        setOrganizations(organizationList);
+        // The organizations endpoint returns active memberships only; it does
+        // not include the signed-in user's profile.
+        setUserEmail(null);
 
         let storedId: string | null = null;
         try {
@@ -133,7 +192,7 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
         }
 
         const nextId = resolveOrganizationSelection(
-          data.items,
+          organizationList,
           selectedIdRef.current,
           storedId,
         );
@@ -155,14 +214,6 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
             // No storage cleanup is required for the in-memory empty state.
           }
         }
-      } catch (loadError) {
-        if (controller.signal.aborted) return;
-        setError(
-          loadError instanceof Error
-            ? loadError.message
-            : "Failed to load organization context.",
-        );
-        setStatus("error");
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
