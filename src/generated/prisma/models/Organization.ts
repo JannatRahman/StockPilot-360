@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Organization
@@ -40,48 +40,48 @@ export type OrganizationMinAggregateOutputType = {
   id: string | null
   name: string | null
   slug: string | null
-  stripeCustomerId: string | null
   status: $Enums.OrganizationStatus | null
+  createdAt: Date | null
+  updatedAt: Date | null
+  stripeCustomerId: string | null
   baseCurrencyCode: string | null
   baseCurrencyLockedAt: Date | null
   timezone: string | null
   invoiceQtyTolerancePct: runtime.Decimal | null
   invoicePriceTolerancePct: runtime.Decimal | null
   defaultLandedCostMethod: $Enums.LandedCostAllocationMethod | null
-  createdAt: Date | null
-  updatedAt: Date | null
 }
 
 export type OrganizationMaxAggregateOutputType = {
   id: string | null
   name: string | null
   slug: string | null
-  stripeCustomerId: string | null
   status: $Enums.OrganizationStatus | null
+  createdAt: Date | null
+  updatedAt: Date | null
+  stripeCustomerId: string | null
   baseCurrencyCode: string | null
   baseCurrencyLockedAt: Date | null
   timezone: string | null
   invoiceQtyTolerancePct: runtime.Decimal | null
   invoicePriceTolerancePct: runtime.Decimal | null
   defaultLandedCostMethod: $Enums.LandedCostAllocationMethod | null
-  createdAt: Date | null
-  updatedAt: Date | null
 }
 
 export type OrganizationCountAggregateOutputType = {
   id: number
   name: number
   slug: number
-  stripeCustomerId: number
   status: number
+  createdAt: number
+  updatedAt: number
+  stripeCustomerId: number
   baseCurrencyCode: number
   baseCurrencyLockedAt: number
   timezone: number
   invoiceQtyTolerancePct: number
   invoicePriceTolerancePct: number
   defaultLandedCostMethod: number
-  createdAt: number
-  updatedAt: number
   _all: number
 }
 
@@ -100,48 +100,48 @@ export type OrganizationMinAggregateInputType = {
   id?: true
   name?: true
   slug?: true
-  stripeCustomerId?: true
   status?: true
+  createdAt?: true
+  updatedAt?: true
+  stripeCustomerId?: true
   baseCurrencyCode?: true
   baseCurrencyLockedAt?: true
   timezone?: true
   invoiceQtyTolerancePct?: true
   invoicePriceTolerancePct?: true
   defaultLandedCostMethod?: true
-  createdAt?: true
-  updatedAt?: true
 }
 
 export type OrganizationMaxAggregateInputType = {
   id?: true
   name?: true
   slug?: true
-  stripeCustomerId?: true
   status?: true
+  createdAt?: true
+  updatedAt?: true
+  stripeCustomerId?: true
   baseCurrencyCode?: true
   baseCurrencyLockedAt?: true
   timezone?: true
   invoiceQtyTolerancePct?: true
   invoicePriceTolerancePct?: true
   defaultLandedCostMethod?: true
-  createdAt?: true
-  updatedAt?: true
 }
 
 export type OrganizationCountAggregateInputType = {
   id?: true
   name?: true
   slug?: true
-  stripeCustomerId?: true
   status?: true
+  createdAt?: true
+  updatedAt?: true
+  stripeCustomerId?: true
   baseCurrencyCode?: true
   baseCurrencyLockedAt?: true
   timezone?: true
   invoiceQtyTolerancePct?: true
   invoicePriceTolerancePct?: true
   defaultLandedCostMethod?: true
-  createdAt?: true
-  updatedAt?: true
   _all?: true
 }
 
@@ -235,16 +235,16 @@ export type OrganizationGroupByOutputType = {
   id: string
   name: string
   slug: string
-  stripeCustomerId: string | null
   status: $Enums.OrganizationStatus
+  createdAt: Date
+  updatedAt: Date
+  stripeCustomerId: string | null
   baseCurrencyCode: string | null
   baseCurrencyLockedAt: Date | null
   timezone: string
   invoiceQtyTolerancePct: runtime.Decimal
   invoicePriceTolerancePct: runtime.Decimal
   defaultLandedCostMethod: $Enums.LandedCostAllocationMethod
-  createdAt: Date
-  updatedAt: Date
   _count: OrganizationCountAggregateOutputType | null
   _avg: OrganizationAvgAggregateOutputType | null
   _sum: OrganizationSumAggregateOutputType | null
@@ -274,36 +274,38 @@ export type OrganizationWhereInput = {
   id?: Prisma.StringFilter<"Organization"> | string
   name?: Prisma.StringFilter<"Organization"> | string
   slug?: Prisma.StringFilter<"Organization"> | string
-  stripeCustomerId?: Prisma.StringNullableFilter<"Organization"> | string | null
   status?: Prisma.EnumOrganizationStatusFilter<"Organization"> | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  stripeCustomerId?: Prisma.StringNullableFilter<"Organization"> | string | null
   baseCurrencyCode?: Prisma.StringNullableFilter<"Organization"> | string | null
   baseCurrencyLockedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
   timezone?: Prisma.StringFilter<"Organization"> | string
   invoiceQtyTolerancePct?: Prisma.DecimalFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFilter<"Organization"> | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
-  baseCurrency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
   memberships?: Prisma.MembershipListRelationFilter
   roles?: Prisma.RoleListRelationFilter
+  invitations?: Prisma.InvitationListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  categories?: Prisma.CategoryListRelationFilter
   products?: Prisma.ProductListRelationFilter
   warehouses?: Prisma.WarehouseListRelationFilter
-  subscription?: Prisma.XOR<Prisma.OrganizationSubscriptionNullableScalarRelationFilter, Prisma.OrganizationSubscriptionWhereInput> | null
+  reservations?: Prisma.ReservationListRelationFilter
+  suppliers?: Prisma.SupplierListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  customers?: Prisma.CustomerListRelationFilter
+  salesOrders?: Prisma.SalesOrderListRelationFilter
+  baseCurrency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
   checkoutAttempts?: Prisma.CheckoutAttemptListRelationFilter
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationListRelationFilter
   payments?: Prisma.SubscriptionPaymentListRelationFilter
-  suppliers?: Prisma.SupplierListRelationFilter
-  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   purchaseRequisitions?: Prisma.PurchaseRequisitionListRelationFilter
   purchaseReturns?: Prisma.PurchaseReturnListRelationFilter
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteListRelationFilter
-  salesOrders?: Prisma.SalesOrderListRelationFilter
   fulfillments?: Prisma.FulfillmentListRelationFilter
   stockTransfers?: Prisma.StockTransferListRelationFilter
   stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
   stockCounts?: Prisma.StockCountListRelationFilter
-  auditLogs?: Prisma.AuditLogListRelationFilter
   exchangeRates?: Prisma.ExchangeRateListRelationFilter
   accountingPeriods?: Prisma.AccountingPeriodListRelationFilter
   approvalThresholds?: Prisma.InvoiceApprovalThresholdListRelationFilter
@@ -315,42 +317,46 @@ export type OrganizationWhereInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventListRelationFilter
   fifoConsumptions?: Prisma.FifoConsumptionListRelationFilter
   landedCostDocuments?: Prisma.LandedCostDocumentListRelationFilter
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteListRelationFilter
+  subscription?: Prisma.XOR<Prisma.OrganizationSubscriptionNullableScalarRelationFilter, Prisma.OrganizationSubscriptionWhereInput> | null
 }
 
 export type OrganizationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   baseCurrencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
   baseCurrencyLockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   timezone?: Prisma.SortOrder
   invoiceQtyTolerancePct?: Prisma.SortOrder
   invoicePriceTolerancePct?: Prisma.SortOrder
   defaultLandedCostMethod?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  baseCurrency?: Prisma.CurrencyOrderByWithRelationInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   roles?: Prisma.RoleOrderByRelationAggregateInput
+  invitations?: Prisma.InvitationOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  categories?: Prisma.CategoryOrderByRelationAggregateInput
   products?: Prisma.ProductOrderByRelationAggregateInput
   warehouses?: Prisma.WarehouseOrderByRelationAggregateInput
-  subscription?: Prisma.OrganizationSubscriptionOrderByWithRelationInput
+  reservations?: Prisma.ReservationOrderByRelationAggregateInput
+  suppliers?: Prisma.SupplierOrderByRelationAggregateInput
+  purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
+  customers?: Prisma.CustomerOrderByRelationAggregateInput
+  salesOrders?: Prisma.SalesOrderOrderByRelationAggregateInput
+  baseCurrency?: Prisma.CurrencyOrderByWithRelationInput
   checkoutAttempts?: Prisma.CheckoutAttemptOrderByRelationAggregateInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationOrderByRelationAggregateInput
   payments?: Prisma.SubscriptionPaymentOrderByRelationAggregateInput
-  suppliers?: Prisma.SupplierOrderByRelationAggregateInput
-  purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionOrderByRelationAggregateInput
   purchaseReturns?: Prisma.PurchaseReturnOrderByRelationAggregateInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteOrderByRelationAggregateInput
-  salesOrders?: Prisma.SalesOrderOrderByRelationAggregateInput
   fulfillments?: Prisma.FulfillmentOrderByRelationAggregateInput
   stockTransfers?: Prisma.StockTransferOrderByRelationAggregateInput
   stockAdjustments?: Prisma.StockAdjustmentOrderByRelationAggregateInput
   stockCounts?: Prisma.StockCountOrderByRelationAggregateInput
-  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   exchangeRates?: Prisma.ExchangeRateOrderByRelationAggregateInput
   accountingPeriods?: Prisma.AccountingPeriodOrderByRelationAggregateInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdOrderByRelationAggregateInput
@@ -362,6 +368,8 @@ export type OrganizationOrderByWithRelationInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventOrderByRelationAggregateInput
   fifoConsumptions?: Prisma.FifoConsumptionOrderByRelationAggregateInput
   landedCostDocuments?: Prisma.LandedCostDocumentOrderByRelationAggregateInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteOrderByRelationAggregateInput
+  subscription?: Prisma.OrganizationSubscriptionOrderByWithRelationInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -373,34 +381,36 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   name?: Prisma.StringFilter<"Organization"> | string
   status?: Prisma.EnumOrganizationStatusFilter<"Organization"> | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   baseCurrencyCode?: Prisma.StringNullableFilter<"Organization"> | string | null
   baseCurrencyLockedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
   timezone?: Prisma.StringFilter<"Organization"> | string
   invoiceQtyTolerancePct?: Prisma.DecimalFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFilter<"Organization"> | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
-  baseCurrency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
   memberships?: Prisma.MembershipListRelationFilter
   roles?: Prisma.RoleListRelationFilter
+  invitations?: Prisma.InvitationListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  categories?: Prisma.CategoryListRelationFilter
   products?: Prisma.ProductListRelationFilter
   warehouses?: Prisma.WarehouseListRelationFilter
-  subscription?: Prisma.XOR<Prisma.OrganizationSubscriptionNullableScalarRelationFilter, Prisma.OrganizationSubscriptionWhereInput> | null
+  reservations?: Prisma.ReservationListRelationFilter
+  suppliers?: Prisma.SupplierListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  customers?: Prisma.CustomerListRelationFilter
+  salesOrders?: Prisma.SalesOrderListRelationFilter
+  baseCurrency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
   checkoutAttempts?: Prisma.CheckoutAttemptListRelationFilter
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationListRelationFilter
   payments?: Prisma.SubscriptionPaymentListRelationFilter
-  suppliers?: Prisma.SupplierListRelationFilter
-  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   purchaseRequisitions?: Prisma.PurchaseRequisitionListRelationFilter
   purchaseReturns?: Prisma.PurchaseReturnListRelationFilter
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteListRelationFilter
-  salesOrders?: Prisma.SalesOrderListRelationFilter
   fulfillments?: Prisma.FulfillmentListRelationFilter
   stockTransfers?: Prisma.StockTransferListRelationFilter
   stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
   stockCounts?: Prisma.StockCountListRelationFilter
-  auditLogs?: Prisma.AuditLogListRelationFilter
   exchangeRates?: Prisma.ExchangeRateListRelationFilter
   accountingPeriods?: Prisma.AccountingPeriodListRelationFilter
   approvalThresholds?: Prisma.InvoiceApprovalThresholdListRelationFilter
@@ -412,22 +422,24 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   inventoryCostEvents?: Prisma.InventoryCostEventListRelationFilter
   fifoConsumptions?: Prisma.FifoConsumptionListRelationFilter
   landedCostDocuments?: Prisma.LandedCostDocumentListRelationFilter
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteListRelationFilter
+  subscription?: Prisma.XOR<Prisma.OrganizationSubscriptionNullableScalarRelationFilter, Prisma.OrganizationSubscriptionWhereInput> | null
 }, "id" | "slug" | "stripeCustomerId">
 
 export type OrganizationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   baseCurrencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
   baseCurrencyLockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   timezone?: Prisma.SortOrder
   invoiceQtyTolerancePct?: Prisma.SortOrder
   invoicePriceTolerancePct?: Prisma.SortOrder
   defaultLandedCostMethod?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrganizationCountOrderByAggregateInput
   _avg?: Prisma.OrganizationAvgOrderByAggregateInput
   _max?: Prisma.OrganizationMaxOrderByAggregateInput
@@ -442,51 +454,53 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   name?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Organization"> | string
-  stripeCustomerId?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   status?: Prisma.EnumOrganizationStatusWithAggregatesFilter<"Organization"> | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
+  stripeCustomerId?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   baseCurrencyCode?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   baseCurrencyLockedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Organization"> | Date | string | null
   timezone?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   invoiceQtyTolerancePct?: Prisma.DecimalWithAggregatesFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalWithAggregatesFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodWithAggregatesFilter<"Organization"> | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
 }
 
 export type OrganizationCreateInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -498,41 +512,45 @@ export type OrganizationCreateInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -544,41 +562,45 @@ export type OrganizationUncheckedCreateInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -590,41 +612,45 @@ export type OrganizationUpdateInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -636,69 +662,71 @@ export type OrganizationUncheckedUpdateInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type OrganizationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrganizationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrganizationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
   baseCurrencyCode?: Prisma.SortOrder
   baseCurrencyLockedAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   invoiceQtyTolerancePct?: Prisma.SortOrder
   invoicePriceTolerancePct?: Prisma.SortOrder
   defaultLandedCostMethod?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type OrganizationAvgOrderByAggregateInput = {
@@ -710,32 +738,32 @@ export type OrganizationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
   baseCurrencyCode?: Prisma.SortOrder
   baseCurrencyLockedAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   invoiceQtyTolerancePct?: Prisma.SortOrder
   invoicePriceTolerancePct?: Prisma.SortOrder
   defaultLandedCostMethod?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type OrganizationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
   baseCurrencyCode?: Prisma.SortOrder
   baseCurrencyLockedAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   invoiceQtyTolerancePct?: Prisma.SortOrder
   invoicePriceTolerancePct?: Prisma.SortOrder
   defaultLandedCostMethod?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type OrganizationSumOrderByAggregateInput = {
@@ -807,6 +835,48 @@ export type OrganizationUpdateOneRequiredWithoutRolesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutRolesInput, Prisma.OrganizationUpdateWithoutRolesInput>, Prisma.OrganizationUncheckedUpdateWithoutRolesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutInvitationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvitationsInput, Prisma.OrganizationUpdateWithoutInvitationsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.OrganizationUpsertWithoutAuditLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.OrganizationUpdateWithoutAuditLogsInput>, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCategoriesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCategoriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCategoriesInput
+  upsert?: Prisma.OrganizationUpsertWithoutCategoriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCategoriesInput, Prisma.OrganizationUpdateWithoutCategoriesInput>, Prisma.OrganizationUncheckedUpdateWithoutCategoriesInput>
+}
+
 export type OrganizationCreateNestedOneWithoutProductsInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProductsInput, Prisma.OrganizationUncheckedCreateWithoutProductsInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProductsInput
@@ -833,6 +903,90 @@ export type OrganizationUpdateOneRequiredWithoutWarehousesNestedInput = {
   upsert?: Prisma.OrganizationUpsertWithoutWarehousesInput
   connect?: Prisma.OrganizationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutWarehousesInput, Prisma.OrganizationUpdateWithoutWarehousesInput>, Prisma.OrganizationUncheckedUpdateWithoutWarehousesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutReservationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReservationsInput, Prisma.OrganizationUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReservationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReservationsInput, Prisma.OrganizationUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReservationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutReservationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutReservationsInput, Prisma.OrganizationUpdateWithoutReservationsInput>, Prisma.OrganizationUncheckedUpdateWithoutReservationsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCustomersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCustomersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCustomersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCustomersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCustomersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCustomersInput
+  upsert?: Prisma.OrganizationUpsertWithoutCustomersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCustomersInput, Prisma.OrganizationUpdateWithoutCustomersInput>, Prisma.OrganizationUncheckedUpdateWithoutCustomersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutSalesOrdersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSalesOrdersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSalesOrdersInput
+  upsert?: Prisma.OrganizationUpsertWithoutSalesOrdersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSalesOrdersInput, Prisma.OrganizationUpdateWithoutSalesOrdersInput>, Prisma.OrganizationUncheckedUpdateWithoutSalesOrdersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutSuppliersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSuppliersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutSuppliersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSuppliersInput
+  upsert?: Prisma.OrganizationUpsertWithoutSuppliersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSuppliersInput, Prisma.OrganizationUpdateWithoutSuppliersInput>, Prisma.OrganizationUncheckedUpdateWithoutSuppliersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrdersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrdersInput
+  upsert?: Prisma.OrganizationUpsertWithoutPurchaseOrdersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPurchaseOrdersInput, Prisma.OrganizationUpdateWithoutPurchaseOrdersInput>, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutGoodsReceivedNotesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutGoodsReceivedNotesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutGoodsReceivedNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutGoodsReceivedNotesInput
+  upsert?: Prisma.OrganizationUpsertWithoutGoodsReceivedNotesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutGoodsReceivedNotesInput, Prisma.OrganizationUpdateWithoutGoodsReceivedNotesInput>, Prisma.OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput>
 }
 
 export type OrganizationCreateNestedOneWithoutSubscriptionInput = {
@@ -891,20 +1045,6 @@ export type OrganizationUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPaymentsInput, Prisma.OrganizationUpdateWithoutPaymentsInput>, Prisma.OrganizationUncheckedUpdateWithoutPaymentsInput>
 }
 
-export type OrganizationCreateNestedOneWithoutSuppliersInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSuppliersInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-}
-
-export type OrganizationUpdateOneRequiredWithoutSuppliersNestedInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSuppliersInput
-  upsert?: Prisma.OrganizationUpsertWithoutSuppliersInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSuppliersInput, Prisma.OrganizationUpdateWithoutSuppliersInput>, Prisma.OrganizationUncheckedUpdateWithoutSuppliersInput>
-}
-
 export type OrganizationCreateNestedOneWithoutPurchaseRequisitionsInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseRequisitionsInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseRequisitionsInput
@@ -919,34 +1059,6 @@ export type OrganizationUpdateOneRequiredWithoutPurchaseRequisitionsNestedInput 
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPurchaseRequisitionsInput, Prisma.OrganizationUpdateWithoutPurchaseRequisitionsInput>, Prisma.OrganizationUncheckedUpdateWithoutPurchaseRequisitionsInput>
 }
 
-export type OrganizationCreateNestedOneWithoutPurchaseOrdersInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrdersInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-}
-
-export type OrganizationUpdateOneRequiredWithoutPurchaseOrdersNestedInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrdersInput
-  upsert?: Prisma.OrganizationUpsertWithoutPurchaseOrdersInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPurchaseOrdersInput, Prisma.OrganizationUpdateWithoutPurchaseOrdersInput>, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrdersInput>
-}
-
-export type OrganizationCreateNestedOneWithoutGoodsReceivedNotesInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutGoodsReceivedNotesInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-}
-
-export type OrganizationUpdateOneRequiredWithoutGoodsReceivedNotesNestedInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutGoodsReceivedNotesInput
-  upsert?: Prisma.OrganizationUpsertWithoutGoodsReceivedNotesInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutGoodsReceivedNotesInput, Prisma.OrganizationUpdateWithoutGoodsReceivedNotesInput>, Prisma.OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput>
-}
-
 export type OrganizationCreateNestedOneWithoutPurchaseReturnsInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseReturnsInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseReturnsInput
@@ -959,20 +1071,6 @@ export type OrganizationUpdateOneRequiredWithoutPurchaseReturnsNestedInput = {
   upsert?: Prisma.OrganizationUpsertWithoutPurchaseReturnsInput
   connect?: Prisma.OrganizationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPurchaseReturnsInput, Prisma.OrganizationUpdateWithoutPurchaseReturnsInput>, Prisma.OrganizationUncheckedUpdateWithoutPurchaseReturnsInput>
-}
-
-export type OrganizationCreateNestedOneWithoutSalesOrdersInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSalesOrdersInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-}
-
-export type OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSalesOrdersInput
-  upsert?: Prisma.OrganizationUpsertWithoutSalesOrdersInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSalesOrdersInput, Prisma.OrganizationUpdateWithoutSalesOrdersInput>, Prisma.OrganizationUncheckedUpdateWithoutSalesOrdersInput>
 }
 
 export type OrganizationCreateNestedOneWithoutFulfillmentsInput = {
@@ -1029,20 +1127,6 @@ export type OrganizationUpdateOneRequiredWithoutStockAdjustmentsNestedInput = {
   upsert?: Prisma.OrganizationUpsertWithoutStockAdjustmentsInput
   connect?: Prisma.OrganizationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutStockAdjustmentsInput, Prisma.OrganizationUpdateWithoutStockAdjustmentsInput>, Prisma.OrganizationUncheckedUpdateWithoutStockAdjustmentsInput>
-}
-
-export type OrganizationCreateNestedOneWithoutAuditLogsInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-}
-
-export type OrganizationUpdateOneRequiredWithoutAuditLogsNestedInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
-  upsert?: Prisma.OrganizationUpsertWithoutAuditLogsInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.OrganizationUpdateWithoutAuditLogsInput>, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
 }
 
 export type OrganizationCreateNestedManyWithoutBaseCurrencyInput = {
@@ -1247,34 +1331,36 @@ export type OrganizationCreateWithoutMembershipsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -1286,40 +1372,44 @@ export type OrganizationCreateWithoutMembershipsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1331,6 +1421,8 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -1353,34 +1445,36 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -1392,40 +1486,44 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1437,40 +1535,44 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutRolesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -1482,40 +1584,44 @@ export type OrganizationCreateWithoutRolesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutRolesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1527,6 +1633,8 @@ export type OrganizationUncheckedCreateWithoutRolesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutRolesInput = {
@@ -1549,34 +1657,36 @@ export type OrganizationUpdateWithoutRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -1588,40 +1698,44 @@ export type OrganizationUpdateWithoutRolesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1633,40 +1747,44 @@ export type OrganizationUncheckedUpdateWithoutRolesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
-export type OrganizationCreateWithoutProductsInput = {
+export type OrganizationCreateWithoutInvitationsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -1678,628 +1796,44 @@ export type OrganizationCreateWithoutProductsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutProductsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutProductsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProductsInput, Prisma.OrganizationUncheckedCreateWithoutProductsInput>
-}
-
-export type OrganizationUpsertWithoutProductsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutProductsInput, Prisma.OrganizationUncheckedUpdateWithoutProductsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProductsInput, Prisma.OrganizationUncheckedCreateWithoutProductsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutProductsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutProductsInput, Prisma.OrganizationUncheckedUpdateWithoutProductsInput>
-}
-
-export type OrganizationUpdateWithoutProductsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutProductsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutWarehousesInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutWarehousesInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutWarehousesInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWarehousesInput, Prisma.OrganizationUncheckedCreateWithoutWarehousesInput>
-}
-
-export type OrganizationUpsertWithoutWarehousesInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutWarehousesInput, Prisma.OrganizationUncheckedUpdateWithoutWarehousesInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWarehousesInput, Prisma.OrganizationUncheckedCreateWithoutWarehousesInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutWarehousesInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutWarehousesInput, Prisma.OrganizationUncheckedUpdateWithoutWarehousesInput>
-}
-
-export type OrganizationUpdateWithoutWarehousesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutWarehousesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutSubscriptionInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutSubscriptionInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutSubscriptionInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionInput>
-}
-
-export type OrganizationUpsertWithoutSubscriptionInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSubscriptionInput, Prisma.OrganizationUncheckedUpdateWithoutSubscriptionInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutSubscriptionInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSubscriptionInput, Prisma.OrganizationUncheckedUpdateWithoutSubscriptionInput>
-}
-
-export type OrganizationUpdateWithoutSubscriptionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutSubscriptionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutCheckoutAttemptsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
 }
 
-export type OrganizationUncheckedCreateWithoutCheckoutAttemptsInput = {
+export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2311,252 +1845,60 @@ export type OrganizationUncheckedCreateWithoutCheckoutAttemptsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutCheckoutAttemptsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptsInput>
-}
-
-export type OrganizationUpsertWithoutCheckoutAttemptsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutCheckoutAttemptsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptsInput>
-}
-
-export type OrganizationUpdateWithoutCheckoutAttemptsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutCheckoutAttemptsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutCheckoutAttemptReconciliationsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutCheckoutAttemptReconciliationsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
-export type OrganizationCreateOrConnectWithoutCheckoutAttemptReconciliationsInput = {
+export type OrganizationCreateOrConnectWithoutInvitationsInput = {
   where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptReconciliationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
 }
 
-export type OrganizationUpsertWithoutCheckoutAttemptReconciliationsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptReconciliationsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptReconciliationsInput>
+export type OrganizationUpsertWithoutInvitationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
   where?: Prisma.OrganizationWhereInput
 }
 
-export type OrganizationUpdateToOneWithWhereWithoutCheckoutAttemptReconciliationsInput = {
+export type OrganizationUpdateToOneWithWhereWithoutInvitationsInput = {
   where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptReconciliationsInput>
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
 }
 
-export type OrganizationUpdateWithoutCheckoutAttemptReconciliationsInput = {
+export type OrganizationUpdateWithoutInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -2568,236 +1910,44 @@ export type OrganizationUpdateWithoutCheckoutAttemptReconciliationsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutCheckoutAttemptReconciliationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutPaymentsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutPaymentsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutPaymentsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPaymentsInput, Prisma.OrganizationUncheckedCreateWithoutPaymentsInput>
-}
-
-export type OrganizationUpsertWithoutPaymentsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPaymentsInput, Prisma.OrganizationUncheckedUpdateWithoutPaymentsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPaymentsInput, Prisma.OrganizationUncheckedCreateWithoutPaymentsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutPaymentsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPaymentsInput, Prisma.OrganizationUncheckedUpdateWithoutPaymentsInput>
-}
-
-export type OrganizationUpdateWithoutPaymentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
-export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
+export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2809,1996 +1959,40 @@ export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutSuppliersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutSuppliersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutSuppliersInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
-}
-
-export type OrganizationUpsertWithoutSuppliersInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSuppliersInput, Prisma.OrganizationUncheckedUpdateWithoutSuppliersInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutSuppliersInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSuppliersInput, Prisma.OrganizationUncheckedUpdateWithoutSuppliersInput>
-}
-
-export type OrganizationUpdateWithoutSuppliersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutSuppliersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
   goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutPurchaseRequisitionsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutPurchaseRequisitionsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutPurchaseRequisitionsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseRequisitionsInput>
-}
-
-export type OrganizationUpsertWithoutPurchaseRequisitionsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseRequisitionsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseRequisitionsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutPurchaseRequisitionsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseRequisitionsInput>
-}
-
-export type OrganizationUpdateWithoutPurchaseRequisitionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutPurchaseRequisitionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutPurchaseOrdersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutPurchaseOrdersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutPurchaseOrdersInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
-}
-
-export type OrganizationUpsertWithoutPurchaseOrdersInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrdersInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutPurchaseOrdersInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrdersInput>
-}
-
-export type OrganizationUpdateWithoutPurchaseOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutPurchaseOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutGoodsReceivedNotesInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutGoodsReceivedNotesInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
-}
-
-export type OrganizationUpsertWithoutGoodsReceivedNotesInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutGoodsReceivedNotesInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput>
-}
-
-export type OrganizationUpdateWithoutGoodsReceivedNotesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutPurchaseReturnsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutPurchaseReturnsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutPurchaseReturnsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseReturnsInput>
-}
-
-export type OrganizationUpsertWithoutPurchaseReturnsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseReturnsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseReturnsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutPurchaseReturnsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseReturnsInput>
-}
-
-export type OrganizationUpdateWithoutPurchaseReturnsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutPurchaseReturnsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutSalesOrdersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutSalesOrdersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutSalesOrdersInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
-}
-
-export type OrganizationUpsertWithoutSalesOrdersInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutSalesOrdersInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutSalesOrdersInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutSalesOrdersInput>
-}
-
-export type OrganizationUpdateWithoutSalesOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutSalesOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutFulfillmentsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutFulfillmentsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutFulfillmentsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedCreateWithoutFulfillmentsInput>
-}
-
-export type OrganizationUpsertWithoutFulfillmentsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedUpdateWithoutFulfillmentsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedCreateWithoutFulfillmentsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutFulfillmentsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedUpdateWithoutFulfillmentsInput>
-}
-
-export type OrganizationUpdateWithoutFulfillmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutFulfillmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutStockTransfersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutStockTransfersInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutStockTransfersInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockTransfersInput, Prisma.OrganizationUncheckedCreateWithoutStockTransfersInput>
-}
-
-export type OrganizationUpsertWithoutStockTransfersInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockTransfersInput, Prisma.OrganizationUncheckedUpdateWithoutStockTransfersInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockTransfersInput, Prisma.OrganizationUncheckedCreateWithoutStockTransfersInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutStockTransfersInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockTransfersInput, Prisma.OrganizationUncheckedUpdateWithoutStockTransfersInput>
-}
-
-export type OrganizationUpdateWithoutStockTransfersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutStockTransfersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutStockCountsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutStockCountsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutStockCountsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockCountsInput, Prisma.OrganizationUncheckedCreateWithoutStockCountsInput>
-}
-
-export type OrganizationUpsertWithoutStockCountsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockCountsInput, Prisma.OrganizationUncheckedUpdateWithoutStockCountsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockCountsInput, Prisma.OrganizationUncheckedCreateWithoutStockCountsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutStockCountsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockCountsInput, Prisma.OrganizationUncheckedUpdateWithoutStockCountsInput>
-}
-
-export type OrganizationUpdateWithoutStockCountsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutStockCountsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationCreateWithoutStockAdjustmentsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutStockAdjustmentsInput = {
-  id?: string
-  name: string
-  slug: string
-  stripeCustomerId?: string | null
-  status?: $Enums.OrganizationStatus
-  baseCurrencyCode?: string | null
-  baseCurrencyLockedAt?: Date | string | null
-  timezone?: string
-  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
-  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
-  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
-  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
-  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
-  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutStockAdjustmentsInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutStockAdjustmentsInput>
-}
-
-export type OrganizationUpsertWithoutStockAdjustmentsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedUpdateWithoutStockAdjustmentsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutStockAdjustmentsInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutStockAdjustmentsInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedUpdateWithoutStockAdjustmentsInput>
-}
-
-export type OrganizationUpdateWithoutStockAdjustmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutStockAdjustmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
-  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
-  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
-  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
-  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
-  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
-  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
-  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
-  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
-  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
-  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
-  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
-  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
-  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
-  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAuditLogsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
@@ -4814,36 +2008,40 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4859,6 +2057,8 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAuditLogsInput = {
@@ -4881,30 +2081,32 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
@@ -4920,36 +2122,40 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4965,40 +2171,44 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
-export type OrganizationCreateWithoutBaseCurrencyInput = {
+export type OrganizationCreateWithoutCategoriesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -5010,40 +2220,44 @@ export type OrganizationCreateWithoutBaseCurrencyInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
-export type OrganizationUncheckedCreateWithoutBaseCurrencyInput = {
+export type OrganizationUncheckedCreateWithoutCategoriesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5055,6 +2269,4036 @@ export type OrganizationUncheckedCreateWithoutBaseCurrencyInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCategoriesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutCategoriesInput>
+}
+
+export type OrganizationUpsertWithoutCategoriesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCategoriesInput, Prisma.OrganizationUncheckedUpdateWithoutCategoriesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutCategoriesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCategoriesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCategoriesInput, Prisma.OrganizationUncheckedUpdateWithoutCategoriesInput>
+}
+
+export type OrganizationUpdateWithoutCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutProductsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutProductsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutProductsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProductsInput, Prisma.OrganizationUncheckedCreateWithoutProductsInput>
+}
+
+export type OrganizationUpsertWithoutProductsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutProductsInput, Prisma.OrganizationUncheckedUpdateWithoutProductsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProductsInput, Prisma.OrganizationUncheckedCreateWithoutProductsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutProductsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutProductsInput, Prisma.OrganizationUncheckedUpdateWithoutProductsInput>
+}
+
+export type OrganizationUpdateWithoutProductsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutProductsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutWarehousesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutWarehousesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutWarehousesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWarehousesInput, Prisma.OrganizationUncheckedCreateWithoutWarehousesInput>
+}
+
+export type OrganizationUpsertWithoutWarehousesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutWarehousesInput, Prisma.OrganizationUncheckedUpdateWithoutWarehousesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWarehousesInput, Prisma.OrganizationUncheckedCreateWithoutWarehousesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutWarehousesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutWarehousesInput, Prisma.OrganizationUncheckedUpdateWithoutWarehousesInput>
+}
+
+export type OrganizationUpdateWithoutWarehousesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutWarehousesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutReservationsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutReservationsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutReservationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReservationsInput, Prisma.OrganizationUncheckedCreateWithoutReservationsInput>
+}
+
+export type OrganizationUpsertWithoutReservationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutReservationsInput, Prisma.OrganizationUncheckedUpdateWithoutReservationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReservationsInput, Prisma.OrganizationUncheckedCreateWithoutReservationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutReservationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutReservationsInput, Prisma.OrganizationUncheckedUpdateWithoutReservationsInput>
+}
+
+export type OrganizationUpdateWithoutReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCustomersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCustomersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCustomersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCustomersInput>
+}
+
+export type OrganizationUpsertWithoutCustomersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCustomersInput, Prisma.OrganizationUncheckedUpdateWithoutCustomersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCustomersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCustomersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCustomersInput, Prisma.OrganizationUncheckedUpdateWithoutCustomersInput>
+}
+
+export type OrganizationUpdateWithoutCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutSalesOrdersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutSalesOrdersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutSalesOrdersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
+}
+
+export type OrganizationUpsertWithoutSalesOrdersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutSalesOrdersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedCreateWithoutSalesOrdersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutSalesOrdersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSalesOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutSalesOrdersInput>
+}
+
+export type OrganizationUpdateWithoutSalesOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutSalesOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutSuppliersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutSuppliersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutSuppliersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
+}
+
+export type OrganizationUpsertWithoutSuppliersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSuppliersInput, Prisma.OrganizationUncheckedUpdateWithoutSuppliersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSuppliersInput, Prisma.OrganizationUncheckedCreateWithoutSuppliersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutSuppliersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSuppliersInput, Prisma.OrganizationUncheckedUpdateWithoutSuppliersInput>
+}
+
+export type OrganizationUpdateWithoutSuppliersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutSuppliersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPurchaseOrdersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPurchaseOrdersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPurchaseOrdersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
+}
+
+export type OrganizationUpsertWithoutPurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrdersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPurchaseOrdersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type OrganizationUpdateWithoutPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutGoodsReceivedNotesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutGoodsReceivedNotesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
+}
+
+export type OrganizationUpsertWithoutGoodsReceivedNotesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedCreateWithoutGoodsReceivedNotesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutGoodsReceivedNotesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutGoodsReceivedNotesInput, Prisma.OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput>
+}
+
+export type OrganizationUpdateWithoutGoodsReceivedNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutGoodsReceivedNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutSubscriptionInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutSubscriptionInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutSubscriptionInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionInput>
+}
+
+export type OrganizationUpsertWithoutSubscriptionInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSubscriptionInput, Prisma.OrganizationUncheckedUpdateWithoutSubscriptionInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutSubscriptionInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSubscriptionInput, Prisma.OrganizationUncheckedUpdateWithoutSubscriptionInput>
+}
+
+export type OrganizationUpdateWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCheckoutAttemptsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCheckoutAttemptsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCheckoutAttemptsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptsInput>
+}
+
+export type OrganizationUpsertWithoutCheckoutAttemptsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCheckoutAttemptsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptsInput>
+}
+
+export type OrganizationUpdateWithoutCheckoutAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCheckoutAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCheckoutAttemptReconciliationsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCheckoutAttemptReconciliationsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCheckoutAttemptReconciliationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptReconciliationsInput>
+}
+
+export type OrganizationUpsertWithoutCheckoutAttemptReconciliationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptReconciliationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedCreateWithoutCheckoutAttemptReconciliationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCheckoutAttemptReconciliationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckoutAttemptReconciliationsInput, Prisma.OrganizationUncheckedUpdateWithoutCheckoutAttemptReconciliationsInput>
+}
+
+export type OrganizationUpdateWithoutCheckoutAttemptReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCheckoutAttemptReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPaymentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPaymentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPaymentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPaymentsInput, Prisma.OrganizationUncheckedCreateWithoutPaymentsInput>
+}
+
+export type OrganizationUpsertWithoutPaymentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPaymentsInput, Prisma.OrganizationUncheckedUpdateWithoutPaymentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPaymentsInput, Prisma.OrganizationUncheckedCreateWithoutPaymentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPaymentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPaymentsInput, Prisma.OrganizationUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type OrganizationUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPurchaseRequisitionsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPurchaseRequisitionsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPurchaseRequisitionsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseRequisitionsInput>
+}
+
+export type OrganizationUpsertWithoutPurchaseRequisitionsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseRequisitionsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseRequisitionsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPurchaseRequisitionsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseRequisitionsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseRequisitionsInput>
+}
+
+export type OrganizationUpdateWithoutPurchaseRequisitionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPurchaseRequisitionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPurchaseReturnsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPurchaseReturnsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPurchaseReturnsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseReturnsInput>
+}
+
+export type OrganizationUpsertWithoutPurchaseReturnsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseReturnsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseReturnsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPurchaseReturnsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseReturnsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseReturnsInput>
+}
+
+export type OrganizationUpdateWithoutPurchaseReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPurchaseReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutFulfillmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutFulfillmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutFulfillmentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedCreateWithoutFulfillmentsInput>
+}
+
+export type OrganizationUpsertWithoutFulfillmentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedUpdateWithoutFulfillmentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedCreateWithoutFulfillmentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutFulfillmentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutFulfillmentsInput, Prisma.OrganizationUncheckedUpdateWithoutFulfillmentsInput>
+}
+
+export type OrganizationUpdateWithoutFulfillmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutFulfillmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutStockTransfersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutStockTransfersInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutStockTransfersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockTransfersInput, Prisma.OrganizationUncheckedCreateWithoutStockTransfersInput>
+}
+
+export type OrganizationUpsertWithoutStockTransfersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockTransfersInput, Prisma.OrganizationUncheckedUpdateWithoutStockTransfersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockTransfersInput, Prisma.OrganizationUncheckedCreateWithoutStockTransfersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutStockTransfersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockTransfersInput, Prisma.OrganizationUncheckedUpdateWithoutStockTransfersInput>
+}
+
+export type OrganizationUpdateWithoutStockTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutStockTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutStockCountsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutStockCountsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutStockCountsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockCountsInput, Prisma.OrganizationUncheckedCreateWithoutStockCountsInput>
+}
+
+export type OrganizationUpsertWithoutStockCountsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockCountsInput, Prisma.OrganizationUncheckedUpdateWithoutStockCountsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockCountsInput, Prisma.OrganizationUncheckedCreateWithoutStockCountsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutStockCountsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockCountsInput, Prisma.OrganizationUncheckedUpdateWithoutStockCountsInput>
+}
+
+export type OrganizationUpdateWithoutStockCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutStockCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutStockAdjustmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutStockAdjustmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyCode?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutStockAdjustmentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutStockAdjustmentsInput>
+}
+
+export type OrganizationUpsertWithoutStockAdjustmentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedUpdateWithoutStockAdjustmentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutStockAdjustmentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutStockAdjustmentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutStockAdjustmentsInput, Prisma.OrganizationUncheckedUpdateWithoutStockAdjustmentsInput>
+}
+
+export type OrganizationUpdateWithoutStockAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutStockAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutOrganizationNestedInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutBaseCurrencyInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutBaseCurrencyInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
+  baseCurrencyLockedAt?: Date | string | null
+  timezone?: string
+  invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
+  accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
+  approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutOrganizationInput
+  apLedgerEntries?: Prisma.ApLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBaseCurrencyInput = {
@@ -5090,51 +6334,53 @@ export type OrganizationScalarWhereInput = {
   id?: Prisma.StringFilter<"Organization"> | string
   name?: Prisma.StringFilter<"Organization"> | string
   slug?: Prisma.StringFilter<"Organization"> | string
-  stripeCustomerId?: Prisma.StringNullableFilter<"Organization"> | string | null
   status?: Prisma.EnumOrganizationStatusFilter<"Organization"> | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  stripeCustomerId?: Prisma.StringNullableFilter<"Organization"> | string | null
   baseCurrencyCode?: Prisma.StringNullableFilter<"Organization"> | string | null
   baseCurrencyLockedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
   timezone?: Prisma.StringFilter<"Organization"> | string
   invoiceQtyTolerancePct?: Prisma.DecimalFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFilter<"Organization"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFilter<"Organization"> | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
 }
 
 export type OrganizationCreateWithoutExchangeRatesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
   supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
@@ -5145,41 +6391,45 @@ export type OrganizationCreateWithoutExchangeRatesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutExchangeRatesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
   supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5190,6 +6440,8 @@ export type OrganizationUncheckedCreateWithoutExchangeRatesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutExchangeRatesInput = {
@@ -5212,35 +6464,37 @@ export type OrganizationUpdateWithoutExchangeRatesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
   supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
@@ -5251,41 +6505,45 @@ export type OrganizationUpdateWithoutExchangeRatesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutExchangeRatesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
   supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5296,41 +6554,45 @@ export type OrganizationUncheckedUpdateWithoutExchangeRatesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAccountingPeriodsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
   supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
@@ -5341,41 +6603,45 @@ export type OrganizationCreateWithoutAccountingPeriodsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAccountingPeriodsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
   supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5386,6 +6652,8 @@ export type OrganizationUncheckedCreateWithoutAccountingPeriodsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAccountingPeriodsInput = {
@@ -5408,35 +6676,37 @@ export type OrganizationUpdateWithoutAccountingPeriodsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
   supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
@@ -5447,41 +6717,45 @@ export type OrganizationUpdateWithoutAccountingPeriodsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAccountingPeriodsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
   supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5492,41 +6766,45 @@ export type OrganizationUncheckedUpdateWithoutAccountingPeriodsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutApprovalThresholdsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutOrganizationInput
@@ -5537,41 +6815,45 @@ export type OrganizationCreateWithoutApprovalThresholdsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutApprovalThresholdsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5582,6 +6864,8 @@ export type OrganizationUncheckedCreateWithoutApprovalThresholdsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutApprovalThresholdsInput = {
@@ -5604,35 +6888,37 @@ export type OrganizationUpdateWithoutApprovalThresholdsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutOrganizationNestedInput
@@ -5643,41 +6929,45 @@ export type OrganizationUpdateWithoutApprovalThresholdsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutApprovalThresholdsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5688,41 +6978,45 @@ export type OrganizationUncheckedUpdateWithoutApprovalThresholdsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSupplierInvoicesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -5733,41 +7027,45 @@ export type OrganizationCreateWithoutSupplierInvoicesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSupplierInvoicesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5778,6 +7076,8 @@ export type OrganizationUncheckedCreateWithoutSupplierInvoicesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSupplierInvoicesInput = {
@@ -5800,35 +7100,37 @@ export type OrganizationUpdateWithoutSupplierInvoicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -5839,41 +7141,45 @@ export type OrganizationUpdateWithoutSupplierInvoicesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSupplierInvoicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5884,41 +7190,45 @@ export type OrganizationUncheckedUpdateWithoutSupplierInvoicesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutApLedgerEntriesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -5929,41 +7239,45 @@ export type OrganizationCreateWithoutApLedgerEntriesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutApLedgerEntriesInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5974,6 +7288,8 @@ export type OrganizationUncheckedCreateWithoutApLedgerEntriesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutApLedgerEntriesInput = {
@@ -5996,35 +7312,37 @@ export type OrganizationUpdateWithoutApLedgerEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -6035,41 +7353,45 @@ export type OrganizationUpdateWithoutApLedgerEntriesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutApLedgerEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6080,41 +7402,45 @@ export type OrganizationUncheckedUpdateWithoutApLedgerEntriesInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSupplierPaymentsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -6125,41 +7451,45 @@ export type OrganizationCreateWithoutSupplierPaymentsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSupplierPaymentsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6170,6 +7500,8 @@ export type OrganizationUncheckedCreateWithoutSupplierPaymentsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSupplierPaymentsInput = {
@@ -6192,35 +7524,37 @@ export type OrganizationUpdateWithoutSupplierPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -6231,41 +7565,45 @@ export type OrganizationUpdateWithoutSupplierPaymentsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSupplierPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6276,41 +7614,45 @@ export type OrganizationUncheckedUpdateWithoutSupplierPaymentsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentReversalsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -6321,41 +7663,45 @@ export type OrganizationCreateWithoutPaymentReversalsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentReversalsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6366,6 +7712,8 @@ export type OrganizationUncheckedCreateWithoutPaymentReversalsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentReversalsInput = {
@@ -6388,35 +7736,37 @@ export type OrganizationUpdateWithoutPaymentReversalsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -6427,41 +7777,45 @@ export type OrganizationUpdateWithoutPaymentReversalsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentReversalsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6472,41 +7826,45 @@ export type OrganizationUncheckedUpdateWithoutPaymentReversalsInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInventoryCostLayersInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -6517,41 +7875,45 @@ export type OrganizationCreateWithoutInventoryCostLayersInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInventoryCostLayersInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6562,6 +7924,8 @@ export type OrganizationUncheckedCreateWithoutInventoryCostLayersInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInventoryCostLayersInput = {
@@ -6584,35 +7948,37 @@ export type OrganizationUpdateWithoutInventoryCostLayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -6623,41 +7989,45 @@ export type OrganizationUpdateWithoutInventoryCostLayersInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInventoryCostLayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6668,41 +8038,45 @@ export type OrganizationUncheckedUpdateWithoutInventoryCostLayersInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInventoryCostEventsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -6713,41 +8087,45 @@ export type OrganizationCreateWithoutInventoryCostEventsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInventoryCostEventsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6758,6 +8136,8 @@ export type OrganizationUncheckedCreateWithoutInventoryCostEventsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInventoryCostEventsInput = {
@@ -6780,35 +8160,37 @@ export type OrganizationUpdateWithoutInventoryCostEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -6819,41 +8201,45 @@ export type OrganizationUpdateWithoutInventoryCostEventsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInventoryCostEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6864,41 +8250,45 @@ export type OrganizationUncheckedUpdateWithoutInventoryCostEventsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutFifoConsumptionsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -6909,41 +8299,45 @@ export type OrganizationCreateWithoutFifoConsumptionsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutFifoConsumptionsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6954,6 +8348,8 @@ export type OrganizationUncheckedCreateWithoutFifoConsumptionsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutFifoConsumptionsInput = {
@@ -6976,35 +8372,37 @@ export type OrganizationUpdateWithoutFifoConsumptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -7015,41 +8413,45 @@ export type OrganizationUpdateWithoutFifoConsumptionsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutFifoConsumptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7060,41 +8462,45 @@ export type OrganizationUncheckedUpdateWithoutFifoConsumptionsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutLandedCostDocumentsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  baseCurrency?: Prisma.CurrencyCreateNestedOneWithoutOrganizationsAsBaseInput
   checkoutAttempts?: Prisma.CheckoutAttemptCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdCreateNestedManyWithoutOrganizationInput
@@ -7105,41 +8511,45 @@ export type OrganizationCreateWithoutLandedCostDocumentsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutOrganizationInput
   inventoryCostEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutLandedCostDocumentsInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyCode?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutOrganizationInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
   warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutOrganizationInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedCreateNestedManyWithoutOrganizationInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.SubscriptionPaymentUncheckedCreateNestedManyWithoutOrganizationInput
-  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrganizationInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedCreateNestedManyWithoutOrganizationInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedCreateNestedManyWithoutOrganizationInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
-  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockTransfers?: Prisma.StockTransferUncheckedCreateNestedManyWithoutOrganizationInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
   stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutOrganizationInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrganizationInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedCreateNestedManyWithoutOrganizationInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7150,6 +8560,8 @@ export type OrganizationUncheckedCreateWithoutLandedCostDocumentsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutOrganizationInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutOrganizationInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutLandedCostDocumentsInput = {
@@ -7172,35 +8584,37 @@ export type OrganizationUpdateWithoutLandedCostDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  baseCurrency?: Prisma.CurrencyUpdateOneWithoutOrganizationsAsBaseNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -7211,41 +8625,45 @@ export type OrganizationUpdateWithoutLandedCostDocumentsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUpdateManyWithoutOrganizationNestedInput
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLandedCostDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7256,55 +8674,59 @@ export type OrganizationUncheckedUpdateWithoutLandedCostDocumentsInput = {
   inventoryCostLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyBaseCurrencyInput = {
   id?: string
   name: string
   slug: string
-  stripeCustomerId?: string | null
   status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeCustomerId?: string | null
   baseCurrencyLockedAt?: Date | string | null
   timezone?: string
   invoiceQtyTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: $Enums.LandedCostAllocationMethod
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type OrganizationUpdateWithoutBaseCurrencyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUpdateManyWithoutOrganizationNestedInput
@@ -7316,40 +8738,44 @@ export type OrganizationUpdateWithoutBaseCurrencyInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBaseCurrencyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutOrganizationNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
   warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutOrganizationNestedInput
-  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttempts?: Prisma.CheckoutAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
   checkoutAttemptReconciliations?: Prisma.CheckoutAttemptReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.SubscriptionPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
-  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrganizationNestedInput
-  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseRequisitions?: Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutOrganizationNestedInput
   purchaseReturns?: Prisma.PurchaseReturnUncheckedUpdateManyWithoutOrganizationNestedInput
-  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
-  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockTransfers?: Prisma.StockTransferUncheckedUpdateManyWithoutOrganizationNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutOrganizationNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrganizationNestedInput
   accountingPeriods?: Prisma.AccountingPeriodUncheckedUpdateManyWithoutOrganizationNestedInput
   approvalThresholds?: Prisma.InvoiceApprovalThresholdUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7361,21 +8787,23 @@ export type OrganizationUncheckedUpdateWithoutBaseCurrencyInput = {
   inventoryCostEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutOrganizationNestedInput
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutOrganizationNestedInput
   landedCostDocuments?: Prisma.LandedCostDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  goodsReceivedNotes?: Prisma.GoodsReceivedNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.OrganizationSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateManyWithoutBaseCurrencyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseCurrencyLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceQtyTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   invoicePriceTolerancePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   defaultLandedCostMethod?: Prisma.EnumLandedCostAllocationMethodFieldUpdateOperationsInput | $Enums.LandedCostAllocationMethod
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -7386,22 +8814,25 @@ export type OrganizationUncheckedUpdateManyWithoutBaseCurrencyInput = {
 export type OrganizationCountOutputType = {
   memberships: number
   roles: number
+  invitations: number
+  auditLogs: number
+  categories: number
   products: number
   warehouses: number
+  reservations: number
+  suppliers: number
+  purchaseOrders: number
+  customers: number
+  salesOrders: number
   checkoutAttempts: number
   checkoutAttemptReconciliations: number
   payments: number
-  suppliers: number
-  purchaseOrders: number
   purchaseRequisitions: number
   purchaseReturns: number
-  goodsReceivedNotes: number
-  salesOrders: number
   fulfillments: number
   stockTransfers: number
   stockAdjustments: number
   stockCounts: number
-  auditLogs: number
   exchangeRates: number
   accountingPeriods: number
   approvalThresholds: number
@@ -7413,27 +8844,31 @@ export type OrganizationCountOutputType = {
   inventoryCostEvents: number
   fifoConsumptions: number
   landedCostDocuments: number
+  goodsReceivedNotes: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | OrganizationCountOutputTypeCountMembershipsArgs
   roles?: boolean | OrganizationCountOutputTypeCountRolesArgs
+  invitations?: boolean | OrganizationCountOutputTypeCountInvitationsArgs
+  auditLogs?: boolean | OrganizationCountOutputTypeCountAuditLogsArgs
+  categories?: boolean | OrganizationCountOutputTypeCountCategoriesArgs
   products?: boolean | OrganizationCountOutputTypeCountProductsArgs
   warehouses?: boolean | OrganizationCountOutputTypeCountWarehousesArgs
+  reservations?: boolean | OrganizationCountOutputTypeCountReservationsArgs
+  suppliers?: boolean | OrganizationCountOutputTypeCountSuppliersArgs
+  purchaseOrders?: boolean | OrganizationCountOutputTypeCountPurchaseOrdersArgs
+  customers?: boolean | OrganizationCountOutputTypeCountCustomersArgs
+  salesOrders?: boolean | OrganizationCountOutputTypeCountSalesOrdersArgs
   checkoutAttempts?: boolean | OrganizationCountOutputTypeCountCheckoutAttemptsArgs
   checkoutAttemptReconciliations?: boolean | OrganizationCountOutputTypeCountCheckoutAttemptReconciliationsArgs
   payments?: boolean | OrganizationCountOutputTypeCountPaymentsArgs
-  suppliers?: boolean | OrganizationCountOutputTypeCountSuppliersArgs
-  purchaseOrders?: boolean | OrganizationCountOutputTypeCountPurchaseOrdersArgs
   purchaseRequisitions?: boolean | OrganizationCountOutputTypeCountPurchaseRequisitionsArgs
   purchaseReturns?: boolean | OrganizationCountOutputTypeCountPurchaseReturnsArgs
-  goodsReceivedNotes?: boolean | OrganizationCountOutputTypeCountGoodsReceivedNotesArgs
-  salesOrders?: boolean | OrganizationCountOutputTypeCountSalesOrdersArgs
   fulfillments?: boolean | OrganizationCountOutputTypeCountFulfillmentsArgs
   stockTransfers?: boolean | OrganizationCountOutputTypeCountStockTransfersArgs
   stockAdjustments?: boolean | OrganizationCountOutputTypeCountStockAdjustmentsArgs
   stockCounts?: boolean | OrganizationCountOutputTypeCountStockCountsArgs
-  auditLogs?: boolean | OrganizationCountOutputTypeCountAuditLogsArgs
   exchangeRates?: boolean | OrganizationCountOutputTypeCountExchangeRatesArgs
   accountingPeriods?: boolean | OrganizationCountOutputTypeCountAccountingPeriodsArgs
   approvalThresholds?: boolean | OrganizationCountOutputTypeCountApprovalThresholdsArgs
@@ -7445,6 +8880,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   inventoryCostEvents?: boolean | OrganizationCountOutputTypeCountInventoryCostEventsArgs
   fifoConsumptions?: boolean | OrganizationCountOutputTypeCountFifoConsumptionsArgs
   landedCostDocuments?: boolean | OrganizationCountOutputTypeCountLandedCostDocumentsArgs
+  goodsReceivedNotes?: boolean | OrganizationCountOutputTypeCountGoodsReceivedNotesArgs
 }
 
 /**
@@ -7474,6 +8910,27 @@ export type OrganizationCountOutputTypeCountRolesArgs<ExtArgs extends runtime.Ty
 /**
  * OrganizationCountOutputType without action
  */
+export type OrganizationCountOutputTypeCountInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvitationWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CategoryWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
 export type OrganizationCountOutputTypeCountProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProductWhereInput
 }
@@ -7483,6 +8940,41 @@ export type OrganizationCountOutputTypeCountProductsArgs<ExtArgs extends runtime
  */
 export type OrganizationCountOutputTypeCountWarehousesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.WarehouseWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReservationWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountSuppliersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountSalesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalesOrderWhereInput
 }
 
 /**
@@ -7509,20 +9001,6 @@ export type OrganizationCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime
 /**
  * OrganizationCountOutputType without action
  */
-export type OrganizationCountOutputTypeCountSuppliersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SupplierWhereInput
-}
-
-/**
- * OrganizationCountOutputType without action
- */
-export type OrganizationCountOutputTypeCountPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PurchaseOrderWhereInput
-}
-
-/**
- * OrganizationCountOutputType without action
- */
 export type OrganizationCountOutputTypeCountPurchaseRequisitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PurchaseRequisitionWhereInput
 }
@@ -7532,20 +9010,6 @@ export type OrganizationCountOutputTypeCountPurchaseRequisitionsArgs<ExtArgs ext
  */
 export type OrganizationCountOutputTypeCountPurchaseReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PurchaseReturnWhereInput
-}
-
-/**
- * OrganizationCountOutputType without action
- */
-export type OrganizationCountOutputTypeCountGoodsReceivedNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.GoodsReceivedNoteWhereInput
-}
-
-/**
- * OrganizationCountOutputType without action
- */
-export type OrganizationCountOutputTypeCountSalesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SalesOrderWhereInput
 }
 
 /**
@@ -7574,13 +9038,6 @@ export type OrganizationCountOutputTypeCountStockAdjustmentsArgs<ExtArgs extends
  */
 export type OrganizationCountOutputTypeCountStockCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StockCountWhereInput
-}
-
-/**
- * OrganizationCountOutputType without action
- */
-export type OrganizationCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AuditLogWhereInput
 }
 
 /**
@@ -7660,41 +9117,50 @@ export type OrganizationCountOutputTypeCountLandedCostDocumentsArgs<ExtArgs exte
   where?: Prisma.LandedCostDocumentWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountGoodsReceivedNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoodsReceivedNoteWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   slug?: boolean
-  stripeCustomerId?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  stripeCustomerId?: boolean
   baseCurrencyCode?: boolean
   baseCurrencyLockedAt?: boolean
   timezone?: boolean
   invoiceQtyTolerancePct?: boolean
   invoicePriceTolerancePct?: boolean
   defaultLandedCostMethod?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  baseCurrency?: boolean | Prisma.Organization$baseCurrencyArgs<ExtArgs>
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
   roles?: boolean | Prisma.Organization$rolesArgs<ExtArgs>
+  invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
+  categories?: boolean | Prisma.Organization$categoriesArgs<ExtArgs>
   products?: boolean | Prisma.Organization$productsArgs<ExtArgs>
   warehouses?: boolean | Prisma.Organization$warehousesArgs<ExtArgs>
-  subscription?: boolean | Prisma.Organization$subscriptionArgs<ExtArgs>
+  reservations?: boolean | Prisma.Organization$reservationsArgs<ExtArgs>
+  suppliers?: boolean | Prisma.Organization$suppliersArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Organization$purchaseOrdersArgs<ExtArgs>
+  customers?: boolean | Prisma.Organization$customersArgs<ExtArgs>
+  salesOrders?: boolean | Prisma.Organization$salesOrdersArgs<ExtArgs>
+  baseCurrency?: boolean | Prisma.Organization$baseCurrencyArgs<ExtArgs>
   checkoutAttempts?: boolean | Prisma.Organization$checkoutAttemptsArgs<ExtArgs>
   checkoutAttemptReconciliations?: boolean | Prisma.Organization$checkoutAttemptReconciliationsArgs<ExtArgs>
   payments?: boolean | Prisma.Organization$paymentsArgs<ExtArgs>
-  suppliers?: boolean | Prisma.Organization$suppliersArgs<ExtArgs>
-  purchaseOrders?: boolean | Prisma.Organization$purchaseOrdersArgs<ExtArgs>
   purchaseRequisitions?: boolean | Prisma.Organization$purchaseRequisitionsArgs<ExtArgs>
   purchaseReturns?: boolean | Prisma.Organization$purchaseReturnsArgs<ExtArgs>
-  goodsReceivedNotes?: boolean | Prisma.Organization$goodsReceivedNotesArgs<ExtArgs>
-  salesOrders?: boolean | Prisma.Organization$salesOrdersArgs<ExtArgs>
   fulfillments?: boolean | Prisma.Organization$fulfillmentsArgs<ExtArgs>
   stockTransfers?: boolean | Prisma.Organization$stockTransfersArgs<ExtArgs>
   stockAdjustments?: boolean | Prisma.Organization$stockAdjustmentsArgs<ExtArgs>
   stockCounts?: boolean | Prisma.Organization$stockCountsArgs<ExtArgs>
-  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
   exchangeRates?: boolean | Prisma.Organization$exchangeRatesArgs<ExtArgs>
   accountingPeriods?: boolean | Prisma.Organization$accountingPeriodsArgs<ExtArgs>
   approvalThresholds?: boolean | Prisma.Organization$approvalThresholdsArgs<ExtArgs>
@@ -7706,6 +9172,8 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   inventoryCostEvents?: boolean | Prisma.Organization$inventoryCostEventsArgs<ExtArgs>
   fifoConsumptions?: boolean | Prisma.Organization$fifoConsumptionsArgs<ExtArgs>
   landedCostDocuments?: boolean | Prisma.Organization$landedCostDocumentsArgs<ExtArgs>
+  goodsReceivedNotes?: boolean | Prisma.Organization$goodsReceivedNotesArgs<ExtArgs>
+  subscription?: boolean | Prisma.Organization$subscriptionArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -7713,16 +9181,16 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   name?: boolean
   slug?: boolean
-  stripeCustomerId?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  stripeCustomerId?: boolean
   baseCurrencyCode?: boolean
   baseCurrencyLockedAt?: boolean
   timezone?: boolean
   invoiceQtyTolerancePct?: boolean
   invoicePriceTolerancePct?: boolean
   defaultLandedCostMethod?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
   baseCurrency?: boolean | Prisma.Organization$baseCurrencyArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -7730,16 +9198,16 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   name?: boolean
   slug?: boolean
-  stripeCustomerId?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  stripeCustomerId?: boolean
   baseCurrencyCode?: boolean
   baseCurrencyLockedAt?: boolean
   timezone?: boolean
   invoiceQtyTolerancePct?: boolean
   invoicePriceTolerancePct?: boolean
   defaultLandedCostMethod?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
   baseCurrency?: boolean | Prisma.Organization$baseCurrencyArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -7747,40 +9215,42 @@ export type OrganizationSelectScalar = {
   id?: boolean
   name?: boolean
   slug?: boolean
-  stripeCustomerId?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  stripeCustomerId?: boolean
   baseCurrencyCode?: boolean
   baseCurrencyLockedAt?: boolean
   timezone?: boolean
   invoiceQtyTolerancePct?: boolean
   invoicePriceTolerancePct?: boolean
   defaultLandedCostMethod?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "stripeCustomerId" | "status" | "baseCurrencyCode" | "baseCurrencyLockedAt" | "timezone" | "invoiceQtyTolerancePct" | "invoicePriceTolerancePct" | "defaultLandedCostMethod" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "status" | "createdAt" | "updatedAt" | "stripeCustomerId" | "baseCurrencyCode" | "baseCurrencyLockedAt" | "timezone" | "invoiceQtyTolerancePct" | "invoicePriceTolerancePct" | "defaultLandedCostMethod", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  baseCurrency?: boolean | Prisma.Organization$baseCurrencyArgs<ExtArgs>
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
   roles?: boolean | Prisma.Organization$rolesArgs<ExtArgs>
+  invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
+  categories?: boolean | Prisma.Organization$categoriesArgs<ExtArgs>
   products?: boolean | Prisma.Organization$productsArgs<ExtArgs>
   warehouses?: boolean | Prisma.Organization$warehousesArgs<ExtArgs>
-  subscription?: boolean | Prisma.Organization$subscriptionArgs<ExtArgs>
+  reservations?: boolean | Prisma.Organization$reservationsArgs<ExtArgs>
+  suppliers?: boolean | Prisma.Organization$suppliersArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Organization$purchaseOrdersArgs<ExtArgs>
+  customers?: boolean | Prisma.Organization$customersArgs<ExtArgs>
+  salesOrders?: boolean | Prisma.Organization$salesOrdersArgs<ExtArgs>
+  baseCurrency?: boolean | Prisma.Organization$baseCurrencyArgs<ExtArgs>
   checkoutAttempts?: boolean | Prisma.Organization$checkoutAttemptsArgs<ExtArgs>
   checkoutAttemptReconciliations?: boolean | Prisma.Organization$checkoutAttemptReconciliationsArgs<ExtArgs>
   payments?: boolean | Prisma.Organization$paymentsArgs<ExtArgs>
-  suppliers?: boolean | Prisma.Organization$suppliersArgs<ExtArgs>
-  purchaseOrders?: boolean | Prisma.Organization$purchaseOrdersArgs<ExtArgs>
   purchaseRequisitions?: boolean | Prisma.Organization$purchaseRequisitionsArgs<ExtArgs>
   purchaseReturns?: boolean | Prisma.Organization$purchaseReturnsArgs<ExtArgs>
-  goodsReceivedNotes?: boolean | Prisma.Organization$goodsReceivedNotesArgs<ExtArgs>
-  salesOrders?: boolean | Prisma.Organization$salesOrdersArgs<ExtArgs>
   fulfillments?: boolean | Prisma.Organization$fulfillmentsArgs<ExtArgs>
   stockTransfers?: boolean | Prisma.Organization$stockTransfersArgs<ExtArgs>
   stockAdjustments?: boolean | Prisma.Organization$stockAdjustmentsArgs<ExtArgs>
   stockCounts?: boolean | Prisma.Organization$stockCountsArgs<ExtArgs>
-  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
   exchangeRates?: boolean | Prisma.Organization$exchangeRatesArgs<ExtArgs>
   accountingPeriods?: boolean | Prisma.Organization$accountingPeriodsArgs<ExtArgs>
   approvalThresholds?: boolean | Prisma.Organization$approvalThresholdsArgs<ExtArgs>
@@ -7792,6 +9262,8 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   inventoryCostEvents?: boolean | Prisma.Organization$inventoryCostEventsArgs<ExtArgs>
   fifoConsumptions?: boolean | Prisma.Organization$fifoConsumptionsArgs<ExtArgs>
   landedCostDocuments?: boolean | Prisma.Organization$landedCostDocumentsArgs<ExtArgs>
+  goodsReceivedNotes?: boolean | Prisma.Organization$goodsReceivedNotesArgs<ExtArgs>
+  subscription?: boolean | Prisma.Organization$subscriptionArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7804,26 +9276,28 @@ export type OrganizationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Organization"
   objects: {
-    baseCurrency: Prisma.$CurrencyPayload<ExtArgs> | null
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     roles: Prisma.$RolePayload<ExtArgs>[]
+    invitations: Prisma.$InvitationPayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    categories: Prisma.$CategoryPayload<ExtArgs>[]
     products: Prisma.$ProductPayload<ExtArgs>[]
     warehouses: Prisma.$WarehousePayload<ExtArgs>[]
-    subscription: Prisma.$OrganizationSubscriptionPayload<ExtArgs> | null
+    reservations: Prisma.$ReservationPayload<ExtArgs>[]
+    suppliers: Prisma.$SupplierPayload<ExtArgs>[]
+    purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
+    customers: Prisma.$CustomerPayload<ExtArgs>[]
+    salesOrders: Prisma.$SalesOrderPayload<ExtArgs>[]
+    baseCurrency: Prisma.$CurrencyPayload<ExtArgs> | null
     checkoutAttempts: Prisma.$CheckoutAttemptPayload<ExtArgs>[]
     checkoutAttemptReconciliations: Prisma.$CheckoutAttemptReconciliationPayload<ExtArgs>[]
     payments: Prisma.$SubscriptionPaymentPayload<ExtArgs>[]
-    suppliers: Prisma.$SupplierPayload<ExtArgs>[]
-    purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
     purchaseRequisitions: Prisma.$PurchaseRequisitionPayload<ExtArgs>[]
     purchaseReturns: Prisma.$PurchaseReturnPayload<ExtArgs>[]
-    goodsReceivedNotes: Prisma.$GoodsReceivedNotePayload<ExtArgs>[]
-    salesOrders: Prisma.$SalesOrderPayload<ExtArgs>[]
     fulfillments: Prisma.$FulfillmentPayload<ExtArgs>[]
     stockTransfers: Prisma.$StockTransferPayload<ExtArgs>[]
     stockAdjustments: Prisma.$StockAdjustmentPayload<ExtArgs>[]
     stockCounts: Prisma.$StockCountPayload<ExtArgs>[]
-    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     exchangeRates: Prisma.$ExchangeRatePayload<ExtArgs>[]
     accountingPeriods: Prisma.$AccountingPeriodPayload<ExtArgs>[]
     approvalThresholds: Prisma.$InvoiceApprovalThresholdPayload<ExtArgs>[]
@@ -7835,21 +9309,23 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     inventoryCostEvents: Prisma.$InventoryCostEventPayload<ExtArgs>[]
     fifoConsumptions: Prisma.$FifoConsumptionPayload<ExtArgs>[]
     landedCostDocuments: Prisma.$LandedCostDocumentPayload<ExtArgs>[]
+    goodsReceivedNotes: Prisma.$GoodsReceivedNotePayload<ExtArgs>[]
+    subscription: Prisma.$OrganizationSubscriptionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     slug: string
-    stripeCustomerId: string | null
     status: $Enums.OrganizationStatus
+    createdAt: Date
+    updatedAt: Date
+    stripeCustomerId: string | null
     baseCurrencyCode: string | null
     baseCurrencyLockedAt: Date | null
     timezone: string
     invoiceQtyTolerancePct: runtime.Decimal
     invoicePriceTolerancePct: runtime.Decimal
     defaultLandedCostMethod: $Enums.LandedCostAllocationMethod
-    createdAt: Date
-    updatedAt: Date
   }, ExtArgs["result"]["organization"]>
   composites: {}
 }
@@ -8244,26 +9720,28 @@ readonly fields: OrganizationFieldRefs;
  */
 export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  baseCurrency<T extends Prisma.Organization$baseCurrencyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$baseCurrencyArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   memberships<T extends Prisma.Organization$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roles<T extends Prisma.Organization$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invitations<T extends Prisma.Organization$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.Organization$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  categories<T extends Prisma.Organization$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.Organization$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   warehouses<T extends Prisma.Organization$warehousesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$warehousesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  subscription<T extends Prisma.Organization$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$subscriptionArgs<ExtArgs>>): Prisma.Prisma__OrganizationSubscriptionClient<runtime.Types.Result.GetResult<Prisma.$OrganizationSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reservations<T extends Prisma.Organization$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  suppliers<T extends Prisma.Organization$suppliersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$suppliersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrders<T extends Prisma.Organization$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customers<T extends Prisma.Organization$customersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$customersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  salesOrders<T extends Prisma.Organization$salesOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$salesOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  baseCurrency<T extends Prisma.Organization$baseCurrencyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$baseCurrencyArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   checkoutAttempts<T extends Prisma.Organization$checkoutAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$checkoutAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckoutAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   checkoutAttemptReconciliations<T extends Prisma.Organization$checkoutAttemptReconciliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$checkoutAttemptReconciliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckoutAttemptReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Organization$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  suppliers<T extends Prisma.Organization$suppliersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$suppliersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  purchaseOrders<T extends Prisma.Organization$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   purchaseRequisitions<T extends Prisma.Organization$purchaseRequisitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$purchaseRequisitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   purchaseReturns<T extends Prisma.Organization$purchaseReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$purchaseReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  goodsReceivedNotes<T extends Prisma.Organization$goodsReceivedNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$goodsReceivedNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  salesOrders<T extends Prisma.Organization$salesOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$salesOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fulfillments<T extends Prisma.Organization$fulfillmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$fulfillmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FulfillmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockTransfers<T extends Prisma.Organization$stockTransfersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$stockTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockAdjustments<T extends Prisma.Organization$stockAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$stockAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockCounts<T extends Prisma.Organization$stockCountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$stockCountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  auditLogs<T extends Prisma.Organization$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exchangeRates<T extends Prisma.Organization$exchangeRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$exchangeRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExchangeRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accountingPeriods<T extends Prisma.Organization$accountingPeriodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$accountingPeriodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountingPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvalThresholds<T extends Prisma.Organization$approvalThresholdsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$approvalThresholdsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceApprovalThresholdPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8275,6 +9753,8 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   inventoryCostEvents<T extends Prisma.Organization$inventoryCostEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$inventoryCostEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryCostEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fifoConsumptions<T extends Prisma.Organization$fifoConsumptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$fifoConsumptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FifoConsumptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   landedCostDocuments<T extends Prisma.Organization$landedCostDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$landedCostDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LandedCostDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  goodsReceivedNotes<T extends Prisma.Organization$goodsReceivedNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$goodsReceivedNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subscription<T extends Prisma.Organization$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$subscriptionArgs<ExtArgs>>): Prisma.Prisma__OrganizationSubscriptionClient<runtime.Types.Result.GetResult<Prisma.$OrganizationSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8307,16 +9787,16 @@ export interface OrganizationFieldRefs {
   readonly id: Prisma.FieldRef<"Organization", 'String'>
   readonly name: Prisma.FieldRef<"Organization", 'String'>
   readonly slug: Prisma.FieldRef<"Organization", 'String'>
-  readonly stripeCustomerId: Prisma.FieldRef<"Organization", 'String'>
   readonly status: Prisma.FieldRef<"Organization", 'OrganizationStatus'>
+  readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
+  readonly stripeCustomerId: Prisma.FieldRef<"Organization", 'String'>
   readonly baseCurrencyCode: Prisma.FieldRef<"Organization", 'String'>
   readonly baseCurrencyLockedAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly timezone: Prisma.FieldRef<"Organization", 'String'>
   readonly invoiceQtyTolerancePct: Prisma.FieldRef<"Organization", 'Decimal'>
   readonly invoicePriceTolerancePct: Prisma.FieldRef<"Organization", 'Decimal'>
   readonly defaultLandedCostMethod: Prisma.FieldRef<"Organization", 'LandedCostAllocationMethod'>
-  readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
-  readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
 }
     
 
@@ -8718,25 +10198,6 @@ export type OrganizationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * Organization.baseCurrency
- */
-export type Organization$baseCurrencyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Currency
-   */
-  select?: Prisma.CurrencySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Currency
-   */
-  omit?: Prisma.CurrencyOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CurrencyInclude<ExtArgs> | null
-  where?: Prisma.CurrencyWhereInput
-}
-
-/**
  * Organization.memberships
  */
 export type Organization$membershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8782,6 +10243,78 @@ export type Organization$rolesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.RoleScalarFieldEnum | Prisma.RoleScalarFieldEnum[]
+}
+
+/**
+ * Organization.invitations
+ */
+export type Organization$invitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invitation
+   */
+  select?: Prisma.InvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invitation
+   */
+  omit?: Prisma.InvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvitationInclude<ExtArgs> | null
+  where?: Prisma.InvitationWhereInput
+  orderBy?: Prisma.InvitationOrderByWithRelationInput | Prisma.InvitationOrderByWithRelationInput[]
+  cursor?: Prisma.InvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvitationScalarFieldEnum | Prisma.InvitationScalarFieldEnum[]
+}
+
+/**
+ * Organization.auditLogs
+ */
+export type Organization$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * Organization.categories
+ */
+export type Organization$categoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Category
+   */
+  select?: Prisma.CategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Category
+   */
+  omit?: Prisma.CategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoryInclude<ExtArgs> | null
+  where?: Prisma.CategoryWhereInput
+  orderBy?: Prisma.CategoryOrderByWithRelationInput | Prisma.CategoryOrderByWithRelationInput[]
+  cursor?: Prisma.CategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CategoryScalarFieldEnum | Prisma.CategoryScalarFieldEnum[]
 }
 
 /**
@@ -8833,22 +10366,142 @@ export type Organization$warehousesArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * Organization.subscription
+ * Organization.reservations
  */
-export type Organization$subscriptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Organization$reservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the OrganizationSubscription
+   * Select specific fields to fetch from the Reservation
    */
-  select?: Prisma.OrganizationSubscriptionSelect<ExtArgs> | null
+  select?: Prisma.ReservationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the OrganizationSubscription
+   * Omit specific fields from the Reservation
    */
-  omit?: Prisma.OrganizationSubscriptionOmit<ExtArgs> | null
+  omit?: Prisma.ReservationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.OrganizationSubscriptionInclude<ExtArgs> | null
-  where?: Prisma.OrganizationSubscriptionWhereInput
+  include?: Prisma.ReservationInclude<ExtArgs> | null
+  where?: Prisma.ReservationWhereInput
+  orderBy?: Prisma.ReservationOrderByWithRelationInput | Prisma.ReservationOrderByWithRelationInput[]
+  cursor?: Prisma.ReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReservationScalarFieldEnum | Prisma.ReservationScalarFieldEnum[]
+}
+
+/**
+ * Organization.suppliers
+ */
+export type Organization$suppliersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Supplier
+   */
+  select?: Prisma.SupplierSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Supplier
+   */
+  omit?: Prisma.SupplierOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierInclude<ExtArgs> | null
+  where?: Prisma.SupplierWhereInput
+  orderBy?: Prisma.SupplierOrderByWithRelationInput | Prisma.SupplierOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierScalarFieldEnum | Prisma.SupplierScalarFieldEnum[]
+}
+
+/**
+ * Organization.purchaseOrders
+ */
+export type Organization$purchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrder
+   */
+  select?: Prisma.PurchaseOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrder
+   */
+  omit?: Prisma.PurchaseOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderWhereInput
+  orderBy?: Prisma.PurchaseOrderOrderByWithRelationInput | Prisma.PurchaseOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
+}
+
+/**
+ * Organization.customers
+ */
+export type Organization$customersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Customer
+   */
+  select?: Prisma.CustomerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Customer
+   */
+  omit?: Prisma.CustomerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerInclude<ExtArgs> | null
+  where?: Prisma.CustomerWhereInput
+  orderBy?: Prisma.CustomerOrderByWithRelationInput | Prisma.CustomerOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerScalarFieldEnum | Prisma.CustomerScalarFieldEnum[]
+}
+
+/**
+ * Organization.salesOrders
+ */
+export type Organization$salesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesOrder
+   */
+  select?: Prisma.SalesOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesOrder
+   */
+  omit?: Prisma.SalesOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesOrderInclude<ExtArgs> | null
+  where?: Prisma.SalesOrderWhereInput
+  orderBy?: Prisma.SalesOrderOrderByWithRelationInput | Prisma.SalesOrderOrderByWithRelationInput[]
+  cursor?: Prisma.SalesOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalesOrderScalarFieldEnum | Prisma.SalesOrderScalarFieldEnum[]
+}
+
+/**
+ * Organization.baseCurrency
+ */
+export type Organization$baseCurrencyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Currency
+   */
+  select?: Prisma.CurrencySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Currency
+   */
+  omit?: Prisma.CurrencyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CurrencyInclude<ExtArgs> | null
+  where?: Prisma.CurrencyWhereInput
 }
 
 /**
@@ -8924,54 +10577,6 @@ export type Organization$paymentsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * Organization.suppliers
- */
-export type Organization$suppliersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Supplier
-   */
-  select?: Prisma.SupplierSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Supplier
-   */
-  omit?: Prisma.SupplierOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SupplierInclude<ExtArgs> | null
-  where?: Prisma.SupplierWhereInput
-  orderBy?: Prisma.SupplierOrderByWithRelationInput | Prisma.SupplierOrderByWithRelationInput[]
-  cursor?: Prisma.SupplierWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SupplierScalarFieldEnum | Prisma.SupplierScalarFieldEnum[]
-}
-
-/**
- * Organization.purchaseOrders
- */
-export type Organization$purchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PurchaseOrder
-   */
-  select?: Prisma.PurchaseOrderSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PurchaseOrder
-   */
-  omit?: Prisma.PurchaseOrderOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PurchaseOrderInclude<ExtArgs> | null
-  where?: Prisma.PurchaseOrderWhereInput
-  orderBy?: Prisma.PurchaseOrderOrderByWithRelationInput | Prisma.PurchaseOrderOrderByWithRelationInput[]
-  cursor?: Prisma.PurchaseOrderWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
-}
-
-/**
  * Organization.purchaseRequisitions
  */
 export type Organization$purchaseRequisitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9017,54 +10622,6 @@ export type Organization$purchaseReturnsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.PurchaseReturnScalarFieldEnum | Prisma.PurchaseReturnScalarFieldEnum[]
-}
-
-/**
- * Organization.goodsReceivedNotes
- */
-export type Organization$goodsReceivedNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the GoodsReceivedNote
-   */
-  select?: Prisma.GoodsReceivedNoteSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the GoodsReceivedNote
-   */
-  omit?: Prisma.GoodsReceivedNoteOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.GoodsReceivedNoteInclude<ExtArgs> | null
-  where?: Prisma.GoodsReceivedNoteWhereInput
-  orderBy?: Prisma.GoodsReceivedNoteOrderByWithRelationInput | Prisma.GoodsReceivedNoteOrderByWithRelationInput[]
-  cursor?: Prisma.GoodsReceivedNoteWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.GoodsReceivedNoteScalarFieldEnum | Prisma.GoodsReceivedNoteScalarFieldEnum[]
-}
-
-/**
- * Organization.salesOrders
- */
-export type Organization$salesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SalesOrder
-   */
-  select?: Prisma.SalesOrderSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SalesOrder
-   */
-  omit?: Prisma.SalesOrderOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SalesOrderInclude<ExtArgs> | null
-  where?: Prisma.SalesOrderWhereInput
-  orderBy?: Prisma.SalesOrderOrderByWithRelationInput | Prisma.SalesOrderOrderByWithRelationInput[]
-  cursor?: Prisma.SalesOrderWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SalesOrderScalarFieldEnum | Prisma.SalesOrderScalarFieldEnum[]
 }
 
 /**
@@ -9161,30 +10718,6 @@ export type Organization$stockCountsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.StockCountScalarFieldEnum | Prisma.StockCountScalarFieldEnum[]
-}
-
-/**
- * Organization.auditLogs
- */
-export type Organization$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AuditLog
-   */
-  select?: Prisma.AuditLogSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AuditLog
-   */
-  omit?: Prisma.AuditLogOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AuditLogInclude<ExtArgs> | null
-  where?: Prisma.AuditLogWhereInput
-  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
-  cursor?: Prisma.AuditLogWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
 }
 
 /**
@@ -9449,6 +10982,49 @@ export type Organization$landedCostDocumentsArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.LandedCostDocumentScalarFieldEnum | Prisma.LandedCostDocumentScalarFieldEnum[]
+}
+
+/**
+ * Organization.goodsReceivedNotes
+ */
+export type Organization$goodsReceivedNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoodsReceivedNote
+   */
+  select?: Prisma.GoodsReceivedNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoodsReceivedNote
+   */
+  omit?: Prisma.GoodsReceivedNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoodsReceivedNoteInclude<ExtArgs> | null
+  where?: Prisma.GoodsReceivedNoteWhereInput
+  orderBy?: Prisma.GoodsReceivedNoteOrderByWithRelationInput | Prisma.GoodsReceivedNoteOrderByWithRelationInput[]
+  cursor?: Prisma.GoodsReceivedNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoodsReceivedNoteScalarFieldEnum | Prisma.GoodsReceivedNoteScalarFieldEnum[]
+}
+
+/**
+ * Organization.subscription
+ */
+export type Organization$subscriptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationSubscription
+   */
+  select?: Prisma.OrganizationSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationSubscription
+   */
+  omit?: Prisma.OrganizationSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.OrganizationSubscriptionWhereInput
 }
 
 /**

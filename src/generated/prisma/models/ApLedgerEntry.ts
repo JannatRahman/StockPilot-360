@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model ApLedgerEntry
@@ -289,9 +289,9 @@ export type ApLedgerEntryWhereInput = {
   periodId?: Prisma.StringNullableFilter<"ApLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApLedgerEntry"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   currency?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   period?: Prisma.XOR<Prisma.AccountingPeriodNullableScalarRelationFilter, Prisma.AccountingPeriodWhereInput> | null
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }
 
 export type ApLedgerEntryOrderByWithRelationInput = {
@@ -309,9 +309,9 @@ export type ApLedgerEntryOrderByWithRelationInput = {
   periodId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
-  supplier?: Prisma.SupplierOrderByWithRelationInput
   currency?: Prisma.CurrencyOrderByWithRelationInput
   period?: Prisma.AccountingPeriodOrderByWithRelationInput
+  supplier?: Prisma.SupplierOrderByWithRelationInput
 }
 
 export type ApLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -333,9 +333,9 @@ export type ApLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
   periodId?: Prisma.StringNullableFilter<"ApLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApLedgerEntry"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   currency?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   period?: Prisma.XOR<Prisma.AccountingPeriodNullableScalarRelationFilter, Prisma.AccountingPeriodWhereInput> | null
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }, "id" | "organizationId_sourceType_sourceId_entryType">
 
 export type ApLedgerEntryOrderByWithAggregationInput = {
@@ -389,9 +389,9 @@ export type ApLedgerEntryCreateInput = {
   businessDate: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutApLedgerEntriesInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutApLedgerEntriesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutApLedgerEntriesInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
 }
 
 export type ApLedgerEntryUncheckedCreateInput = {
@@ -421,9 +421,9 @@ export type ApLedgerEntryUpdateInput = {
   businessDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutApLedgerEntriesNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutApLedgerEntriesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutApLedgerEntriesNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
 }
 
 export type ApLedgerEntryUncheckedUpdateInput = {
@@ -745,9 +745,9 @@ export type ApLedgerEntryCreateWithoutOrganizationInput = {
   fxRate: runtime.Decimal | runtime.DecimalJsLike | number | string
   businessDate: Date | string
   createdAt?: Date | string
-  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutApLedgerEntriesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutApLedgerEntriesInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
 }
 
 export type ApLedgerEntryUncheckedCreateWithoutOrganizationInput = {
@@ -876,8 +876,8 @@ export type ApLedgerEntryCreateWithoutCurrencyInput = {
   businessDate: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutApLedgerEntriesInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutApLedgerEntriesInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
 }
 
 export type ApLedgerEntryUncheckedCreateWithoutCurrencyInput = {
@@ -932,8 +932,8 @@ export type ApLedgerEntryCreateWithoutPeriodInput = {
   businessDate: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutApLedgerEntriesInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutApLedgerEntriesInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutApLedgerEntriesInput
 }
 
 export type ApLedgerEntryUncheckedCreateWithoutPeriodInput = {
@@ -1001,9 +1001,9 @@ export type ApLedgerEntryUpdateWithoutOrganizationInput = {
   fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   businessDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutApLedgerEntriesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutApLedgerEntriesNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
 }
 
 export type ApLedgerEntryUncheckedUpdateWithoutOrganizationInput = {
@@ -1119,8 +1119,8 @@ export type ApLedgerEntryUpdateWithoutCurrencyInput = {
   businessDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutApLedgerEntriesNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutApLedgerEntriesNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
 }
 
 export type ApLedgerEntryUncheckedUpdateWithoutCurrencyInput = {
@@ -1178,8 +1178,8 @@ export type ApLedgerEntryUpdateWithoutPeriodInput = {
   businessDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutApLedgerEntriesNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutApLedgerEntriesNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutApLedgerEntriesNestedInput
 }
 
 export type ApLedgerEntryUncheckedUpdateWithoutPeriodInput = {
@@ -1227,9 +1227,9 @@ export type ApLedgerEntrySelect<ExtArgs extends runtime.Types.Extensions.Interna
   periodId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.ApLedgerEntry$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["apLedgerEntry"]>
 
 export type ApLedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1247,9 +1247,9 @@ export type ApLedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types
   periodId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.ApLedgerEntry$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["apLedgerEntry"]>
 
 export type ApLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1267,9 +1267,9 @@ export type ApLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   periodId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.ApLedgerEntry$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["apLedgerEntry"]>
 
 export type ApLedgerEntrySelectScalar = {
@@ -1291,30 +1291,30 @@ export type ApLedgerEntrySelectScalar = {
 export type ApLedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "supplierId" | "currencyCode" | "entryType" | "sourceType" | "sourceId" | "amount" | "baseAmount" | "fxRate" | "businessDate" | "periodId" | "createdAt", ExtArgs["result"]["apLedgerEntry"]>
 export type ApLedgerEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.ApLedgerEntry$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }
 export type ApLedgerEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.ApLedgerEntry$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }
 export type ApLedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.ApLedgerEntry$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }
 
 export type $ApLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ApLedgerEntry"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
-    supplier: Prisma.$SupplierPayload<ExtArgs>
     currency: Prisma.$CurrencyPayload<ExtArgs>
     period: Prisma.$AccountingPeriodPayload<ExtArgs> | null
+    supplier: Prisma.$SupplierPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1725,9 +1725,9 @@ readonly fields: ApLedgerEntryFieldRefs;
 export interface Prisma__ApLedgerEntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   currency<T extends Prisma.CurrencyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CurrencyDefaultArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   period<T extends Prisma.ApLedgerEntry$periodArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApLedgerEntry$periodArgs<ExtArgs>>): Prisma.Prisma__AccountingPeriodClient<runtime.Types.Result.GetResult<Prisma.$AccountingPeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

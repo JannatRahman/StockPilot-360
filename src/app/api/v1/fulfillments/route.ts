@@ -11,7 +11,7 @@ const salesErrorResponse = (error: unknown) => error instanceof SecurityError ? 
 export async function GET(request: Request) {
   try {
     const session = await requireTenantSession(request);
-    const data = await getPrisma().fulfillment.findMany({ where: { organizationId: session.organizationId }, include: { items: true, salesOrder: { select: { orderNumber: true, customerName: true } } }, orderBy: { createdAt: "desc" } });
+    const data = await getPrisma().fulfillment.findMany({ where: { organizationId: session.organizationId }, include: { items: true, salesOrder: { select: { orderNumber: true, customer: { select: { name: true } } } } }, orderBy: { createdAt: "desc" } });
     return Response.json({ organizationId: session.organizationId, data });
   } catch (error) { return securityErrorResponse(error); }
 }

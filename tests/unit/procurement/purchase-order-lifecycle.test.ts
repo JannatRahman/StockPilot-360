@@ -10,11 +10,10 @@ import {
 interface FakePo {
   id: string;
   organizationId: string;
-  poNumber: string;
+  orderNumber: string;
   status: PurchaseOrderStatus;
   createdByUserId: string;
-  approvedByUserId: string | null;
-  approvedAt: Date | null;
+  cancelledAt: Date | null;
   updatedAt: Date;
 }
 
@@ -22,13 +21,9 @@ interface FakeAudit {
   id: string;
   organizationId: string;
   actorUserId: string;
-  actorName: string;
-  actorRole: string;
   action: string;
-  resourceType: string;
-  resourceId: string;
-  status: string;
-  reason: string | null;
+  entityType: string;
+  entityId: string;
   metadata: Record<string, unknown>;
   createdAt: Date;
 }
@@ -51,11 +46,10 @@ function makePo(id: string, status: PurchaseOrderStatus = "DRAFT", organizationI
   return {
     id,
     organizationId,
-    poNumber: `PO-${id}`,
+    orderNumber: `PO-${id}`,
     status,
     createdByUserId: "user-writer",
-    approvedByUserId: null,
-    approvedAt: null,
+    cancelledAt: null,
     updatedAt: new Date("2026-12-20T00:00:00.000Z"),
   };
 }
@@ -105,7 +99,7 @@ function createFakePrisma(initial: FakePo[]) {
         },
         update: async (args: {
           where: { organizationId_id: { organizationId: string; id: string } };
-          data: Partial<Pick<FakePo, "status" | "approvedByUserId" | "approvedAt">>;
+          data: Partial<Pick<FakePo, "status" | "cancelledAt">>;
         }) => {
           const key = `${args.where.organizationId_id.organizationId}::${args.where.organizationId_id.id}`;
           const current = rows.get(key);
@@ -170,29 +164,27 @@ describe("transitionPurchaseOrder", () => {
       action: "APPROVE",
     });
     expect(approved.purchaseOrder.status).toBe("APPROVED");
-    expect(approved.purchaseOrder.approvedByUserId).toBe("user-approver");
-    expect(approved.purchaseOrder.approvedAt).toBeInstanceOf(Date);
 
     const sent = await transitionPurchaseOrder(db.prisma, writer, "po-1", {
       action: "SEND_TO_SUPPLIER",
     });
     expect(sent.purchaseOrder.status).toBe("SENT_TO_SUPPLIER");
-    expect(sent.purchaseOrder.approvedByUserId).toBe("user-approver");
 
-    expect(db.auditLogs.map((log) => [log.action, log.actorUserId, log.resourceId])).toEqual([
+    expect(db.auditLogs.map((log) => [log.action, log.actorUserId, log.entityId])).toEqual([
       ["SUBMIT_PURCHASE_ORDER_FOR_APPROVAL", "user-writer", "po-1"],
       ["APPROVE_PURCHASE_ORDER", "user-approver", "po-1"],
       ["SEND_PURCHASE_ORDER_TO_SUPPLIER", "user-writer", "po-1"],
     ]);
     expect(db.auditLogs[1].metadata).toMatchObject({
-      poNumber: "PO-po-1",
+      orderNumber: "PO-po-1",
       fromStatus: "SUBMITTED",
       toStatus: "APPROVED",
+      actorRole: "OWNER",
     });
     expect(db.auditLogs[1].createdAt).toBeInstanceOf(Date);
   });
 
-  it("rejects back to DRAFT only with a non-empty reason and clears approver fields", async () => {
+  it("rejects back to DRAFT only with a non-empty reason recorded in the audit log", async () => {
     const db = createFakePrisma([makePo("po-1", "SUBMITTED")]);
     const approver = makeActor({
       userId: "user-approver",
@@ -209,15 +201,16 @@ describe("transitionPurchaseOrder", () => {
       reason: "  Missing delivery schedule  ",
     });
     expect(rejected.purchaseOrder.status).toBe("DRAFT");
-    expect(rejected.purchaseOrder.approvedByUserId).toBeNull();
-    expect(rejected.purchaseOrder.approvedAt).toBeNull();
     expect(db.auditLogs).toHaveLength(1);
     expect(db.auditLogs[0]).toMatchObject({
       action: "REJECT_PURCHASE_ORDER",
-      reason: "Missing delivery schedule",
       actorUserId: "user-approver",
     });
-    expect(db.auditLogs[0].metadata).toMatchObject({ fromStatus: "SUBMITTED", toStatus: "DRAFT" });
+    expect(db.auditLogs[0].metadata).toMatchObject({
+      fromStatus: "SUBMITTED",
+      toStatus: "DRAFT",
+      reason: "Missing delivery schedule",
+    });
   });
 
   it("cancels only DRAFT or SUBMITTED purchase orders and treats CANCELLED as terminal", async () => {

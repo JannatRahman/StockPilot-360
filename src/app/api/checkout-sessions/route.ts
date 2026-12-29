@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
@@ -6,143 +7,231 @@ import {
   requireBillingActor,
 } from "@/lib/billing/authorization";
 import {
+  checkoutSessionIdempotencyKey,
+} from "@/lib/billing/checkout-policy";
+import {
   getStripePriceIdForPlan,
   getTrustedPlan,
   type BillingCycle,
 } from "@/lib/billing/plans";
-import { createBillingRepository } from "@/lib/billing/repository";
+import {
+  BillingRepositoryError,
+  createBillingRepository,
+} from "@/lib/billing/repository";
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const CHECKOUT_ATTEMPT_LEASE_MS = 60_000;
+
+function errorResponse(message: string, status: number): NextResponse {
+  return NextResponse.json({ error: message }, { status });
+}
+
+function retryableRepositoryStatus(error: BillingRepositoryError): number {
+  switch (error.code) {
+    case "CHECKOUT_ATTEMPT_ACTIVE":
+    case "CHECKOUT_ATTEMPT_LEASE_UNAVAILABLE":
+      return 409;
+    case "CHECKOUT_ATTEMPT_CONFLICT":
+    case "CHECKOUT_ATTEMPT_CUSTOMER_CONFLICT":
+    case "STRIPE_MAPPING_CONFLICT":
+    case "CHECKOUT_ATTEMPT_SESSION_CONFLICT":
+      return 409;
+    case "CHECKOUT_ATTEMPT_RECONCILIATION_REQUIRED":
+      return 409;
+    case "ORGANIZATION_NOT_FOUND":
+      return 404;
+    default:
+      return 503;
+  }
+}
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const authCheck = await requireBillingActor();
+  if (!authCheck.ok) return errorResponse(authCheck.error, authCheck.status);
+
+  const requestKey = request.headers.get("idempotency-key")?.trim() ?? "";
+  if (!UUID_PATTERN.test(requestKey)) {
+    return errorResponse(
+      "A valid UUID Idempotency-Key is required. Reuse the key for retries of the same checkout intent.",
+      400,
+    );
+  }
+
+  const body = (await request.json().catch(() => null)) as
+    | { planId?: unknown; billingCycle?: unknown }
+    | null;
+  const planId = typeof body?.planId === "string" ? body.planId.trim() : "";
+  const billingCycle = body?.billingCycle;
+  if (!planId || (billingCycle !== "monthly" && billingCycle !== "annual")) {
+    return errorResponse("A valid planId and billingCycle are required.", 400);
+  }
+  const cycle = billingCycle as BillingCycle;
+
+  const plan = getTrustedPlan(planId);
+  if (!plan || plan.id === "plan-free") {
+    return errorResponse("Invalid subscription plan selected.", 400);
+  }
+  const { priceId, envKey } = getStripePriceIdForPlan(plan.id, cycle);
+  if (!priceId) {
+    return errorResponse(
+      `Stripe Price ID is not configured on the server (${envKey ?? "unknown"}).`,
+      503,
+    );
+  }
+
+  const headerList = await headers();
+  const origin = getTrustedBillingOrigin(headerList.get("origin"));
+  if (!origin) return errorResponse("Untrusted billing return URL origin.", 400);
+
+  const actor = authCheck.actor;
+  const fingerprint = createHash("sha256")
+    .update(JSON.stringify({
+      organizationId: actor.organizationId,
+      userId: actor.userId,
+      planId: plan.id,
+      billingCycle: cycle,
+      stripePriceId: priceId,
+    }))
+    .digest("hex");
+  const repository = createBillingRepository();
+
   try {
-    const authCheck = await requireBillingActor();
-    if (!authCheck.ok) {
-      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
-    }
-    const { actor } = authCheck;
+    const attempt = await repository.getOrCreateCheckoutAttempt(actor.organizationId, {
+      requestKey,
+      requestFingerprint: fingerprint,
+      planId: plan.id,
+      billingCycle: cycle,
+      stripePriceId: priceId,
+    });
 
-    const body = (await request.json().catch(() => ({}))) as {
-      planId?: string;
-      billingCycle?: BillingCycle;
-    };
-
-    const planId = typeof body.planId === "string" ? body.planId : "";
-    const billingCycle: BillingCycle =
-      body.billingCycle === "annual" ? "annual" : "monthly";
-
-    const plan = getTrustedPlan(planId);
-    if (!plan) {
-      return NextResponse.json(
-        { error: "Invalid subscription plan selected." },
-        { status: 400 }
+    if (attempt.status === "SESSION_CREATED" && attempt.stripeCheckoutSessionId) {
+      const existingSession = await stripe.checkout.sessions.retrieve(
+        attempt.stripeCheckoutSessionId,
       );
+      if (existingSession.customer !== attempt.stripeCustomerId || !existingSession.url) {
+        return errorResponse("The existing checkout session could not be safely reused.", 503);
+      }
+      return NextResponse.json({ url: existingSession.url, sessionId: existingSession.id });
+    }
+    if (attempt.status !== "SESSION_CREATING" || attempt.stripeCheckoutSessionId) {
+      return errorResponse("This checkout attempt cannot create another Stripe session.", 409);
     }
 
-    if (plan.id === "plan-free") {
-      return NextResponse.json(
-        { error: "Free plan does not require Stripe Checkout." },
-        { status: 400 }
-      );
-    }
-
-    const { priceId, envKey } = getStripePriceIdForPlan(plan.id, billingCycle);
-    if (!priceId) {
-      return NextResponse.json(
-        {
-          error: `Stripe Price ID is not configured on the server (${envKey ?? "unknown"}). Set ${envKey} in .env to enable live checkout for ${plan.name} (${billingCycle}).`,
-          missingEnvVar: envKey,
-        },
-        { status: 503 }
-      );
-    }
-
-    const headersList = await headers();
-    const origin = getTrustedBillingOrigin(headersList.get("origin"));
-    if (!origin) {
-      return NextResponse.json(
-        { error: "Untrusted billing return URL origin." },
-        { status: 400 },
-      );
-    }
-
-    const billingRepository = createBillingRepository();
-    let stripeCustomerId = await billingRepository.findStripeCustomerIdForOrganization(
+    let stripeCustomerId = await repository.findStripeCustomerIdForOrganization(
       actor.organizationId,
     );
-
     if (stripeCustomerId) {
-      const mappedOrganizationId = await billingRepository.findOrganizationIdByStripeCustomerId(
+      const mappedOrganizationId = await repository.findOrganizationIdByStripeCustomerId(
         stripeCustomerId,
       );
       if (mappedOrganizationId !== actor.organizationId) {
-        return NextResponse.json(
-          { error: "Stripe customer mapping does not belong to the authorized organization." },
-          { status: 409 },
-        );
+        return errorResponse("Stripe customer mapping does not belong to this organization.", 409);
       }
     } else {
-      let customer: Awaited<ReturnType<typeof stripe.customers.create>>;
+      let customer;
       try {
         customer = await stripe.customers.create(
           { metadata: { organizationId: actor.organizationId } },
           { idempotencyKey: `stockpilot-org-customer-v1-${actor.organizationId}` },
         );
       } catch {
-        return NextResponse.json(
-          { error: "Unable to create Stripe customer." },
-          { status: 502 },
-        );
+        return errorResponse("Unable to create Stripe customer.", 502);
       }
-
-      if (!customer.id) {
-        return NextResponse.json(
-          { error: "Stripe did not return a customer ID." },
-          { status: 502 },
-        );
-      }
+      if (!customer.id) return errorResponse("Stripe did not return a customer ID.", 502);
       stripeCustomerId = customer.id;
-
       try {
-        await billingRepository.associateStripeCustomerId(actor.organizationId, stripeCustomerId);
+        await repository.associateStripeCustomerId(actor.organizationId, customer.id);
       } catch {
-        return NextResponse.json(
-          { error: "Unable to persist the Stripe customer mapping." },
-          { status: 500 },
-        );
+        return errorResponse("Unable to persist the Stripe customer mapping.", 500);
       }
     }
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
-      customer: stripeCustomerId,
-      line_items: [{ price: priceId, quantity: 1 }],
-      allow_promotion_codes: false,
-      metadata: {
-        organizationId: actor.organizationId,
-        userId: actor.userId,
-        planId: plan.id,
-        billingCycle,
-      },
-      subscription_data: {
-        metadata: {
-          organizationId: actor.organizationId,
-          userId: actor.userId,
-          planId: plan.id,
-          billingCycle,
-        },
-      },
-      success_url: `${origin}/dashboard/billing/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/dashboard/billing/cancel?plan=${encodeURIComponent(plan.id)}`,
-    });
+    if (!stripeCustomerId) {
+      return errorResponse("The organization Stripe customer mapping is unavailable.", 503);
+    }
+    const customerId = stripeCustomerId;
 
-    if (!session.url) {
-      return NextResponse.json(
-        { error: "Unable to create Stripe Checkout session URL." },
-        { status: 500 }
+    await repository.bindCheckoutAttemptCustomerId(
+      actor.organizationId,
+      attempt.id,
+      customerId,
+    );
+    const claim = await repository.claimCheckoutAttempt(
+      actor.organizationId,
+      attempt.id,
+      { leaseDurationMs: CHECKOUT_ATTEMPT_LEASE_MS },
+    );
+
+    let session;
+    try {
+      session = await stripe.checkout.sessions.create(
+        {
+          mode: "subscription",
+          customer: customerId,
+          line_items: [{ price: priceId, quantity: 1 }],
+          allow_promotion_codes: false,
+          client_reference_id: actor.organizationId,
+          metadata: {
+            organizationId: actor.organizationId,
+            userId: actor.userId,
+            planId: plan.id,
+            billingCycle: cycle,
+            checkoutAttemptId: attempt.id,
+          },
+          subscription_data: {
+            metadata: {
+              organizationId: actor.organizationId,
+              userId: actor.userId,
+              planId: plan.id,
+              billingCycle: cycle,
+              checkoutAttemptId: attempt.id,
+            },
+          },
+          success_url: `${origin}/dashboard/billing/success?session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${origin}/dashboard/billing/cancel?plan=${encodeURIComponent(plan.id)}`,
+        },
+        { idempotencyKey: checkoutSessionIdempotencyKey(attempt.id) },
+      );
+    } catch {
+      await repository.markCheckoutAttemptReconciliationRequired(
+        actor.organizationId,
+        attempt.id,
+        claim.leaseExpiresAt,
+      ).catch(() => null);
+      return errorResponse(
+        "Stripe checkout outcome is unresolved. This attempt is blocked pending reconciliation; do not start another checkout.",
+        503,
       );
     }
 
+    try {
+      await repository.persistCheckoutSession(
+        actor.organizationId,
+        attempt.id,
+        claim.leaseExpiresAt,
+        session.id,
+        session.expires_at ? new Date(session.expires_at * 1000).toISOString() : null,
+      );
+    } catch {
+      await repository.markCheckoutAttemptReconciliationRequired(
+        actor.organizationId,
+        attempt.id,
+        claim.leaseExpiresAt,
+      ).catch(() => null);
+      return errorResponse(
+        "Stripe created a checkout session but its result could not be persisted. Reconciliation is required.",
+        503,
+      );
+    }
+
+    if (!session.url) {
+      return errorResponse("Stripe did not return a checkout URL.", 502);
+    }
     return NextResponse.json({ url: session.url, sessionId: session.id });
-  } catch (err: unknown) {
-    return NextResponse.json({ error: "Failed to create checkout session." }, { status: 500 });
+  } catch (error) {
+    if (error instanceof BillingRepositoryError) {
+      return errorResponse(error.message, retryableRepositoryStatus(error));
+    }
+    return errorResponse("Unable to create Stripe Checkout session.", 503);
   }
 }

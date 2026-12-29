@@ -7,8 +7,15 @@ const mocks = vi.hoisted(() => ({
   findStripeCustomerIdForOrganization: vi.fn(),
   findOrganizationIdByStripeCustomerId: vi.fn(),
   associateStripeCustomerId: vi.fn(),
+  getOrCreateCheckoutAttempt: vi.fn(),
+  bindCheckoutAttemptCustomerId: vi.fn(),
+  claimCheckoutAttempt: vi.fn(),
+  persistCheckoutSession: vi.fn(),
+  markCheckoutAttemptReconciliationRequired: vi.fn(),
+  findCheckoutAttemptById: vi.fn(),
   stripeCustomerCreate: vi.fn(),
   checkoutSessionCreate: vi.fn(),
+  checkoutSessionRetrieve: vi.fn(),
 }));
 
 vi.mock("next/headers", () => ({ headers: mocks.requestHeaders }));
@@ -16,17 +23,27 @@ vi.mock("@/lib/billing/authorization", () => ({
   requireBillingActor: mocks.requireBillingActor,
   getTrustedBillingOrigin: mocks.getTrustedBillingOrigin,
 }));
-vi.mock("@/lib/billing/repository", () => ({
-  createBillingRepository: () => ({
+vi.mock("@/lib/billing/repository", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/billing/repository")>();
+  return {
+    ...actual,
+    createBillingRepository: () => ({
     findStripeCustomerIdForOrganization: mocks.findStripeCustomerIdForOrganization,
     findOrganizationIdByStripeCustomerId: mocks.findOrganizationIdByStripeCustomerId,
     associateStripeCustomerId: mocks.associateStripeCustomerId,
-  }),
-}));
+    getOrCreateCheckoutAttempt: mocks.getOrCreateCheckoutAttempt,
+    bindCheckoutAttemptCustomerId: mocks.bindCheckoutAttemptCustomerId,
+    claimCheckoutAttempt: mocks.claimCheckoutAttempt,
+    persistCheckoutSession: mocks.persistCheckoutSession,
+    markCheckoutAttemptReconciliationRequired: mocks.markCheckoutAttemptReconciliationRequired,
+    findCheckoutAttemptById: mocks.findCheckoutAttemptById,
+    }),
+  };
+});
 vi.mock("@/lib/stripe", () => ({
   stripe: {
     customers: { create: mocks.stripeCustomerCreate },
-    checkout: { sessions: { create: mocks.checkoutSessionCreate } },
+    checkout: { sessions: { create: mocks.checkoutSessionCreate, retrieve: mocks.checkoutSessionRetrieve } },
   },
 }));
 
@@ -41,10 +58,13 @@ const actor = {
   organizationId: "org-verified",
 };
 
-function request(body: Record<string, unknown> = {}) {
+const keyA = "8a3e86e4-598f-48d3-a64f-0dff6f454910";
+const keyB = "8a3e86e4-598f-48d3-a64f-0dff6f454911";
+
+function request(body: Record<string, unknown> = {}, key = keyA) {
   return new Request("https://app.test/api/checkout-sessions", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "idempotency-key": key },
     body: JSON.stringify({ planId: "plan-pro", billingCycle: "monthly", ...body }),
   });
 }
@@ -65,8 +85,24 @@ beforeEach(() => {
   mocks.findStripeCustomerIdForOrganization.mockResolvedValue(null);
   mocks.findOrganizationIdByStripeCustomerId.mockResolvedValue("org-verified");
   mocks.associateStripeCustomerId.mockResolvedValue("cus-created");
+  mocks.getOrCreateCheckoutAttempt.mockImplementation(async (organizationId: string, input: Record<string, unknown>) => ({
+    id: input.requestKey,
+    organizationId,
+    requestKey: input.requestKey,
+    requestFingerprint: input.requestFingerprint,
+    planId: input.planId,
+    billingCycle: input.billingCycle,
+    stripePriceId: input.stripePriceId,
+    stripeCustomerId: null,
+    stripeCheckoutSessionId: null,
+    status: "SESSION_CREATING",
+  }));
+  mocks.bindCheckoutAttemptCustomerId.mockResolvedValue({});
+  mocks.claimCheckoutAttempt.mockResolvedValue({ attempt: {}, leaseExpiresAt: "2026-12-29T00:00:30.000Z" });
+  mocks.persistCheckoutSession.mockResolvedValue({});
   mocks.stripeCustomerCreate.mockResolvedValue({ id: "cus-created" });
   mocks.checkoutSessionCreate.mockResolvedValue({ id: "cs-created", url: "https://stripe.test/checkout" });
+  mocks.checkoutSessionRetrieve.mockResolvedValue({ id: "cs-created", url: "https://stripe.test/checkout", customer: "cus-created" });
 });
 
 afterEach(() => vi.unstubAllEnvs());
@@ -85,6 +121,7 @@ describe("persistent Stripe customer checkout", () => {
     expect(mocks.associateStripeCustomerId).not.toHaveBeenCalled();
     expect(mocks.checkoutSessionCreate).toHaveBeenCalledWith(
       expect.objectContaining({ customer: "cus-existing" }),
+      expect.objectContaining({ idempotencyKey: `stockpilot-checkout-session-v1-${keyA}` }),
     );
   });
 
@@ -107,6 +144,17 @@ describe("persistent Stripe customer checkout", () => {
     expect(checkout.metadata?.organizationId).toBe("org-verified");
     expect(checkout.subscription_data?.metadata?.organizationId).toBe("org-verified");
     expect(checkout.metadata).toEqual(checkout.subscription_data?.metadata);
+    expect(mocks.getOrCreateCheckoutAttempt).toHaveBeenCalledWith("org-verified", expect.objectContaining({
+      requestKey: keyA,
+      planId: "plan-pro",
+      billingCycle: "monthly",
+      stripePriceId: "price-pro-monthly",
+      requestFingerprint: expect.any(String),
+    }));
+    expect(mocks.checkoutSessionCreate).toHaveBeenCalledWith(
+      expect.any(Object),
+      { idempotencyKey: `stockpilot-checkout-session-v1-${keyA}` },
+    );
   });
 
   it("uses the same idempotency key for retries for one organization", async () => {
@@ -154,6 +202,98 @@ describe("persistent Stripe customer checkout", () => {
     expect(mocks.stripeCustomerCreate).not.toHaveBeenCalled();
     expect(mocks.associateStripeCustomerId).not.toHaveBeenCalled();
     expect(mocks.checkoutSessionCreate).not.toHaveBeenCalled();
+  });
+
+  it("rejects missing and malformed idempotency keys before billing work", async () => {
+    const missing = await POST(new Request("https://app.test/api/checkout-sessions", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ planId: "plan-pro", billingCycle: "monthly" }),
+    }));
+    expect(missing.status).toBe(400);
+    const malformed = await POST(request({}, "not-a-uuid"));
+    expect(malformed.status).toBe(400);
+    expect(mocks.getOrCreateCheckoutAttempt).not.toHaveBeenCalled();
+  });
+
+  it("returns the original session for a same-key retry without creating another", async () => {
+    mocks.getOrCreateCheckoutAttempt.mockResolvedValueOnce({
+      id: keyA, status: "SESSION_CREATED", stripeCheckoutSessionId: "cs-created",
+      stripeCustomerId: "cus-existing", organizationId: "org-verified",
+    });
+    mocks.checkoutSessionRetrieve.mockResolvedValue({
+      id: "cs-created", url: "https://stripe.test/checkout", customer: "cus-existing",
+    });
+    const response = await POST(request());
+    expect(response.status).toBe(200);
+    expect(await responseBody(response)).toEqual({ url: "https://stripe.test/checkout", sessionId: "cs-created" });
+    expect(mocks.checkoutSessionCreate).not.toHaveBeenCalled();
+  });
+
+  it("uses a different request key for a deliberately new checkout attempt", async () => {
+    await POST(request());
+    vi.clearAllMocks();
+    vi.stubEnv("STRIPE_PRICE_PRO_MONTHLY", "price-pro-monthly");
+    mocks.requireBillingActor.mockResolvedValue({ ok: true, actor });
+    mocks.getTrustedBillingOrigin.mockReturnValue("https://app.test");
+    mocks.requestHeaders.mockResolvedValue(new Headers({ origin: "https://app.test" }));
+    mocks.getOrCreateCheckoutAttempt.mockImplementation(async (organizationId: string, input: Record<string, unknown>) => ({
+      id: input.requestKey, organizationId, requestKey: input.requestKey,
+      requestFingerprint: input.requestFingerprint, planId: input.planId,
+      billingCycle: input.billingCycle, stripePriceId: input.stripePriceId,
+      stripeCustomerId: null, stripeCheckoutSessionId: null, status: "SESSION_CREATING",
+    }));
+    mocks.findStripeCustomerIdForOrganization.mockResolvedValue("cus-existing");
+    mocks.findOrganizationIdByStripeCustomerId.mockResolvedValue("org-verified");
+    mocks.bindCheckoutAttemptCustomerId.mockResolvedValue({});
+    mocks.claimCheckoutAttempt.mockResolvedValue({ attempt: {}, leaseExpiresAt: "2026-12-29T00:00:30.000Z" });
+    mocks.persistCheckoutSession.mockResolvedValue({});
+    mocks.checkoutSessionCreate.mockResolvedValue({ id: "cs-new", url: "https://stripe.test/new" });
+    const response = await POST(request({}, keyB));
+    expect(response.status).toBe(200);
+    expect(mocks.getOrCreateCheckoutAttempt).toHaveBeenCalledWith("org-verified", expect.objectContaining({ requestKey: keyB }));
+  });
+
+  it("isolates attempt lookup to the authenticated organization and uses the trusted price", async () => {
+    await POST(request({ organizationId: "attacker", userId: "forged", priceId: "price-attacker" }));
+    expect(mocks.getOrCreateCheckoutAttempt).toHaveBeenCalledWith("org-verified", expect.objectContaining({ stripePriceId: "price-pro-monthly" }));
+
+    mocks.requireBillingActor.mockResolvedValue({
+      ok: true,
+      actor: { ...actor, organizationId: "org-other" },
+    });
+    await POST(request());
+    expect(mocks.getOrCreateCheckoutAttempt).toHaveBeenLastCalledWith(
+      "org-other",
+      expect.objectContaining({ requestKey: keyA, stripePriceId: "price-pro-monthly" }),
+    );
+  });
+
+  it("blocks a second live intent and gates an uncertain Stripe outcome for reconciliation", async () => {
+    const repositoryError = new (await import("@/lib/billing/repository")).BillingRepositoryError(
+      "CHECKOUT_ATTEMPT_ACTIVE",
+      "An active checkout exists.",
+    );
+    mocks.getOrCreateCheckoutAttempt.mockRejectedValueOnce(repositoryError);
+    const active = await POST(request({}, keyB));
+    expect(active.status).toBe(409);
+    expect(mocks.stripeCustomerCreate).not.toHaveBeenCalled();
+
+    mocks.getOrCreateCheckoutAttempt.mockImplementationOnce(async (organizationId: string, input: Record<string, unknown>) => ({
+      id: input.requestKey, organizationId, requestKey: input.requestKey,
+      requestFingerprint: input.requestFingerprint, planId: input.planId,
+      billingCycle: input.billingCycle, stripePriceId: input.stripePriceId,
+      stripeCustomerId: null, stripeCheckoutSessionId: null, status: "SESSION_CREATING",
+    }));
+    mocks.findStripeCustomerIdForOrganization.mockResolvedValue("cus-existing");
+    mocks.findOrganizationIdByStripeCustomerId.mockResolvedValue("org-verified");
+    mocks.bindCheckoutAttemptCustomerId.mockResolvedValue({});
+    mocks.claimCheckoutAttempt.mockResolvedValue({ attempt: {}, leaseExpiresAt: "2026-12-29T00:00:30.000Z" });
+    mocks.checkoutSessionCreate.mockRejectedValueOnce(new Error("network outcome uncertain"));
+    const uncertain = await POST(request({}, keyB));
+    expect(uncertain.status).toBe(503);
+    expect(mocks.markCheckoutAttemptReconciliationRequired).toHaveBeenCalledWith(
+      "org-verified", keyB, "2026-12-29T00:00:30.000Z",
+    );
   });
 
   it("keeps OWNER authorization and canonical origin rejection ahead of customer work", async () => {

@@ -1,38 +1,41 @@
-﻿import {
-  coreApiErrorResponse,
-  requireVerifiedOrgMember,
-} from "@/server/modules/core/auth-session";
-import { getPrisma } from "@/server/shared/database/prisma";
+import { PERMISSIONS } from "@/lib/permissions";
+import { authorizeRequest } from "@/server/middleware/authorize";
+import { parseJsonBody, v } from "@/server/middleware/validate-request";
+import {
+  createOrganizationRole,
+  listOrganizationRoles,
+} from "@/server/modules/roles/roles.service";
+import { apiSuccess, withErrorHandler } from "@/server/shared/errors/error-handler";
 
-export async function GET(request: Request) {
-  try {
-    const url = new URL(request.url);
-    const organizationId = url.searchParams.get("organizationId") ?? "";
-    const actor = await requireVerifiedOrgMember(request.headers, organizationId);
-    const prisma = getPrisma();
+const createRoleSchema = v.object({
+  name: v.string({ minLength: 2, maxLength: 64 }),
+  key: v.string({
+    minLength: 2,
+    maxLength: 48,
+    pattern: /^[a-z][a-z0-9_]*$/i,
+    patternMessage:
+      "Role key must start with a letter and contain only letters, digits, or underscores.",
+  }),
+  description: v.optional(v.nullable(v.string({ maxLength: 250 }))),
+  permissionKeys: v.array(v.string({ minLength: 1, maxLength: 64 }), {
+    minLength: 1,
+    maxLength: 50,
+  }),
+});
 
-    const roles = await prisma.role.findMany({
-      where: { organizationId: actor.organizationId },
-      include: {
-        permissions: {
-          include: { permission: { select: { key: true, description: true } } },
-        },
-        _count: { select: { memberships: true } },
-      },
-      orderBy: [{ key: "asc" }, { id: "asc" }],
-    });
+export const GET = withErrorHandler(async (request: Request) => {
+  const tenant = await authorizeRequest(PERMISSIONS.ROLE_READ, { request });
+  const roles = await listOrganizationRoles(tenant.organization.id);
+  return apiSuccess(roles);
+});
 
-    return Response.json({
-      items: roles.map((r) => ({
-        id: r.id,
-        key: r.key,
-        name: r.name,
-        memberCount: r._count.memberships,
-        permissions: r.permissions.map((p) => p.permission),
-      })),
-      total: roles.length,
-    });
-  } catch (error) {
-    return coreApiErrorResponse(error);
-  }
-}
+export const POST = withErrorHandler(async (request: Request) => {
+  const tenant = await authorizeRequest(PERMISSIONS.ROLE_MANAGE, { request });
+  const body = await parseJsonBody(request, createRoleSchema);
+  const created = await createOrganizationRole(
+    tenant.organization.id,
+    tenant.user.id,
+    body,
+  );
+  return apiSuccess(created, { status: 201 });
+});

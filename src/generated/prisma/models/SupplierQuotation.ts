@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model SupplierQuotation
@@ -231,8 +231,8 @@ export type SupplierQuotationWhereInput = {
   selectedAt?: Prisma.DateTimeNullableFilter<"SupplierQuotation"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SupplierQuotation"> | Date | string
   requisition?: Prisma.XOR<Prisma.PurchaseRequisitionScalarRelationFilter, Prisma.PurchaseRequisitionWhereInput>
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   items?: Prisma.SupplierQuotationItemListRelationFilter
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }
 
 export type SupplierQuotationOrderByWithRelationInput = {
@@ -248,8 +248,8 @@ export type SupplierQuotationOrderByWithRelationInput = {
   selectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   requisition?: Prisma.PurchaseRequisitionOrderByWithRelationInput
-  supplier?: Prisma.SupplierOrderByWithRelationInput
   items?: Prisma.SupplierQuotationItemOrderByRelationAggregateInput
+  supplier?: Prisma.SupplierOrderByWithRelationInput
 }
 
 export type SupplierQuotationWhereUniqueInput = Prisma.AtLeast<{
@@ -270,8 +270,8 @@ export type SupplierQuotationWhereUniqueInput = Prisma.AtLeast<{
   selectedAt?: Prisma.DateTimeNullableFilter<"SupplierQuotation"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SupplierQuotation"> | Date | string
   requisition?: Prisma.XOR<Prisma.PurchaseRequisitionScalarRelationFilter, Prisma.PurchaseRequisitionWhereInput>
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   items?: Prisma.SupplierQuotationItemListRelationFilter
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }, "id" | "organizationId_id" | "organizationId_supplierId_quotationNumber">
 
 export type SupplierQuotationOrderByWithAggregationInput = {
@@ -318,8 +318,8 @@ export type SupplierQuotationCreateInput = {
   selectedAt?: Date | string | null
   createdAt?: Date | string
   requisition: Prisma.PurchaseRequisitionCreateNestedOneWithoutQuotationsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutQuotationsInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutQuotationInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutQuotationsInput
 }
 
 export type SupplierQuotationUncheckedCreateInput = {
@@ -347,8 +347,8 @@ export type SupplierQuotationUpdateInput = {
   selectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requisition?: Prisma.PurchaseRequisitionUpdateOneRequiredWithoutQuotationsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutQuotationsNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutQuotationNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutQuotationsNestedInput
 }
 
 export type SupplierQuotationUncheckedUpdateInput = {
@@ -649,8 +649,8 @@ export type SupplierQuotationCreateWithoutRequisitionInput = {
   submittedByUserId: string
   selectedAt?: Date | string | null
   createdAt?: Date | string
-  supplier: Prisma.SupplierCreateNestedOneWithoutQuotationsInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutQuotationInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutQuotationsInput
 }
 
 export type SupplierQuotationUncheckedCreateWithoutRequisitionInput = {
@@ -833,8 +833,8 @@ export type SupplierQuotationUpdateWithoutRequisitionInput = {
   submittedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   selectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutQuotationsNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutQuotationNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutQuotationsNestedInput
 }
 
 export type SupplierQuotationUncheckedUpdateWithoutRequisitionInput = {
@@ -906,8 +906,8 @@ export type SupplierQuotationSelect<ExtArgs extends runtime.Types.Extensions.Int
   selectedAt?: boolean
   createdAt?: boolean
   requisition?: boolean | Prisma.PurchaseRequisitionDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   items?: boolean | Prisma.SupplierQuotation$itemsArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierQuotationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplierQuotation"]>
 
@@ -960,8 +960,8 @@ export type SupplierQuotationSelectScalar = {
 export type SupplierQuotationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "requisitionId" | "supplierId" | "quotationNumber" | "currencyCode" | "validUntil" | "notes" | "submittedByUserId" | "selectedAt" | "createdAt", ExtArgs["result"]["supplierQuotation"]>
 export type SupplierQuotationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requisition?: boolean | Prisma.PurchaseRequisitionDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   items?: boolean | Prisma.SupplierQuotation$itemsArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierQuotationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierQuotationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -977,8 +977,8 @@ export type $SupplierQuotationPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "SupplierQuotation"
   objects: {
     requisition: Prisma.$PurchaseRequisitionPayload<ExtArgs>
-    supplier: Prisma.$SupplierPayload<ExtArgs>
     items: Prisma.$SupplierQuotationItemPayload<ExtArgs>[]
+    supplier: Prisma.$SupplierPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1387,8 +1387,8 @@ readonly fields: SupplierQuotationFieldRefs;
 export interface Prisma__SupplierQuotationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   requisition<T extends Prisma.PurchaseRequisitionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseRequisitionDefaultArgs<ExtArgs>>): Prisma.Prisma__PurchaseRequisitionClient<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.SupplierQuotation$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierQuotation$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierQuotationItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model SupplierInvoice
@@ -588,8 +588,8 @@ export type SupplierInvoiceWhereInput = {
   idempotencyKey?: Prisma.StringNullableFilter<"SupplierInvoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SupplierInvoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SupplierInvoice"> | Date | string
-  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   currency?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   period?: Prisma.XOR<Prisma.AccountingPeriodNullableScalarRelationFilter, Prisma.AccountingPeriodWhereInput> | null
   items?: Prisma.SupplierInvoiceItemListRelationFilter
@@ -645,8 +645,8 @@ export type SupplierInvoiceOrderByWithRelationInput = {
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  organization?: Prisma.OrganizationOrderByWithRelationInput
   supplier?: Prisma.SupplierOrderByWithRelationInput
+  organization?: Prisma.OrganizationOrderByWithRelationInput
   currency?: Prisma.CurrencyOrderByWithRelationInput
   period?: Prisma.AccountingPeriodOrderByWithRelationInput
   items?: Prisma.SupplierInvoiceItemOrderByRelationAggregateInput
@@ -708,8 +708,8 @@ export type SupplierInvoiceWhereUniqueInput = Prisma.AtLeast<{
   idempotencyKey?: Prisma.StringNullableFilter<"SupplierInvoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SupplierInvoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SupplierInvoice"> | Date | string
-  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   currency?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   period?: Prisma.XOR<Prisma.AccountingPeriodNullableScalarRelationFilter, Prisma.AccountingPeriodWhereInput> | null
   items?: Prisma.SupplierInvoiceItemListRelationFilter
@@ -865,8 +865,8 @@ export type SupplierInvoiceCreateInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierInvoicesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutInvoicesInput
   items?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -971,8 +971,8 @@ export type SupplierInvoiceUpdateInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.SupplierInvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -1986,8 +1986,8 @@ export type SupplierInvoiceCreateWithoutCurrencyInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutInvoicesInput
   items?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutInvoiceInput
   purchaseOrders?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutInvoiceInput
@@ -2116,8 +2116,8 @@ export type SupplierInvoiceCreateWithoutPeriodInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierInvoicesInput
   items?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutInvoiceInput
   purchaseOrders?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutInvoiceInput
@@ -2245,8 +2245,8 @@ export type SupplierInvoiceCreateWithoutItemsInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierInvoicesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutInvoicesInput
   purchaseOrders?: Prisma.SupplierInvoicePurchaseOrderCreateNestedManyWithoutInvoiceInput
@@ -2365,8 +2365,8 @@ export type SupplierInvoiceUpdateWithoutItemsInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutInvoicesNestedInput
   purchaseOrders?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutInvoiceNestedInput
@@ -2469,8 +2469,8 @@ export type SupplierInvoiceCreateWithoutPurchaseOrdersInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierInvoicesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutInvoicesInput
   items?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -2589,8 +2589,8 @@ export type SupplierInvoiceUpdateWithoutPurchaseOrdersInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.SupplierInvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -2693,8 +2693,8 @@ export type SupplierInvoiceCreateWithoutApprovalsInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierInvoicesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutInvoicesInput
   items?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -2813,8 +2813,8 @@ export type SupplierInvoiceUpdateWithoutApprovalsInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.SupplierInvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -2917,8 +2917,8 @@ export type SupplierInvoiceCreateWithoutAdjustmentsInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierInvoicesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutInvoicesInput
   items?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -3037,8 +3037,8 @@ export type SupplierInvoiceUpdateWithoutAdjustmentsInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.SupplierInvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -3141,8 +3141,8 @@ export type SupplierInvoiceCreateWithoutPaymentAllocationsInput = {
   idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   supplier: Prisma.SupplierCreateNestedOneWithoutInvoicesInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutSupplierInvoicesInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierInvoicesInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutInvoicesInput
   items?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -3261,8 +3261,8 @@ export type SupplierInvoiceUpdateWithoutPaymentAllocationsInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.SupplierInvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -3805,8 +3805,8 @@ export type SupplierInvoiceUpdateWithoutCurrencyInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.SupplierInvoiceItemUpdateManyWithoutInvoiceNestedInput
   purchaseOrders?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutInvoiceNestedInput
@@ -4002,8 +4002,8 @@ export type SupplierInvoiceUpdateWithoutPeriodInput = {
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutInvoicesNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput
   items?: Prisma.SupplierInvoiceItemUpdateManyWithoutInvoiceNestedInput
   purchaseOrders?: Prisma.SupplierInvoicePurchaseOrderUpdateManyWithoutInvoiceNestedInput
@@ -4222,8 +4222,8 @@ export type SupplierInvoiceSelect<ExtArgs extends runtime.Types.Extensions.Inter
   idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierInvoice$periodArgs<ExtArgs>
   items?: boolean | Prisma.SupplierInvoice$itemsArgs<ExtArgs>
@@ -4280,8 +4280,8 @@ export type SupplierInvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierInvoice$periodArgs<ExtArgs>
 }, ExtArgs["result"]["supplierInvoice"]>
@@ -4332,8 +4332,8 @@ export type SupplierInvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierInvoice$periodArgs<ExtArgs>
 }, ExtArgs["result"]["supplierInvoice"]>
@@ -4388,8 +4388,8 @@ export type SupplierInvoiceSelectScalar = {
 
 export type SupplierInvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "supplierId" | "invoiceNumber" | "normalizedInvoiceNumber" | "isNonPo" | "currencyCode" | "fxRate" | "fxRateDate" | "fxRateCarriedForward" | "fxRateSnapshotAt" | "taxMode" | "subtotal" | "lineDiscountTotal" | "invoiceDiscountType" | "invoiceDiscountValue" | "invoiceDiscountTotal" | "taxTotal" | "totalAmount" | "baseTotalAmount" | "debitAdjustmentTotal" | "creditAdjustmentTotal" | "settledAmount" | "outstandingAmount" | "invoiceDate" | "dueDate" | "postingDate" | "periodId" | "status" | "requiresExceptionApproval" | "requiredApproversCount" | "submissionRound" | "notes" | "createdByUserId" | "submittedByUserId" | "submittedAt" | "approvedAt" | "postedByUserId" | "postedAt" | "postingReference" | "cancelledAt" | "cancelledByUserId" | "idempotencyKey" | "createdAt" | "updatedAt", ExtArgs["result"]["supplierInvoice"]>
 export type SupplierInvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierInvoice$periodArgs<ExtArgs>
   items?: boolean | Prisma.SupplierInvoice$itemsArgs<ExtArgs>
@@ -4400,14 +4400,14 @@ export type SupplierInvoiceInclude<ExtArgs extends runtime.Types.Extensions.Inte
   _count?: boolean | Prisma.SupplierInvoiceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierInvoiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierInvoice$periodArgs<ExtArgs>
 }
 export type SupplierInvoiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierInvoice$periodArgs<ExtArgs>
 }
@@ -4415,8 +4415,8 @@ export type SupplierInvoiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type $SupplierInvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SupplierInvoice"
   objects: {
-    organization: Prisma.$OrganizationPayload<ExtArgs>
     supplier: Prisma.$SupplierPayload<ExtArgs>
+    organization: Prisma.$OrganizationPayload<ExtArgs>
     currency: Prisma.$CurrencyPayload<ExtArgs>
     period: Prisma.$AccountingPeriodPayload<ExtArgs> | null
     items: Prisma.$SupplierInvoiceItemPayload<ExtArgs>[]
@@ -4865,8 +4865,8 @@ readonly fields: SupplierInvoiceFieldRefs;
  */
 export interface Prisma__SupplierInvoiceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   currency<T extends Prisma.CurrencyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CurrencyDefaultArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   period<T extends Prisma.SupplierInvoice$periodArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierInvoice$periodArgs<ExtArgs>>): Prisma.Prisma__AccountingPeriodClient<runtime.Types.Result.GetResult<Prisma.$AccountingPeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.SupplierInvoice$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierInvoice$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>

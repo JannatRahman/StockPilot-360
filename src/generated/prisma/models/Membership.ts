@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Membership
@@ -210,6 +210,7 @@ export type MembershipOrderByWithRelationInput = {
 export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   organizationId_userId?: Prisma.MembershipOrganizationIdUserIdCompoundUniqueInput
+  organizationId_id?: Prisma.MembershipOrganizationIdIdCompoundUniqueInput
   AND?: Prisma.MembershipWhereInput | Prisma.MembershipWhereInput[]
   OR?: Prisma.MembershipWhereInput[]
   NOT?: Prisma.MembershipWhereInput | Prisma.MembershipWhereInput[]
@@ -221,7 +222,7 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   roles?: Prisma.MembershipRoleListRelationFilter
-}, "id" | "organizationId_userId">
+}, "id" | "organizationId_userId" | "organizationId_id">
 
 export type MembershipOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -325,6 +326,11 @@ export type MembershipOrderByRelationAggregateInput = {
 export type MembershipOrganizationIdUserIdCompoundUniqueInput = {
   organizationId: string
   userId: string
+}
+
+export type MembershipOrganizationIdIdCompoundUniqueInput = {
+  organizationId: string
+  id: string
 }
 
 export type MembershipCountOrderByAggregateInput = {

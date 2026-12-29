@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model SupplierPayment
@@ -393,11 +393,11 @@ export type SupplierPaymentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"SupplierPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SupplierPayment"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   currency?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   period?: Prisma.XOR<Prisma.AccountingPeriodNullableScalarRelationFilter, Prisma.AccountingPeriodWhereInput> | null
   allocations?: Prisma.PaymentAllocationListRelationFilter
   reversal?: Prisma.XOR<Prisma.PaymentReversalNullableScalarRelationFilter, Prisma.PaymentReversalWhereInput> | null
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }
 
 export type SupplierPaymentOrderByWithRelationInput = {
@@ -427,11 +427,11 @@ export type SupplierPaymentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
-  supplier?: Prisma.SupplierOrderByWithRelationInput
   currency?: Prisma.CurrencyOrderByWithRelationInput
   period?: Prisma.AccountingPeriodOrderByWithRelationInput
   allocations?: Prisma.PaymentAllocationOrderByRelationAggregateInput
   reversal?: Prisma.PaymentReversalOrderByWithRelationInput
+  supplier?: Prisma.SupplierOrderByWithRelationInput
 }
 
 export type SupplierPaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -467,11 +467,11 @@ export type SupplierPaymentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"SupplierPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SupplierPayment"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   currency?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   period?: Prisma.XOR<Prisma.AccountingPeriodNullableScalarRelationFilter, Prisma.AccountingPeriodWhereInput> | null
   allocations?: Prisma.PaymentAllocationListRelationFilter
   reversal?: Prisma.XOR<Prisma.PaymentReversalNullableScalarRelationFilter, Prisma.PaymentReversalWhereInput> | null
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }, "id" | "organizationId_paymentNumber" | "organizationId_id" | "organizationId_idempotencyKey">
 
 export type SupplierPaymentOrderByWithAggregationInput = {
@@ -561,11 +561,11 @@ export type SupplierPaymentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSupplierPaymentsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierPaymentsInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
   reversal?: Prisma.PaymentReversalCreateNestedOneWithoutPaymentInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
 }
 
 export type SupplierPaymentUncheckedCreateInput = {
@@ -621,11 +621,11 @@ export type SupplierPaymentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierPaymentsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierPaymentsNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
   reversal?: Prisma.PaymentReversalUpdateOneWithoutPaymentNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
 }
 
 export type SupplierPaymentUncheckedUpdateInput = {
@@ -1094,11 +1094,11 @@ export type SupplierPaymentCreateWithoutOrganizationInput = {
   postedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierPaymentsInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
   reversal?: Prisma.PaymentReversalCreateNestedOneWithoutPaymentInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
 }
 
 export type SupplierPaymentUncheckedCreateWithoutOrganizationInput = {
@@ -1293,10 +1293,10 @@ export type SupplierPaymentCreateWithoutCurrencyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSupplierPaymentsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
   reversal?: Prisma.PaymentReversalCreateNestedOneWithoutPaymentInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
 }
 
 export type SupplierPaymentUncheckedCreateWithoutCurrencyInput = {
@@ -1377,10 +1377,10 @@ export type SupplierPaymentCreateWithoutPeriodInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSupplierPaymentsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
   reversal?: Prisma.PaymentReversalCreateNestedOneWithoutPaymentInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
 }
 
 export type SupplierPaymentUncheckedCreateWithoutPeriodInput = {
@@ -1460,10 +1460,10 @@ export type SupplierPaymentCreateWithoutAllocationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSupplierPaymentsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierPaymentsInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutPaymentsInput
   reversal?: Prisma.PaymentReversalCreateNestedOneWithoutPaymentInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
 }
 
 export type SupplierPaymentUncheckedCreateWithoutAllocationsInput = {
@@ -1534,10 +1534,10 @@ export type SupplierPaymentUpdateWithoutAllocationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierPaymentsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierPaymentsNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutPaymentsNestedInput
   reversal?: Prisma.PaymentReversalUpdateOneWithoutPaymentNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
 }
 
 export type SupplierPaymentUncheckedUpdateWithoutAllocationsInput = {
@@ -1592,10 +1592,10 @@ export type SupplierPaymentCreateWithoutReversalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSupplierPaymentsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
   currency: Prisma.CurrencyCreateNestedOneWithoutSupplierPaymentsInput
   period?: Prisma.AccountingPeriodCreateNestedOneWithoutPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPaymentsInput
 }
 
 export type SupplierPaymentUncheckedCreateWithoutReversalInput = {
@@ -1666,10 +1666,10 @@ export type SupplierPaymentUpdateWithoutReversalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierPaymentsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierPaymentsNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
 }
 
 export type SupplierPaymentUncheckedUpdateWithoutReversalInput = {
@@ -1750,11 +1750,11 @@ export type SupplierPaymentUpdateWithoutOrganizationInput = {
   postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierPaymentsNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
   reversal?: Prisma.PaymentReversalUpdateOneWithoutPaymentNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
 }
 
 export type SupplierPaymentUncheckedUpdateWithoutOrganizationInput = {
@@ -1972,10 +1972,10 @@ export type SupplierPaymentUpdateWithoutCurrencyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierPaymentsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
   period?: Prisma.AccountingPeriodUpdateOneWithoutPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
   reversal?: Prisma.PaymentReversalUpdateOneWithoutPaymentNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
 }
 
 export type SupplierPaymentUncheckedUpdateWithoutCurrencyInput = {
@@ -2083,10 +2083,10 @@ export type SupplierPaymentUpdateWithoutPeriodInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSupplierPaymentsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
   currency?: Prisma.CurrencyUpdateOneRequiredWithoutSupplierPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
   reversal?: Prisma.PaymentReversalUpdateOneWithoutPaymentNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPaymentsNestedInput
 }
 
 export type SupplierPaymentUncheckedUpdateWithoutPeriodInput = {
@@ -2201,11 +2201,11 @@ export type SupplierPaymentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierPayment$periodArgs<ExtArgs>
   allocations?: boolean | Prisma.SupplierPayment$allocationsArgs<ExtArgs>
   reversal?: boolean | Prisma.SupplierPayment$reversalArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierPaymentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplierPayment"]>
 
@@ -2236,9 +2236,9 @@ export type SupplierPaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierPayment$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplierPayment"]>
 
 export type SupplierPaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2268,9 +2268,9 @@ export type SupplierPaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierPayment$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplierPayment"]>
 
 export type SupplierPaymentSelectScalar = {
@@ -2304,35 +2304,35 @@ export type SupplierPaymentSelectScalar = {
 export type SupplierPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "supplierId" | "paymentNumber" | "currencyCode" | "fxRate" | "fxRateDate" | "fxRateCarriedForward" | "fxRateSnapshotAt" | "amount" | "baseAmount" | "allocatedAmount" | "unallocatedAmount" | "paymentMethod" | "paymentReference" | "paymentDate" | "periodId" | "status" | "notes" | "idempotencyKey" | "createdByUserId" | "postedByUserId" | "postedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["supplierPayment"]>
 export type SupplierPaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierPayment$periodArgs<ExtArgs>
   allocations?: boolean | Prisma.SupplierPayment$allocationsArgs<ExtArgs>
   reversal?: boolean | Prisma.SupplierPayment$reversalArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierPaymentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierPaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierPayment$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }
 export type SupplierPaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   currency?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   period?: boolean | Prisma.SupplierPayment$periodArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }
 
 export type $SupplierPaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SupplierPayment"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
-    supplier: Prisma.$SupplierPayload<ExtArgs>
     currency: Prisma.$CurrencyPayload<ExtArgs>
     period: Prisma.$AccountingPeriodPayload<ExtArgs> | null
     allocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
     reversal: Prisma.$PaymentReversalPayload<ExtArgs> | null
+    supplier: Prisma.$SupplierPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2755,11 +2755,11 @@ readonly fields: SupplierPaymentFieldRefs;
 export interface Prisma__SupplierPaymentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   currency<T extends Prisma.CurrencyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CurrencyDefaultArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   period<T extends Prisma.SupplierPayment$periodArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierPayment$periodArgs<ExtArgs>>): Prisma.Prisma__AccountingPeriodClient<runtime.Types.Result.GetResult<Prisma.$AccountingPeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   allocations<T extends Prisma.SupplierPayment$allocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierPayment$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reversal<T extends Prisma.SupplierPayment$reversalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierPayment$reversalArgs<ExtArgs>>): Prisma.Prisma__PaymentReversalClient<runtime.Types.Result.GetResult<Prisma.$PaymentReversalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

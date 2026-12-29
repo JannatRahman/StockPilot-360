@@ -1,19 +1,9 @@
-﻿import {
-  coreApiErrorResponse,
-  requireVerifiedSessionUser,
-} from "@/server/modules/core/auth-session";
-import { getPrisma } from "@/server/shared/database/prisma";
+import { authenticateRequest } from "@/server/middleware/authenticate";
+import { listPermissions } from "@/server/modules/permissions/permissions.service";
+import { apiSuccess, withErrorHandler } from "@/server/shared/errors/error-handler";
 
-export async function GET(request: Request) {
-  try {
-    await requireVerifiedSessionUser(request.headers);
-    const prisma = getPrisma();
-
-    const items = await prisma.permission.findMany({
-      orderBy: { key: "asc" },
-    });
-    return Response.json({ items, total: items.length });
-  } catch (error) {
-    return coreApiErrorResponse(error);
-  }
-}
+export const GET = withErrorHandler(async (request: Request) => {
+  await authenticateRequest(request);
+  const permissions = await listPermissions();
+  return apiSuccess(permissions);
+});

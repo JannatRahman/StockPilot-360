@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { stripe } from "@/lib/stripe";
+import { getStripeClient } from "@/lib/stripe";
+import { ServiceUnavailableError } from "@/server/shared/errors/app-error";
 import {
   getTrustedPlan,
   resolvePlanFromStripePriceId,
@@ -91,6 +92,18 @@ export async function POST(request: Request): Promise<NextResponse> {
       { error: "Missing stripe-signature header." },
       { status: 400 }
     );
+  }
+
+  let stripe: Stripe;
+  try {
+    stripe = getStripeClient();
+  } catch (err: unknown) {
+    if (err instanceof ServiceUnavailableError) {
+      return NextResponse.json({ error: err.message }, { status: err.statusCode });
+    }
+    const message =
+      err instanceof Error ? err.message : "Stripe client initialization failed.";
+    return NextResponse.json({ error: message }, { status: 503 });
   }
 
   let event: Stripe.Event;

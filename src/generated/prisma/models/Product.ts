@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Product
@@ -39,40 +39,43 @@ export type ProductSumAggregateOutputType = {
 export type ProductMinAggregateOutputType = {
   id: string | null
   organizationId: string | null
+  categoryId: string | null
   sku: string | null
   name: string | null
   description: string | null
   status: $Enums.ProductStatus | null
-  weightKg: runtime.Decimal | null
-  volumeM3: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
+  weightKg: runtime.Decimal | null
+  volumeM3: runtime.Decimal | null
 }
 
 export type ProductMaxAggregateOutputType = {
   id: string | null
   organizationId: string | null
+  categoryId: string | null
   sku: string | null
   name: string | null
   description: string | null
   status: $Enums.ProductStatus | null
-  weightKg: runtime.Decimal | null
-  volumeM3: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
+  weightKg: runtime.Decimal | null
+  volumeM3: runtime.Decimal | null
 }
 
 export type ProductCountAggregateOutputType = {
   id: number
   organizationId: number
+  categoryId: number
   sku: number
   name: number
   description: number
   status: number
-  weightKg: number
-  volumeM3: number
   createdAt: number
   updatedAt: number
+  weightKg: number
+  volumeM3: number
   _all: number
 }
 
@@ -90,40 +93,43 @@ export type ProductSumAggregateInputType = {
 export type ProductMinAggregateInputType = {
   id?: true
   organizationId?: true
+  categoryId?: true
   sku?: true
   name?: true
   description?: true
   status?: true
-  weightKg?: true
-  volumeM3?: true
   createdAt?: true
   updatedAt?: true
+  weightKg?: true
+  volumeM3?: true
 }
 
 export type ProductMaxAggregateInputType = {
   id?: true
   organizationId?: true
+  categoryId?: true
   sku?: true
   name?: true
   description?: true
   status?: true
-  weightKg?: true
-  volumeM3?: true
   createdAt?: true
   updatedAt?: true
+  weightKg?: true
+  volumeM3?: true
 }
 
 export type ProductCountAggregateInputType = {
   id?: true
   organizationId?: true
+  categoryId?: true
   sku?: true
   name?: true
   description?: true
   status?: true
-  weightKg?: true
-  volumeM3?: true
   createdAt?: true
   updatedAt?: true
+  weightKg?: true
+  volumeM3?: true
   _all?: true
 }
 
@@ -216,14 +222,15 @@ export type ProductGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductGroupByOutputType = {
   id: string
   organizationId: string
+  categoryId: string | null
   sku: string
   name: string
   description: string | null
   status: $Enums.ProductStatus
-  weightKg: runtime.Decimal | null
-  volumeM3: runtime.Decimal | null
   createdAt: Date
   updatedAt: Date
+  weightKg: runtime.Decimal | null
+  volumeM3: runtime.Decimal | null
   _count: ProductCountAggregateOutputType | null
   _avg: ProductAvgAggregateOutputType | null
   _sum: ProductSumAggregateOutputType | null
@@ -252,22 +259,25 @@ export type ProductWhereInput = {
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   id?: Prisma.StringFilter<"Product"> | string
   organizationId?: Prisma.StringFilter<"Product"> | string
+  categoryId?: Prisma.StringNullableFilter<"Product"> | string | null
   sku?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
-  weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   balances?: Prisma.InventoryBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
-  poItems?: Prisma.PurchaseOrderItemListRelationFilter
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemListRelationFilter
-  grnItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
-  purchaseReturnItems?: Prisma.PurchaseReturnItemListRelationFilter
+  reservations?: Prisma.ReservationListRelationFilter
+  purchaseOrderItems?: Prisma.PurchaseOrderItemListRelationFilter
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
   salesOrderItems?: Prisma.SalesOrderItemListRelationFilter
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemListRelationFilter
+  purchaseReturnItems?: Prisma.PurchaseReturnItemListRelationFilter
   fulfillmentItems?: Prisma.FulfillmentItemListRelationFilter
   stockTransferItems?: Prisma.StockTransferItemListRelationFilter
   stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
@@ -281,22 +291,25 @@ export type ProductWhereInput = {
 export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  weightKg?: Prisma.SortOrderInput | Prisma.SortOrder
-  volumeM3?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightKg?: Prisma.SortOrderInput | Prisma.SortOrder
+  volumeM3?: Prisma.SortOrderInput | Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
+  category?: Prisma.CategoryOrderByWithRelationInput
   balances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
   movements?: Prisma.StockMovementOrderByRelationAggregateInput
-  poItems?: Prisma.PurchaseOrderItemOrderByRelationAggregateInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemOrderByRelationAggregateInput
-  grnItems?: Prisma.GoodsReceivedNoteItemOrderByRelationAggregateInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemOrderByRelationAggregateInput
+  reservations?: Prisma.ReservationOrderByRelationAggregateInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemOrderByRelationAggregateInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemOrderByRelationAggregateInput
   salesOrderItems?: Prisma.SalesOrderItemOrderByRelationAggregateInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemOrderByRelationAggregateInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemOrderByRelationAggregateInput
   fulfillmentItems?: Prisma.FulfillmentItemOrderByRelationAggregateInput
   stockTransferItems?: Prisma.StockTransferItemOrderByRelationAggregateInput
   stockAdjustments?: Prisma.StockAdjustmentOrderByRelationAggregateInput
@@ -315,22 +328,25 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   organizationId?: Prisma.StringFilter<"Product"> | string
+  categoryId?: Prisma.StringNullableFilter<"Product"> | string | null
   sku?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
-  weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   balances?: Prisma.InventoryBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
-  poItems?: Prisma.PurchaseOrderItemListRelationFilter
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemListRelationFilter
-  grnItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
-  purchaseReturnItems?: Prisma.PurchaseReturnItemListRelationFilter
+  reservations?: Prisma.ReservationListRelationFilter
+  purchaseOrderItems?: Prisma.PurchaseOrderItemListRelationFilter
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
   salesOrderItems?: Prisma.SalesOrderItemListRelationFilter
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemListRelationFilter
+  purchaseReturnItems?: Prisma.PurchaseReturnItemListRelationFilter
   fulfillmentItems?: Prisma.FulfillmentItemListRelationFilter
   stockTransferItems?: Prisma.StockTransferItemListRelationFilter
   stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
@@ -344,14 +360,15 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  weightKg?: Prisma.SortOrderInput | Prisma.SortOrder
-  volumeM3?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightKg?: Prisma.SortOrderInput | Prisma.SortOrder
+  volumeM3?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
   _avg?: Prisma.ProductAvgOrderByAggregateInput
   _max?: Prisma.ProductMaxOrderByAggregateInput
@@ -365,14 +382,15 @@ export type ProductScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Product"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  categoryId?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   sku?: Prisma.StringWithAggregatesFilter<"Product"> | string
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusWithAggregatesFilter<"Product"> | $Enums.ProductStatus
-  weightKg?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
+  weightKg?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ProductCreateInput = {
@@ -381,18 +399,20 @@ export type ProductCreateInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -406,21 +426,23 @@ export type ProductCreateInput = {
 export type ProductUncheckedCreateInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -437,18 +459,20 @@ export type ProductUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -462,21 +486,23 @@ export type ProductUpdateInput = {
 export type ProductUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -490,14 +516,15 @@ export type ProductUncheckedUpdateInput = {
 export type ProductCreateManyInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ProductUpdateManyMutationInput = {
@@ -506,23 +533,24 @@ export type ProductUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ProductListRelationFilter = {
@@ -548,14 +576,15 @@ export type ProductOrganizationIdIdCompoundUniqueInput = {
 export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  weightKg?: Prisma.SortOrder
-  volumeM3?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightKg?: Prisma.SortOrder
+  volumeM3?: Prisma.SortOrder
 }
 
 export type ProductAvgOrderByAggregateInput = {
@@ -566,27 +595,29 @@ export type ProductAvgOrderByAggregateInput = {
 export type ProductMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  weightKg?: Prisma.SortOrder
-  volumeM3?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightKg?: Prisma.SortOrder
+  volumeM3?: Prisma.SortOrder
 }
 
 export type ProductMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  weightKg?: Prisma.SortOrder
-  volumeM3?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightKg?: Prisma.SortOrder
+  volumeM3?: Prisma.SortOrder
 }
 
 export type ProductSumOrderByAggregateInput = {
@@ -646,6 +677,48 @@ export type ProductUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
+export type ProductCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCategoryInput, Prisma.ProductUncheckedCreateWithoutCategoryInput> | Prisma.ProductCreateWithoutCategoryInput[] | Prisma.ProductUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCategoryInput | Prisma.ProductCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.ProductCreateManyCategoryInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUncheckedCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCategoryInput, Prisma.ProductUncheckedCreateWithoutCategoryInput> | Prisma.ProductCreateWithoutCategoryInput[] | Prisma.ProductUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCategoryInput | Prisma.ProductCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.ProductCreateManyCategoryInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCategoryInput, Prisma.ProductUncheckedCreateWithoutCategoryInput> | Prisma.ProductCreateWithoutCategoryInput[] | Prisma.ProductUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCategoryInput | Prisma.ProductCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ProductUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.ProductCreateManyCategoryInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ProductUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutCategoryInput | Prisma.ProductUpdateManyWithWhereWithoutCategoryInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
+export type ProductUncheckedUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCategoryInput, Prisma.ProductUncheckedCreateWithoutCategoryInput> | Prisma.ProductCreateWithoutCategoryInput[] | Prisma.ProductUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCategoryInput | Prisma.ProductCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ProductUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.ProductCreateManyCategoryInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ProductUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutCategoryInput | Prisma.ProductUpdateManyWithWhereWithoutCategoryInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
 export type EnumProductStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProductStatus
 }
@@ -686,60 +759,18 @@ export type ProductUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutMovementsInput, Prisma.ProductUpdateWithoutMovementsInput>, Prisma.ProductUncheckedUpdateWithoutMovementsInput>
 }
 
-export type ProductCreateNestedOneWithoutPurchaseRequisitionItemsInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput
+export type ProductCreateNestedOneWithoutReservationsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutReservationsInput, Prisma.ProductUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutReservationsInput
   connect?: Prisma.ProductWhereUniqueInput
 }
 
-export type ProductUpdateOneRequiredWithoutPurchaseRequisitionItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput
-  upsert?: Prisma.ProductUpsertWithoutPurchaseRequisitionItemsInput
+export type ProductUpdateOneRequiredWithoutReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutReservationsInput, Prisma.ProductUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutReservationsInput
+  upsert?: Prisma.ProductUpsertWithoutReservationsInput
   connect?: Prisma.ProductWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseRequisitionItemsInput, Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
-}
-
-export type ProductCreateNestedOneWithoutPoItemsInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutPoItemsInput, Prisma.ProductUncheckedCreateWithoutPoItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPoItemsInput
-  connect?: Prisma.ProductWhereUniqueInput
-}
-
-export type ProductUpdateOneRequiredWithoutPoItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutPoItemsInput, Prisma.ProductUncheckedCreateWithoutPoItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPoItemsInput
-  upsert?: Prisma.ProductUpsertWithoutPoItemsInput
-  connect?: Prisma.ProductWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPoItemsInput, Prisma.ProductUpdateWithoutPoItemsInput>, Prisma.ProductUncheckedUpdateWithoutPoItemsInput>
-}
-
-export type ProductCreateNestedOneWithoutGrnItemsInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutGrnItemsInput, Prisma.ProductUncheckedCreateWithoutGrnItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutGrnItemsInput
-  connect?: Prisma.ProductWhereUniqueInput
-}
-
-export type ProductUpdateOneRequiredWithoutGrnItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutGrnItemsInput, Prisma.ProductUncheckedCreateWithoutGrnItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutGrnItemsInput
-  upsert?: Prisma.ProductUpsertWithoutGrnItemsInput
-  connect?: Prisma.ProductWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutGrnItemsInput, Prisma.ProductUpdateWithoutGrnItemsInput>, Prisma.ProductUncheckedUpdateWithoutGrnItemsInput>
-}
-
-export type ProductCreateNestedOneWithoutPurchaseReturnItemsInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseReturnItemsInput
-  connect?: Prisma.ProductWhereUniqueInput
-}
-
-export type ProductUpdateOneRequiredWithoutPurchaseReturnItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseReturnItemsInput
-  upsert?: Prisma.ProductUpsertWithoutPurchaseReturnItemsInput
-  connect?: Prisma.ProductWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseReturnItemsInput, Prisma.ProductUpdateWithoutPurchaseReturnItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutReservationsInput, Prisma.ProductUpdateWithoutReservationsInput>, Prisma.ProductUncheckedUpdateWithoutReservationsInput>
 }
 
 export type ProductCreateNestedOneWithoutSalesOrderItemsInput = {
@@ -754,6 +785,62 @@ export type ProductUpdateOneRequiredWithoutSalesOrderItemsNestedInput = {
   upsert?: Prisma.ProductUpsertWithoutSalesOrderItemsInput
   connect?: Prisma.ProductWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutSalesOrderItemsInput, Prisma.ProductUpdateWithoutSalesOrderItemsInput>, Prisma.ProductUncheckedUpdateWithoutSalesOrderItemsInput>
+}
+
+export type ProductCreateNestedOneWithoutPurchaseOrderItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseOrderItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseOrderItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseOrderItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutPurchaseOrderItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseOrderItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseOrderItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseOrderItemsInput
+  upsert?: Prisma.ProductUpsertWithoutPurchaseOrderItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseOrderItemsInput, Prisma.ProductUpdateWithoutPurchaseOrderItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseOrderItemsInput>
+}
+
+export type ProductCreateNestedOneWithoutGoodsReceivedNoteItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutGoodsReceivedNoteItemsInput, Prisma.ProductUncheckedCreateWithoutGoodsReceivedNoteItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutGoodsReceivedNoteItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutGoodsReceivedNoteItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutGoodsReceivedNoteItemsInput, Prisma.ProductUncheckedCreateWithoutGoodsReceivedNoteItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutGoodsReceivedNoteItemsInput
+  upsert?: Prisma.ProductUpsertWithoutGoodsReceivedNoteItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutGoodsReceivedNoteItemsInput, Prisma.ProductUpdateWithoutGoodsReceivedNoteItemsInput>, Prisma.ProductUncheckedUpdateWithoutGoodsReceivedNoteItemsInput>
+}
+
+export type ProductCreateNestedOneWithoutPurchaseRequisitionItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutPurchaseRequisitionItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput
+  upsert?: Prisma.ProductUpsertWithoutPurchaseRequisitionItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseRequisitionItemsInput, Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
+}
+
+export type ProductCreateNestedOneWithoutPurchaseReturnItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseReturnItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutPurchaseReturnItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPurchaseReturnItemsInput
+  upsert?: Prisma.ProductUpsertWithoutPurchaseReturnItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseReturnItemsInput, Prisma.ProductUpdateWithoutPurchaseReturnItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
 }
 
 export type ProductCreateNestedOneWithoutFulfillmentItemsInput = {
@@ -876,17 +963,19 @@ export type ProductCreateWithoutOrganizationInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -899,21 +988,23 @@ export type ProductCreateWithoutOrganizationInput = {
 
 export type ProductUncheckedCreateWithoutOrganizationInput = {
   id?: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -956,14 +1047,98 @@ export type ProductScalarWhereInput = {
   NOT?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
   id?: Prisma.StringFilter<"Product"> | string
   organizationId?: Prisma.StringFilter<"Product"> | string
+  categoryId?: Prisma.StringNullableFilter<"Product"> | string | null
   sku?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
-  weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type ProductCreateWithoutCategoryInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutCategoryInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutCategoryInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutCategoryInput, Prisma.ProductUncheckedCreateWithoutCategoryInput>
+}
+
+export type ProductCreateManyCategoryInputEnvelope = {
+  data: Prisma.ProductCreateManyCategoryInput | Prisma.ProductCreateManyCategoryInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductUpsertWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.ProductWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutCategoryInput, Prisma.ProductUncheckedUpdateWithoutCategoryInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutCategoryInput, Prisma.ProductUncheckedCreateWithoutCategoryInput>
+}
+
+export type ProductUpdateWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.ProductWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutCategoryInput, Prisma.ProductUncheckedUpdateWithoutCategoryInput>
+}
+
+export type ProductUpdateManyWithWhereWithoutCategoryInput = {
+  where: Prisma.ProductScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateManyMutationInput, Prisma.ProductUncheckedUpdateManyWithoutCategoryInput>
 }
 
 export type ProductCreateWithoutBalancesInput = {
@@ -972,17 +1147,19 @@ export type ProductCreateWithoutBalancesInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -996,20 +1173,22 @@ export type ProductCreateWithoutBalancesInput = {
 export type ProductUncheckedCreateWithoutBalancesInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -1042,17 +1221,19 @@ export type ProductUpdateWithoutBalancesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -1066,20 +1247,22 @@ export type ProductUpdateWithoutBalancesInput = {
 export type ProductUncheckedUpdateWithoutBalancesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -1096,17 +1279,19 @@ export type ProductCreateWithoutMovementsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -1120,20 +1305,22 @@ export type ProductCreateWithoutMovementsInput = {
 export type ProductUncheckedCreateWithoutMovementsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -1166,17 +1353,19 @@ export type ProductUpdateWithoutMovementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -1190,20 +1379,22 @@ export type ProductUpdateWithoutMovementsInput = {
 export type ProductUncheckedUpdateWithoutMovementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -1214,271 +1405,25 @@ export type ProductUncheckedUpdateWithoutMovementsInput = {
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
 }
 
-export type ProductCreateWithoutPurchaseRequisitionItemsInput = {
+export type ProductCreateWithoutReservationsInput = {
   id?: string
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
-  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
-  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
-  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
-  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
-  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
-  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
-}
-
-export type ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput = {
-  id?: string
-  organizationId: string
-  sku: string
-  name: string
-  description?: string | null
-  status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
-  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
-  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
-  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
-  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
-  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
-  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
-}
-
-export type ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput = {
-  where: Prisma.ProductWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
-}
-
-export type ProductUpsertWithoutPurchaseRequisitionItemsInput = {
-  update: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
-  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
-  where?: Prisma.ProductWhereInput
-}
-
-export type ProductUpdateToOneWithWhereWithoutPurchaseRequisitionItemsInput = {
-  where?: Prisma.ProductWhereInput
-  data: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
-}
-
-export type ProductUpdateWithoutPurchaseRequisitionItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sku?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
-  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
-  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
-  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
-  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
-  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
-  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
-  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
-}
-
-export type ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  sku?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
-  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
-  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
-  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
-  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
-  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
-}
-
-export type ProductCreateWithoutPoItemsInput = {
-  id?: string
-  sku: string
-  name: string
-  description?: string | null
-  status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
-  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
-  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
-  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
-  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
-  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
-  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
-  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
-  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
-  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
-}
-
-export type ProductUncheckedCreateWithoutPoItemsInput = {
-  id?: string
-  organizationId: string
-  sku: string
-  name: string
-  description?: string | null
-  status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
-  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
-  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
-  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
-  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
-  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
-  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
-}
-
-export type ProductCreateOrConnectWithoutPoItemsInput = {
-  where: Prisma.ProductWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductCreateWithoutPoItemsInput, Prisma.ProductUncheckedCreateWithoutPoItemsInput>
-}
-
-export type ProductUpsertWithoutPoItemsInput = {
-  update: Prisma.XOR<Prisma.ProductUpdateWithoutPoItemsInput, Prisma.ProductUncheckedUpdateWithoutPoItemsInput>
-  create: Prisma.XOR<Prisma.ProductCreateWithoutPoItemsInput, Prisma.ProductUncheckedCreateWithoutPoItemsInput>
-  where?: Prisma.ProductWhereInput
-}
-
-export type ProductUpdateToOneWithWhereWithoutPoItemsInput = {
-  where?: Prisma.ProductWhereInput
-  data: Prisma.XOR<Prisma.ProductUpdateWithoutPoItemsInput, Prisma.ProductUncheckedUpdateWithoutPoItemsInput>
-}
-
-export type ProductUpdateWithoutPoItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sku?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
-  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
-  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
-  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
-  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
-  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
-  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
-  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
-}
-
-export type ProductUncheckedUpdateWithoutPoItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  sku?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
-  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
-  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
-  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
-  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
-  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
-}
-
-export type ProductCreateWithoutGrnItemsInput = {
-  id?: string
-  sku: string
-  name: string
-  description?: string | null
-  status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
-  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
-  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
-  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -1489,23 +1434,25 @@ export type ProductCreateWithoutGrnItemsInput = {
   fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
 }
 
-export type ProductUncheckedCreateWithoutGrnItemsInput = {
+export type ProductUncheckedCreateWithoutReservationsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -1516,39 +1463,41 @@ export type ProductUncheckedCreateWithoutGrnItemsInput = {
   fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
 }
 
-export type ProductCreateOrConnectWithoutGrnItemsInput = {
+export type ProductCreateOrConnectWithoutReservationsInput = {
   where: Prisma.ProductWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductCreateWithoutGrnItemsInput, Prisma.ProductUncheckedCreateWithoutGrnItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutReservationsInput, Prisma.ProductUncheckedCreateWithoutReservationsInput>
 }
 
-export type ProductUpsertWithoutGrnItemsInput = {
-  update: Prisma.XOR<Prisma.ProductUpdateWithoutGrnItemsInput, Prisma.ProductUncheckedUpdateWithoutGrnItemsInput>
-  create: Prisma.XOR<Prisma.ProductCreateWithoutGrnItemsInput, Prisma.ProductUncheckedCreateWithoutGrnItemsInput>
+export type ProductUpsertWithoutReservationsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutReservationsInput, Prisma.ProductUncheckedUpdateWithoutReservationsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutReservationsInput, Prisma.ProductUncheckedCreateWithoutReservationsInput>
   where?: Prisma.ProductWhereInput
 }
 
-export type ProductUpdateToOneWithWhereWithoutGrnItemsInput = {
+export type ProductUpdateToOneWithWhereWithoutReservationsInput = {
   where?: Prisma.ProductWhereInput
-  data: Prisma.XOR<Prisma.ProductUpdateWithoutGrnItemsInput, Prisma.ProductUncheckedUpdateWithoutGrnItemsInput>
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutReservationsInput, Prisma.ProductUncheckedUpdateWithoutReservationsInput>
 }
 
-export type ProductUpdateWithoutGrnItemsInput = {
+export type ProductUpdateWithoutReservationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -1559,147 +1508,25 @@ export type ProductUpdateWithoutGrnItemsInput = {
   fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
 }
 
-export type ProductUncheckedUpdateWithoutGrnItemsInput = {
+export type ProductUncheckedUpdateWithoutReservationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
-  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
-  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
-  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
-  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
-}
-
-export type ProductCreateWithoutPurchaseReturnItemsInput = {
-  id?: string
-  sku: string
-  name: string
-  description?: string | null
-  status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
-  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
-  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
-  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
-  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
-  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
-  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
-  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
-  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
-  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
-  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
-}
-
-export type ProductUncheckedCreateWithoutPurchaseReturnItemsInput = {
-  id?: string
-  organizationId: string
-  sku: string
-  name: string
-  description?: string | null
-  status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
-  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
-  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
-  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
-  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
-  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
-  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
-  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
-  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
-}
-
-export type ProductCreateOrConnectWithoutPurchaseReturnItemsInput = {
-  where: Prisma.ProductWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
-}
-
-export type ProductUpsertWithoutPurchaseReturnItemsInput = {
-  update: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
-  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
-  where?: Prisma.ProductWhereInput
-}
-
-export type ProductUpdateToOneWithWhereWithoutPurchaseReturnItemsInput = {
-  where?: Prisma.ProductWhereInput
-  data: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
-}
-
-export type ProductUpdateWithoutPurchaseReturnItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sku?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
-  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
-  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
-  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
-  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
-  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
-  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
-  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
-  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
-  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
-}
-
-export type ProductUncheckedUpdateWithoutPurchaseReturnItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  sku?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
-  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -1716,16 +1543,18 @@ export type ProductCreateWithoutSalesOrderItemsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
@@ -1740,19 +1569,21 @@ export type ProductCreateWithoutSalesOrderItemsInput = {
 export type ProductUncheckedCreateWithoutSalesOrderItemsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
@@ -1786,16 +1617,18 @@ export type ProductUpdateWithoutSalesOrderItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
@@ -1810,20 +1643,550 @@ export type ProductUpdateWithoutSalesOrderItemsInput = {
 export type ProductUncheckedUpdateWithoutSalesOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutPurchaseOrderItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutPurchaseOrderItemsInput = {
+  id?: string
+  organizationId: string
+  categoryId?: string | null
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutPurchaseOrderItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseOrderItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseOrderItemsInput>
+}
+
+export type ProductUpsertWithoutPurchaseOrderItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseOrderItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseOrderItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseOrderItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseOrderItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutPurchaseOrderItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseOrderItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseOrderItemsInput>
+}
+
+export type ProductUpdateWithoutPurchaseOrderItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutPurchaseOrderItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutGoodsReceivedNoteItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutGoodsReceivedNoteItemsInput = {
+  id?: string
+  organizationId: string
+  categoryId?: string | null
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutGoodsReceivedNoteItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutGoodsReceivedNoteItemsInput, Prisma.ProductUncheckedCreateWithoutGoodsReceivedNoteItemsInput>
+}
+
+export type ProductUpsertWithoutGoodsReceivedNoteItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutGoodsReceivedNoteItemsInput, Prisma.ProductUncheckedUpdateWithoutGoodsReceivedNoteItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutGoodsReceivedNoteItemsInput, Prisma.ProductUncheckedCreateWithoutGoodsReceivedNoteItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutGoodsReceivedNoteItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutGoodsReceivedNoteItemsInput, Prisma.ProductUncheckedUpdateWithoutGoodsReceivedNoteItemsInput>
+}
+
+export type ProductUpdateWithoutGoodsReceivedNoteItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutGoodsReceivedNoteItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutPurchaseRequisitionItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput = {
+  id?: string
+  organizationId: string
+  categoryId?: string | null
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutPurchaseRequisitionItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+}
+
+export type ProductUpsertWithoutPurchaseRequisitionItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutPurchaseRequisitionItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseRequisitionItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput>
+}
+
+export type ProductUpdateWithoutPurchaseRequisitionItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutPurchaseReturnItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutPurchaseReturnItemsInput = {
+  id?: string
+  organizationId: string
+  categoryId?: string | null
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
+  stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedCreateNestedManyWithoutProductInput
+  costEvents?: Prisma.InventoryCostEventUncheckedCreateNestedManyWithoutProductInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutPurchaseReturnItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+}
+
+export type ProductUpsertWithoutPurchaseReturnItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedCreateWithoutPurchaseReturnItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutPurchaseReturnItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutPurchaseReturnItemsInput, Prisma.ProductUncheckedUpdateWithoutPurchaseReturnItemsInput>
+}
+
+export type ProductUpdateWithoutPurchaseReturnItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutPurchaseReturnItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -1840,18 +2203,20 @@ export type ProductCreateWithoutFulfillmentItemsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
   stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
@@ -1864,21 +2229,23 @@ export type ProductCreateWithoutFulfillmentItemsInput = {
 export type ProductUncheckedCreateWithoutFulfillmentItemsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
   stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
@@ -1910,18 +2277,20 @@ export type ProductUpdateWithoutFulfillmentItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
   stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
@@ -1934,21 +2303,23 @@ export type ProductUpdateWithoutFulfillmentItemsInput = {
 export type ProductUncheckedUpdateWithoutFulfillmentItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
   stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1964,18 +2335,20 @@ export type ProductCreateWithoutStockTransferItemsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
   stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
@@ -1988,21 +2361,23 @@ export type ProductCreateWithoutStockTransferItemsInput = {
 export type ProductUncheckedCreateWithoutStockTransferItemsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
   stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
@@ -2034,18 +2409,20 @@ export type ProductUpdateWithoutStockTransferItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
   stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
@@ -2058,21 +2435,23 @@ export type ProductUpdateWithoutStockTransferItemsInput = {
 export type ProductUncheckedUpdateWithoutStockTransferItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
   stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
@@ -2088,18 +2467,20 @@ export type ProductCreateWithoutStockCountItemsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -2112,21 +2493,23 @@ export type ProductCreateWithoutStockCountItemsInput = {
 export type ProductUncheckedCreateWithoutStockCountItemsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -2158,18 +2541,20 @@ export type ProductUpdateWithoutStockCountItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -2182,21 +2567,23 @@ export type ProductUpdateWithoutStockCountItemsInput = {
 export type ProductUncheckedUpdateWithoutStockCountItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -2212,18 +2599,20 @@ export type ProductCreateWithoutStockAdjustmentsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockCountItems?: Prisma.StockCountItemCreateNestedManyWithoutProductInput
@@ -2236,21 +2625,23 @@ export type ProductCreateWithoutStockAdjustmentsInput = {
 export type ProductUncheckedCreateWithoutStockAdjustmentsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockCountItems?: Prisma.StockCountItemUncheckedCreateNestedManyWithoutProductInput
@@ -2282,18 +2673,20 @@ export type ProductUpdateWithoutStockAdjustmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
@@ -2306,21 +2699,23 @@ export type ProductUpdateWithoutStockAdjustmentsInput = {
 export type ProductUncheckedUpdateWithoutStockAdjustmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
@@ -2336,18 +2731,20 @@ export type ProductCreateWithoutInvoiceItemsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -2360,21 +2757,23 @@ export type ProductCreateWithoutInvoiceItemsInput = {
 export type ProductUncheckedCreateWithoutInvoiceItemsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -2406,18 +2805,20 @@ export type ProductUpdateWithoutInvoiceItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -2430,21 +2831,23 @@ export type ProductUpdateWithoutInvoiceItemsInput = {
 export type ProductUncheckedUpdateWithoutInvoiceItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -2460,18 +2863,20 @@ export type ProductCreateWithoutCostLayersInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -2484,21 +2889,23 @@ export type ProductCreateWithoutCostLayersInput = {
 export type ProductUncheckedCreateWithoutCostLayersInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -2530,18 +2937,20 @@ export type ProductUpdateWithoutCostLayersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -2554,21 +2963,23 @@ export type ProductUpdateWithoutCostLayersInput = {
 export type ProductUncheckedUpdateWithoutCostLayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -2584,18 +2995,20 @@ export type ProductCreateWithoutCostEventsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -2608,21 +3021,23 @@ export type ProductCreateWithoutCostEventsInput = {
 export type ProductUncheckedCreateWithoutCostEventsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -2654,18 +3069,20 @@ export type ProductUpdateWithoutCostEventsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -2678,21 +3095,23 @@ export type ProductUpdateWithoutCostEventsInput = {
 export type ProductUncheckedUpdateWithoutCostEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -2708,18 +3127,20 @@ export type ProductCreateWithoutFifoConsumptionsInput = {
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutProductInput
@@ -2732,21 +3153,23 @@ export type ProductCreateWithoutFifoConsumptionsInput = {
 export type ProductUncheckedCreateWithoutFifoConsumptionsInput = {
   id?: string
   organizationId: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutProductInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedCreateNestedManyWithoutProductInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedCreateNestedManyWithoutProductInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedCreateNestedManyWithoutProductInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutProductInput
@@ -2778,18 +3201,20 @@ export type ProductUpdateWithoutFifoConsumptionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -2802,21 +3227,23 @@ export type ProductUpdateWithoutFifoConsumptionsInput = {
 export type ProductUncheckedUpdateWithoutFifoConsumptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -2828,14 +3255,15 @@ export type ProductUncheckedUpdateWithoutFifoConsumptionsInput = {
 
 export type ProductCreateManyOrganizationInput = {
   id?: string
+  categoryId?: string | null
   sku: string
   name: string
   description?: string | null
   status?: $Enums.ProductStatus
-  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ProductUpdateWithoutOrganizationInput = {
@@ -2844,17 +3272,19 @@ export type ProductUpdateWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
@@ -2867,21 +3297,23 @@ export type ProductUpdateWithoutOrganizationInput = {
 
 export type ProductUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
-  poItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
-  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
   salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
   fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
   stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
   stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
@@ -2894,14 +3326,96 @@ export type ProductUncheckedUpdateWithoutOrganizationInput = {
 
 export type ProductUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type ProductCreateManyCategoryInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  status?: $Enums.ProductStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type ProductUpdateWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  goodsReceivedNoteItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseRequisitionItems?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseReturnItems?: Prisma.PurchaseReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  fulfillmentItems?: Prisma.FulfillmentItemUncheckedUpdateManyWithoutProductNestedInput
+  stockTransferItems?: Prisma.StockTransferItemUncheckedUpdateManyWithoutProductNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutProductNestedInput
+  stockCountItems?: Prisma.StockCountItemUncheckedUpdateManyWithoutProductNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  costLayers?: Prisma.InventoryCostLayerUncheckedUpdateManyWithoutProductNestedInput
+  costEvents?: Prisma.InventoryCostEventUncheckedUpdateManyWithoutProductNestedInput
+  fifoConsumptions?: Prisma.FifoConsumptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateManyWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 
@@ -2912,11 +3426,12 @@ export type ProductUncheckedUpdateManyWithoutOrganizationInput = {
 export type ProductCountOutputType = {
   balances: number
   movements: number
-  poItems: number
-  purchaseRequisitionItems: number
-  grnItems: number
-  purchaseReturnItems: number
+  reservations: number
+  purchaseOrderItems: number
+  goodsReceivedNoteItems: number
   salesOrderItems: number
+  purchaseRequisitionItems: number
+  purchaseReturnItems: number
   fulfillmentItems: number
   stockTransferItems: number
   stockAdjustments: number
@@ -2930,11 +3445,12 @@ export type ProductCountOutputType = {
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   balances?: boolean | ProductCountOutputTypeCountBalancesArgs
   movements?: boolean | ProductCountOutputTypeCountMovementsArgs
-  poItems?: boolean | ProductCountOutputTypeCountPoItemsArgs
-  purchaseRequisitionItems?: boolean | ProductCountOutputTypeCountPurchaseRequisitionItemsArgs
-  grnItems?: boolean | ProductCountOutputTypeCountGrnItemsArgs
-  purchaseReturnItems?: boolean | ProductCountOutputTypeCountPurchaseReturnItemsArgs
+  reservations?: boolean | ProductCountOutputTypeCountReservationsArgs
+  purchaseOrderItems?: boolean | ProductCountOutputTypeCountPurchaseOrderItemsArgs
+  goodsReceivedNoteItems?: boolean | ProductCountOutputTypeCountGoodsReceivedNoteItemsArgs
   salesOrderItems?: boolean | ProductCountOutputTypeCountSalesOrderItemsArgs
+  purchaseRequisitionItems?: boolean | ProductCountOutputTypeCountPurchaseRequisitionItemsArgs
+  purchaseReturnItems?: boolean | ProductCountOutputTypeCountPurchaseReturnItemsArgs
   fulfillmentItems?: boolean | ProductCountOutputTypeCountFulfillmentItemsArgs
   stockTransferItems?: boolean | ProductCountOutputTypeCountStockTransferItemsArgs
   stockAdjustments?: boolean | ProductCountOutputTypeCountStockAdjustmentsArgs
@@ -2972,8 +3488,29 @@ export type ProductCountOutputTypeCountMovementsArgs<ExtArgs extends runtime.Typ
 /**
  * ProductCountOutputType without action
  */
-export type ProductCountOutputTypeCountPoItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ProductCountOutputTypeCountReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReservationWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountPurchaseOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PurchaseOrderItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountGoodsReceivedNoteItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoodsReceivedNoteItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountSalesOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalesOrderItemWhereInput
 }
 
 /**
@@ -2986,22 +3523,8 @@ export type ProductCountOutputTypeCountPurchaseRequisitionItemsArgs<ExtArgs exte
 /**
  * ProductCountOutputType without action
  */
-export type ProductCountOutputTypeCountGrnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.GoodsReceivedNoteItemWhereInput
-}
-
-/**
- * ProductCountOutputType without action
- */
 export type ProductCountOutputTypeCountPurchaseReturnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PurchaseReturnItemWhereInput
-}
-
-/**
- * ProductCountOutputType without action
- */
-export type ProductCountOutputTypeCountSalesOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SalesOrderItemWhereInput
 }
 
 /**
@@ -3064,22 +3587,25 @@ export type ProductCountOutputTypeCountFifoConsumptionsArgs<ExtArgs extends runt
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
+  categoryId?: boolean
   sku?: boolean
   name?: boolean
   description?: boolean
   status?: boolean
-  weightKg?: boolean
-  volumeM3?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightKg?: boolean
+  volumeM3?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
   balances?: boolean | Prisma.Product$balancesArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
-  poItems?: boolean | Prisma.Product$poItemsArgs<ExtArgs>
-  purchaseRequisitionItems?: boolean | Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>
-  grnItems?: boolean | Prisma.Product$grnItemsArgs<ExtArgs>
-  purchaseReturnItems?: boolean | Prisma.Product$purchaseReturnItemsArgs<ExtArgs>
+  reservations?: boolean | Prisma.Product$reservationsArgs<ExtArgs>
+  purchaseOrderItems?: boolean | Prisma.Product$purchaseOrderItemsArgs<ExtArgs>
+  goodsReceivedNoteItems?: boolean | Prisma.Product$goodsReceivedNoteItemsArgs<ExtArgs>
   salesOrderItems?: boolean | Prisma.Product$salesOrderItemsArgs<ExtArgs>
+  purchaseRequisitionItems?: boolean | Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>
+  purchaseReturnItems?: boolean | Prisma.Product$purchaseReturnItemsArgs<ExtArgs>
   fulfillmentItems?: boolean | Prisma.Product$fulfillmentItemsArgs<ExtArgs>
   stockTransferItems?: boolean | Prisma.Product$stockTransferItemsArgs<ExtArgs>
   stockAdjustments?: boolean | Prisma.Product$stockAdjustmentsArgs<ExtArgs>
@@ -3094,54 +3620,61 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
+  categoryId?: boolean
   sku?: boolean
   name?: boolean
   description?: boolean
   status?: boolean
-  weightKg?: boolean
-  volumeM3?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightKg?: boolean
+  volumeM3?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
+  categoryId?: boolean
   sku?: boolean
   name?: boolean
   description?: boolean
   status?: boolean
-  weightKg?: boolean
-  volumeM3?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightKg?: boolean
+  volumeM3?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectScalar = {
   id?: boolean
   organizationId?: boolean
+  categoryId?: boolean
   sku?: boolean
   name?: boolean
   description?: boolean
   status?: boolean
-  weightKg?: boolean
-  volumeM3?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightKg?: boolean
+  volumeM3?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "sku" | "name" | "description" | "status" | "weightKg" | "volumeM3" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "categoryId" | "sku" | "name" | "description" | "status" | "createdAt" | "updatedAt" | "weightKg" | "volumeM3", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
   balances?: boolean | Prisma.Product$balancesArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
-  poItems?: boolean | Prisma.Product$poItemsArgs<ExtArgs>
-  purchaseRequisitionItems?: boolean | Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>
-  grnItems?: boolean | Prisma.Product$grnItemsArgs<ExtArgs>
-  purchaseReturnItems?: boolean | Prisma.Product$purchaseReturnItemsArgs<ExtArgs>
+  reservations?: boolean | Prisma.Product$reservationsArgs<ExtArgs>
+  purchaseOrderItems?: boolean | Prisma.Product$purchaseOrderItemsArgs<ExtArgs>
+  goodsReceivedNoteItems?: boolean | Prisma.Product$goodsReceivedNoteItemsArgs<ExtArgs>
   salesOrderItems?: boolean | Prisma.Product$salesOrderItemsArgs<ExtArgs>
+  purchaseRequisitionItems?: boolean | Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>
+  purchaseReturnItems?: boolean | Prisma.Product$purchaseReturnItemsArgs<ExtArgs>
   fulfillmentItems?: boolean | Prisma.Product$fulfillmentItemsArgs<ExtArgs>
   stockTransferItems?: boolean | Prisma.Product$stockTransferItemsArgs<ExtArgs>
   stockAdjustments?: boolean | Prisma.Product$stockAdjustmentsArgs<ExtArgs>
@@ -3154,22 +3687,26 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }
 export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }
 
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Product"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
+    category: Prisma.$CategoryPayload<ExtArgs> | null
     balances: Prisma.$InventoryBalancePayload<ExtArgs>[]
     movements: Prisma.$StockMovementPayload<ExtArgs>[]
-    poItems: Prisma.$PurchaseOrderItemPayload<ExtArgs>[]
-    purchaseRequisitionItems: Prisma.$PurchaseRequisitionItemPayload<ExtArgs>[]
-    grnItems: Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>[]
-    purchaseReturnItems: Prisma.$PurchaseReturnItemPayload<ExtArgs>[]
+    reservations: Prisma.$ReservationPayload<ExtArgs>[]
+    purchaseOrderItems: Prisma.$PurchaseOrderItemPayload<ExtArgs>[]
+    goodsReceivedNoteItems: Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>[]
     salesOrderItems: Prisma.$SalesOrderItemPayload<ExtArgs>[]
+    purchaseRequisitionItems: Prisma.$PurchaseRequisitionItemPayload<ExtArgs>[]
+    purchaseReturnItems: Prisma.$PurchaseReturnItemPayload<ExtArgs>[]
     fulfillmentItems: Prisma.$FulfillmentItemPayload<ExtArgs>[]
     stockTransferItems: Prisma.$StockTransferItemPayload<ExtArgs>[]
     stockAdjustments: Prisma.$StockAdjustmentPayload<ExtArgs>[]
@@ -3182,14 +3719,15 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     organizationId: string
+    categoryId: string | null
     sku: string
     name: string
     description: string | null
     status: $Enums.ProductStatus
-    weightKg: runtime.Decimal | null
-    volumeM3: runtime.Decimal | null
     createdAt: Date
     updatedAt: Date
+    weightKg: runtime.Decimal | null
+    volumeM3: runtime.Decimal | null
   }, ExtArgs["result"]["product"]>
   composites: {}
 }
@@ -3585,13 +4123,15 @@ readonly fields: ProductFieldRefs;
 export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  category<T extends Prisma.Product$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   balances<T extends Prisma.Product$balancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$balancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.Product$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  poItems<T extends Prisma.Product$poItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$poItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  purchaseRequisitionItems<T extends Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  grnItems<T extends Prisma.Product$grnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$grnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  purchaseReturnItems<T extends Prisma.Product$purchaseReturnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$purchaseReturnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reservations<T extends Prisma.Product$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrderItems<T extends Prisma.Product$purchaseOrderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$purchaseOrderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  goodsReceivedNoteItems<T extends Prisma.Product$goodsReceivedNoteItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$goodsReceivedNoteItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesOrderItems<T extends Prisma.Product$salesOrderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$salesOrderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseRequisitionItems<T extends Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$purchaseRequisitionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseReturnItems<T extends Prisma.Product$purchaseReturnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$purchaseReturnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fulfillmentItems<T extends Prisma.Product$fulfillmentItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$fulfillmentItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FulfillmentItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockTransferItems<T extends Prisma.Product$stockTransferItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$stockTransferItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockAdjustments<T extends Prisma.Product$stockAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$stockAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3631,14 +4171,15 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
 export interface ProductFieldRefs {
   readonly id: Prisma.FieldRef<"Product", 'String'>
   readonly organizationId: Prisma.FieldRef<"Product", 'String'>
+  readonly categoryId: Prisma.FieldRef<"Product", 'String'>
   readonly sku: Prisma.FieldRef<"Product", 'String'>
   readonly name: Prisma.FieldRef<"Product", 'String'>
   readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly status: Prisma.FieldRef<"Product", 'ProductStatus'>
-  readonly weightKg: Prisma.FieldRef<"Product", 'Decimal'>
-  readonly volumeM3: Prisma.FieldRef<"Product", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
+  readonly weightKg: Prisma.FieldRef<"Product", 'Decimal'>
+  readonly volumeM3: Prisma.FieldRef<"Product", 'Decimal'>
 }
     
 
@@ -4040,6 +4581,25 @@ export type ProductDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Product.category
+ */
+export type Product$categoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Category
+   */
+  select?: Prisma.CategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Category
+   */
+  omit?: Prisma.CategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoryInclude<ExtArgs> | null
+  where?: Prisma.CategoryWhereInput
+}
+
+/**
  * Product.balances
  */
 export type Product$balancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4088,9 +4648,33 @@ export type Product$movementsArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Product.poItems
+ * Product.reservations
  */
-export type Product$poItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Product$reservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Reservation
+   */
+  select?: Prisma.ReservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Reservation
+   */
+  omit?: Prisma.ReservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReservationInclude<ExtArgs> | null
+  where?: Prisma.ReservationWhereInput
+  orderBy?: Prisma.ReservationOrderByWithRelationInput | Prisma.ReservationOrderByWithRelationInput[]
+  cursor?: Prisma.ReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReservationScalarFieldEnum | Prisma.ReservationScalarFieldEnum[]
+}
+
+/**
+ * Product.purchaseOrderItems
+ */
+export type Product$purchaseOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the PurchaseOrderItem
    */
@@ -4109,6 +4693,54 @@ export type Product$poItemsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.PurchaseOrderItemScalarFieldEnum | Prisma.PurchaseOrderItemScalarFieldEnum[]
+}
+
+/**
+ * Product.goodsReceivedNoteItems
+ */
+export type Product$goodsReceivedNoteItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoodsReceivedNoteItem
+   */
+  select?: Prisma.GoodsReceivedNoteItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoodsReceivedNoteItem
+   */
+  omit?: Prisma.GoodsReceivedNoteItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoodsReceivedNoteItemInclude<ExtArgs> | null
+  where?: Prisma.GoodsReceivedNoteItemWhereInput
+  orderBy?: Prisma.GoodsReceivedNoteItemOrderByWithRelationInput | Prisma.GoodsReceivedNoteItemOrderByWithRelationInput[]
+  cursor?: Prisma.GoodsReceivedNoteItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoodsReceivedNoteItemScalarFieldEnum | Prisma.GoodsReceivedNoteItemScalarFieldEnum[]
+}
+
+/**
+ * Product.salesOrderItems
+ */
+export type Product$salesOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesOrderItem
+   */
+  select?: Prisma.SalesOrderItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesOrderItem
+   */
+  omit?: Prisma.SalesOrderItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesOrderItemInclude<ExtArgs> | null
+  where?: Prisma.SalesOrderItemWhereInput
+  orderBy?: Prisma.SalesOrderItemOrderByWithRelationInput | Prisma.SalesOrderItemOrderByWithRelationInput[]
+  cursor?: Prisma.SalesOrderItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalesOrderItemScalarFieldEnum | Prisma.SalesOrderItemScalarFieldEnum[]
 }
 
 /**
@@ -4136,30 +4768,6 @@ export type Product$purchaseRequisitionItemsArgs<ExtArgs extends runtime.Types.E
 }
 
 /**
- * Product.grnItems
- */
-export type Product$grnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the GoodsReceivedNoteItem
-   */
-  select?: Prisma.GoodsReceivedNoteItemSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the GoodsReceivedNoteItem
-   */
-  omit?: Prisma.GoodsReceivedNoteItemOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.GoodsReceivedNoteItemInclude<ExtArgs> | null
-  where?: Prisma.GoodsReceivedNoteItemWhereInput
-  orderBy?: Prisma.GoodsReceivedNoteItemOrderByWithRelationInput | Prisma.GoodsReceivedNoteItemOrderByWithRelationInput[]
-  cursor?: Prisma.GoodsReceivedNoteItemWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.GoodsReceivedNoteItemScalarFieldEnum | Prisma.GoodsReceivedNoteItemScalarFieldEnum[]
-}
-
-/**
  * Product.purchaseReturnItems
  */
 export type Product$purchaseReturnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4181,30 +4789,6 @@ export type Product$purchaseReturnItemsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.PurchaseReturnItemScalarFieldEnum | Prisma.PurchaseReturnItemScalarFieldEnum[]
-}
-
-/**
- * Product.salesOrderItems
- */
-export type Product$salesOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SalesOrderItem
-   */
-  select?: Prisma.SalesOrderItemSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SalesOrderItem
-   */
-  omit?: Prisma.SalesOrderItemOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SalesOrderItemInclude<ExtArgs> | null
-  where?: Prisma.SalesOrderItemWhereInput
-  orderBy?: Prisma.SalesOrderItemOrderByWithRelationInput | Prisma.SalesOrderItemOrderByWithRelationInput[]
-  cursor?: Prisma.SalesOrderItemWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SalesOrderItemScalarFieldEnum | Prisma.SalesOrderItemScalarFieldEnum[]
 }
 
 /**

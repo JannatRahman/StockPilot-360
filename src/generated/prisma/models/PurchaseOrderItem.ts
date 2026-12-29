@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model PurchaseOrderItem
@@ -27,17 +27,15 @@ export type AggregatePurchaseOrderItem = {
 }
 
 export type PurchaseOrderItemAvgAggregateOutputType = {
-  orderedQty: runtime.Decimal | null
-  receivedQty: runtime.Decimal | null
-  unitPrice: runtime.Decimal | null
-  taxRate: runtime.Decimal | null
+  orderedQuantity: runtime.Decimal | null
+  receivedQuantity: runtime.Decimal | null
+  unitCost: runtime.Decimal | null
 }
 
 export type PurchaseOrderItemSumAggregateOutputType = {
-  orderedQty: runtime.Decimal | null
-  receivedQty: runtime.Decimal | null
-  unitPrice: runtime.Decimal | null
-  taxRate: runtime.Decimal | null
+  orderedQuantity: runtime.Decimal | null
+  receivedQuantity: runtime.Decimal | null
+  unitCost: runtime.Decimal | null
 }
 
 export type PurchaseOrderItemMinAggregateOutputType = {
@@ -45,10 +43,9 @@ export type PurchaseOrderItemMinAggregateOutputType = {
   organizationId: string | null
   purchaseOrderId: string | null
   productId: string | null
-  orderedQty: runtime.Decimal | null
-  receivedQty: runtime.Decimal | null
-  unitPrice: runtime.Decimal | null
-  taxRate: runtime.Decimal | null
+  orderedQuantity: runtime.Decimal | null
+  receivedQuantity: runtime.Decimal | null
+  unitCost: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,10 +55,9 @@ export type PurchaseOrderItemMaxAggregateOutputType = {
   organizationId: string | null
   purchaseOrderId: string | null
   productId: string | null
-  orderedQty: runtime.Decimal | null
-  receivedQty: runtime.Decimal | null
-  unitPrice: runtime.Decimal | null
-  taxRate: runtime.Decimal | null
+  orderedQuantity: runtime.Decimal | null
+  receivedQuantity: runtime.Decimal | null
+  unitCost: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,10 +67,9 @@ export type PurchaseOrderItemCountAggregateOutputType = {
   organizationId: number
   purchaseOrderId: number
   productId: number
-  orderedQty: number
-  receivedQty: number
-  unitPrice: number
-  taxRate: number
+  orderedQuantity: number
+  receivedQuantity: number
+  unitCost: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -82,17 +77,15 @@ export type PurchaseOrderItemCountAggregateOutputType = {
 
 
 export type PurchaseOrderItemAvgAggregateInputType = {
-  orderedQty?: true
-  receivedQty?: true
-  unitPrice?: true
-  taxRate?: true
+  orderedQuantity?: true
+  receivedQuantity?: true
+  unitCost?: true
 }
 
 export type PurchaseOrderItemSumAggregateInputType = {
-  orderedQty?: true
-  receivedQty?: true
-  unitPrice?: true
-  taxRate?: true
+  orderedQuantity?: true
+  receivedQuantity?: true
+  unitCost?: true
 }
 
 export type PurchaseOrderItemMinAggregateInputType = {
@@ -100,10 +93,9 @@ export type PurchaseOrderItemMinAggregateInputType = {
   organizationId?: true
   purchaseOrderId?: true
   productId?: true
-  orderedQty?: true
-  receivedQty?: true
-  unitPrice?: true
-  taxRate?: true
+  orderedQuantity?: true
+  receivedQuantity?: true
+  unitCost?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -113,10 +105,9 @@ export type PurchaseOrderItemMaxAggregateInputType = {
   organizationId?: true
   purchaseOrderId?: true
   productId?: true
-  orderedQty?: true
-  receivedQty?: true
-  unitPrice?: true
-  taxRate?: true
+  orderedQuantity?: true
+  receivedQuantity?: true
+  unitCost?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -126,10 +117,9 @@ export type PurchaseOrderItemCountAggregateInputType = {
   organizationId?: true
   purchaseOrderId?: true
   productId?: true
-  orderedQty?: true
-  receivedQty?: true
-  unitPrice?: true
-  taxRate?: true
+  orderedQuantity?: true
+  receivedQuantity?: true
+  unitCost?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -226,10 +216,9 @@ export type PurchaseOrderItemGroupByOutputType = {
   organizationId: string
   purchaseOrderId: string
   productId: string
-  orderedQty: runtime.Decimal
-  receivedQty: runtime.Decimal
-  unitPrice: runtime.Decimal
-  taxRate: runtime.Decimal
+  orderedQuantity: runtime.Decimal
+  receivedQuantity: runtime.Decimal
+  unitCost: runtime.Decimal
   createdAt: Date
   updatedAt: Date
   _count: PurchaseOrderItemCountAggregateOutputType | null
@@ -262,15 +251,14 @@ export type PurchaseOrderItemWhereInput = {
   organizationId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
   purchaseOrderId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
   productId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
-  orderedQty?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"PurchaseOrderItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderItem"> | Date | string
   purchaseOrder?: Prisma.XOR<Prisma.PurchaseOrderScalarRelationFilter, Prisma.PurchaseOrderWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
-  grnItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
   invoiceItems?: Prisma.SupplierInvoiceItemListRelationFilter
 }
 
@@ -279,20 +267,20 @@ export type PurchaseOrderItemOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
-  orderedQty?: Prisma.SortOrder
-  receivedQty?: Prisma.SortOrder
-  unitPrice?: Prisma.SortOrder
-  taxRate?: Prisma.SortOrder
+  orderedQuantity?: Prisma.SortOrder
+  receivedQuantity?: Prisma.SortOrder
+  unitCost?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   purchaseOrder?: Prisma.PurchaseOrderOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
-  grnItems?: Prisma.GoodsReceivedNoteItemOrderByRelationAggregateInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemOrderByRelationAggregateInput
   invoiceItems?: Prisma.SupplierInvoiceItemOrderByRelationAggregateInput
 }
 
 export type PurchaseOrderItemWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  organizationId_purchaseOrderId_productId?: Prisma.PurchaseOrderItemOrganizationIdPurchaseOrderIdProductIdCompoundUniqueInput
   organizationId_id?: Prisma.PurchaseOrderItemOrganizationIdIdCompoundUniqueInput
   AND?: Prisma.PurchaseOrderItemWhereInput | Prisma.PurchaseOrderItemWhereInput[]
   OR?: Prisma.PurchaseOrderItemWhereInput[]
@@ -300,27 +288,25 @@ export type PurchaseOrderItemWhereUniqueInput = Prisma.AtLeast<{
   organizationId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
   purchaseOrderId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
   productId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
-  orderedQty?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"PurchaseOrderItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderItem"> | Date | string
   purchaseOrder?: Prisma.XOR<Prisma.PurchaseOrderScalarRelationFilter, Prisma.PurchaseOrderWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
-  grnItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemListRelationFilter
   invoiceItems?: Prisma.SupplierInvoiceItemListRelationFilter
-}, "id" | "organizationId_id">
+}, "id" | "organizationId_purchaseOrderId_productId" | "organizationId_id">
 
 export type PurchaseOrderItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
-  orderedQty?: Prisma.SortOrder
-  receivedQty?: Prisma.SortOrder
-  unitPrice?: Prisma.SortOrder
-  taxRate?: Prisma.SortOrder
+  orderedQuantity?: Prisma.SortOrder
+  receivedQuantity?: Prisma.SortOrder
+  unitCost?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PurchaseOrderItemCountOrderByAggregateInput
@@ -338,26 +324,24 @@ export type PurchaseOrderItemScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.StringWithAggregatesFilter<"PurchaseOrderItem"> | string
   purchaseOrderId?: Prisma.StringWithAggregatesFilter<"PurchaseOrderItem"> | string
   productId?: Prisma.StringWithAggregatesFilter<"PurchaseOrderItem"> | string
-  orderedQty?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PurchaseOrderItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PurchaseOrderItem"> | Date | string
 }
 
 export type PurchaseOrderItemCreateInput = {
   id?: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrder: Prisma.PurchaseOrderCreateNestedOneWithoutItemsInput
-  product: Prisma.ProductCreateNestedOneWithoutPoItemsInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPoItemInput
-  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPoItemInput
+  product: Prisma.ProductCreateNestedOneWithoutPurchaseOrderItemsInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPurchaseOrderItemInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemUncheckedCreateInput = {
@@ -365,28 +349,26 @@ export type PurchaseOrderItemUncheckedCreateInput = {
   organizationId: string
   purchaseOrderId: string
   productId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPoItemInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPoItemInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneRequiredWithoutItemsNestedInput
-  product?: Prisma.ProductUpdateOneRequiredWithoutPoItemsNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPoItemNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPoItemNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutPurchaseOrderItemsNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPurchaseOrderItemNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemUncheckedUpdateInput = {
@@ -394,14 +376,13 @@ export type PurchaseOrderItemUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseOrderId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPoItemNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPoItemNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemCreateManyInput = {
@@ -409,20 +390,18 @@ export type PurchaseOrderItemCreateManyInput = {
   organizationId: string
   purchaseOrderId: string
   productId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PurchaseOrderItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -432,10 +411,9 @@ export type PurchaseOrderItemUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseOrderId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -450,6 +428,12 @@ export type PurchaseOrderItemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type PurchaseOrderItemOrganizationIdPurchaseOrderIdProductIdCompoundUniqueInput = {
+  organizationId: string
+  purchaseOrderId: string
+  productId: string
+}
+
 export type PurchaseOrderItemOrganizationIdIdCompoundUniqueInput = {
   organizationId: string
   id: string
@@ -460,19 +444,17 @@ export type PurchaseOrderItemCountOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
-  orderedQty?: Prisma.SortOrder
-  receivedQty?: Prisma.SortOrder
-  unitPrice?: Prisma.SortOrder
-  taxRate?: Prisma.SortOrder
+  orderedQuantity?: Prisma.SortOrder
+  receivedQuantity?: Prisma.SortOrder
+  unitCost?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type PurchaseOrderItemAvgOrderByAggregateInput = {
-  orderedQty?: Prisma.SortOrder
-  receivedQty?: Prisma.SortOrder
-  unitPrice?: Prisma.SortOrder
-  taxRate?: Prisma.SortOrder
+  orderedQuantity?: Prisma.SortOrder
+  receivedQuantity?: Prisma.SortOrder
+  unitCost?: Prisma.SortOrder
 }
 
 export type PurchaseOrderItemMaxOrderByAggregateInput = {
@@ -480,10 +462,9 @@ export type PurchaseOrderItemMaxOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
-  orderedQty?: Prisma.SortOrder
-  receivedQty?: Prisma.SortOrder
-  unitPrice?: Prisma.SortOrder
-  taxRate?: Prisma.SortOrder
+  orderedQuantity?: Prisma.SortOrder
+  receivedQuantity?: Prisma.SortOrder
+  unitCost?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -493,19 +474,22 @@ export type PurchaseOrderItemMinOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
-  orderedQty?: Prisma.SortOrder
-  receivedQty?: Prisma.SortOrder
-  unitPrice?: Prisma.SortOrder
-  taxRate?: Prisma.SortOrder
+  orderedQuantity?: Prisma.SortOrder
+  receivedQuantity?: Prisma.SortOrder
+  unitCost?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type PurchaseOrderItemSumOrderByAggregateInput = {
-  orderedQty?: Prisma.SortOrder
-  receivedQty?: Prisma.SortOrder
-  unitPrice?: Prisma.SortOrder
-  taxRate?: Prisma.SortOrder
+  orderedQuantity?: Prisma.SortOrder
+  receivedQuantity?: Prisma.SortOrder
+  unitCost?: Prisma.SortOrder
+}
+
+export type PurchaseOrderItemScalarRelationFilter = {
+  is?: Prisma.PurchaseOrderItemWhereInput
+  isNot?: Prisma.PurchaseOrderItemWhereInput
 }
 
 export type PurchaseOrderItemNullableScalarRelationFilter = {
@@ -597,20 +581,18 @@ export type PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderNestedInput 
   deleteMany?: Prisma.PurchaseOrderItemScalarWhereInput | Prisma.PurchaseOrderItemScalarWhereInput[]
 }
 
-export type PurchaseOrderItemCreateNestedOneWithoutGrnItemsInput = {
-  create?: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGrnItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGrnItemsInput>
-  connectOrCreate?: Prisma.PurchaseOrderItemCreateOrConnectWithoutGrnItemsInput
+export type PurchaseOrderItemCreateNestedOneWithoutGoodsReceivedItemsInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGoodsReceivedItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGoodsReceivedItemsInput>
+  connectOrCreate?: Prisma.PurchaseOrderItemCreateOrConnectWithoutGoodsReceivedItemsInput
   connect?: Prisma.PurchaseOrderItemWhereUniqueInput
 }
 
-export type PurchaseOrderItemUpdateOneWithoutGrnItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGrnItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGrnItemsInput>
-  connectOrCreate?: Prisma.PurchaseOrderItemCreateOrConnectWithoutGrnItemsInput
-  upsert?: Prisma.PurchaseOrderItemUpsertWithoutGrnItemsInput
-  disconnect?: Prisma.PurchaseOrderItemWhereInput | boolean
-  delete?: Prisma.PurchaseOrderItemWhereInput | boolean
+export type PurchaseOrderItemUpdateOneRequiredWithoutGoodsReceivedItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGoodsReceivedItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGoodsReceivedItemsInput>
+  connectOrCreate?: Prisma.PurchaseOrderItemCreateOrConnectWithoutGoodsReceivedItemsInput
+  upsert?: Prisma.PurchaseOrderItemUpsertWithoutGoodsReceivedItemsInput
   connect?: Prisma.PurchaseOrderItemWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderItemUpdateToOneWithWhereWithoutGrnItemsInput, Prisma.PurchaseOrderItemUpdateWithoutGrnItemsInput>, Prisma.PurchaseOrderItemUncheckedUpdateWithoutGrnItemsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderItemUpdateToOneWithWhereWithoutGoodsReceivedItemsInput, Prisma.PurchaseOrderItemUpdateWithoutGoodsReceivedItemsInput>, Prisma.PurchaseOrderItemUncheckedUpdateWithoutGoodsReceivedItemsInput>
 }
 
 export type PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput = {
@@ -631,28 +613,26 @@ export type PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput = {
 
 export type PurchaseOrderItemCreateWithoutProductInput = {
   id?: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrder: Prisma.PurchaseOrderCreateNestedOneWithoutItemsInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPoItemInput
-  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPoItemInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPurchaseOrderItemInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemUncheckedCreateWithoutProductInput = {
   id?: string
   purchaseOrderId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPoItemInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPoItemInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemCreateOrConnectWithoutProductInput = {
@@ -689,38 +669,35 @@ export type PurchaseOrderItemScalarWhereInput = {
   organizationId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
   purchaseOrderId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
   productId?: Prisma.StringFilter<"PurchaseOrderItem"> | string
-  orderedQty?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFilter<"PurchaseOrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"PurchaseOrderItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderItem"> | Date | string
 }
 
 export type PurchaseOrderItemCreateWithoutPurchaseOrderInput = {
   id?: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  product: Prisma.ProductCreateNestedOneWithoutPoItemsInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPoItemInput
-  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPoItemInput
+  product: Prisma.ProductCreateNestedOneWithoutPurchaseOrderItemsInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPurchaseOrderItemInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemUncheckedCreateWithoutPurchaseOrderInput = {
   id?: string
   productId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPoItemInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPoItemInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemCreateOrConnectWithoutPurchaseOrderInput = {
@@ -749,87 +726,82 @@ export type PurchaseOrderItemUpdateManyWithWhereWithoutPurchaseOrderInput = {
   data: Prisma.XOR<Prisma.PurchaseOrderItemUpdateManyMutationInput, Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderInput>
 }
 
-export type PurchaseOrderItemCreateWithoutGrnItemsInput = {
+export type PurchaseOrderItemCreateWithoutGoodsReceivedItemsInput = {
   id?: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrder: Prisma.PurchaseOrderCreateNestedOneWithoutItemsInput
-  product: Prisma.ProductCreateNestedOneWithoutPoItemsInput
-  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPoItemInput
+  product: Prisma.ProductCreateNestedOneWithoutPurchaseOrderItemsInput
+  invoiceItems?: Prisma.SupplierInvoiceItemCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
-export type PurchaseOrderItemUncheckedCreateWithoutGrnItemsInput = {
+export type PurchaseOrderItemUncheckedCreateWithoutGoodsReceivedItemsInput = {
   id?: string
   organizationId: string
   purchaseOrderId: string
   productId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPoItemInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
-export type PurchaseOrderItemCreateOrConnectWithoutGrnItemsInput = {
+export type PurchaseOrderItemCreateOrConnectWithoutGoodsReceivedItemsInput = {
   where: Prisma.PurchaseOrderItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGrnItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGrnItemsInput>
+  create: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGoodsReceivedItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGoodsReceivedItemsInput>
 }
 
-export type PurchaseOrderItemUpsertWithoutGrnItemsInput = {
-  update: Prisma.XOR<Prisma.PurchaseOrderItemUpdateWithoutGrnItemsInput, Prisma.PurchaseOrderItemUncheckedUpdateWithoutGrnItemsInput>
-  create: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGrnItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGrnItemsInput>
+export type PurchaseOrderItemUpsertWithoutGoodsReceivedItemsInput = {
+  update: Prisma.XOR<Prisma.PurchaseOrderItemUpdateWithoutGoodsReceivedItemsInput, Prisma.PurchaseOrderItemUncheckedUpdateWithoutGoodsReceivedItemsInput>
+  create: Prisma.XOR<Prisma.PurchaseOrderItemCreateWithoutGoodsReceivedItemsInput, Prisma.PurchaseOrderItemUncheckedCreateWithoutGoodsReceivedItemsInput>
   where?: Prisma.PurchaseOrderItemWhereInput
 }
 
-export type PurchaseOrderItemUpdateToOneWithWhereWithoutGrnItemsInput = {
+export type PurchaseOrderItemUpdateToOneWithWhereWithoutGoodsReceivedItemsInput = {
   where?: Prisma.PurchaseOrderItemWhereInput
-  data: Prisma.XOR<Prisma.PurchaseOrderItemUpdateWithoutGrnItemsInput, Prisma.PurchaseOrderItemUncheckedUpdateWithoutGrnItemsInput>
+  data: Prisma.XOR<Prisma.PurchaseOrderItemUpdateWithoutGoodsReceivedItemsInput, Prisma.PurchaseOrderItemUncheckedUpdateWithoutGoodsReceivedItemsInput>
 }
 
-export type PurchaseOrderItemUpdateWithoutGrnItemsInput = {
+export type PurchaseOrderItemUpdateWithoutGoodsReceivedItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneRequiredWithoutItemsNestedInput
-  product?: Prisma.ProductUpdateOneRequiredWithoutPoItemsNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPoItemNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutPurchaseOrderItemsNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
-export type PurchaseOrderItemUncheckedUpdateWithoutGrnItemsInput = {
+export type PurchaseOrderItemUncheckedUpdateWithoutGoodsReceivedItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseOrderId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPoItemNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemCreateWithoutInvoiceItemsInput = {
   id?: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrder: Prisma.PurchaseOrderCreateNestedOneWithoutItemsInput
-  product: Prisma.ProductCreateNestedOneWithoutPoItemsInput
-  grnItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPoItemInput
+  product: Prisma.ProductCreateNestedOneWithoutPurchaseOrderItemsInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemUncheckedCreateWithoutInvoiceItemsInput = {
@@ -837,13 +809,12 @@ export type PurchaseOrderItemUncheckedCreateWithoutInvoiceItemsInput = {
   organizationId: string
   purchaseOrderId: string
   productId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPoItemInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput
 }
 
 export type PurchaseOrderItemCreateOrConnectWithoutInvoiceItemsInput = {
@@ -864,15 +835,14 @@ export type PurchaseOrderItemUpdateToOneWithWhereWithoutInvoiceItemsInput = {
 
 export type PurchaseOrderItemUpdateWithoutInvoiceItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneRequiredWithoutItemsNestedInput
-  product?: Prisma.ProductUpdateOneRequiredWithoutPoItemsNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPoItemNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutPurchaseOrderItemsNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemUncheckedUpdateWithoutInvoiceItemsInput = {
@@ -880,59 +850,54 @@ export type PurchaseOrderItemUncheckedUpdateWithoutInvoiceItemsInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseOrderId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPoItemNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemCreateManyProductInput = {
   id?: string
   purchaseOrderId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PurchaseOrderItemUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneRequiredWithoutItemsNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPoItemNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPoItemNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPurchaseOrderItemNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseOrderId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPoItemNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPoItemNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseOrderId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -940,47 +905,43 @@ export type PurchaseOrderItemUncheckedUpdateManyWithoutProductInput = {
 export type PurchaseOrderItemCreateManyPurchaseOrderInput = {
   id?: string
   productId: string
-  orderedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PurchaseOrderItemUpdateWithoutPurchaseOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  product?: Prisma.ProductUpdateOneRequiredWithoutPoItemsNestedInput
-  grnItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPoItemNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPoItemNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutPurchaseOrderItemsNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUpdateManyWithoutPurchaseOrderItemNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemUncheckedUpdateWithoutPurchaseOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  grnItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPoItemNestedInput
-  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPoItemNestedInput
+  goodsReceivedItems?: Prisma.GoodsReceivedNoteItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
+  invoiceItems?: Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput
 }
 
 export type PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  receivedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  orderedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receivedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -991,12 +952,12 @@ export type PurchaseOrderItemUncheckedUpdateManyWithoutPurchaseOrderInput = {
  */
 
 export type PurchaseOrderItemCountOutputType = {
-  grnItems: number
+  goodsReceivedItems: number
   invoiceItems: number
 }
 
 export type PurchaseOrderItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  grnItems?: boolean | PurchaseOrderItemCountOutputTypeCountGrnItemsArgs
+  goodsReceivedItems?: boolean | PurchaseOrderItemCountOutputTypeCountGoodsReceivedItemsArgs
   invoiceItems?: boolean | PurchaseOrderItemCountOutputTypeCountInvoiceItemsArgs
 }
 
@@ -1013,7 +974,7 @@ export type PurchaseOrderItemCountOutputTypeDefaultArgs<ExtArgs extends runtime.
 /**
  * PurchaseOrderItemCountOutputType without action
  */
-export type PurchaseOrderItemCountOutputTypeCountGrnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type PurchaseOrderItemCountOutputTypeCountGoodsReceivedItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.GoodsReceivedNoteItemWhereInput
 }
 
@@ -1030,15 +991,14 @@ export type PurchaseOrderItemSelect<ExtArgs extends runtime.Types.Extensions.Int
   organizationId?: boolean
   purchaseOrderId?: boolean
   productId?: boolean
-  orderedQty?: boolean
-  receivedQty?: boolean
-  unitPrice?: boolean
-  taxRate?: boolean
+  orderedQuantity?: boolean
+  receivedQuantity?: boolean
+  unitCost?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  grnItems?: boolean | Prisma.PurchaseOrderItem$grnItemsArgs<ExtArgs>
+  goodsReceivedItems?: boolean | Prisma.PurchaseOrderItem$goodsReceivedItemsArgs<ExtArgs>
   invoiceItems?: boolean | Prisma.PurchaseOrderItem$invoiceItemsArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseOrderItem"]>
@@ -1048,10 +1008,9 @@ export type PurchaseOrderItemSelectCreateManyAndReturn<ExtArgs extends runtime.T
   organizationId?: boolean
   purchaseOrderId?: boolean
   productId?: boolean
-  orderedQty?: boolean
-  receivedQty?: boolean
-  unitPrice?: boolean
-  taxRate?: boolean
+  orderedQuantity?: boolean
+  receivedQuantity?: boolean
+  unitCost?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
@@ -1063,10 +1022,9 @@ export type PurchaseOrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   organizationId?: boolean
   purchaseOrderId?: boolean
   productId?: boolean
-  orderedQty?: boolean
-  receivedQty?: boolean
-  unitPrice?: boolean
-  taxRate?: boolean
+  orderedQuantity?: boolean
+  receivedQuantity?: boolean
+  unitCost?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
@@ -1078,19 +1036,18 @@ export type PurchaseOrderItemSelectScalar = {
   organizationId?: boolean
   purchaseOrderId?: boolean
   productId?: boolean
-  orderedQty?: boolean
-  receivedQty?: boolean
-  unitPrice?: boolean
-  taxRate?: boolean
+  orderedQuantity?: boolean
+  receivedQuantity?: boolean
+  unitCost?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PurchaseOrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "purchaseOrderId" | "productId" | "orderedQty" | "receivedQty" | "unitPrice" | "taxRate" | "createdAt" | "updatedAt", ExtArgs["result"]["purchaseOrderItem"]>
+export type PurchaseOrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "purchaseOrderId" | "productId" | "orderedQuantity" | "receivedQuantity" | "unitCost" | "createdAt" | "updatedAt", ExtArgs["result"]["purchaseOrderItem"]>
 export type PurchaseOrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  grnItems?: boolean | Prisma.PurchaseOrderItem$grnItemsArgs<ExtArgs>
+  goodsReceivedItems?: boolean | Prisma.PurchaseOrderItem$goodsReceivedItemsArgs<ExtArgs>
   invoiceItems?: boolean | Prisma.PurchaseOrderItem$invoiceItemsArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderItemCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1108,7 +1065,7 @@ export type $PurchaseOrderItemPayload<ExtArgs extends runtime.Types.Extensions.I
   objects: {
     purchaseOrder: Prisma.$PurchaseOrderPayload<ExtArgs>
     product: Prisma.$ProductPayload<ExtArgs>
-    grnItems: Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>[]
+    goodsReceivedItems: Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>[]
     invoiceItems: Prisma.$SupplierInvoiceItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1116,10 +1073,9 @@ export type $PurchaseOrderItemPayload<ExtArgs extends runtime.Types.Extensions.I
     organizationId: string
     purchaseOrderId: string
     productId: string
-    orderedQty: runtime.Decimal
-    receivedQty: runtime.Decimal
-    unitPrice: runtime.Decimal
-    taxRate: runtime.Decimal
+    orderedQuantity: runtime.Decimal
+    receivedQuantity: runtime.Decimal
+    unitCost: runtime.Decimal
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["purchaseOrderItem"]>
@@ -1518,7 +1474,7 @@ export interface Prisma__PurchaseOrderItemClient<T, Null = never, ExtArgs extend
   readonly [Symbol.toStringTag]: "PrismaPromise"
   purchaseOrder<T extends Prisma.PurchaseOrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderDefaultArgs<ExtArgs>>): Prisma.Prisma__PurchaseOrderClient<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  grnItems<T extends Prisma.PurchaseOrderItem$grnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderItem$grnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  goodsReceivedItems<T extends Prisma.PurchaseOrderItem$goodsReceivedItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderItem$goodsReceivedItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceItems<T extends Prisma.PurchaseOrderItem$invoiceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderItem$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1553,10 +1509,9 @@ export interface PurchaseOrderItemFieldRefs {
   readonly organizationId: Prisma.FieldRef<"PurchaseOrderItem", 'String'>
   readonly purchaseOrderId: Prisma.FieldRef<"PurchaseOrderItem", 'String'>
   readonly productId: Prisma.FieldRef<"PurchaseOrderItem", 'String'>
-  readonly orderedQty: Prisma.FieldRef<"PurchaseOrderItem", 'Decimal'>
-  readonly receivedQty: Prisma.FieldRef<"PurchaseOrderItem", 'Decimal'>
-  readonly unitPrice: Prisma.FieldRef<"PurchaseOrderItem", 'Decimal'>
-  readonly taxRate: Prisma.FieldRef<"PurchaseOrderItem", 'Decimal'>
+  readonly orderedQuantity: Prisma.FieldRef<"PurchaseOrderItem", 'Decimal'>
+  readonly receivedQuantity: Prisma.FieldRef<"PurchaseOrderItem", 'Decimal'>
+  readonly unitCost: Prisma.FieldRef<"PurchaseOrderItem", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"PurchaseOrderItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PurchaseOrderItem", 'DateTime'>
 }
@@ -1960,9 +1915,9 @@ export type PurchaseOrderItemDeleteManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * PurchaseOrderItem.grnItems
+ * PurchaseOrderItem.goodsReceivedItems
  */
-export type PurchaseOrderItem$grnItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type PurchaseOrderItem$goodsReceivedItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the GoodsReceivedNoteItem
    */

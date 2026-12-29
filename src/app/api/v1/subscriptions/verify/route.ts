@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
+import { getStripeClient } from "@/lib/stripe";
 import { requireBillingActor } from "@/lib/billing/authorization";
-import { getOrgSubscription } from "@/lib/billing/store";
+import { createBillingRepository } from "@/lib/billing/repository";
 import { getTrustedPlan } from "@/lib/billing/plans";
 
 function stripeObjectId(value: string | { id: string } | null): string | null {
@@ -25,6 +25,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       );
     }
 
+    const stripe = getStripeClient();
     const checkoutSession = await stripe.checkout.sessions.retrieve(sessionId, {
       expand: ["subscription"],
     });
@@ -37,7 +38,15 @@ export async function GET(request: Request): Promise<NextResponse> {
       );
     }
 
-    const persistedSub = getOrgSubscription(actor.organizationId);
+    const persistedSub = await createBillingRepository().findSubscriptionByOrganizationId(
+      actor.organizationId,
+    );
+    if (!persistedSub) {
+      return NextResponse.json(
+        { error: "The organization subscription record is unavailable." },
+        { status: 409 },
+      );
+    }
     const expectedCustomerId = persistedSub.stripeCustomerId;
     const sessionCustomerId = stripeObjectId(checkoutSession.customer);
     if (!expectedCustomerId) {
@@ -111,7 +120,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         checkoutSession.metadata?.billingCycle ?? persistedSub.billingCycle,
       persistedSubscription: persistedSub,
     });
-  } catch (err: unknown) {
+  } catch {
     return NextResponse.json(
       { error: "Unable to verify Stripe Checkout session with Stripe." },
       { status: 500 },

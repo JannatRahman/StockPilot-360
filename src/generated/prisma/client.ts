@@ -16,12 +16,12 @@ import { fileURLToPath } from 'node:url'
 globalThis['__dirname'] = path.dirname(fileURLToPath(import.meta.url))
 
 import * as runtime from "@prisma/client/runtime/client"
-import * as $Enums from "./enums"
-import * as $Class from "./internal/class"
-import * as Prisma from "./internal/prismaNamespace"
+import * as $Enums from "./enums.ts"
+import * as $Class from "./internal/class.ts"
+import * as Prisma from "./internal/prismaNamespace.ts"
 
-export * as $Enums from './enums'
-export * from "./enums"
+export * as $Enums from './enums.ts'
+export * from "./enums.ts"
 /**
  * ## Prisma Client
  * 
@@ -92,6 +92,21 @@ export type MembershipRole = Prisma.MembershipRoleModel
  */
 export type RolePermission = Prisma.RolePermissionModel
 /**
+ * Model Invitation
+ * 
+ */
+export type Invitation = Prisma.InvitationModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
  * Model Product
  * 
  */
@@ -111,6 +126,51 @@ export type InventoryBalance = Prisma.InventoryBalanceModel
  * 
  */
 export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model Reservation
+ * 
+ */
+export type Reservation = Prisma.ReservationModel
+/**
+ * Model Customer
+ * 
+ */
+export type Customer = Prisma.CustomerModel
+/**
+ * Model SalesOrder
+ * 
+ */
+export type SalesOrder = Prisma.SalesOrderModel
+/**
+ * Model SalesOrderItem
+ * 
+ */
+export type SalesOrderItem = Prisma.SalesOrderItemModel
+/**
+ * Model Supplier
+ * 
+ */
+export type Supplier = Prisma.SupplierModel
+/**
+ * Model PurchaseOrder
+ * 
+ */
+export type PurchaseOrder = Prisma.PurchaseOrderModel
+/**
+ * Model PurchaseOrderItem
+ * 
+ */
+export type PurchaseOrderItem = Prisma.PurchaseOrderItemModel
+/**
+ * Model GoodsReceivedNote
+ * 
+ */
+export type GoodsReceivedNote = Prisma.GoodsReceivedNoteModel
+/**
+ * Model GoodsReceivedNoteItem
+ * 
+ */
+export type GoodsReceivedNoteItem = Prisma.GoodsReceivedNoteItemModel
 /**
  * Model OrganizationSubscription
  * 
@@ -137,11 +197,6 @@ export type SubscriptionPayment = Prisma.SubscriptionPaymentModel
  */
 export type StripeWebhookEvent = Prisma.StripeWebhookEventModel
 /**
- * Model Supplier
- * 
- */
-export type Supplier = Prisma.SupplierModel
-/**
  * Model PurchaseRequisition
  * 
  */
@@ -167,26 +222,6 @@ export type SupplierQuotationItem = Prisma.SupplierQuotationItemModel
  */
 export type PurchaseRequisitionHistory = Prisma.PurchaseRequisitionHistoryModel
 /**
- * Model PurchaseOrder
- * 
- */
-export type PurchaseOrder = Prisma.PurchaseOrderModel
-/**
- * Model PurchaseOrderItem
- * 
- */
-export type PurchaseOrderItem = Prisma.PurchaseOrderItemModel
-/**
- * Model GoodsReceivedNote
- * 
- */
-export type GoodsReceivedNote = Prisma.GoodsReceivedNoteModel
-/**
- * Model GoodsReceivedNoteItem
- * 
- */
-export type GoodsReceivedNoteItem = Prisma.GoodsReceivedNoteItemModel
-/**
  * Model PurchaseReturn
  * 
  */
@@ -206,16 +241,6 @@ export type PurchaseReturnInspection = Prisma.PurchaseReturnInspectionModel
  * 
  */
 export type PurchaseReturnHistory = Prisma.PurchaseReturnHistoryModel
-/**
- * Model SalesOrder
- * 
- */
-export type SalesOrder = Prisma.SalesOrderModel
-/**
- * Model SalesOrderItem
- * 
- */
-export type SalesOrderItem = Prisma.SalesOrderItemModel
 /**
  * Model Fulfillment
  * 
@@ -271,11 +296,6 @@ export type StockCountHistory = Prisma.StockCountHistoryModel
  * 
  */
 export type StockAdjustment = Prisma.StockAdjustmentModel
-/**
- * Model AuditLog
- * 
- */
-export type AuditLog = Prisma.AuditLogModel
 /**
  * Model Currency
  * 

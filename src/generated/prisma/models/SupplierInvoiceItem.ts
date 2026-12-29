@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model SupplierInvoiceItem
@@ -390,8 +390,8 @@ export type SupplierInvoiceItemWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"SupplierInvoiceItem"> | Date | string
   invoice?: Prisma.XOR<Prisma.SupplierInvoiceScalarRelationFilter, Prisma.SupplierInvoiceWhereInput>
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
-  poItem?: Prisma.XOR<Prisma.PurchaseOrderItemNullableScalarRelationFilter, Prisma.PurchaseOrderItemWhereInput> | null
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationListRelationFilter
+  purchaseOrderItem?: Prisma.XOR<Prisma.PurchaseOrderItemNullableScalarRelationFilter, Prisma.PurchaseOrderItemWhereInput> | null
 }
 
 export type SupplierInvoiceItemOrderByWithRelationInput = {
@@ -418,8 +418,8 @@ export type SupplierInvoiceItemOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   invoice?: Prisma.SupplierInvoiceOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
-  poItem?: Prisma.PurchaseOrderItemOrderByWithRelationInput
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationOrderByRelationAggregateInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemOrderByWithRelationInput
 }
 
 export type SupplierInvoiceItemWhereUniqueInput = Prisma.AtLeast<{
@@ -450,8 +450,8 @@ export type SupplierInvoiceItemWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"SupplierInvoiceItem"> | Date | string
   invoice?: Prisma.XOR<Prisma.SupplierInvoiceScalarRelationFilter, Prisma.SupplierInvoiceWhereInput>
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
-  poItem?: Prisma.XOR<Prisma.PurchaseOrderItemNullableScalarRelationFilter, Prisma.PurchaseOrderItemWhereInput> | null
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationListRelationFilter
+  purchaseOrderItem?: Prisma.XOR<Prisma.PurchaseOrderItemNullableScalarRelationFilter, Prisma.PurchaseOrderItemWhereInput> | null
 }, "id" | "organizationId_id">
 
 export type SupplierInvoiceItemOrderByWithAggregationInput = {
@@ -530,8 +530,8 @@ export type SupplierInvoiceItemCreateInput = {
   updatedAt?: Date | string
   invoice: Prisma.SupplierInvoiceCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutInvoiceItemsInput
-  poItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationCreateNestedManyWithoutInvoiceItemInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
 }
 
 export type SupplierInvoiceItemUncheckedCreateInput = {
@@ -579,8 +579,8 @@ export type SupplierInvoiceItemUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoice?: Prisma.SupplierInvoiceUpdateOneRequiredWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutInvoiceItemsNestedInput
-  poItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationUpdateManyWithoutInvoiceItemNestedInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
 }
 
 export type SupplierInvoiceItemUncheckedUpdateInput = {
@@ -840,45 +840,45 @@ export type SupplierInvoiceItemUncheckedUpdateManyWithoutProductNestedInput = {
   deleteMany?: Prisma.SupplierInvoiceItemScalarWhereInput | Prisma.SupplierInvoiceItemScalarWhereInput[]
 }
 
-export type SupplierInvoiceItemCreateNestedManyWithoutPoItemInput = {
-  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPoItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput[]
-  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput[]
-  createMany?: Prisma.SupplierInvoiceItemCreateManyPoItemInputEnvelope
+export type SupplierInvoiceItemCreateNestedManyWithoutPurchaseOrderItemInput = {
+  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput[]
+  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput[]
+  createMany?: Prisma.SupplierInvoiceItemCreateManyPurchaseOrderItemInputEnvelope
   connect?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
 }
 
-export type SupplierInvoiceItemUncheckedCreateNestedManyWithoutPoItemInput = {
-  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPoItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput[]
-  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput[]
-  createMany?: Prisma.SupplierInvoiceItemCreateManyPoItemInputEnvelope
+export type SupplierInvoiceItemUncheckedCreateNestedManyWithoutPurchaseOrderItemInput = {
+  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput[]
+  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput[]
+  createMany?: Prisma.SupplierInvoiceItemCreateManyPurchaseOrderItemInputEnvelope
   connect?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
 }
 
-export type SupplierInvoiceItemUpdateManyWithoutPoItemNestedInput = {
-  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPoItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput[]
-  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput[]
-  upsert?: Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPoItemInput | Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPoItemInput[]
-  createMany?: Prisma.SupplierInvoiceItemCreateManyPoItemInputEnvelope
+export type SupplierInvoiceItemUpdateManyWithoutPurchaseOrderItemNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput[]
+  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput[]
+  upsert?: Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPurchaseOrderItemInput[]
+  createMany?: Prisma.SupplierInvoiceItemCreateManyPurchaseOrderItemInputEnvelope
   set?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
   disconnect?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
   delete?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
   connect?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
-  update?: Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPoItemInput | Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPoItemInput[]
-  updateMany?: Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPoItemInput | Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPoItemInput[]
+  update?: Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPurchaseOrderItemInput[]
+  updateMany?: Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPurchaseOrderItemInput[]
   deleteMany?: Prisma.SupplierInvoiceItemScalarWhereInput | Prisma.SupplierInvoiceItemScalarWhereInput[]
 }
 
-export type SupplierInvoiceItemUncheckedUpdateManyWithoutPoItemNestedInput = {
-  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPoItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput[]
-  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPoItemInput[]
-  upsert?: Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPoItemInput | Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPoItemInput[]
-  createMany?: Prisma.SupplierInvoiceItemCreateManyPoItemInputEnvelope
+export type SupplierInvoiceItemUncheckedUpdateManyWithoutPurchaseOrderItemNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput> | Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput[] | Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput[]
+  connectOrCreate?: Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput[]
+  upsert?: Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemUpsertWithWhereUniqueWithoutPurchaseOrderItemInput[]
+  createMany?: Prisma.SupplierInvoiceItemCreateManyPurchaseOrderItemInputEnvelope
   set?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
   disconnect?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
   delete?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
   connect?: Prisma.SupplierInvoiceItemWhereUniqueInput | Prisma.SupplierInvoiceItemWhereUniqueInput[]
-  update?: Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPoItemInput | Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPoItemInput[]
-  updateMany?: Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPoItemInput | Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPoItemInput[]
+  update?: Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemUpdateWithWhereUniqueWithoutPurchaseOrderItemInput[]
+  updateMany?: Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPurchaseOrderItemInput | Prisma.SupplierInvoiceItemUpdateManyWithWhereWithoutPurchaseOrderItemInput[]
   deleteMany?: Prisma.SupplierInvoiceItemScalarWhereInput | Prisma.SupplierInvoiceItemScalarWhereInput[]
 }
 
@@ -957,8 +957,8 @@ export type SupplierInvoiceItemCreateWithoutProductInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   invoice: Prisma.SupplierInvoiceCreateNestedOneWithoutItemsInput
-  poItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationCreateNestedManyWithoutInvoiceItemInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
 }
 
 export type SupplierInvoiceItemUncheckedCreateWithoutProductInput = {
@@ -1037,7 +1037,7 @@ export type SupplierInvoiceItemScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"SupplierInvoiceItem"> | Date | string
 }
 
-export type SupplierInvoiceItemCreateWithoutPoItemInput = {
+export type SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput = {
   id?: string
   description: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1060,7 +1060,7 @@ export type SupplierInvoiceItemCreateWithoutPoItemInput = {
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationCreateNestedManyWithoutInvoiceItemInput
 }
 
-export type SupplierInvoiceItemUncheckedCreateWithoutPoItemInput = {
+export type SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput = {
   id?: string
   invoiceId: string
   productId?: string | null
@@ -1083,30 +1083,30 @@ export type SupplierInvoiceItemUncheckedCreateWithoutPoItemInput = {
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationUncheckedCreateNestedManyWithoutInvoiceItemInput
 }
 
-export type SupplierInvoiceItemCreateOrConnectWithoutPoItemInput = {
+export type SupplierInvoiceItemCreateOrConnectWithoutPurchaseOrderItemInput = {
   where: Prisma.SupplierInvoiceItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput>
+  create: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput>
 }
 
-export type SupplierInvoiceItemCreateManyPoItemInputEnvelope = {
-  data: Prisma.SupplierInvoiceItemCreateManyPoItemInput | Prisma.SupplierInvoiceItemCreateManyPoItemInput[]
+export type SupplierInvoiceItemCreateManyPurchaseOrderItemInputEnvelope = {
+  data: Prisma.SupplierInvoiceItemCreateManyPurchaseOrderItemInput | Prisma.SupplierInvoiceItemCreateManyPurchaseOrderItemInput[]
   skipDuplicates?: boolean
 }
 
-export type SupplierInvoiceItemUpsertWithWhereUniqueWithoutPoItemInput = {
+export type SupplierInvoiceItemUpsertWithWhereUniqueWithoutPurchaseOrderItemInput = {
   where: Prisma.SupplierInvoiceItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.SupplierInvoiceItemUpdateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedUpdateWithoutPoItemInput>
-  create: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPoItemInput>
+  update: Prisma.XOR<Prisma.SupplierInvoiceItemUpdateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedUpdateWithoutPurchaseOrderItemInput>
+  create: Prisma.XOR<Prisma.SupplierInvoiceItemCreateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedCreateWithoutPurchaseOrderItemInput>
 }
 
-export type SupplierInvoiceItemUpdateWithWhereUniqueWithoutPoItemInput = {
+export type SupplierInvoiceItemUpdateWithWhereUniqueWithoutPurchaseOrderItemInput = {
   where: Prisma.SupplierInvoiceItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.SupplierInvoiceItemUpdateWithoutPoItemInput, Prisma.SupplierInvoiceItemUncheckedUpdateWithoutPoItemInput>
+  data: Prisma.XOR<Prisma.SupplierInvoiceItemUpdateWithoutPurchaseOrderItemInput, Prisma.SupplierInvoiceItemUncheckedUpdateWithoutPurchaseOrderItemInput>
 }
 
-export type SupplierInvoiceItemUpdateManyWithWhereWithoutPoItemInput = {
+export type SupplierInvoiceItemUpdateManyWithWhereWithoutPurchaseOrderItemInput = {
   where: Prisma.SupplierInvoiceItemScalarWhereInput
-  data: Prisma.XOR<Prisma.SupplierInvoiceItemUpdateManyMutationInput, Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPoItemInput>
+  data: Prisma.XOR<Prisma.SupplierInvoiceItemUpdateManyMutationInput, Prisma.SupplierInvoiceItemUncheckedUpdateManyWithoutPurchaseOrderItemInput>
 }
 
 export type SupplierInvoiceItemCreateWithoutInvoiceInput = {
@@ -1128,8 +1128,8 @@ export type SupplierInvoiceItemCreateWithoutInvoiceInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   product?: Prisma.ProductCreateNestedOneWithoutInvoiceItemsInput
-  poItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationCreateNestedManyWithoutInvoiceItemInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
 }
 
 export type SupplierInvoiceItemUncheckedCreateWithoutInvoiceInput = {
@@ -1201,7 +1201,7 @@ export type SupplierInvoiceItemCreateWithoutReceiptAllocationsInput = {
   updatedAt?: Date | string
   invoice: Prisma.SupplierInvoiceCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutInvoiceItemsInput
-  poItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemCreateNestedOneWithoutInvoiceItemsInput
 }
 
 export type SupplierInvoiceItemUncheckedCreateWithoutReceiptAllocationsInput = {
@@ -1264,7 +1264,7 @@ export type SupplierInvoiceItemUpdateWithoutReceiptAllocationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoice?: Prisma.SupplierInvoiceUpdateOneRequiredWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutInvoiceItemsNestedInput
-  poItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
 }
 
 export type SupplierInvoiceItemUncheckedUpdateWithoutReceiptAllocationsInput = {
@@ -1332,8 +1332,8 @@ export type SupplierInvoiceItemUpdateWithoutProductInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoice?: Prisma.SupplierInvoiceUpdateOneRequiredWithoutItemsNestedInput
-  poItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationUpdateManyWithoutInvoiceItemNestedInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
 }
 
 export type SupplierInvoiceItemUncheckedUpdateWithoutProductInput = {
@@ -1381,7 +1381,7 @@ export type SupplierInvoiceItemUncheckedUpdateManyWithoutProductInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type SupplierInvoiceItemCreateManyPoItemInput = {
+export type SupplierInvoiceItemCreateManyPurchaseOrderItemInput = {
   id?: string
   invoiceId: string
   productId?: string | null
@@ -1403,7 +1403,7 @@ export type SupplierInvoiceItemCreateManyPoItemInput = {
   updatedAt?: Date | string
 }
 
-export type SupplierInvoiceItemUpdateWithoutPoItemInput = {
+export type SupplierInvoiceItemUpdateWithoutPurchaseOrderItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1426,7 +1426,7 @@ export type SupplierInvoiceItemUpdateWithoutPoItemInput = {
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationUpdateManyWithoutInvoiceItemNestedInput
 }
 
-export type SupplierInvoiceItemUncheckedUpdateWithoutPoItemInput = {
+export type SupplierInvoiceItemUncheckedUpdateWithoutPurchaseOrderItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1449,7 +1449,7 @@ export type SupplierInvoiceItemUncheckedUpdateWithoutPoItemInput = {
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationUncheckedUpdateManyWithoutInvoiceItemNestedInput
 }
 
-export type SupplierInvoiceItemUncheckedUpdateManyWithoutPoItemInput = {
+export type SupplierInvoiceItemUncheckedUpdateManyWithoutPurchaseOrderItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1512,8 +1512,8 @@ export type SupplierInvoiceItemUpdateWithoutInvoiceInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneWithoutInvoiceItemsNestedInput
-  poItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
   receiptAllocations?: Prisma.SupplierInvoiceReceiptAllocationUpdateManyWithoutInvoiceItemNestedInput
+  purchaseOrderItem?: Prisma.PurchaseOrderItemUpdateOneWithoutInvoiceItemsNestedInput
 }
 
 export type SupplierInvoiceItemUncheckedUpdateWithoutInvoiceInput = {
@@ -1616,8 +1616,8 @@ export type SupplierInvoiceItemSelect<ExtArgs extends runtime.Types.Extensions.I
   updatedAt?: boolean
   invoice?: boolean | Prisma.SupplierInvoiceDefaultArgs<ExtArgs>
   product?: boolean | Prisma.SupplierInvoiceItem$productArgs<ExtArgs>
-  poItem?: boolean | Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs>
   receiptAllocations?: boolean | Prisma.SupplierInvoiceItem$receiptAllocationsArgs<ExtArgs>
+  purchaseOrderItem?: boolean | Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierInvoiceItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplierInvoiceItem"]>
 
@@ -1645,7 +1645,7 @@ export type SupplierInvoiceItemSelectCreateManyAndReturn<ExtArgs extends runtime
   updatedAt?: boolean
   invoice?: boolean | Prisma.SupplierInvoiceDefaultArgs<ExtArgs>
   product?: boolean | Prisma.SupplierInvoiceItem$productArgs<ExtArgs>
-  poItem?: boolean | Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs>
+  purchaseOrderItem?: boolean | Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs>
 }, ExtArgs["result"]["supplierInvoiceItem"]>
 
 export type SupplierInvoiceItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1672,7 +1672,7 @@ export type SupplierInvoiceItemSelectUpdateManyAndReturn<ExtArgs extends runtime
   updatedAt?: boolean
   invoice?: boolean | Prisma.SupplierInvoiceDefaultArgs<ExtArgs>
   product?: boolean | Prisma.SupplierInvoiceItem$productArgs<ExtArgs>
-  poItem?: boolean | Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs>
+  purchaseOrderItem?: boolean | Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs>
 }, ExtArgs["result"]["supplierInvoiceItem"]>
 
 export type SupplierInvoiceItemSelectScalar = {
@@ -1703,19 +1703,19 @@ export type SupplierInvoiceItemOmit<ExtArgs extends runtime.Types.Extensions.Int
 export type SupplierInvoiceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.SupplierInvoiceDefaultArgs<ExtArgs>
   product?: boolean | Prisma.SupplierInvoiceItem$productArgs<ExtArgs>
-  poItem?: boolean | Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs>
   receiptAllocations?: boolean | Prisma.SupplierInvoiceItem$receiptAllocationsArgs<ExtArgs>
+  purchaseOrderItem?: boolean | Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierInvoiceItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierInvoiceItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.SupplierInvoiceDefaultArgs<ExtArgs>
   product?: boolean | Prisma.SupplierInvoiceItem$productArgs<ExtArgs>
-  poItem?: boolean | Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs>
+  purchaseOrderItem?: boolean | Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs>
 }
 export type SupplierInvoiceItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.SupplierInvoiceDefaultArgs<ExtArgs>
   product?: boolean | Prisma.SupplierInvoiceItem$productArgs<ExtArgs>
-  poItem?: boolean | Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs>
+  purchaseOrderItem?: boolean | Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs>
 }
 
 export type $SupplierInvoiceItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1723,8 +1723,8 @@ export type $SupplierInvoiceItemPayload<ExtArgs extends runtime.Types.Extensions
   objects: {
     invoice: Prisma.$SupplierInvoicePayload<ExtArgs>
     product: Prisma.$ProductPayload<ExtArgs> | null
-    poItem: Prisma.$PurchaseOrderItemPayload<ExtArgs> | null
     receiptAllocations: Prisma.$SupplierInvoiceReceiptAllocationPayload<ExtArgs>[]
+    purchaseOrderItem: Prisma.$PurchaseOrderItemPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2144,8 +2144,8 @@ export interface Prisma__SupplierInvoiceItemClient<T, Null = never, ExtArgs exte
   readonly [Symbol.toStringTag]: "PrismaPromise"
   invoice<T extends Prisma.SupplierInvoiceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierInvoiceDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierInvoiceClient<runtime.Types.Result.GetResult<Prisma.$SupplierInvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   product<T extends Prisma.SupplierInvoiceItem$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierInvoiceItem$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  poItem<T extends Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierInvoiceItem$poItemArgs<ExtArgs>>): Prisma.Prisma__PurchaseOrderItemClient<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   receiptAllocations<T extends Prisma.SupplierInvoiceItem$receiptAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierInvoiceItem$receiptAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoiceReceiptAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrderItem<T extends Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs>>): Prisma.Prisma__PurchaseOrderItemClient<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2616,25 +2616,6 @@ export type SupplierInvoiceItem$productArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * SupplierInvoiceItem.poItem
- */
-export type SupplierInvoiceItem$poItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PurchaseOrderItem
-   */
-  select?: Prisma.PurchaseOrderItemSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PurchaseOrderItem
-   */
-  omit?: Prisma.PurchaseOrderItemOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PurchaseOrderItemInclude<ExtArgs> | null
-  where?: Prisma.PurchaseOrderItemWhereInput
-}
-
-/**
  * SupplierInvoiceItem.receiptAllocations
  */
 export type SupplierInvoiceItem$receiptAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2656,6 +2637,25 @@ export type SupplierInvoiceItem$receiptAllocationsArgs<ExtArgs extends runtime.T
   take?: number
   skip?: number
   distinct?: Prisma.SupplierInvoiceReceiptAllocationScalarFieldEnum | Prisma.SupplierInvoiceReceiptAllocationScalarFieldEnum[]
+}
+
+/**
+ * SupplierInvoiceItem.purchaseOrderItem
+ */
+export type SupplierInvoiceItem$purchaseOrderItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrderItem
+   */
+  select?: Prisma.PurchaseOrderItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrderItem
+   */
+  omit?: Prisma.PurchaseOrderItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderItemInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderItemWhereInput
 }
 
 /**

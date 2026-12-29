@@ -1,4 +1,4 @@
-﻿import { resolveFinanceActor } from "@/server/modules/finance/auth";
+import { resolveFinanceActor } from "@/server/modules/finance/auth";
 import { financeErrorResponse } from "@/server/modules/finance/errors";
 import {
   createStockTransfer,

@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model MembershipRole
@@ -25,16 +25,19 @@ export type AggregateMembershipRole = {
 }
 
 export type MembershipRoleMinAggregateOutputType = {
+  organizationId: string | null
   membershipId: string | null
   roleId: string | null
 }
 
 export type MembershipRoleMaxAggregateOutputType = {
+  organizationId: string | null
   membershipId: string | null
   roleId: string | null
 }
 
 export type MembershipRoleCountAggregateOutputType = {
+  organizationId: number
   membershipId: number
   roleId: number
   _all: number
@@ -42,16 +45,19 @@ export type MembershipRoleCountAggregateOutputType = {
 
 
 export type MembershipRoleMinAggregateInputType = {
+  organizationId?: true
   membershipId?: true
   roleId?: true
 }
 
 export type MembershipRoleMaxAggregateInputType = {
+  organizationId?: true
   membershipId?: true
   roleId?: true
 }
 
 export type MembershipRoleCountAggregateInputType = {
+  organizationId?: true
   membershipId?: true
   roleId?: true
   _all?: true
@@ -130,6 +136,7 @@ export type MembershipRoleGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 export type MembershipRoleGroupByOutputType = {
+  organizationId: string
   membershipId: string
   roleId: string
   _count: MembershipRoleCountAggregateOutputType | null
@@ -156,6 +163,7 @@ export type MembershipRoleWhereInput = {
   AND?: Prisma.MembershipRoleWhereInput | Prisma.MembershipRoleWhereInput[]
   OR?: Prisma.MembershipRoleWhereInput[]
   NOT?: Prisma.MembershipRoleWhereInput | Prisma.MembershipRoleWhereInput[]
+  organizationId?: Prisma.StringFilter<"MembershipRole"> | string
   membershipId?: Prisma.StringFilter<"MembershipRole"> | string
   roleId?: Prisma.StringFilter<"MembershipRole"> | string
   membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
@@ -163,6 +171,7 @@ export type MembershipRoleWhereInput = {
 }
 
 export type MembershipRoleOrderByWithRelationInput = {
+  organizationId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   membership?: Prisma.MembershipOrderByWithRelationInput
@@ -174,6 +183,7 @@ export type MembershipRoleWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MembershipRoleWhereInput | Prisma.MembershipRoleWhereInput[]
   OR?: Prisma.MembershipRoleWhereInput[]
   NOT?: Prisma.MembershipRoleWhereInput | Prisma.MembershipRoleWhereInput[]
+  organizationId?: Prisma.StringFilter<"MembershipRole"> | string
   membershipId?: Prisma.StringFilter<"MembershipRole"> | string
   roleId?: Prisma.StringFilter<"MembershipRole"> | string
   membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
@@ -181,6 +191,7 @@ export type MembershipRoleWhereUniqueInput = Prisma.AtLeast<{
 }, "membershipId_roleId">
 
 export type MembershipRoleOrderByWithAggregationInput = {
+  organizationId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   _count?: Prisma.MembershipRoleCountOrderByAggregateInput
@@ -192,6 +203,7 @@ export type MembershipRoleScalarWhereWithAggregatesInput = {
   AND?: Prisma.MembershipRoleScalarWhereWithAggregatesInput | Prisma.MembershipRoleScalarWhereWithAggregatesInput[]
   OR?: Prisma.MembershipRoleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MembershipRoleScalarWhereWithAggregatesInput | Prisma.MembershipRoleScalarWhereWithAggregatesInput[]
+  organizationId?: Prisma.StringWithAggregatesFilter<"MembershipRole"> | string
   membershipId?: Prisma.StringWithAggregatesFilter<"MembershipRole"> | string
   roleId?: Prisma.StringWithAggregatesFilter<"MembershipRole"> | string
 }
@@ -202,6 +214,7 @@ export type MembershipRoleCreateInput = {
 }
 
 export type MembershipRoleUncheckedCreateInput = {
+  organizationId: string
   membershipId: string
   roleId: string
 }
@@ -212,11 +225,13 @@ export type MembershipRoleUpdateInput = {
 }
 
 export type MembershipRoleUncheckedUpdateInput = {
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type MembershipRoleCreateManyInput = {
+  organizationId: string
   membershipId: string
   roleId: string
 }
@@ -226,6 +241,7 @@ export type MembershipRoleUpdateManyMutationInput = {
 }
 
 export type MembershipRoleUncheckedUpdateManyInput = {
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -246,16 +262,19 @@ export type MembershipRoleMembershipIdRoleIdCompoundUniqueInput = {
 }
 
 export type MembershipRoleCountOrderByAggregateInput = {
+  organizationId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
 export type MembershipRoleMaxOrderByAggregateInput = {
+  organizationId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
 export type MembershipRoleMinOrderByAggregateInput = {
+  organizationId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
@@ -382,6 +401,7 @@ export type MembershipRoleScalarWhereInput = {
   AND?: Prisma.MembershipRoleScalarWhereInput | Prisma.MembershipRoleScalarWhereInput[]
   OR?: Prisma.MembershipRoleScalarWhereInput[]
   NOT?: Prisma.MembershipRoleScalarWhereInput | Prisma.MembershipRoleScalarWhereInput[]
+  organizationId?: Prisma.StringFilter<"MembershipRole"> | string
   membershipId?: Prisma.StringFilter<"MembershipRole"> | string
   roleId?: Prisma.StringFilter<"MembershipRole"> | string
 }
@@ -455,6 +475,7 @@ export type MembershipRoleUncheckedUpdateManyWithoutRoleInput = {
 
 
 export type MembershipRoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  organizationId?: boolean
   membershipId?: boolean
   roleId?: boolean
   membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
@@ -462,6 +483,7 @@ export type MembershipRoleSelect<ExtArgs extends runtime.Types.Extensions.Intern
 }, ExtArgs["result"]["membershipRole"]>
 
 export type MembershipRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  organizationId?: boolean
   membershipId?: boolean
   roleId?: boolean
   membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
@@ -469,6 +491,7 @@ export type MembershipRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 }, ExtArgs["result"]["membershipRole"]>
 
 export type MembershipRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  organizationId?: boolean
   membershipId?: boolean
   roleId?: boolean
   membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
@@ -476,11 +499,12 @@ export type MembershipRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 }, ExtArgs["result"]["membershipRole"]>
 
 export type MembershipRoleSelectScalar = {
+  organizationId?: boolean
   membershipId?: boolean
   roleId?: boolean
 }
 
-export type MembershipRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"membershipId" | "roleId", ExtArgs["result"]["membershipRole"]>
+export type MembershipRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"organizationId" | "membershipId" | "roleId", ExtArgs["result"]["membershipRole"]>
 export type MembershipRoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
@@ -501,6 +525,7 @@ export type $MembershipRolePayload<ExtArgs extends runtime.Types.Extensions.Inte
     role: Prisma.$RolePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    organizationId: string
     membershipId: string
     roleId: string
   }, ExtArgs["result"]["membershipRole"]>
@@ -586,8 +611,8 @@ export interface MembershipRoleDelegate<ExtArgs extends runtime.Types.Extensions
    * // Get first 10 MembershipRoles
    * const membershipRoles = await prisma.membershipRole.findMany({ take: 10 })
    * 
-   * // Only select the `membershipId`
-   * const membershipRoleWithMembershipIdOnly = await prisma.membershipRole.findMany({ select: { membershipId: true } })
+   * // Only select the `organizationId`
+   * const membershipRoleWithOrganizationIdOnly = await prisma.membershipRole.findMany({ select: { organizationId: true } })
    * 
    */
   findMany<T extends MembershipRoleFindManyArgs>(args?: Prisma.SelectSubset<T, MembershipRoleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -631,9 +656,9 @@ export interface MembershipRoleDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Create many MembershipRoles and only return the `membershipId`
-   * const membershipRoleWithMembershipIdOnly = await prisma.membershipRole.createManyAndReturn({
-   *   select: { membershipId: true },
+   * // Create many MembershipRoles and only return the `organizationId`
+   * const membershipRoleWithOrganizationIdOnly = await prisma.membershipRole.createManyAndReturn({
+   *   select: { organizationId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -722,9 +747,9 @@ export interface MembershipRoleDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Update zero or more MembershipRoles and only return the `membershipId`
-   * const membershipRoleWithMembershipIdOnly = await prisma.membershipRole.updateManyAndReturn({
-   *   select: { membershipId: true },
+   * // Update zero or more MembershipRoles and only return the `organizationId`
+   * const membershipRoleWithOrganizationIdOnly = await prisma.membershipRole.updateManyAndReturn({
+   *   select: { organizationId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -928,6 +953,7 @@ export interface Prisma__MembershipRoleClient<T, Null = never, ExtArgs extends r
  * Fields of the MembershipRole model
  */
 export interface MembershipRoleFieldRefs {
+  readonly organizationId: Prisma.FieldRef<"MembershipRole", 'String'>
   readonly membershipId: Prisma.FieldRef<"MembershipRole", 'String'>
   readonly roleId: Prisma.FieldRef<"MembershipRole", 'String'>
 }

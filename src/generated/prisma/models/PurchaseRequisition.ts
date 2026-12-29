@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model PurchaseRequisition
@@ -530,6 +530,11 @@ export type PurchaseRequisitionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type PurchaseRequisitionNullableScalarRelationFilter = {
+  is?: Prisma.PurchaseRequisitionWhereInput | null
+  isNot?: Prisma.PurchaseRequisitionWhereInput | null
+}
+
 export type PurchaseRequisitionOrganizationIdRequisitionNumberCompoundUniqueInput = {
   organizationId: string
   requisitionNumber: string
@@ -605,11 +610,6 @@ export type PurchaseRequisitionMinOrderByAggregateInput = {
 export type PurchaseRequisitionScalarRelationFilter = {
   is?: Prisma.PurchaseRequisitionWhereInput
   isNot?: Prisma.PurchaseRequisitionWhereInput
-}
-
-export type PurchaseRequisitionNullableScalarRelationFilter = {
-  is?: Prisma.PurchaseRequisitionWhereInput | null
-  isNot?: Prisma.PurchaseRequisitionWhereInput | null
 }
 
 export type PurchaseRequisitionCreateNestedManyWithoutOrganizationInput = {
@@ -696,6 +696,38 @@ export type PurchaseRequisitionUncheckedUpdateManyWithoutWarehouseNestedInput = 
   deleteMany?: Prisma.PurchaseRequisitionScalarWhereInput | Prisma.PurchaseRequisitionScalarWhereInput[]
 }
 
+export type PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput = {
+  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
+  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
+  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
+}
+
+export type PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput = {
+  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
+  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
+  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
+}
+
+export type PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
+  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
+  upsert?: Prisma.PurchaseRequisitionUpsertWithoutPurchaseOrderInput
+  disconnect?: Prisma.PurchaseRequisitionWhereInput | boolean
+  delete?: Prisma.PurchaseRequisitionWhereInput | boolean
+  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseRequisitionUpdateToOneWithWhereWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput>, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
+}
+
+export type PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
+  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
+  upsert?: Prisma.PurchaseRequisitionUpsertWithoutPurchaseOrderInput
+  disconnect?: Prisma.PurchaseRequisitionWhereInput | boolean
+  delete?: Prisma.PurchaseRequisitionWhereInput | boolean
+  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseRequisitionUpdateToOneWithWhereWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput>, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
+}
+
 export type EnumPurchaseRequisitionStatusFieldUpdateOperationsInput = {
   set?: $Enums.PurchaseRequisitionStatus
 }
@@ -740,38 +772,6 @@ export type PurchaseRequisitionUpdateOneRequiredWithoutHistoryNestedInput = {
   upsert?: Prisma.PurchaseRequisitionUpsertWithoutHistoryInput
   connect?: Prisma.PurchaseRequisitionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseRequisitionUpdateToOneWithWhereWithoutHistoryInput, Prisma.PurchaseRequisitionUpdateWithoutHistoryInput>, Prisma.PurchaseRequisitionUncheckedUpdateWithoutHistoryInput>
-}
-
-export type PurchaseRequisitionCreateNestedOneWithoutPurchaseOrderInput = {
-  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
-  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
-  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
-}
-
-export type PurchaseRequisitionUncheckedCreateNestedOneWithoutPurchaseOrderInput = {
-  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
-  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
-  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
-}
-
-export type PurchaseRequisitionUpdateOneWithoutPurchaseOrderNestedInput = {
-  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
-  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
-  upsert?: Prisma.PurchaseRequisitionUpsertWithoutPurchaseOrderInput
-  disconnect?: Prisma.PurchaseRequisitionWhereInput | boolean
-  delete?: Prisma.PurchaseRequisitionWhereInput | boolean
-  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseRequisitionUpdateToOneWithWhereWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput>, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
-}
-
-export type PurchaseRequisitionUncheckedUpdateOneWithoutPurchaseOrderNestedInput = {
-  create?: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
-  connectOrCreate?: Prisma.PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput
-  upsert?: Prisma.PurchaseRequisitionUpsertWithoutPurchaseOrderInput
-  disconnect?: Prisma.PurchaseRequisitionWhereInput | boolean
-  delete?: Prisma.PurchaseRequisitionWhereInput | boolean
-  connect?: Prisma.PurchaseRequisitionWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseRequisitionUpdateToOneWithWhereWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput>, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
 }
 
 export type PurchaseRequisitionCreateWithoutOrganizationInput = {
@@ -929,6 +929,104 @@ export type PurchaseRequisitionUpdateWithWhereUniqueWithoutWarehouseInput = {
 export type PurchaseRequisitionUpdateManyWithWhereWithoutWarehouseInput = {
   where: Prisma.PurchaseRequisitionScalarWhereInput
   data: Prisma.XOR<Prisma.PurchaseRequisitionUpdateManyMutationInput, Prisma.PurchaseRequisitionUncheckedUpdateManyWithoutWarehouseInput>
+}
+
+export type PurchaseRequisitionCreateWithoutPurchaseOrderInput = {
+  id?: string
+  requisitionNumber: string
+  title: string
+  requestedByUserId: string
+  requiredDate: Date | string
+  notes?: string | null
+  status?: $Enums.PurchaseRequisitionStatus
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseRequisitionsInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseRequisitionsInput
+  items?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutRequisitionInput
+  quotations?: Prisma.SupplierQuotationCreateNestedManyWithoutRequisitionInput
+  history?: Prisma.PurchaseRequisitionHistoryCreateNestedManyWithoutRequisitionInput
+}
+
+export type PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput = {
+  id?: string
+  requisitionNumber: string
+  title: string
+  warehouseId: string
+  requestedByUserId: string
+  requiredDate: Date | string
+  notes?: string | null
+  status?: $Enums.PurchaseRequisitionStatus
+  submittedAt?: Date | string | null
+  decidedByUserId?: string | null
+  decidedAt?: Date | string | null
+  decisionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutRequisitionInput
+  quotations?: Prisma.SupplierQuotationUncheckedCreateNestedManyWithoutRequisitionInput
+  history?: Prisma.PurchaseRequisitionHistoryUncheckedCreateNestedManyWithoutRequisitionInput
+}
+
+export type PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput = {
+  where: Prisma.PurchaseRequisitionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
+}
+
+export type PurchaseRequisitionUpsertWithoutPurchaseOrderInput = {
+  update: Prisma.XOR<Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
+  create: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
+  where?: Prisma.PurchaseRequisitionWhereInput
+}
+
+export type PurchaseRequisitionUpdateToOneWithWhereWithoutPurchaseOrderInput = {
+  where?: Prisma.PurchaseRequisitionWhereInput
+  data: Prisma.XOR<Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
+}
+
+export type PurchaseRequisitionUpdateWithoutPurchaseOrderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPurchaseRequisitionStatusFieldUpdateOperationsInput | $Enums.PurchaseRequisitionStatus
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseRequisitionsNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseRequisitionsNestedInput
+  items?: Prisma.PurchaseRequisitionItemUpdateManyWithoutRequisitionNestedInput
+  quotations?: Prisma.SupplierQuotationUpdateManyWithoutRequisitionNestedInput
+  history?: Prisma.PurchaseRequisitionHistoryUpdateManyWithoutRequisitionNestedInput
+}
+
+export type PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPurchaseRequisitionStatusFieldUpdateOperationsInput | $Enums.PurchaseRequisitionStatus
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutRequisitionNestedInput
+  quotations?: Prisma.SupplierQuotationUncheckedUpdateManyWithoutRequisitionNestedInput
+  history?: Prisma.PurchaseRequisitionHistoryUncheckedUpdateManyWithoutRequisitionNestedInput
 }
 
 export type PurchaseRequisitionCreateWithoutItemsInput = {
@@ -1229,104 +1327,6 @@ export type PurchaseRequisitionUncheckedUpdateWithoutHistoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutRequisitionNestedInput
   quotations?: Prisma.SupplierQuotationUncheckedUpdateManyWithoutRequisitionNestedInput
-}
-
-export type PurchaseRequisitionCreateWithoutPurchaseOrderInput = {
-  id?: string
-  requisitionNumber: string
-  title: string
-  requestedByUserId: string
-  requiredDate: Date | string
-  notes?: string | null
-  status?: $Enums.PurchaseRequisitionStatus
-  submittedAt?: Date | string | null
-  decidedByUserId?: string | null
-  decidedAt?: Date | string | null
-  decisionReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseRequisitionsInput
-  warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseRequisitionsInput
-  items?: Prisma.PurchaseRequisitionItemCreateNestedManyWithoutRequisitionInput
-  quotations?: Prisma.SupplierQuotationCreateNestedManyWithoutRequisitionInput
-  history?: Prisma.PurchaseRequisitionHistoryCreateNestedManyWithoutRequisitionInput
-}
-
-export type PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput = {
-  id?: string
-  requisitionNumber: string
-  title: string
-  warehouseId: string
-  requestedByUserId: string
-  requiredDate: Date | string
-  notes?: string | null
-  status?: $Enums.PurchaseRequisitionStatus
-  submittedAt?: Date | string | null
-  decidedByUserId?: string | null
-  decidedAt?: Date | string | null
-  decisionReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  items?: Prisma.PurchaseRequisitionItemUncheckedCreateNestedManyWithoutRequisitionInput
-  quotations?: Prisma.SupplierQuotationUncheckedCreateNestedManyWithoutRequisitionInput
-  history?: Prisma.PurchaseRequisitionHistoryUncheckedCreateNestedManyWithoutRequisitionInput
-}
-
-export type PurchaseRequisitionCreateOrConnectWithoutPurchaseOrderInput = {
-  where: Prisma.PurchaseRequisitionWhereUniqueInput
-  create: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
-}
-
-export type PurchaseRequisitionUpsertWithoutPurchaseOrderInput = {
-  update: Prisma.XOR<Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
-  create: Prisma.XOR<Prisma.PurchaseRequisitionCreateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedCreateWithoutPurchaseOrderInput>
-  where?: Prisma.PurchaseRequisitionWhereInput
-}
-
-export type PurchaseRequisitionUpdateToOneWithWhereWithoutPurchaseOrderInput = {
-  where?: Prisma.PurchaseRequisitionWhereInput
-  data: Prisma.XOR<Prisma.PurchaseRequisitionUpdateWithoutPurchaseOrderInput, Prisma.PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput>
-}
-
-export type PurchaseRequisitionUpdateWithoutPurchaseOrderInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  requisitionNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  requestedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
-  requiredDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumPurchaseRequisitionStatusFieldUpdateOperationsInput | $Enums.PurchaseRequisitionStatus
-  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseRequisitionsNestedInput
-  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseRequisitionsNestedInput
-  items?: Prisma.PurchaseRequisitionItemUpdateManyWithoutRequisitionNestedInput
-  quotations?: Prisma.SupplierQuotationUpdateManyWithoutRequisitionNestedInput
-  history?: Prisma.PurchaseRequisitionHistoryUpdateManyWithoutRequisitionNestedInput
-}
-
-export type PurchaseRequisitionUncheckedUpdateWithoutPurchaseOrderInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  requisitionNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
-  requestedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
-  requiredDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumPurchaseRequisitionStatusFieldUpdateOperationsInput | $Enums.PurchaseRequisitionStatus
-  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  decidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  decisionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  items?: Prisma.PurchaseRequisitionItemUncheckedUpdateManyWithoutRequisitionNestedInput
-  quotations?: Prisma.SupplierQuotationUncheckedUpdateManyWithoutRequisitionNestedInput
-  history?: Prisma.PurchaseRequisitionHistoryUncheckedUpdateManyWithoutRequisitionNestedInput
 }
 
 export type PurchaseRequisitionCreateManyOrganizationInput = {

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ViewerAuditorDashboard } from "@/components/dashboards/viewer-auditor/ViewerAuditorDashboard";
 import { CheckCircle2, FileSearch, History, ShieldCheck } from "lucide-react";
 import { KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
 import {
@@ -68,7 +69,9 @@ export default function ViewerAuditorPage() {
     (history.data?.total ?? 0) === 0;
 
   return (
-    <main className="space-y-6">
+    <div className="space-y-6">
+      <ViewerAuditorDashboard />
+      <main className="space-y-6">
       <PageHeader
         title="Viewer Auditor"
         description="Read-only financial reconciliation, immutable FIFO cost history, and realized FX audit view."
@@ -159,6 +162,7 @@ export default function ViewerAuditorPage() {
           )}
         </>
       )}
-    </main>
+      </main>
+    </div>
   );
 }

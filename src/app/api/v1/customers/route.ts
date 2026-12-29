@@ -1,16 +1,6 @@
-﻿import {
-  coreApiErrorResponse,
-  requireVerifiedSessionUser,
-} from "@/server/modules/core/auth-session";
+import { createCustomersRouteHandlers } from "@/server/modules/customers/customers.handlers";
 
-export async function GET(request: Request) {
-  try {
-    await requireVerifiedSessionUser(request.headers);
-    return Response.json(
-      { error: "Customers model is not yet provisioned in the database schema.", code: "NOT_IMPLEMENTED" },
-      { status: 501 },
-    );
-  } catch (error) {
-    return coreApiErrorResponse(error);
-  }
-}
+const handlers = createCustomersRouteHandlers();
+
+export const GET = handlers.getCustomers;
+export const POST = handlers.postCustomer;

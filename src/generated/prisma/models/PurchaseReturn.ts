@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model PurchaseReturn
@@ -286,10 +286,10 @@ export type PurchaseReturnWhereInput = {
   completedAt?: Prisma.DateTimeNullableFilter<"PurchaseReturn"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   grn?: Prisma.XOR<Prisma.GoodsReceivedNoteScalarRelationFilter, Prisma.GoodsReceivedNoteWhereInput>
   purchaseOrder?: Prisma.XOR<Prisma.PurchaseOrderNullableScalarRelationFilter, Prisma.PurchaseOrderWhereInput> | null
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   items?: Prisma.PurchaseReturnItemListRelationFilter
   history?: Prisma.PurchaseReturnHistoryListRelationFilter
@@ -314,10 +314,10 @@ export type PurchaseReturnOrderByWithRelationInput = {
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  supplier?: Prisma.SupplierOrderByWithRelationInput
   organization?: Prisma.OrganizationOrderByWithRelationInput
   grn?: Prisma.GoodsReceivedNoteOrderByWithRelationInput
   purchaseOrder?: Prisma.PurchaseOrderOrderByWithRelationInput
-  supplier?: Prisma.SupplierOrderByWithRelationInput
   warehouse?: Prisma.WarehouseOrderByWithRelationInput
   items?: Prisma.PurchaseReturnItemOrderByRelationAggregateInput
   history?: Prisma.PurchaseReturnHistoryOrderByRelationAggregateInput
@@ -347,10 +347,10 @@ export type PurchaseReturnWhereUniqueInput = Prisma.AtLeast<{
   completedAt?: Prisma.DateTimeNullableFilter<"PurchaseReturn"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   grn?: Prisma.XOR<Prisma.GoodsReceivedNoteScalarRelationFilter, Prisma.GoodsReceivedNoteWhereInput>
   purchaseOrder?: Prisma.XOR<Prisma.PurchaseOrderNullableScalarRelationFilter, Prisma.PurchaseOrderWhereInput> | null
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   items?: Prisma.PurchaseReturnItemListRelationFilter
   history?: Prisma.PurchaseReturnHistoryListRelationFilter
@@ -418,10 +418,10 @@ export type PurchaseReturnCreateInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseReturnsInput
   grn: Prisma.GoodsReceivedNoteCreateNestedOneWithoutPurchaseReturnsInput
   purchaseOrder?: Prisma.PurchaseOrderCreateNestedOneWithoutPurchaseReturnsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseReturnsInput
   items?: Prisma.PurchaseReturnItemCreateNestedManyWithoutPurchaseReturnInput
   history?: Prisma.PurchaseReturnHistoryCreateNestedManyWithoutPurchaseReturnInput
@@ -464,10 +464,10 @@ export type PurchaseReturnUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   grn?: Prisma.GoodsReceivedNoteUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneWithoutPurchaseReturnsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   items?: Prisma.PurchaseReturnItemUpdateManyWithoutPurchaseReturnNestedInput
   history?: Prisma.PurchaseReturnHistoryUpdateManyWithoutPurchaseReturnNestedInput
@@ -898,9 +898,9 @@ export type PurchaseReturnCreateWithoutOrganizationInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   grn: Prisma.GoodsReceivedNoteCreateNestedOneWithoutPurchaseReturnsInput
   purchaseOrder?: Prisma.PurchaseOrderCreateNestedOneWithoutPurchaseReturnsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseReturnsInput
   items?: Prisma.PurchaseReturnItemCreateNestedManyWithoutPurchaseReturnInput
   history?: Prisma.PurchaseReturnHistoryCreateNestedManyWithoutPurchaseReturnInput
@@ -992,10 +992,10 @@ export type PurchaseReturnCreateWithoutWarehouseInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseReturnsInput
   grn: Prisma.GoodsReceivedNoteCreateNestedOneWithoutPurchaseReturnsInput
   purchaseOrder?: Prisma.PurchaseOrderCreateNestedOneWithoutPurchaseReturnsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   items?: Prisma.PurchaseReturnItemCreateNestedManyWithoutPurchaseReturnInput
   history?: Prisma.PurchaseReturnHistoryCreateNestedManyWithoutPurchaseReturnInput
 }
@@ -1130,9 +1130,9 @@ export type PurchaseReturnCreateWithoutPurchaseOrderInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseReturnsInput
   grn: Prisma.GoodsReceivedNoteCreateNestedOneWithoutPurchaseReturnsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseReturnsInput
   items?: Prisma.PurchaseReturnItemCreateNestedManyWithoutPurchaseReturnInput
   history?: Prisma.PurchaseReturnHistoryCreateNestedManyWithoutPurchaseReturnInput
@@ -1199,9 +1199,9 @@ export type PurchaseReturnCreateWithoutGrnInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseReturnsInput
   purchaseOrder?: Prisma.PurchaseOrderCreateNestedOneWithoutPurchaseReturnsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseReturnsInput
   items?: Prisma.PurchaseReturnItemCreateNestedManyWithoutPurchaseReturnInput
   history?: Prisma.PurchaseReturnHistoryCreateNestedManyWithoutPurchaseReturnInput
@@ -1268,10 +1268,10 @@ export type PurchaseReturnCreateWithoutItemsInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseReturnsInput
   grn: Prisma.GoodsReceivedNoteCreateNestedOneWithoutPurchaseReturnsInput
   purchaseOrder?: Prisma.PurchaseOrderCreateNestedOneWithoutPurchaseReturnsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseReturnsInput
   history?: Prisma.PurchaseReturnHistoryCreateNestedManyWithoutPurchaseReturnInput
 }
@@ -1328,10 +1328,10 @@ export type PurchaseReturnUpdateWithoutItemsInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   grn?: Prisma.GoodsReceivedNoteUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneWithoutPurchaseReturnsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   history?: Prisma.PurchaseReturnHistoryUpdateManyWithoutPurchaseReturnNestedInput
 }
@@ -1372,10 +1372,10 @@ export type PurchaseReturnCreateWithoutHistoryInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseReturnsInput
   grn: Prisma.GoodsReceivedNoteCreateNestedOneWithoutPurchaseReturnsInput
   purchaseOrder?: Prisma.PurchaseOrderCreateNestedOneWithoutPurchaseReturnsInput
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchaseReturnsInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutPurchaseReturnsInput
   items?: Prisma.PurchaseReturnItemCreateNestedManyWithoutPurchaseReturnInput
 }
@@ -1432,10 +1432,10 @@ export type PurchaseReturnUpdateWithoutHistoryInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   grn?: Prisma.GoodsReceivedNoteUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneWithoutPurchaseReturnsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   items?: Prisma.PurchaseReturnItemUpdateManyWithoutPurchaseReturnNestedInput
 }
@@ -1496,9 +1496,9 @@ export type PurchaseReturnUpdateWithoutOrganizationInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   grn?: Prisma.GoodsReceivedNoteUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneWithoutPurchaseReturnsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   items?: Prisma.PurchaseReturnItemUpdateManyWithoutPurchaseReturnNestedInput
   history?: Prisma.PurchaseReturnHistoryUpdateManyWithoutPurchaseReturnNestedInput
@@ -1579,10 +1579,10 @@ export type PurchaseReturnUpdateWithoutWarehouseInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   grn?: Prisma.GoodsReceivedNoteUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneWithoutPurchaseReturnsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   items?: Prisma.PurchaseReturnItemUpdateManyWithoutPurchaseReturnNestedInput
   history?: Prisma.PurchaseReturnHistoryUpdateManyWithoutPurchaseReturnNestedInput
 }
@@ -1741,9 +1741,9 @@ export type PurchaseReturnUpdateWithoutPurchaseOrderInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   grn?: Prisma.GoodsReceivedNoteUpdateOneRequiredWithoutPurchaseReturnsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   items?: Prisma.PurchaseReturnItemUpdateManyWithoutPurchaseReturnNestedInput
   history?: Prisma.PurchaseReturnHistoryUpdateManyWithoutPurchaseReturnNestedInput
@@ -1822,9 +1822,9 @@ export type PurchaseReturnUpdateWithoutGrnInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   purchaseOrder?: Prisma.PurchaseOrderUpdateOneWithoutPurchaseReturnsNestedInput
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutPurchaseReturnsNestedInput
   items?: Prisma.PurchaseReturnItemUpdateManyWithoutPurchaseReturnNestedInput
   history?: Prisma.PurchaseReturnHistoryUpdateManyWithoutPurchaseReturnNestedInput
@@ -1929,10 +1929,10 @@ export type PurchaseReturnSelect<ExtArgs extends runtime.Types.Extensions.Intern
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   grn?: boolean | Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   items?: boolean | Prisma.PurchaseReturn$itemsArgs<ExtArgs>
   history?: boolean | Prisma.PurchaseReturn$historyArgs<ExtArgs>
@@ -1958,10 +1958,10 @@ export type PurchaseReturnSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   grn?: boolean | Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseReturn"]>
 
@@ -1984,10 +1984,10 @@ export type PurchaseReturnSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   grn?: boolean | Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseReturn"]>
 
@@ -2014,37 +2014,37 @@ export type PurchaseReturnSelectScalar = {
 
 export type PurchaseReturnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "returnNumber" | "grnId" | "purchaseOrderId" | "supplierId" | "warehouseId" | "requestedByUserId" | "status" | "reason" | "notes" | "submittedAt" | "decidedByUserId" | "decidedAt" | "decisionReason" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["purchaseReturn"]>
 export type PurchaseReturnInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   grn?: boolean | Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   items?: boolean | Prisma.PurchaseReturn$itemsArgs<ExtArgs>
   history?: boolean | Prisma.PurchaseReturn$historyArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseReturnCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PurchaseReturnIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   grn?: boolean | Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
 }
 export type PurchaseReturnIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   grn?: boolean | Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
 }
 
 export type $PurchaseReturnPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PurchaseReturn"
   objects: {
+    supplier: Prisma.$SupplierPayload<ExtArgs>
     organization: Prisma.$OrganizationPayload<ExtArgs>
     grn: Prisma.$GoodsReceivedNotePayload<ExtArgs>
     purchaseOrder: Prisma.$PurchaseOrderPayload<ExtArgs> | null
-    supplier: Prisma.$SupplierPayload<ExtArgs>
     warehouse: Prisma.$WarehousePayload<ExtArgs>
     items: Prisma.$PurchaseReturnItemPayload<ExtArgs>[]
     history: Prisma.$PurchaseReturnHistoryPayload<ExtArgs>[]
@@ -2462,10 +2462,10 @@ readonly fields: PurchaseReturnFieldRefs;
  */
 export interface Prisma__PurchaseReturnClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   grn<T extends Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GoodsReceivedNoteDefaultArgs<ExtArgs>>): Prisma.Prisma__GoodsReceivedNoteClient<runtime.Types.Result.GetResult<Prisma.$GoodsReceivedNotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   purchaseOrder<T extends Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseReturn$purchaseOrderArgs<ExtArgs>>): Prisma.Prisma__PurchaseOrderClient<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   warehouse<T extends Prisma.WarehouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseClient<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.PurchaseReturn$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseReturn$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   history<T extends Prisma.PurchaseReturn$historyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseReturn$historyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>

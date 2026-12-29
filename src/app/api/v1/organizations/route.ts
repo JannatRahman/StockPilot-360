@@ -1,72 +1,33 @@
-﻿import {
-  coreApiErrorResponse,
-  requireVerifiedSessionUser,
-} from "@/server/modules/core/auth-session";
-import { getPrisma } from "@/server/shared/database/prisma";
+import { authenticateRequest } from "@/server/middleware/authenticate";
+import { parseJsonBody, v } from "@/server/middleware/validate-request";
+import {
+  createOrganization,
+  listUserOrganizations,
+} from "@/server/modules/organizations/organizations.service";
+import { apiSuccess, withErrorHandler } from "@/server/shared/errors/error-handler";
 
-export async function GET(request: Request) {
-  try {
-    const user = await requireVerifiedSessionUser(request.headers);
-    const prisma = getPrisma();
+const createOrganizationSchema = v.object({
+  name: v.string({ minLength: 2, maxLength: 100 }),
+  slug: v.optional(
+    v.string({
+      minLength: 2,
+      maxLength: 64,
+      pattern: /^[a-z0-9]+(?:-[a-z0-9]+)*$/i,
+      patternMessage:
+        "Slug must contain only letters, numbers, and single hyphens.",
+    }),
+  ),
+});
 
-    const memberships = await prisma.membership.findMany({
-      where: { userId: user.id, status: "ACTIVE" },
-      include: {
-        organization: {
-          select: {
-            id: true,
-            name: true,
-            slug: true,
-            status: true,
-            baseCurrencyCode: true,
-            timezone: true,
-            defaultLandedCostMethod: true,
-          },
-        },
-        roles: {
-          include: {
-            role: {
-              include: {
-                permissions: {
-                  include: { permission: { select: { key: true } } },
-                },
-              },
-            },
-          },
-        },
-      },
-      orderBy: [{ organization: { name: "asc" } }, { id: "asc" }],
-    });
+export const GET = withErrorHandler(async (request: Request) => {
+  const session = await authenticateRequest(request);
+  const organizations = await listUserOrganizations(session.user.id);
+  return apiSuccess(organizations);
+});
 
-    const items = memberships.map((m) => {
-      const roleKeys = m.roles.map((r) => r.role.key.toUpperCase());
-      const permissions = [
-        ...new Set(
-          m.roles.flatMap((r) =>
-            r.role.permissions.map((rp) => rp.permission.key),
-          ),
-        ),
-      ].sort();
-      return {
-        membershipId: m.id,
-        organizationId: m.organization.id,
-        name: m.organization.name,
-        slug: m.organization.slug,
-        status: m.organization.status,
-        baseCurrencyCode: m.organization.baseCurrencyCode,
-        timezone: m.organization.timezone,
-        defaultLandedCostMethod: m.organization.defaultLandedCostMethod,
-        roleKeys,
-        permissions,
-      };
-    });
-
-    return Response.json({
-      user: { id: user.id, email: user.email, name: user.name },
-      items,
-      total: items.length,
-    });
-  } catch (error) {
-    return coreApiErrorResponse(error);
-  }
-}
+export const POST = withErrorHandler(async (request: Request) => {
+  const session = await authenticateRequest(request);
+  const body = await parseJsonBody(request, createOrganizationSchema);
+  const result = await createOrganization(session.user.id, body);
+  return apiSuccess(result, { status: 201 });
+});

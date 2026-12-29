@@ -46,6 +46,62 @@ export const StockMovementType = {
 export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
 
 
+export const StockMovementDirection = {
+  IN: 'IN',
+  OUT: 'OUT'
+} as const
+
+export type StockMovementDirection = (typeof StockMovementDirection)[keyof typeof StockMovementDirection]
+
+
+export const InvitationStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REVOKED: 'REVOKED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type InvitationStatus = (typeof InvitationStatus)[keyof typeof InvitationStatus]
+
+
+export const ReservationStatus = {
+  ACTIVE: 'ACTIVE',
+  RELEASED: 'RELEASED',
+  CONSUMED: 'CONSUMED'
+} as const
+
+export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
+
+
+export const PurchaseOrderStatus = {
+  DRAFT: 'DRAFT',
+  ORDERED: 'ORDERED',
+  PARTIALLY_RECEIVED: 'PARTIALLY_RECEIVED',
+  RECEIVED: 'RECEIVED',
+  CANCELLED: 'CANCELLED',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  SENT_TO_SUPPLIER: 'SENT_TO_SUPPLIER'
+} as const
+
+export type PurchaseOrderStatus = (typeof PurchaseOrderStatus)[keyof typeof PurchaseOrderStatus]
+
+
+export const SalesOrderStatus = {
+  DRAFT: 'DRAFT',
+  CONFIRMED: 'CONFIRMED',
+  FULFILLED: 'FULFILLED',
+  CANCELLED: 'CANCELLED',
+  PENDING: 'PENDING',
+  RESERVED: 'RESERVED',
+  PACKED: 'PACKED',
+  DISPATCHED: 'DISPATCHED',
+  DELIVERED: 'DELIVERED'
+} as const
+
+export type SalesOrderStatus = (typeof SalesOrderStatus)[keyof typeof SalesOrderStatus]
+
+
 export const SubscriptionStatus = {
   ACTIVE: 'ACTIVE',
   TRIALING: 'TRIALING',
@@ -88,19 +144,6 @@ export const SupplierStatus = {
 export type SupplierStatus = (typeof SupplierStatus)[keyof typeof SupplierStatus]
 
 
-export const PurchaseOrderStatus = {
-  DRAFT: 'DRAFT',
-  SUBMITTED: 'SUBMITTED',
-  APPROVED: 'APPROVED',
-  SENT_TO_SUPPLIER: 'SENT_TO_SUPPLIER',
-  PARTIALLY_RECEIVED: 'PARTIALLY_RECEIVED',
-  RECEIVED: 'RECEIVED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type PurchaseOrderStatus = (typeof PurchaseOrderStatus)[keyof typeof PurchaseOrderStatus]
-
-
 export const PurchaseRequisitionStatus = {
   DRAFT: 'DRAFT',
   SUBMITTED: 'SUBMITTED',
@@ -131,27 +174,6 @@ export const PurchaseReturnDisposition = {
 } as const
 
 export type PurchaseReturnDisposition = (typeof PurchaseReturnDisposition)[keyof typeof PurchaseReturnDisposition]
-
-
-export const GoodsReceivedNoteStatus = {
-  DRAFT: 'DRAFT',
-  POSTED: 'POSTED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type GoodsReceivedNoteStatus = (typeof GoodsReceivedNoteStatus)[keyof typeof GoodsReceivedNoteStatus]
-
-
-export const SalesOrderStatus = {
-  PENDING: 'PENDING',
-  RESERVED: 'RESERVED',
-  PACKED: 'PACKED',
-  DISPATCHED: 'DISPATCHED',
-  DELIVERED: 'DELIVERED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type SalesOrderStatus = (typeof SalesOrderStatus)[keyof typeof SalesOrderStatus]
 
 
 export const FulfillmentStatus = {
@@ -206,14 +228,6 @@ export const StockCountStatus = {
 } as const
 
 export type StockCountStatus = (typeof StockCountStatus)[keyof typeof StockCountStatus]
-
-
-export const AuditLogStatus = {
-  SUCCESS: 'SUCCESS',
-  FAILED: 'FAILED'
-} as const
-
-export type AuditLogStatus = (typeof AuditLogStatus)[keyof typeof AuditLogStatus]
 
 
 export const ExchangeRateSource = {

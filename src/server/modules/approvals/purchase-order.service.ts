@@ -77,7 +77,7 @@ export async function transitionPurchaseOrder(
         }
         nextStatus = "SUBMITTED";
         auditAction = "SUBMIT_PURCHASE_ORDER_FOR_APPROVAL";
-        updateData = { status: nextStatus, approvedByUserId: null, approvedAt: null };
+        updateData = { status: nextStatus };
         break;
       case "APPROVE":
         if (purchaseOrder.status !== "SUBMITTED") {
@@ -85,11 +85,7 @@ export async function transitionPurchaseOrder(
         }
         nextStatus = "APPROVED";
         auditAction = "APPROVE_PURCHASE_ORDER";
-        updateData = {
-          status: nextStatus,
-          approvedByUserId: actor.userId,
-          approvedAt: new Date(),
-        };
+        updateData = { status: nextStatus };
         break;
       case "REJECT":
         if (purchaseOrder.status !== "SUBMITTED") {
@@ -97,7 +93,7 @@ export async function transitionPurchaseOrder(
         }
         nextStatus = "DRAFT";
         auditAction = "REJECT_PURCHASE_ORDER";
-        updateData = { status: nextStatus, approvedByUserId: null, approvedAt: null };
+        updateData = { status: nextStatus };
         break;
       case "SEND_TO_SUPPLIER":
         if (purchaseOrder.status !== "APPROVED") {
@@ -113,7 +109,7 @@ export async function transitionPurchaseOrder(
         }
         nextStatus = "CANCELLED";
         auditAction = "CANCEL_PURCHASE_ORDER";
-        updateData = { status: nextStatus, approvedByUserId: null, approvedAt: null };
+        updateData = { status: nextStatus, cancelledAt: new Date() };
         break;
       default:
         throw new FinanceServiceError(
@@ -136,17 +132,16 @@ export async function transitionPurchaseOrder(
       data: {
         organizationId: actor.organizationId,
         actorUserId: actor.userId,
-        actorName: actor.name,
-        actorRole: actor.roleKeys.join(",") || "MEMBER",
         action: auditAction,
-        resourceType: "PurchaseOrder",
-        resourceId: purchaseOrder.id,
-        status: "SUCCESS",
-        reason,
+        entityType: "PurchaseOrder",
+        entityId: purchaseOrder.id,
         metadata: {
-          poNumber: purchaseOrder.poNumber,
+          orderNumber: purchaseOrder.orderNumber,
           fromStatus: purchaseOrder.status,
           toStatus: nextStatus,
+          transitionAt: new Date().toISOString(),
+          actorRole: actor.roleKeys.join(",") || "MEMBER",
+          ...(reason ? { reason } : {}),
         },
       },
     });

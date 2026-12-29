@@ -1,67 +1,44 @@
-﻿import { z } from "zod";
+import { PERMISSIONS } from "@/lib/permissions";
+import { authorizeRequest } from "@/server/middleware/authorize";
 import {
-  coreApiErrorResponse,
-  parsePaginationParams,
-  requireVerifiedOrgMember,
-} from "@/server/modules/core/auth-session";
-import { assertFinancePermission } from "@/server/modules/finance/auth";
-import { getPrisma } from "@/server/shared/database/prisma";
+  parseJsonBody,
+  validateSearchParams,
+} from "@/server/middleware/validate-request";
+import {
+  createWarehouseSchema,
+  listWarehousesQuerySchema,
+} from "@/server/modules/warehouses/warehouses.schemas";
+import {
+  createWarehouse,
+  listWarehouses,
+} from "@/server/modules/warehouses/warehouses.service";
+import { apiSuccess, withErrorHandler } from "@/server/shared/errors/error-handler";
+import { parsePaginationParams } from "@/server/shared/utils/pagination";
 
-const createWarehouseSchema = z.object({
-  organizationId: z.string().min(1),
-  code: z.string().trim().min(1).max(60),
-  name: z.string().trim().min(1).max(160),
+export const GET = withErrorHandler(async (request: Request) => {
+  const tenant = await authorizeRequest(PERMISSIONS.WAREHOUSE_READ, { request });
+  const pagination = parsePaginationParams(request);
+  const query = validateSearchParams(request, listWarehousesQuerySchema);
+
+  const result = await listWarehouses(tenant.organization.id, {
+    ...pagination,
+    ...query,
+  });
+
+  return apiSuccess(result.items, { meta: result.meta });
 });
 
-export async function GET(request: Request) {
-  try {
-    const url = new URL(request.url);
-    const organizationId = url.searchParams.get("organizationId") ?? "";
-    const actor = await requireVerifiedOrgMember(request.headers, organizationId);
-    const { page, pageSize, skip } = parsePaginationParams(url);
-    const prisma = getPrisma();
+export const POST = withErrorHandler(async (request: Request) => {
+  const tenant = await authorizeRequest(PERMISSIONS.WAREHOUSE_CREATE, {
+    request,
+  });
+  const body = await parseJsonBody(request, createWarehouseSchema);
 
-    const where = { organizationId: actor.organizationId };
-    const total = await prisma.warehouse.count({ where });
-    const items = await prisma.warehouse.findMany({
-      where,
-      orderBy: [{ name: "asc" }, { id: "asc" }],
-      skip,
-      take: pageSize,
-    });
+  const created = await createWarehouse(
+    tenant.organization.id,
+    tenant.user.id,
+    body,
+  );
 
-    return Response.json({ items, total, page, pageSize });
-  } catch (error) {
-    return coreApiErrorResponse(error);
-  }
-}
-
-export async function POST(request: Request) {
-  try {
-    const body = await request.json().catch(() => null);
-    const parsed = createWarehouseSchema.safeParse(body);
-    if (!parsed.success) {
-      return Response.json(
-        { error: "Validation failed", details: parsed.error.flatten() },
-        { status: 400 },
-      );
-    }
-
-    const actor = await requireVerifiedOrgMember(
-      request.headers,
-      parsed.data.organizationId,
-    );
-    assertFinancePermission(actor, "INVENTORY_COST_WRITE", { isMutation: true });
-
-    const warehouse = await getPrisma().warehouse.create({
-      data: {
-        organizationId: actor.organizationId,
-        code: parsed.data.code.toUpperCase(),
-        name: parsed.data.name,
-      },
-    });
-    return Response.json({ warehouse }, { status: 201 });
-  } catch (error) {
-    return coreApiErrorResponse(error);
-  }
-}
+  return apiSuccess(created, { status: 201 });
+});

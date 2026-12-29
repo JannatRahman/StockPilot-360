@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model SalesOrder
@@ -27,15 +27,16 @@ export type AggregateSalesOrder = {
 export type SalesOrderMinAggregateOutputType = {
   id: string | null
   organizationId: string | null
-  orderNumber: string | null
-  customerName: string | null
-  customerEmail: string | null
+  customerId: string | null
   warehouseId: string | null
-  currencyCode: string | null
-  orderDate: Date | null
+  orderNumber: string | null
   status: $Enums.SalesOrderStatus | null
-  notes: string | null
+  confirmedAt: Date | null
+  cancelledAt: Date | null
+  fulfilledAt: Date | null
+  note: string | null
   createdByUserId: string | null
+  idempotencyKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -43,15 +44,16 @@ export type SalesOrderMinAggregateOutputType = {
 export type SalesOrderMaxAggregateOutputType = {
   id: string | null
   organizationId: string | null
-  orderNumber: string | null
-  customerName: string | null
-  customerEmail: string | null
+  customerId: string | null
   warehouseId: string | null
-  currencyCode: string | null
-  orderDate: Date | null
+  orderNumber: string | null
   status: $Enums.SalesOrderStatus | null
-  notes: string | null
+  confirmedAt: Date | null
+  cancelledAt: Date | null
+  fulfilledAt: Date | null
+  note: string | null
   createdByUserId: string | null
+  idempotencyKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,15 +61,16 @@ export type SalesOrderMaxAggregateOutputType = {
 export type SalesOrderCountAggregateOutputType = {
   id: number
   organizationId: number
-  orderNumber: number
-  customerName: number
-  customerEmail: number
+  customerId: number
   warehouseId: number
-  currencyCode: number
-  orderDate: number
+  orderNumber: number
   status: number
-  notes: number
+  confirmedAt: number
+  cancelledAt: number
+  fulfilledAt: number
+  note: number
   createdByUserId: number
+  idempotencyKey: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -77,15 +80,16 @@ export type SalesOrderCountAggregateOutputType = {
 export type SalesOrderMinAggregateInputType = {
   id?: true
   organizationId?: true
-  orderNumber?: true
-  customerName?: true
-  customerEmail?: true
+  customerId?: true
   warehouseId?: true
-  currencyCode?: true
-  orderDate?: true
+  orderNumber?: true
   status?: true
-  notes?: true
+  confirmedAt?: true
+  cancelledAt?: true
+  fulfilledAt?: true
+  note?: true
   createdByUserId?: true
+  idempotencyKey?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -93,15 +97,16 @@ export type SalesOrderMinAggregateInputType = {
 export type SalesOrderMaxAggregateInputType = {
   id?: true
   organizationId?: true
-  orderNumber?: true
-  customerName?: true
-  customerEmail?: true
+  customerId?: true
   warehouseId?: true
-  currencyCode?: true
-  orderDate?: true
+  orderNumber?: true
   status?: true
-  notes?: true
+  confirmedAt?: true
+  cancelledAt?: true
+  fulfilledAt?: true
+  note?: true
   createdByUserId?: true
+  idempotencyKey?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -109,15 +114,16 @@ export type SalesOrderMaxAggregateInputType = {
 export type SalesOrderCountAggregateInputType = {
   id?: true
   organizationId?: true
-  orderNumber?: true
-  customerName?: true
-  customerEmail?: true
+  customerId?: true
   warehouseId?: true
-  currencyCode?: true
-  orderDate?: true
+  orderNumber?: true
   status?: true
-  notes?: true
+  confirmedAt?: true
+  cancelledAt?: true
+  fulfilledAt?: true
+  note?: true
   createdByUserId?: true
+  idempotencyKey?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -198,15 +204,16 @@ export type SalesOrderGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type SalesOrderGroupByOutputType = {
   id: string
   organizationId: string
-  orderNumber: string
-  customerName: string
-  customerEmail: string | null
+  customerId: string
   warehouseId: string
-  currencyCode: string
-  orderDate: Date
+  orderNumber: string
   status: $Enums.SalesOrderStatus
-  notes: string | null
-  createdByUserId: string
+  confirmedAt: Date | null
+  cancelledAt: Date | null
+  fulfilledAt: Date | null
+  note: string | null
+  createdByUserId: string | null
+  idempotencyKey: string | null
   createdAt: Date
   updatedAt: Date
   _count: SalesOrderCountAggregateOutputType | null
@@ -235,19 +242,22 @@ export type SalesOrderWhereInput = {
   NOT?: Prisma.SalesOrderWhereInput | Prisma.SalesOrderWhereInput[]
   id?: Prisma.StringFilter<"SalesOrder"> | string
   organizationId?: Prisma.StringFilter<"SalesOrder"> | string
-  orderNumber?: Prisma.StringFilter<"SalesOrder"> | string
-  customerName?: Prisma.StringFilter<"SalesOrder"> | string
-  customerEmail?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  customerId?: Prisma.StringFilter<"SalesOrder"> | string
   warehouseId?: Prisma.StringFilter<"SalesOrder"> | string
-  currencyCode?: Prisma.StringFilter<"SalesOrder"> | string
-  orderDate?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
+  orderNumber?: Prisma.StringFilter<"SalesOrder"> | string
   status?: Prisma.EnumSalesOrderStatusFilter<"SalesOrder"> | $Enums.SalesOrderStatus
-  notes?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
-  createdByUserId?: Prisma.StringFilter<"SalesOrder"> | string
+  confirmedAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  cancelledAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  fulfilledAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  note?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  createdByUserId?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.SalesOrderItemListRelationFilter
   fulfillments?: Prisma.FulfillmentListRelationFilter
 }
@@ -255,19 +265,22 @@ export type SalesOrderWhereInput = {
 export type SalesOrderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  orderNumber?: Prisma.SortOrder
-  customerName?: Prisma.SortOrder
-  customerEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
-  currencyCode?: Prisma.SortOrder
-  orderDate?: Prisma.SortOrder
+  orderNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  createdByUserId?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  note?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
+  customer?: Prisma.CustomerOrderByWithRelationInput
   warehouse?: Prisma.WarehouseOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
   items?: Prisma.SalesOrderItemOrderByRelationAggregateInput
   fulfillments?: Prisma.FulfillmentOrderByRelationAggregateInput
 }
@@ -276,39 +289,44 @@ export type SalesOrderWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   organizationId_orderNumber?: Prisma.SalesOrderOrganizationIdOrderNumberCompoundUniqueInput
   organizationId_id?: Prisma.SalesOrderOrganizationIdIdCompoundUniqueInput
+  organizationId_idempotencyKey?: Prisma.SalesOrderOrganizationIdIdempotencyKeyCompoundUniqueInput
   AND?: Prisma.SalesOrderWhereInput | Prisma.SalesOrderWhereInput[]
   OR?: Prisma.SalesOrderWhereInput[]
   NOT?: Prisma.SalesOrderWhereInput | Prisma.SalesOrderWhereInput[]
   organizationId?: Prisma.StringFilter<"SalesOrder"> | string
-  orderNumber?: Prisma.StringFilter<"SalesOrder"> | string
-  customerName?: Prisma.StringFilter<"SalesOrder"> | string
-  customerEmail?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  customerId?: Prisma.StringFilter<"SalesOrder"> | string
   warehouseId?: Prisma.StringFilter<"SalesOrder"> | string
-  currencyCode?: Prisma.StringFilter<"SalesOrder"> | string
-  orderDate?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
+  orderNumber?: Prisma.StringFilter<"SalesOrder"> | string
   status?: Prisma.EnumSalesOrderStatusFilter<"SalesOrder"> | $Enums.SalesOrderStatus
-  notes?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
-  createdByUserId?: Prisma.StringFilter<"SalesOrder"> | string
+  confirmedAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  cancelledAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  fulfilledAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  note?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  createdByUserId?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.SalesOrderItemListRelationFilter
   fulfillments?: Prisma.FulfillmentListRelationFilter
-}, "id" | "organizationId_orderNumber" | "organizationId_id">
+}, "id" | "organizationId_orderNumber" | "organizationId_id" | "organizationId_idempotencyKey">
 
 export type SalesOrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  orderNumber?: Prisma.SortOrder
-  customerName?: Prisma.SortOrder
-  customerEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
-  currencyCode?: Prisma.SortOrder
-  orderDate?: Prisma.SortOrder
+  orderNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  createdByUserId?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  note?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SalesOrderCountOrderByAggregateInput
@@ -322,15 +340,16 @@ export type SalesOrderScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SalesOrderScalarWhereWithAggregatesInput | Prisma.SalesOrderScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
-  orderNumber?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
-  customerName?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
-  customerEmail?: Prisma.StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
+  customerId?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
   warehouseId?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
-  currencyCode?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
-  orderDate?: Prisma.DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
+  orderNumber?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
   status?: Prisma.EnumSalesOrderStatusWithAggregatesFilter<"SalesOrder"> | $Enums.SalesOrderStatus
-  notes?: Prisma.StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
-  createdByUserId?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
+  confirmedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SalesOrder"> | Date | string | null
+  cancelledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SalesOrder"> | Date | string | null
+  fulfilledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SalesOrder"> | Date | string | null
+  note?: Prisma.StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
+  createdByUserId?: Prisma.StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
+  idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
 }
@@ -338,17 +357,18 @@ export type SalesOrderScalarWhereWithAggregatesInput = {
 export type SalesOrderCreateInput = {
   id?: string
   orderNumber: string
-  customerName: string
-  customerEmail?: string | null
-  currencyCode: string
-  orderDate: Date | string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSalesOrdersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutSalesOrdersInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedSalesOrdersInput
   items?: Prisma.SalesOrderItemCreateNestedManyWithoutSalesOrderInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutSalesOrderInput
 }
@@ -356,15 +376,16 @@ export type SalesOrderCreateInput = {
 export type SalesOrderUncheckedCreateInput = {
   id?: string
   organizationId: string
-  orderNumber: string
-  customerName: string
-  customerEmail?: string | null
+  customerId: string
   warehouseId: string
-  currencyCode: string
-  orderDate: Date | string
+  orderNumber: string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -374,17 +395,18 @@ export type SalesOrderUncheckedCreateInput = {
 export type SalesOrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutSalesOrdersNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedSalesOrdersNestedInput
   items?: Prisma.SalesOrderItemUpdateManyWithoutSalesOrderNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutSalesOrderNestedInput
 }
@@ -392,15 +414,16 @@ export type SalesOrderUpdateInput = {
 export type SalesOrderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutSalesOrderNestedInput
@@ -410,15 +433,16 @@ export type SalesOrderUncheckedUpdateInput = {
 export type SalesOrderCreateManyInput = {
   id?: string
   organizationId: string
-  orderNumber: string
-  customerName: string
-  customerEmail?: string | null
+  customerId: string
   warehouseId: string
-  currencyCode: string
-  orderDate: Date | string
+  orderNumber: string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -426,13 +450,12 @@ export type SalesOrderCreateManyInput = {
 export type SalesOrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -440,15 +463,16 @@ export type SalesOrderUpdateManyMutationInput = {
 export type SalesOrderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -473,18 +497,24 @@ export type SalesOrderOrganizationIdIdCompoundUniqueInput = {
   id: string
 }
 
+export type SalesOrderOrganizationIdIdempotencyKeyCompoundUniqueInput = {
+  organizationId: string
+  idempotencyKey: string
+}
+
 export type SalesOrderCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  orderNumber?: Prisma.SortOrder
-  customerName?: Prisma.SortOrder
-  customerEmail?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
-  currencyCode?: Prisma.SortOrder
-  orderDate?: Prisma.SortOrder
+  orderNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  notes?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrder
+  note?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -492,15 +522,16 @@ export type SalesOrderCountOrderByAggregateInput = {
 export type SalesOrderMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  orderNumber?: Prisma.SortOrder
-  customerName?: Prisma.SortOrder
-  customerEmail?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
-  currencyCode?: Prisma.SortOrder
-  orderDate?: Prisma.SortOrder
+  orderNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  notes?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrder
+  note?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -508,15 +539,16 @@ export type SalesOrderMaxOrderByAggregateInput = {
 export type SalesOrderMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  orderNumber?: Prisma.SortOrder
-  customerName?: Prisma.SortOrder
-  customerEmail?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
-  currencyCode?: Prisma.SortOrder
-  orderDate?: Prisma.SortOrder
+  orderNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  notes?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrder
+  note?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -524,6 +556,48 @@ export type SalesOrderMinOrderByAggregateInput = {
 export type SalesOrderScalarRelationFilter = {
   is?: Prisma.SalesOrderWhereInput
   isNot?: Prisma.SalesOrderWhereInput
+}
+
+export type SalesOrderCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCreatedByInput, Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput> | Prisma.SalesOrderCreateWithoutCreatedByInput[] | Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput | Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.SalesOrderCreateManyCreatedByInputEnvelope
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+}
+
+export type SalesOrderUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCreatedByInput, Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput> | Prisma.SalesOrderCreateWithoutCreatedByInput[] | Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput | Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.SalesOrderCreateManyCreatedByInputEnvelope
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+}
+
+export type SalesOrderUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCreatedByInput, Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput> | Prisma.SalesOrderCreateWithoutCreatedByInput[] | Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput | Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.SalesOrderUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.SalesOrderUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.SalesOrderCreateManyCreatedByInputEnvelope
+  set?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  disconnect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  delete?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  update?: Prisma.SalesOrderUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.SalesOrderUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.SalesOrderUpdateManyWithWhereWithoutCreatedByInput | Prisma.SalesOrderUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
+}
+
+export type SalesOrderUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCreatedByInput, Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput> | Prisma.SalesOrderCreateWithoutCreatedByInput[] | Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput | Prisma.SalesOrderCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.SalesOrderUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.SalesOrderUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.SalesOrderCreateManyCreatedByInputEnvelope
+  set?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  disconnect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  delete?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  update?: Prisma.SalesOrderUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.SalesOrderUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.SalesOrderUpdateManyWithWhereWithoutCreatedByInput | Prisma.SalesOrderUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
 }
 
 export type SalesOrderCreateNestedManyWithoutOrganizationInput = {
@@ -610,6 +684,48 @@ export type SalesOrderUncheckedUpdateManyWithoutWarehouseNestedInput = {
   deleteMany?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
 }
 
+export type SalesOrderCreateNestedManyWithoutCustomerInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCustomerInput, Prisma.SalesOrderUncheckedCreateWithoutCustomerInput> | Prisma.SalesOrderCreateWithoutCustomerInput[] | Prisma.SalesOrderUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCustomerInput | Prisma.SalesOrderCreateOrConnectWithoutCustomerInput[]
+  createMany?: Prisma.SalesOrderCreateManyCustomerInputEnvelope
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+}
+
+export type SalesOrderUncheckedCreateNestedManyWithoutCustomerInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCustomerInput, Prisma.SalesOrderUncheckedCreateWithoutCustomerInput> | Prisma.SalesOrderCreateWithoutCustomerInput[] | Prisma.SalesOrderUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCustomerInput | Prisma.SalesOrderCreateOrConnectWithoutCustomerInput[]
+  createMany?: Prisma.SalesOrderCreateManyCustomerInputEnvelope
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+}
+
+export type SalesOrderUpdateManyWithoutCustomerNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCustomerInput, Prisma.SalesOrderUncheckedCreateWithoutCustomerInput> | Prisma.SalesOrderCreateWithoutCustomerInput[] | Prisma.SalesOrderUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCustomerInput | Prisma.SalesOrderCreateOrConnectWithoutCustomerInput[]
+  upsert?: Prisma.SalesOrderUpsertWithWhereUniqueWithoutCustomerInput | Prisma.SalesOrderUpsertWithWhereUniqueWithoutCustomerInput[]
+  createMany?: Prisma.SalesOrderCreateManyCustomerInputEnvelope
+  set?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  disconnect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  delete?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  update?: Prisma.SalesOrderUpdateWithWhereUniqueWithoutCustomerInput | Prisma.SalesOrderUpdateWithWhereUniqueWithoutCustomerInput[]
+  updateMany?: Prisma.SalesOrderUpdateManyWithWhereWithoutCustomerInput | Prisma.SalesOrderUpdateManyWithWhereWithoutCustomerInput[]
+  deleteMany?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
+}
+
+export type SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCustomerInput, Prisma.SalesOrderUncheckedCreateWithoutCustomerInput> | Prisma.SalesOrderCreateWithoutCustomerInput[] | Prisma.SalesOrderUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCustomerInput | Prisma.SalesOrderCreateOrConnectWithoutCustomerInput[]
+  upsert?: Prisma.SalesOrderUpsertWithWhereUniqueWithoutCustomerInput | Prisma.SalesOrderUpsertWithWhereUniqueWithoutCustomerInput[]
+  createMany?: Prisma.SalesOrderCreateManyCustomerInputEnvelope
+  set?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  disconnect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  delete?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  connect?: Prisma.SalesOrderWhereUniqueInput | Prisma.SalesOrderWhereUniqueInput[]
+  update?: Prisma.SalesOrderUpdateWithWhereUniqueWithoutCustomerInput | Prisma.SalesOrderUpdateWithWhereUniqueWithoutCustomerInput[]
+  updateMany?: Prisma.SalesOrderUpdateManyWithWhereWithoutCustomerInput | Prisma.SalesOrderUpdateManyWithWhereWithoutCustomerInput[]
+  deleteMany?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
+}
+
 export type EnumSalesOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.SalesOrderStatus
 }
@@ -642,34 +758,118 @@ export type SalesOrderUpdateOneRequiredWithoutFulfillmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderUpdateToOneWithWhereWithoutFulfillmentsInput, Prisma.SalesOrderUpdateWithoutFulfillmentsInput>, Prisma.SalesOrderUncheckedUpdateWithoutFulfillmentsInput>
 }
 
+export type SalesOrderCreateWithoutCreatedByInput = {
+  id?: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutSalesOrdersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutSalesOrdersInput
+  items?: Prisma.SalesOrderItemCreateNestedManyWithoutSalesOrderInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  organizationId: string
+  customerId: string
+  warehouseId: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutSalesOrderInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutCreatedByInput, Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput>
+}
+
+export type SalesOrderCreateManyCreatedByInputEnvelope = {
+  data: Prisma.SalesOrderCreateManyCreatedByInput | Prisma.SalesOrderCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type SalesOrderUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.SalesOrderUpdateWithoutCreatedByInput, Prisma.SalesOrderUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutCreatedByInput, Prisma.SalesOrderUncheckedCreateWithoutCreatedByInput>
+}
+
+export type SalesOrderUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.SalesOrderUpdateWithoutCreatedByInput, Prisma.SalesOrderUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type SalesOrderUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.SalesOrderScalarWhereInput
+  data: Prisma.XOR<Prisma.SalesOrderUpdateManyMutationInput, Prisma.SalesOrderUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type SalesOrderScalarWhereInput = {
+  AND?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
+  OR?: Prisma.SalesOrderScalarWhereInput[]
+  NOT?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
+  id?: Prisma.StringFilter<"SalesOrder"> | string
+  organizationId?: Prisma.StringFilter<"SalesOrder"> | string
+  customerId?: Prisma.StringFilter<"SalesOrder"> | string
+  warehouseId?: Prisma.StringFilter<"SalesOrder"> | string
+  orderNumber?: Prisma.StringFilter<"SalesOrder"> | string
+  status?: Prisma.EnumSalesOrderStatusFilter<"SalesOrder"> | $Enums.SalesOrderStatus
+  confirmedAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  cancelledAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  fulfilledAt?: Prisma.DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+  note?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  createdByUserId?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
+}
+
 export type SalesOrderCreateWithoutOrganizationInput = {
   id?: string
   orderNumber: string
-  customerName: string
-  customerEmail?: string | null
-  currencyCode: string
-  orderDate: Date | string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutSalesOrdersInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedSalesOrdersInput
   items?: Prisma.SalesOrderItemCreateNestedManyWithoutSalesOrderInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutOrganizationInput = {
   id?: string
-  orderNumber: string
-  customerName: string
-  customerEmail?: string | null
+  customerId: string
   warehouseId: string
-  currencyCode: string
-  orderDate: Date | string
+  orderNumber: string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -702,52 +902,35 @@ export type SalesOrderUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.SalesOrderUpdateManyMutationInput, Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationInput>
 }
 
-export type SalesOrderScalarWhereInput = {
-  AND?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
-  OR?: Prisma.SalesOrderScalarWhereInput[]
-  NOT?: Prisma.SalesOrderScalarWhereInput | Prisma.SalesOrderScalarWhereInput[]
-  id?: Prisma.StringFilter<"SalesOrder"> | string
-  organizationId?: Prisma.StringFilter<"SalesOrder"> | string
-  orderNumber?: Prisma.StringFilter<"SalesOrder"> | string
-  customerName?: Prisma.StringFilter<"SalesOrder"> | string
-  customerEmail?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
-  warehouseId?: Prisma.StringFilter<"SalesOrder"> | string
-  currencyCode?: Prisma.StringFilter<"SalesOrder"> | string
-  orderDate?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
-  status?: Prisma.EnumSalesOrderStatusFilter<"SalesOrder"> | $Enums.SalesOrderStatus
-  notes?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
-  createdByUserId?: Prisma.StringFilter<"SalesOrder"> | string
-  createdAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
-}
-
 export type SalesOrderCreateWithoutWarehouseInput = {
   id?: string
   orderNumber: string
-  customerName: string
-  customerEmail?: string | null
-  currencyCode: string
-  orderDate: Date | string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSalesOrdersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedSalesOrdersInput
   items?: Prisma.SalesOrderItemCreateNestedManyWithoutSalesOrderInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutWarehouseInput = {
   id?: string
+  customerId: string
   orderNumber: string
-  customerName: string
-  customerEmail?: string | null
-  currencyCode: string
-  orderDate: Date | string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -780,35 +963,98 @@ export type SalesOrderUpdateManyWithWhereWithoutWarehouseInput = {
   data: Prisma.XOR<Prisma.SalesOrderUpdateManyMutationInput, Prisma.SalesOrderUncheckedUpdateManyWithoutWarehouseInput>
 }
 
-export type SalesOrderCreateWithoutItemsInput = {
+export type SalesOrderCreateWithoutCustomerInput = {
   id?: string
   orderNumber: string
-  customerName: string
-  customerEmail?: string | null
-  currencyCode: string
-  orderDate: Date | string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSalesOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutSalesOrdersInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedSalesOrdersInput
+  items?: Prisma.SalesOrderItemCreateNestedManyWithoutSalesOrderInput
+  fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderUncheckedCreateWithoutCustomerInput = {
+  id?: string
+  warehouseId: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutSalesOrderInput
+  fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderCreateOrConnectWithoutCustomerInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutCustomerInput, Prisma.SalesOrderUncheckedCreateWithoutCustomerInput>
+}
+
+export type SalesOrderCreateManyCustomerInputEnvelope = {
+  data: Prisma.SalesOrderCreateManyCustomerInput | Prisma.SalesOrderCreateManyCustomerInput[]
+  skipDuplicates?: boolean
+}
+
+export type SalesOrderUpsertWithWhereUniqueWithoutCustomerInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.SalesOrderUpdateWithoutCustomerInput, Prisma.SalesOrderUncheckedUpdateWithoutCustomerInput>
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutCustomerInput, Prisma.SalesOrderUncheckedCreateWithoutCustomerInput>
+}
+
+export type SalesOrderUpdateWithWhereUniqueWithoutCustomerInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.SalesOrderUpdateWithoutCustomerInput, Prisma.SalesOrderUncheckedUpdateWithoutCustomerInput>
+}
+
+export type SalesOrderUpdateManyWithWhereWithoutCustomerInput = {
+  where: Prisma.SalesOrderScalarWhereInput
+  data: Prisma.XOR<Prisma.SalesOrderUpdateManyMutationInput, Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerInput>
+}
+
+export type SalesOrderCreateWithoutItemsInput = {
+  id?: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutSalesOrdersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutSalesOrdersInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedSalesOrdersInput
   fulfillments?: Prisma.FulfillmentCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutItemsInput = {
   id?: string
   organizationId: string
-  orderNumber: string
-  customerName: string
-  customerEmail?: string | null
+  customerId: string
   warehouseId: string
-  currencyCode: string
-  orderDate: Date | string
+  orderNumber: string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   fulfillments?: Prisma.FulfillmentUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -833,32 +1079,34 @@ export type SalesOrderUpdateToOneWithWhereWithoutItemsInput = {
 export type SalesOrderUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutSalesOrdersNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedSalesOrdersNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutSalesOrderNestedInput
@@ -867,32 +1115,34 @@ export type SalesOrderUncheckedUpdateWithoutItemsInput = {
 export type SalesOrderCreateWithoutFulfillmentsInput = {
   id?: string
   orderNumber: string
-  customerName: string
-  customerEmail?: string | null
-  currencyCode: string
-  orderDate: Date | string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSalesOrdersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutSalesOrdersInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedSalesOrdersInput
   items?: Prisma.SalesOrderItemCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutFulfillmentsInput = {
   id?: string
   organizationId: string
-  orderNumber: string
-  customerName: string
-  customerEmail?: string | null
+  customerId: string
   warehouseId: string
-  currencyCode: string
-  orderDate: Date | string
+  orderNumber: string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -917,48 +1167,119 @@ export type SalesOrderUpdateToOneWithWhereWithoutFulfillmentsInput = {
 export type SalesOrderUpdateWithoutFulfillmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutSalesOrdersNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedSalesOrdersNestedInput
   items?: Prisma.SalesOrderItemUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutFulfillmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutSalesOrderNestedInput
 }
 
+export type SalesOrderCreateManyCreatedByInput = {
+  id?: string
+  organizationId: string
+  customerId: string
+  warehouseId: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SalesOrderUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutSalesOrdersNestedInput
+  items?: Prisma.SalesOrderItemUpdateManyWithoutSalesOrderNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutSalesOrderNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type SalesOrderCreateManyOrganizationInput = {
   id?: string
-  orderNumber: string
-  customerName: string
-  customerEmail?: string | null
+  customerId: string
   warehouseId: string
-  currencyCode: string
-  orderDate: Date | string
+  orderNumber: string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -966,31 +1287,33 @@ export type SalesOrderCreateManyOrganizationInput = {
 export type SalesOrderUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutSalesOrdersNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedSalesOrdersNestedInput
   items?: Prisma.SalesOrderItemUpdateManyWithoutSalesOrderNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutSalesOrderNestedInput
@@ -999,29 +1322,31 @@ export type SalesOrderUncheckedUpdateWithoutOrganizationInput = {
 
 export type SalesOrderUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SalesOrderCreateManyWarehouseInput = {
   id?: string
+  customerId: string
   orderNumber: string
-  customerName: string
-  customerEmail?: string | null
-  currencyCode: string
-  orderDate: Date | string
   status?: $Enums.SalesOrderStatus
-  notes?: string | null
-  createdByUserId: string
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1029,30 +1354,32 @@ export type SalesOrderCreateManyWarehouseInput = {
 export type SalesOrderUpdateWithoutWarehouseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedSalesOrdersNestedInput
   items?: Prisma.SalesOrderItemUpdateManyWithoutSalesOrderNestedInput
   fulfillments?: Prisma.FulfillmentUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutWarehouseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutSalesOrderNestedInput
@@ -1061,14 +1388,80 @@ export type SalesOrderUncheckedUpdateWithoutWarehouseInput = {
 
 export type SalesOrderUncheckedUpdateManyWithoutWarehouseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
-  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SalesOrderCreateManyCustomerInput = {
+  id?: string
+  warehouseId: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  confirmedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  note?: string | null
+  createdByUserId?: string | null
+  idempotencyKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SalesOrderUpdateWithoutCustomerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSalesOrdersNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutSalesOrdersNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedSalesOrdersNestedInput
+  items?: Prisma.SalesOrderItemUpdateManyWithoutSalesOrderNestedInput
+  fulfillments?: Prisma.FulfillmentUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderUncheckedUpdateWithoutCustomerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutSalesOrderNestedInput
+  fulfillments?: Prisma.FulfillmentUncheckedUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderUncheckedUpdateManyWithoutCustomerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1116,19 +1509,22 @@ export type SalesOrderCountOutputTypeCountFulfillmentsArgs<ExtArgs extends runti
 export type SalesOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
-  orderNumber?: boolean
-  customerName?: boolean
-  customerEmail?: boolean
+  customerId?: boolean
   warehouseId?: boolean
-  currencyCode?: boolean
-  orderDate?: boolean
+  orderNumber?: boolean
   status?: boolean
-  notes?: boolean
+  confirmedAt?: boolean
+  cancelledAt?: boolean
+  fulfilledAt?: boolean
+  note?: boolean
   createdByUserId?: boolean
+  idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.SalesOrder$createdByArgs<ExtArgs>
   items?: boolean | Prisma.SalesOrder$itemsArgs<ExtArgs>
   fulfillments?: boolean | Prisma.SalesOrder$fulfillmentsArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderCountOutputTypeDefaultArgs<ExtArgs>
@@ -1137,92 +1533,108 @@ export type SalesOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type SalesOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
-  orderNumber?: boolean
-  customerName?: boolean
-  customerEmail?: boolean
+  customerId?: boolean
   warehouseId?: boolean
-  currencyCode?: boolean
-  orderDate?: boolean
+  orderNumber?: boolean
   status?: boolean
-  notes?: boolean
+  confirmedAt?: boolean
+  cancelledAt?: boolean
+  fulfilledAt?: boolean
+  note?: boolean
   createdByUserId?: boolean
+  idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.SalesOrder$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["salesOrder"]>
 
 export type SalesOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
-  orderNumber?: boolean
-  customerName?: boolean
-  customerEmail?: boolean
+  customerId?: boolean
   warehouseId?: boolean
-  currencyCode?: boolean
-  orderDate?: boolean
+  orderNumber?: boolean
   status?: boolean
-  notes?: boolean
+  confirmedAt?: boolean
+  cancelledAt?: boolean
+  fulfilledAt?: boolean
+  note?: boolean
   createdByUserId?: boolean
+  idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.SalesOrder$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["salesOrder"]>
 
 export type SalesOrderSelectScalar = {
   id?: boolean
   organizationId?: boolean
-  orderNumber?: boolean
-  customerName?: boolean
-  customerEmail?: boolean
+  customerId?: boolean
   warehouseId?: boolean
-  currencyCode?: boolean
-  orderDate?: boolean
+  orderNumber?: boolean
   status?: boolean
-  notes?: boolean
+  confirmedAt?: boolean
+  cancelledAt?: boolean
+  fulfilledAt?: boolean
+  note?: boolean
   createdByUserId?: boolean
+  idempotencyKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SalesOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "orderNumber" | "customerName" | "customerEmail" | "warehouseId" | "currencyCode" | "orderDate" | "status" | "notes" | "createdByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["salesOrder"]>
+export type SalesOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "customerId" | "warehouseId" | "orderNumber" | "status" | "confirmedAt" | "cancelledAt" | "fulfilledAt" | "note" | "createdByUserId" | "idempotencyKey" | "createdAt" | "updatedAt", ExtArgs["result"]["salesOrder"]>
 export type SalesOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.SalesOrder$createdByArgs<ExtArgs>
   items?: boolean | Prisma.SalesOrder$itemsArgs<ExtArgs>
   fulfillments?: boolean | Prisma.SalesOrder$fulfillmentsArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SalesOrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.SalesOrder$createdByArgs<ExtArgs>
 }
 export type SalesOrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.SalesOrder$createdByArgs<ExtArgs>
 }
 
 export type $SalesOrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SalesOrder"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
+    customer: Prisma.$CustomerPayload<ExtArgs>
     warehouse: Prisma.$WarehousePayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
     items: Prisma.$SalesOrderItemPayload<ExtArgs>[]
     fulfillments: Prisma.$FulfillmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     organizationId: string
-    orderNumber: string
-    customerName: string
-    customerEmail: string | null
+    customerId: string
     warehouseId: string
-    currencyCode: string
-    orderDate: Date
+    orderNumber: string
     status: $Enums.SalesOrderStatus
-    notes: string | null
-    createdByUserId: string
+    confirmedAt: Date | null
+    cancelledAt: Date | null
+    fulfilledAt: Date | null
+    note: string | null
+    createdByUserId: string | null
+    idempotencyKey: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["salesOrder"]>
@@ -1620,7 +2032,9 @@ readonly fields: SalesOrderFieldRefs;
 export interface Prisma__SalesOrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   warehouse<T extends Prisma.WarehouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseClient<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.SalesOrder$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.SalesOrder$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fulfillments<T extends Prisma.SalesOrder$fulfillmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$fulfillmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FulfillmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1654,15 +2068,16 @@ export interface Prisma__SalesOrderClient<T, Null = never, ExtArgs extends runti
 export interface SalesOrderFieldRefs {
   readonly id: Prisma.FieldRef<"SalesOrder", 'String'>
   readonly organizationId: Prisma.FieldRef<"SalesOrder", 'String'>
-  readonly orderNumber: Prisma.FieldRef<"SalesOrder", 'String'>
-  readonly customerName: Prisma.FieldRef<"SalesOrder", 'String'>
-  readonly customerEmail: Prisma.FieldRef<"SalesOrder", 'String'>
+  readonly customerId: Prisma.FieldRef<"SalesOrder", 'String'>
   readonly warehouseId: Prisma.FieldRef<"SalesOrder", 'String'>
-  readonly currencyCode: Prisma.FieldRef<"SalesOrder", 'String'>
-  readonly orderDate: Prisma.FieldRef<"SalesOrder", 'DateTime'>
+  readonly orderNumber: Prisma.FieldRef<"SalesOrder", 'String'>
   readonly status: Prisma.FieldRef<"SalesOrder", 'SalesOrderStatus'>
-  readonly notes: Prisma.FieldRef<"SalesOrder", 'String'>
+  readonly confirmedAt: Prisma.FieldRef<"SalesOrder", 'DateTime'>
+  readonly cancelledAt: Prisma.FieldRef<"SalesOrder", 'DateTime'>
+  readonly fulfilledAt: Prisma.FieldRef<"SalesOrder", 'DateTime'>
+  readonly note: Prisma.FieldRef<"SalesOrder", 'String'>
   readonly createdByUserId: Prisma.FieldRef<"SalesOrder", 'String'>
+  readonly idempotencyKey: Prisma.FieldRef<"SalesOrder", 'String'>
   readonly createdAt: Prisma.FieldRef<"SalesOrder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"SalesOrder", 'DateTime'>
 }
@@ -2063,6 +2478,25 @@ export type SalesOrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many SalesOrders to delete.
    */
   limit?: number
+}
+
+/**
+ * SalesOrder.createdBy
+ */
+export type SalesOrder$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models'
-export type * from './prismaNamespace'
+export type * from '../models.ts'
+export type * from './prismaNamespace.ts'
 
 export const Decimal = runtime.Decimal
 
@@ -61,31 +61,36 @@ export const ModelName = {
   Permission: 'Permission',
   MembershipRole: 'MembershipRole',
   RolePermission: 'RolePermission',
+  Invitation: 'Invitation',
+  AuditLog: 'AuditLog',
+  Category: 'Category',
   Product: 'Product',
   Warehouse: 'Warehouse',
   InventoryBalance: 'InventoryBalance',
   StockMovement: 'StockMovement',
+  Reservation: 'Reservation',
+  Customer: 'Customer',
+  SalesOrder: 'SalesOrder',
+  SalesOrderItem: 'SalesOrderItem',
+  Supplier: 'Supplier',
+  PurchaseOrder: 'PurchaseOrder',
+  PurchaseOrderItem: 'PurchaseOrderItem',
+  GoodsReceivedNote: 'GoodsReceivedNote',
+  GoodsReceivedNoteItem: 'GoodsReceivedNoteItem',
   OrganizationSubscription: 'OrganizationSubscription',
   CheckoutAttempt: 'CheckoutAttempt',
   CheckoutAttemptReconciliation: 'CheckoutAttemptReconciliation',
   SubscriptionPayment: 'SubscriptionPayment',
   StripeWebhookEvent: 'StripeWebhookEvent',
-  Supplier: 'Supplier',
   PurchaseRequisition: 'PurchaseRequisition',
   PurchaseRequisitionItem: 'PurchaseRequisitionItem',
   SupplierQuotation: 'SupplierQuotation',
   SupplierQuotationItem: 'SupplierQuotationItem',
   PurchaseRequisitionHistory: 'PurchaseRequisitionHistory',
-  PurchaseOrder: 'PurchaseOrder',
-  PurchaseOrderItem: 'PurchaseOrderItem',
-  GoodsReceivedNote: 'GoodsReceivedNote',
-  GoodsReceivedNoteItem: 'GoodsReceivedNoteItem',
   PurchaseReturn: 'PurchaseReturn',
   PurchaseReturnItem: 'PurchaseReturnItem',
   PurchaseReturnInspection: 'PurchaseReturnInspection',
   PurchaseReturnHistory: 'PurchaseReturnHistory',
-  SalesOrder: 'SalesOrder',
-  SalesOrderItem: 'SalesOrderItem',
   Fulfillment: 'Fulfillment',
   FulfillmentItem: 'FulfillmentItem',
   StockTransfer: 'StockTransfer',
@@ -97,7 +102,6 @@ export const ModelName = {
   StockCountItem: 'StockCountItem',
   StockCountHistory: 'StockCountHistory',
   StockAdjustment: 'StockAdjustment',
-  AuditLog: 'AuditLog',
   Currency: 'Currency',
   ExchangeRate: 'ExchangeRate',
   AccountingPeriod: 'AccountingPeriod',
@@ -152,11 +156,11 @@ export const SessionScalarFieldEnum = {
   id: 'id',
   expiresAt: 'expiresAt',
   token: 'token',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
-  userId: 'userId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  userId: 'userId'
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
@@ -197,16 +201,16 @@ export const OrganizationScalarFieldEnum = {
   id: 'id',
   name: 'name',
   slug: 'slug',
-  stripeCustomerId: 'stripeCustomerId',
   status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  stripeCustomerId: 'stripeCustomerId',
   baseCurrencyCode: 'baseCurrencyCode',
   baseCurrencyLockedAt: 'baseCurrencyLockedAt',
   timezone: 'timezone',
   invoiceQtyTolerancePct: 'invoiceQtyTolerancePct',
   invoicePriceTolerancePct: 'invoicePriceTolerancePct',
-  defaultLandedCostMethod: 'defaultLandedCostMethod',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  defaultLandedCostMethod: 'defaultLandedCostMethod'
 } as const
 
 export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
@@ -229,6 +233,8 @@ export const RoleScalarFieldEnum = {
   organizationId: 'organizationId',
   name: 'name',
   key: 'key',
+  description: 'description',
+  isSystem: 'isSystem',
   createdAt: 'createdAt'
 } as const
 
@@ -245,6 +251,7 @@ export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof
 
 
 export const MembershipRoleScalarFieldEnum = {
+  organizationId: 'organizationId',
   membershipId: 'membershipId',
   roleId: 'roleId'
 } as const
@@ -260,17 +267,63 @@ export const RolePermissionScalarFieldEnum = {
 export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
+export const InvitationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  email: 'email',
+  roleId: 'roleId',
+  tokenHash: 'tokenHash',
+  status: 'status',
+  invitedByUserId: 'invitedByUserId',
+  acceptedByUserId: 'acceptedByUserId',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const CategoryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
 export const ProductScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
+  categoryId: 'categoryId',
   sku: 'sku',
   name: 'name',
   description: 'description',
   status: 'status',
-  weightKg: 'weightKg',
-  volumeM3: 'volumeM3',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  weightKg: 'weightKg',
+  volumeM3: 'volumeM3'
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
@@ -294,6 +347,7 @@ export const InventoryBalanceScalarFieldEnum = {
   productId: 'productId',
   warehouseId: 'warehouseId',
   quantity: 'quantity',
+  reservedQuantity: 'reservedQuantity',
   updatedAt: 'updatedAt'
 } as const
 
@@ -306,16 +360,180 @@ export const StockMovementScalarFieldEnum = {
   productId: 'productId',
   warehouseId: 'warehouseId',
   type: 'type',
+  direction: 'direction',
   quantity: 'quantity',
+  balanceAfter: 'balanceAfter',
   reference: 'reference',
   note: 'note',
-  idempotencyKey: 'idempotencyKey',
   createdByUserId: 'createdByUserId',
-  businessDate: 'businessDate',
-  occurredAt: 'occurredAt'
+  transferGroupId: 'transferGroupId',
+  idempotencyKey: 'idempotencyKey',
+  occurredAt: 'occurredAt',
+  businessDate: 'businessDate'
 } as const
 
 export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const ReservationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  productId: 'productId',
+  warehouseId: 'warehouseId',
+  quantity: 'quantity',
+  status: 'status',
+  reference: 'reference',
+  note: 'note',
+  createdByUserId: 'createdByUserId',
+  releasedByUserId: 'releasedByUserId',
+  consumedByUserId: 'consumedByUserId',
+  idempotencyKey: 'idempotencyKey',
+  releaseIdempotencyKey: 'releaseIdempotencyKey',
+  consumeIdempotencyKey: 'consumeIdempotencyKey',
+  releasedAt: 'releasedAt',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReservationScalarFieldEnum = (typeof ReservationScalarFieldEnum)[keyof typeof ReservationScalarFieldEnum]
+
+
+export const CustomerScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const SalesOrderScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  warehouseId: 'warehouseId',
+  orderNumber: 'orderNumber',
+  status: 'status',
+  confirmedAt: 'confirmedAt',
+  cancelledAt: 'cancelledAt',
+  fulfilledAt: 'fulfilledAt',
+  note: 'note',
+  createdByUserId: 'createdByUserId',
+  idempotencyKey: 'idempotencyKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesOrderScalarFieldEnum = (typeof SalesOrderScalarFieldEnum)[keyof typeof SalesOrderScalarFieldEnum]
+
+
+export const SalesOrderItemScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  salesOrderId: 'salesOrderId',
+  productId: 'productId',
+  reservationId: 'reservationId',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  pickedQty: 'pickedQty'
+} as const
+
+export type SalesOrderItemScalarFieldEnum = (typeof SalesOrderItemScalarFieldEnum)[keyof typeof SalesOrderItemScalarFieldEnum]
+
+
+export const SupplierScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  code: 'code',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  taxId: 'taxId',
+  status: 'status',
+  paymentTermsDays: 'paymentTermsDays',
+  defaultCurrency: 'defaultCurrency'
+} as const
+
+export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
+
+
+export const PurchaseOrderScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  supplierId: 'supplierId',
+  warehouseId: 'warehouseId',
+  orderNumber: 'orderNumber',
+  status: 'status',
+  expectedAt: 'expectedAt',
+  orderedAt: 'orderedAt',
+  cancelledAt: 'cancelledAt',
+  note: 'note',
+  createdByUserId: 'createdByUserId',
+  idempotencyKey: 'idempotencyKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseOrderScalarFieldEnum = (typeof PurchaseOrderScalarFieldEnum)[keyof typeof PurchaseOrderScalarFieldEnum]
+
+
+export const PurchaseOrderItemScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  purchaseOrderId: 'purchaseOrderId',
+  productId: 'productId',
+  orderedQuantity: 'orderedQuantity',
+  receivedQuantity: 'receivedQuantity',
+  unitCost: 'unitCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseOrderItemScalarFieldEnum = (typeof PurchaseOrderItemScalarFieldEnum)[keyof typeof PurchaseOrderItemScalarFieldEnum]
+
+
+export const GoodsReceivedNoteScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  purchaseOrderId: 'purchaseOrderId',
+  warehouseId: 'warehouseId',
+  grnNumber: 'grnNumber',
+  receivedAt: 'receivedAt',
+  receivedByUserId: 'receivedByUserId',
+  note: 'note',
+  idempotencyKey: 'idempotencyKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GoodsReceivedNoteScalarFieldEnum = (typeof GoodsReceivedNoteScalarFieldEnum)[keyof typeof GoodsReceivedNoteScalarFieldEnum]
+
+
+export const GoodsReceivedNoteItemScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  goodsReceivedNoteId: 'goodsReceivedNoteId',
+  purchaseOrderItemId: 'purchaseOrderItemId',
+  productId: 'productId',
+  receivedQuantity: 'receivedQuantity',
+  stockMovementId: 'stockMovementId',
+  createdAt: 'createdAt'
+} as const
+
+export type GoodsReceivedNoteItemScalarFieldEnum = (typeof GoodsReceivedNoteItemScalarFieldEnum)[keyof typeof GoodsReceivedNoteItemScalarFieldEnum]
 
 
 export const OrganizationSubscriptionScalarFieldEnum = {
@@ -405,24 +623,6 @@ export const StripeWebhookEventScalarFieldEnum = {
 export type StripeWebhookEventScalarFieldEnum = (typeof StripeWebhookEventScalarFieldEnum)[keyof typeof StripeWebhookEventScalarFieldEnum]
 
 
-export const SupplierScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  code: 'code',
-  name: 'name',
-  email: 'email',
-  phone: 'phone',
-  taxId: 'taxId',
-  status: 'status',
-  paymentTermsDays: 'paymentTermsDays',
-  defaultCurrency: 'defaultCurrency',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
-
-
 export const PurchaseRequisitionScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -503,82 +703,6 @@ export const PurchaseRequisitionHistoryScalarFieldEnum = {
 export type PurchaseRequisitionHistoryScalarFieldEnum = (typeof PurchaseRequisitionHistoryScalarFieldEnum)[keyof typeof PurchaseRequisitionHistoryScalarFieldEnum]
 
 
-export const PurchaseOrderScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  poNumber: 'poNumber',
-  supplierId: 'supplierId',
-  warehouseId: 'warehouseId',
-  currencyCode: 'currencyCode',
-  orderDate: 'orderDate',
-  expectedDate: 'expectedDate',
-  status: 'status',
-  notes: 'notes',
-  createdByUserId: 'createdByUserId',
-  approvedByUserId: 'approvedByUserId',
-  approvedAt: 'approvedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PurchaseOrderScalarFieldEnum = (typeof PurchaseOrderScalarFieldEnum)[keyof typeof PurchaseOrderScalarFieldEnum]
-
-
-export const PurchaseOrderItemScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  purchaseOrderId: 'purchaseOrderId',
-  productId: 'productId',
-  orderedQty: 'orderedQty',
-  receivedQty: 'receivedQty',
-  unitPrice: 'unitPrice',
-  taxRate: 'taxRate',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PurchaseOrderItemScalarFieldEnum = (typeof PurchaseOrderItemScalarFieldEnum)[keyof typeof PurchaseOrderItemScalarFieldEnum]
-
-
-export const GoodsReceivedNoteScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  grnNumber: 'grnNumber',
-  supplierId: 'supplierId',
-  warehouseId: 'warehouseId',
-  purchaseOrderId: 'purchaseOrderId',
-  receivedDate: 'receivedDate',
-  receivedAt: 'receivedAt',
-  status: 'status',
-  notes: 'notes',
-  receivedByUserId: 'receivedByUserId',
-  postedAt: 'postedAt',
-  idempotencyKey: 'idempotencyKey',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type GoodsReceivedNoteScalarFieldEnum = (typeof GoodsReceivedNoteScalarFieldEnum)[keyof typeof GoodsReceivedNoteScalarFieldEnum]
-
-
-export const GoodsReceivedNoteItemScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  grnId: 'grnId',
-  productId: 'productId',
-  poItemId: 'poItemId',
-  receivedQty: 'receivedQty',
-  invoicedQty: 'invoicedQty',
-  estimatedUnitCost: 'estimatedUnitCost',
-  currencyCode: 'currencyCode',
-  expiryDate: 'expiryDate',
-  batchCode: 'batchCode',
-  createdAt: 'createdAt'
-} as const
-
-export type GoodsReceivedNoteItemScalarFieldEnum = (typeof GoodsReceivedNoteItemScalarFieldEnum)[keyof typeof GoodsReceivedNoteItemScalarFieldEnum]
-
-
 export const PurchaseReturnScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -649,43 +773,6 @@ export const PurchaseReturnHistoryScalarFieldEnum = {
 } as const
 
 export type PurchaseReturnHistoryScalarFieldEnum = (typeof PurchaseReturnHistoryScalarFieldEnum)[keyof typeof PurchaseReturnHistoryScalarFieldEnum]
-
-
-export const SalesOrderScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  orderNumber: 'orderNumber',
-  customerName: 'customerName',
-  customerEmail: 'customerEmail',
-  warehouseId: 'warehouseId',
-  currencyCode: 'currencyCode',
-  orderDate: 'orderDate',
-  status: 'status',
-  notes: 'notes',
-  createdByUserId: 'createdByUserId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SalesOrderScalarFieldEnum = (typeof SalesOrderScalarFieldEnum)[keyof typeof SalesOrderScalarFieldEnum]
-
-
-export const SalesOrderItemScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  salesOrderId: 'salesOrderId',
-  productId: 'productId',
-  orderedQty: 'orderedQty',
-  reservedQty: 'reservedQty',
-  pickedQty: 'pickedQty',
-  dispatchedQty: 'dispatchedQty',
-  backorderQty: 'backorderQty',
-  unitPrice: 'unitPrice',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SalesOrderItemScalarFieldEnum = (typeof SalesOrderItemScalarFieldEnum)[keyof typeof SalesOrderItemScalarFieldEnum]
 
 
 export const FulfillmentScalarFieldEnum = {
@@ -878,26 +965,6 @@ export const StockAdjustmentScalarFieldEnum = {
 } as const
 
 export type StockAdjustmentScalarFieldEnum = (typeof StockAdjustmentScalarFieldEnum)[keyof typeof StockAdjustmentScalarFieldEnum]
-
-
-export const AuditLogScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  actorUserId: 'actorUserId',
-  actorName: 'actorName',
-  actorRole: 'actorRole',
-  action: 'action',
-  resourceType: 'resourceType',
-  resourceId: 'resourceId',
-  status: 'status',
-  reason: 'reason',
-  metadata: 'metadata',
-  ipAddress: 'ipAddress',
-  requestId: 'requestId',
-  createdAt: 'createdAt'
-} as const
-
-export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
 export const CurrencyScalarFieldEnum = {

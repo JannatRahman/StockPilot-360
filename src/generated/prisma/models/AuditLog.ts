@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model AuditLog
@@ -28,15 +28,9 @@ export type AuditLogMinAggregateOutputType = {
   id: string | null
   organizationId: string | null
   actorUserId: string | null
-  actorName: string | null
-  actorRole: string | null
   action: string | null
-  resourceType: string | null
-  resourceId: string | null
-  status: $Enums.AuditLogStatus | null
-  reason: string | null
-  ipAddress: string | null
-  requestId: string | null
+  entityType: string | null
+  entityId: string | null
   createdAt: Date | null
 }
 
@@ -44,15 +38,9 @@ export type AuditLogMaxAggregateOutputType = {
   id: string | null
   organizationId: string | null
   actorUserId: string | null
-  actorName: string | null
-  actorRole: string | null
   action: string | null
-  resourceType: string | null
-  resourceId: string | null
-  status: $Enums.AuditLogStatus | null
-  reason: string | null
-  ipAddress: string | null
-  requestId: string | null
+  entityType: string | null
+  entityId: string | null
   createdAt: Date | null
 }
 
@@ -60,16 +48,10 @@ export type AuditLogCountAggregateOutputType = {
   id: number
   organizationId: number
   actorUserId: number
-  actorName: number
-  actorRole: number
   action: number
-  resourceType: number
-  resourceId: number
-  status: number
-  reason: number
+  entityType: number
+  entityId: number
   metadata: number
-  ipAddress: number
-  requestId: number
   createdAt: number
   _all: number
 }
@@ -79,15 +61,9 @@ export type AuditLogMinAggregateInputType = {
   id?: true
   organizationId?: true
   actorUserId?: true
-  actorName?: true
-  actorRole?: true
   action?: true
-  resourceType?: true
-  resourceId?: true
-  status?: true
-  reason?: true
-  ipAddress?: true
-  requestId?: true
+  entityType?: true
+  entityId?: true
   createdAt?: true
 }
 
@@ -95,15 +71,9 @@ export type AuditLogMaxAggregateInputType = {
   id?: true
   organizationId?: true
   actorUserId?: true
-  actorName?: true
-  actorRole?: true
   action?: true
-  resourceType?: true
-  resourceId?: true
-  status?: true
-  reason?: true
-  ipAddress?: true
-  requestId?: true
+  entityType?: true
+  entityId?: true
   createdAt?: true
 }
 
@@ -111,16 +81,10 @@ export type AuditLogCountAggregateInputType = {
   id?: true
   organizationId?: true
   actorUserId?: true
-  actorName?: true
-  actorRole?: true
   action?: true
-  resourceType?: true
-  resourceId?: true
-  status?: true
-  reason?: true
+  entityType?: true
+  entityId?: true
   metadata?: true
-  ipAddress?: true
-  requestId?: true
   createdAt?: true
   _all?: true
 }
@@ -201,16 +165,10 @@ export type AuditLogGroupByOutputType = {
   id: string
   organizationId: string
   actorUserId: string | null
-  actorName: string
-  actorRole: string
   action: string
-  resourceType: string
-  resourceId: string
-  status: $Enums.AuditLogStatus
-  reason: string | null
+  entityType: string
+  entityId: string
   metadata: runtime.JsonValue | null
-  ipAddress: string | null
-  requestId: string | null
   createdAt: Date
   _count: AuditLogCountAggregateOutputType | null
   _min: AuditLogMinAggregateOutputType | null
@@ -239,36 +197,26 @@ export type AuditLogWhereInput = {
   id?: Prisma.StringFilter<"AuditLog"> | string
   organizationId?: Prisma.StringFilter<"AuditLog"> | string
   actorUserId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  actorName?: Prisma.StringFilter<"AuditLog"> | string
-  actorRole?: Prisma.StringFilter<"AuditLog"> | string
   action?: Prisma.StringFilter<"AuditLog"> | string
-  resourceType?: Prisma.StringFilter<"AuditLog"> | string
-  resourceId?: Prisma.StringFilter<"AuditLog"> | string
-  status?: Prisma.EnumAuditLogStatusFilter<"AuditLog"> | $Enums.AuditLogStatus
-  reason?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  entityType?: Prisma.StringFilter<"AuditLog"> | string
+  entityId?: Prisma.StringFilter<"AuditLog"> | string
   metadata?: Prisma.JsonNullableFilter<"AuditLog">
-  ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditLog"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  actor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type AuditLogOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrderInput | Prisma.SortOrder
-  actorName?: Prisma.SortOrder
-  actorRole?: Prisma.SortOrder
   action?: Prisma.SortOrder
-  resourceType?: Prisma.SortOrder
-  resourceId?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  entityType?: Prisma.SortOrder
+  entityId?: Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
-  ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
-  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
+  actor?: Prisma.UserOrderByWithRelationInput
 }
 
 export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
@@ -278,34 +226,23 @@ export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.AuditLogWhereInput | Prisma.AuditLogWhereInput[]
   organizationId?: Prisma.StringFilter<"AuditLog"> | string
   actorUserId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  actorName?: Prisma.StringFilter<"AuditLog"> | string
-  actorRole?: Prisma.StringFilter<"AuditLog"> | string
   action?: Prisma.StringFilter<"AuditLog"> | string
-  resourceType?: Prisma.StringFilter<"AuditLog"> | string
-  resourceId?: Prisma.StringFilter<"AuditLog"> | string
-  status?: Prisma.EnumAuditLogStatusFilter<"AuditLog"> | $Enums.AuditLogStatus
-  reason?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  entityType?: Prisma.StringFilter<"AuditLog"> | string
+  entityId?: Prisma.StringFilter<"AuditLog"> | string
   metadata?: Prisma.JsonNullableFilter<"AuditLog">
-  ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditLog"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  actor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type AuditLogOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrderInput | Prisma.SortOrder
-  actorName?: Prisma.SortOrder
-  actorRole?: Prisma.SortOrder
   action?: Prisma.SortOrder
-  resourceType?: Prisma.SortOrder
-  resourceId?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  entityType?: Prisma.SortOrder
+  entityId?: Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
-  ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
-  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.AuditLogCountOrderByAggregateInput
   _max?: Prisma.AuditLogMaxOrderByAggregateInput
@@ -319,84 +256,54 @@ export type AuditLogScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
   actorUserId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
-  actorName?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
-  actorRole?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
   action?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
-  resourceType?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
-  resourceId?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
-  status?: Prisma.EnumAuditLogStatusWithAggregatesFilter<"AuditLog"> | $Enums.AuditLogStatus
-  reason?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  entityType?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
+  entityId?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"AuditLog">
-  ipAddress?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
-  requestId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AuditLog"> | Date | string
 }
 
 export type AuditLogCreateInput = {
   id?: string
-  actorUserId?: string | null
-  actorName: string
-  actorRole: string
   action: string
-  resourceType: string
-  resourceId: string
-  status: $Enums.AuditLogStatus
-  reason?: string | null
+  entityType: string
+  entityId: string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: string | null
-  requestId?: string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutAuditLogsInput
+  actor?: Prisma.UserCreateNestedOneWithoutAuditLogsInput
 }
 
 export type AuditLogUncheckedCreateInput = {
   id?: string
   organizationId: string
   actorUserId?: string | null
-  actorName: string
-  actorRole: string
   action: string
-  resourceType: string
-  resourceId: string
-  status: $Enums.AuditLogStatus
-  reason?: string | null
+  entityType: string
+  entityId: string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: string | null
-  requestId?: string | null
   createdAt?: Date | string
 }
 
 export type AuditLogUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorName?: Prisma.StringFieldUpdateOperationsInput | string
-  actorRole?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumAuditLogStatusFieldUpdateOperationsInput | $Enums.AuditLogStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutAuditLogsNestedInput
+  actor?: Prisma.UserUpdateOneWithoutAuditLogsNestedInput
 }
 
 export type AuditLogUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorName?: Prisma.StringFieldUpdateOperationsInput | string
-  actorRole?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumAuditLogStatusFieldUpdateOperationsInput | $Enums.AuditLogStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -404,32 +311,19 @@ export type AuditLogCreateManyInput = {
   id?: string
   organizationId: string
   actorUserId?: string | null
-  actorName: string
-  actorRole: string
   action: string
-  resourceType: string
-  resourceId: string
-  status: $Enums.AuditLogStatus
-  reason?: string | null
+  entityType: string
+  entityId: string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: string | null
-  requestId?: string | null
   createdAt?: Date | string
 }
 
 export type AuditLogUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorName?: Prisma.StringFieldUpdateOperationsInput | string
-  actorRole?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumAuditLogStatusFieldUpdateOperationsInput | $Enums.AuditLogStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -437,16 +331,10 @@ export type AuditLogUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorName?: Prisma.StringFieldUpdateOperationsInput | string
-  actorRole?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumAuditLogStatusFieldUpdateOperationsInput | $Enums.AuditLogStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -464,16 +352,10 @@ export type AuditLogCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrder
-  actorName?: Prisma.SortOrder
-  actorRole?: Prisma.SortOrder
   action?: Prisma.SortOrder
-  resourceType?: Prisma.SortOrder
-  resourceId?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  reason?: Prisma.SortOrder
+  entityType?: Prisma.SortOrder
+  entityId?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
-  ipAddress?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -481,15 +363,9 @@ export type AuditLogMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrder
-  actorName?: Prisma.SortOrder
-  actorRole?: Prisma.SortOrder
   action?: Prisma.SortOrder
-  resourceType?: Prisma.SortOrder
-  resourceId?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  reason?: Prisma.SortOrder
-  ipAddress?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
+  entityType?: Prisma.SortOrder
+  entityId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -497,16 +373,52 @@ export type AuditLogMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrder
-  actorName?: Prisma.SortOrder
-  actorRole?: Prisma.SortOrder
   action?: Prisma.SortOrder
-  resourceType?: Prisma.SortOrder
-  resourceId?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  reason?: Prisma.SortOrder
-  ipAddress?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
+  entityType?: Prisma.SortOrder
+  entityId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type AuditLogCreateNestedManyWithoutActorInput = {
+  create?: Prisma.XOR<Prisma.AuditLogCreateWithoutActorInput, Prisma.AuditLogUncheckedCreateWithoutActorInput> | Prisma.AuditLogCreateWithoutActorInput[] | Prisma.AuditLogUncheckedCreateWithoutActorInput[]
+  connectOrCreate?: Prisma.AuditLogCreateOrConnectWithoutActorInput | Prisma.AuditLogCreateOrConnectWithoutActorInput[]
+  createMany?: Prisma.AuditLogCreateManyActorInputEnvelope
+  connect?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+}
+
+export type AuditLogUncheckedCreateNestedManyWithoutActorInput = {
+  create?: Prisma.XOR<Prisma.AuditLogCreateWithoutActorInput, Prisma.AuditLogUncheckedCreateWithoutActorInput> | Prisma.AuditLogCreateWithoutActorInput[] | Prisma.AuditLogUncheckedCreateWithoutActorInput[]
+  connectOrCreate?: Prisma.AuditLogCreateOrConnectWithoutActorInput | Prisma.AuditLogCreateOrConnectWithoutActorInput[]
+  createMany?: Prisma.AuditLogCreateManyActorInputEnvelope
+  connect?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+}
+
+export type AuditLogUpdateManyWithoutActorNestedInput = {
+  create?: Prisma.XOR<Prisma.AuditLogCreateWithoutActorInput, Prisma.AuditLogUncheckedCreateWithoutActorInput> | Prisma.AuditLogCreateWithoutActorInput[] | Prisma.AuditLogUncheckedCreateWithoutActorInput[]
+  connectOrCreate?: Prisma.AuditLogCreateOrConnectWithoutActorInput | Prisma.AuditLogCreateOrConnectWithoutActorInput[]
+  upsert?: Prisma.AuditLogUpsertWithWhereUniqueWithoutActorInput | Prisma.AuditLogUpsertWithWhereUniqueWithoutActorInput[]
+  createMany?: Prisma.AuditLogCreateManyActorInputEnvelope
+  set?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  disconnect?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  delete?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  connect?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  update?: Prisma.AuditLogUpdateWithWhereUniqueWithoutActorInput | Prisma.AuditLogUpdateWithWhereUniqueWithoutActorInput[]
+  updateMany?: Prisma.AuditLogUpdateManyWithWhereWithoutActorInput | Prisma.AuditLogUpdateManyWithWhereWithoutActorInput[]
+  deleteMany?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
+}
+
+export type AuditLogUncheckedUpdateManyWithoutActorNestedInput = {
+  create?: Prisma.XOR<Prisma.AuditLogCreateWithoutActorInput, Prisma.AuditLogUncheckedCreateWithoutActorInput> | Prisma.AuditLogCreateWithoutActorInput[] | Prisma.AuditLogUncheckedCreateWithoutActorInput[]
+  connectOrCreate?: Prisma.AuditLogCreateOrConnectWithoutActorInput | Prisma.AuditLogCreateOrConnectWithoutActorInput[]
+  upsert?: Prisma.AuditLogUpsertWithWhereUniqueWithoutActorInput | Prisma.AuditLogUpsertWithWhereUniqueWithoutActorInput[]
+  createMany?: Prisma.AuditLogCreateManyActorInputEnvelope
+  set?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  disconnect?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  delete?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  connect?: Prisma.AuditLogWhereUniqueInput | Prisma.AuditLogWhereUniqueInput[]
+  update?: Prisma.AuditLogUpdateWithWhereUniqueWithoutActorInput | Prisma.AuditLogUpdateWithWhereUniqueWithoutActorInput[]
+  updateMany?: Prisma.AuditLogUpdateManyWithWhereWithoutActorInput | Prisma.AuditLogUpdateManyWithWhereWithoutActorInput[]
+  deleteMany?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
 }
 
 export type AuditLogCreateNestedManyWithoutOrganizationInput = {
@@ -551,39 +463,83 @@ export type AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
 }
 
-export type EnumAuditLogStatusFieldUpdateOperationsInput = {
-  set?: $Enums.AuditLogStatus
+export type AuditLogCreateWithoutActorInput = {
+  id?: string
+  action: string
+  entityType: string
+  entityId: string
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutAuditLogsInput
+}
+
+export type AuditLogUncheckedCreateWithoutActorInput = {
+  id?: string
+  organizationId: string
+  action: string
+  entityType: string
+  entityId: string
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+}
+
+export type AuditLogCreateOrConnectWithoutActorInput = {
+  where: Prisma.AuditLogWhereUniqueInput
+  create: Prisma.XOR<Prisma.AuditLogCreateWithoutActorInput, Prisma.AuditLogUncheckedCreateWithoutActorInput>
+}
+
+export type AuditLogCreateManyActorInputEnvelope = {
+  data: Prisma.AuditLogCreateManyActorInput | Prisma.AuditLogCreateManyActorInput[]
+  skipDuplicates?: boolean
+}
+
+export type AuditLogUpsertWithWhereUniqueWithoutActorInput = {
+  where: Prisma.AuditLogWhereUniqueInput
+  update: Prisma.XOR<Prisma.AuditLogUpdateWithoutActorInput, Prisma.AuditLogUncheckedUpdateWithoutActorInput>
+  create: Prisma.XOR<Prisma.AuditLogCreateWithoutActorInput, Prisma.AuditLogUncheckedCreateWithoutActorInput>
+}
+
+export type AuditLogUpdateWithWhereUniqueWithoutActorInput = {
+  where: Prisma.AuditLogWhereUniqueInput
+  data: Prisma.XOR<Prisma.AuditLogUpdateWithoutActorInput, Prisma.AuditLogUncheckedUpdateWithoutActorInput>
+}
+
+export type AuditLogUpdateManyWithWhereWithoutActorInput = {
+  where: Prisma.AuditLogScalarWhereInput
+  data: Prisma.XOR<Prisma.AuditLogUpdateManyMutationInput, Prisma.AuditLogUncheckedUpdateManyWithoutActorInput>
+}
+
+export type AuditLogScalarWhereInput = {
+  AND?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
+  OR?: Prisma.AuditLogScalarWhereInput[]
+  NOT?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
+  id?: Prisma.StringFilter<"AuditLog"> | string
+  organizationId?: Prisma.StringFilter<"AuditLog"> | string
+  actorUserId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  action?: Prisma.StringFilter<"AuditLog"> | string
+  entityType?: Prisma.StringFilter<"AuditLog"> | string
+  entityId?: Prisma.StringFilter<"AuditLog"> | string
+  metadata?: Prisma.JsonNullableFilter<"AuditLog">
+  createdAt?: Prisma.DateTimeFilter<"AuditLog"> | Date | string
 }
 
 export type AuditLogCreateWithoutOrganizationInput = {
   id?: string
-  actorUserId?: string | null
-  actorName: string
-  actorRole: string
   action: string
-  resourceType: string
-  resourceId: string
-  status: $Enums.AuditLogStatus
-  reason?: string | null
+  entityType: string
+  entityId: string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: string | null
-  requestId?: string | null
   createdAt?: Date | string
+  actor?: Prisma.UserCreateNestedOneWithoutAuditLogsInput
 }
 
 export type AuditLogUncheckedCreateWithoutOrganizationInput = {
   id?: string
   actorUserId?: string | null
-  actorName: string
-  actorRole: string
   action: string
-  resourceType: string
-  resourceId: string
-  status: $Enums.AuditLogStatus
-  reason?: string | null
+  entityType: string
+  entityId: string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: string | null
-  requestId?: string | null
   createdAt?: Date | string
 }
 
@@ -613,87 +569,83 @@ export type AuditLogUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.AuditLogUpdateManyMutationInput, Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationInput>
 }
 
-export type AuditLogScalarWhereInput = {
-  AND?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
-  OR?: Prisma.AuditLogScalarWhereInput[]
-  NOT?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
-  id?: Prisma.StringFilter<"AuditLog"> | string
-  organizationId?: Prisma.StringFilter<"AuditLog"> | string
-  actorUserId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  actorName?: Prisma.StringFilter<"AuditLog"> | string
-  actorRole?: Prisma.StringFilter<"AuditLog"> | string
-  action?: Prisma.StringFilter<"AuditLog"> | string
-  resourceType?: Prisma.StringFilter<"AuditLog"> | string
-  resourceId?: Prisma.StringFilter<"AuditLog"> | string
-  status?: Prisma.EnumAuditLogStatusFilter<"AuditLog"> | $Enums.AuditLogStatus
-  reason?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  metadata?: Prisma.JsonNullableFilter<"AuditLog">
-  ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"AuditLog"> | Date | string
+export type AuditLogCreateManyActorInput = {
+  id?: string
+  organizationId: string
+  action: string
+  entityType: string
+  entityId: string
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+}
+
+export type AuditLogUpdateWithoutActorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutAuditLogsNestedInput
+}
+
+export type AuditLogUncheckedUpdateWithoutActorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AuditLogUncheckedUpdateManyWithoutActorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AuditLogCreateManyOrganizationInput = {
   id?: string
   actorUserId?: string | null
-  actorName: string
-  actorRole: string
   action: string
-  resourceType: string
-  resourceId: string
-  status: $Enums.AuditLogStatus
-  reason?: string | null
+  entityType: string
+  entityId: string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: string | null
-  requestId?: string | null
   createdAt?: Date | string
 }
 
 export type AuditLogUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorName?: Prisma.StringFieldUpdateOperationsInput | string
-  actorRole?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumAuditLogStatusFieldUpdateOperationsInput | $Enums.AuditLogStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actor?: Prisma.UserUpdateOneWithoutAuditLogsNestedInput
 }
 
 export type AuditLogUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorName?: Prisma.StringFieldUpdateOperationsInput | string
-  actorRole?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumAuditLogStatusFieldUpdateOperationsInput | $Enums.AuditLogStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AuditLogUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actorName?: Prisma.StringFieldUpdateOperationsInput | string
-  actorRole?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceType?: Prisma.StringFieldUpdateOperationsInput | string
-  resourceId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumAuditLogStatusFieldUpdateOperationsInput | $Enums.AuditLogStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityType?: Prisma.StringFieldUpdateOperationsInput | string
+  entityId?: Prisma.StringFieldUpdateOperationsInput | string
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -703,103 +655,80 @@ export type AuditLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   organizationId?: boolean
   actorUserId?: boolean
-  actorName?: boolean
-  actorRole?: boolean
   action?: boolean
-  resourceType?: boolean
-  resourceId?: boolean
-  status?: boolean
-  reason?: boolean
+  entityType?: boolean
+  entityId?: boolean
   metadata?: boolean
-  ipAddress?: boolean
-  requestId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }, ExtArgs["result"]["auditLog"]>
 
 export type AuditLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
   actorUserId?: boolean
-  actorName?: boolean
-  actorRole?: boolean
   action?: boolean
-  resourceType?: boolean
-  resourceId?: boolean
-  status?: boolean
-  reason?: boolean
+  entityType?: boolean
+  entityId?: boolean
   metadata?: boolean
-  ipAddress?: boolean
-  requestId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }, ExtArgs["result"]["auditLog"]>
 
 export type AuditLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
   actorUserId?: boolean
-  actorName?: boolean
-  actorRole?: boolean
   action?: boolean
-  resourceType?: boolean
-  resourceId?: boolean
-  status?: boolean
-  reason?: boolean
+  entityType?: boolean
+  entityId?: boolean
   metadata?: boolean
-  ipAddress?: boolean
-  requestId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }, ExtArgs["result"]["auditLog"]>
 
 export type AuditLogSelectScalar = {
   id?: boolean
   organizationId?: boolean
   actorUserId?: boolean
-  actorName?: boolean
-  actorRole?: boolean
   action?: boolean
-  resourceType?: boolean
-  resourceId?: boolean
-  status?: boolean
-  reason?: boolean
+  entityType?: boolean
+  entityId?: boolean
   metadata?: boolean
-  ipAddress?: boolean
-  requestId?: boolean
   createdAt?: boolean
 }
 
-export type AuditLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "actorUserId" | "actorName" | "actorRole" | "action" | "resourceType" | "resourceId" | "status" | "reason" | "metadata" | "ipAddress" | "requestId" | "createdAt", ExtArgs["result"]["auditLog"]>
+export type AuditLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "actorUserId" | "action" | "entityType" | "entityId" | "metadata" | "createdAt", ExtArgs["result"]["auditLog"]>
 export type AuditLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }
 export type AuditLogIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }
 export type AuditLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }
 
 export type $AuditLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AuditLog"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
+    actor: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     organizationId: string
     actorUserId: string | null
-    actorName: string
-    actorRole: string
     action: string
-    resourceType: string
-    resourceId: string
-    status: $Enums.AuditLogStatus
-    reason: string | null
+    entityType: string
+    entityId: string
     metadata: runtime.JsonValue | null
-    ipAddress: string | null
-    requestId: string | null
     createdAt: Date
   }, ExtArgs["result"]["auditLog"]>
   composites: {}
@@ -1196,6 +1125,7 @@ readonly fields: AuditLogFieldRefs;
 export interface Prisma__AuditLogClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  actor<T extends Prisma.AuditLog$actorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuditLog$actorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1228,16 +1158,10 @@ export interface AuditLogFieldRefs {
   readonly id: Prisma.FieldRef<"AuditLog", 'String'>
   readonly organizationId: Prisma.FieldRef<"AuditLog", 'String'>
   readonly actorUserId: Prisma.FieldRef<"AuditLog", 'String'>
-  readonly actorName: Prisma.FieldRef<"AuditLog", 'String'>
-  readonly actorRole: Prisma.FieldRef<"AuditLog", 'String'>
   readonly action: Prisma.FieldRef<"AuditLog", 'String'>
-  readonly resourceType: Prisma.FieldRef<"AuditLog", 'String'>
-  readonly resourceId: Prisma.FieldRef<"AuditLog", 'String'>
-  readonly status: Prisma.FieldRef<"AuditLog", 'AuditLogStatus'>
-  readonly reason: Prisma.FieldRef<"AuditLog", 'String'>
+  readonly entityType: Prisma.FieldRef<"AuditLog", 'String'>
+  readonly entityId: Prisma.FieldRef<"AuditLog", 'String'>
   readonly metadata: Prisma.FieldRef<"AuditLog", 'Json'>
-  readonly ipAddress: Prisma.FieldRef<"AuditLog", 'String'>
-  readonly requestId: Prisma.FieldRef<"AuditLog", 'String'>
   readonly createdAt: Prisma.FieldRef<"AuditLog", 'DateTime'>
 }
     
@@ -1637,6 +1561,25 @@ export type AuditLogDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many AuditLogs to delete.
    */
   limit?: number
+}
+
+/**
+ * AuditLog.actor
+ */
+export type AuditLog$actorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

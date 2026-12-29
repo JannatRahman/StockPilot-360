@@ -2,11 +2,11 @@ import { FinanceAuthError } from "./auth";
 import { CreditPolicyError } from "./credit-policy";
 
 export class FinanceServiceError extends Error {
-  readonly status: 400 | 401 | 403 | 404 | 409 | 422;
+  readonly status: 400 | 401 | 403 | 404 | 409 | 422 | 503;
   readonly code: string;
 
   constructor(
-    status: 400 | 401 | 403 | 404 | 409 | 422,
+    status: 400 | 401 | 403 | 404 | 409 | 422 | 503,
     code: string,
     message: string,
   ) {

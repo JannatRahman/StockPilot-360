@@ -20,7 +20,7 @@ export async function GET(request: Request) {
     const pendingPos = await prisma.purchaseOrder.findMany({
       where: { organizationId: actor.organizationId, status: "SUBMITTED" },
       include: { supplier: { select: { name: true } } },
-      orderBy: [{ orderDate: "asc" }, { id: "asc" }],
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       take: 50,
     });
 
@@ -38,9 +38,9 @@ export async function GET(request: Request) {
       ...pendingPos.map((po) => ({
         id: po.id,
         type: "PURCHASE_ORDER",
-        reference: po.poNumber,
+        reference: po.orderNumber,
         party: po.supplier.name,
-        currencyCode: po.currencyCode,
+        currencyCode: null,
         amount: null,
         requiresExceptionApproval: false,
         submittedAt: po.createdAt.toISOString(),
