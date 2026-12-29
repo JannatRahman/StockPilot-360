@@ -3,18 +3,25 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import type { SidebarNavItem } from "@/config/navigation";
+import { V22_SPRING } from "@/components/shared/dashboard";
 
 interface SidebarNavigationProps {
   items: SidebarNavItem[];
+  collapsed?: boolean;
+  layoutGroupId?: string;
   onNavigate?: () => void;
 }
 
 export function SidebarNavigation({
   items,
+  collapsed = false,
+  layoutGroupId = "sp-sidebar-active",
   onNavigate,
 }: SidebarNavigationProps) {
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
 
   const isItemActive = (item: SidebarNavItem): boolean => {
     if (item.exact) {
@@ -26,7 +33,7 @@ export function SidebarNavigation({
   return (
     <nav
       aria-label="Dashboard modules"
-      className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
+      className="flex-1 space-y-1.5 overflow-y-auto overflow-x-hidden px-2.5 py-4"
     >
       {items.map((item) => {
         const Icon = item.icon;
@@ -38,20 +45,44 @@ export function SidebarNavigation({
             href={item.href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
-            className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
+            title={collapsed ? item.label : undefined}
+            className={`group relative flex items-center rounded-xl text-sm font-medium transition-colors duration-150 ${
+              collapsed ? "justify-center px-2 py-2.5" : "gap-3 px-3 py-2.5"
+            } ${
               active
-                ? "bg-[#3C2A21] text-[#FAF8F2] shadow-xs dark:bg-[#D5CEA3] dark:text-[#1A120B]"
-                : "text-[#5C4B42] hover:bg-[#E5E5CB]/80 hover:text-[#1A120B] dark:text-[#BDB5AA] dark:hover:bg-[#33261E] dark:hover:text-[#F8F5ED]"
+                ? "text-white"
+                : "text-[#A7CBC0] hover:bg-white/[0.07] hover:text-white"
             }`}
           >
+            {active ? (
+              <motion.span
+                layoutId={layoutGroupId}
+                transition={prefersReducedMotion ? { duration: 0 } : V22_SPRING}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-xl border border-[#34D399]/35 bg-gradient-to-r from-[#10B981]/25 via-[#10B981]/15 to-transparent shadow-[0_0_20px_rgba(52,211,153,0.22)]"
+              />
+            ) : null}
+
             <Icon
-              className={`h-4 w-4 shrink-0 transition-colors ${
+              className={`relative z-10 h-4 w-4 shrink-0 transition-transform duration-150 ${
                 active
-                  ? "text-[#D5CEA3] dark:text-[#3C2A21]"
-                  : "text-[#8A735D] group-hover:text-[#3C2A21] dark:text-[#8C7B6E] dark:group-hover:text-[#D5CEA3]"
+                  ? "text-[#6EE7B7]"
+                  : "text-[#7FB2A2] group-hover:scale-105 group-hover:text-[#A7F3D0]"
               }`}
             />
-            <span className="truncate">{item.label}</span>
+
+            {!collapsed ? (
+              <span className="relative z-10 truncate transition-transform duration-150 group-hover:translate-x-0.5">
+                {item.label}
+              </span>
+            ) : (
+              <span
+                role="tooltip"
+                className="pointer-events-none fixed left-[88px] z-50 hidden -translate-x-1 whitespace-nowrap rounded-lg border border-white/10 bg-[#0B221E] px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 lg:inline-block"
+              >
+                {item.label}
+              </span>
+            )}
           </Link>
         );
       })}

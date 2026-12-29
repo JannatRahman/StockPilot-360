@@ -29,7 +29,7 @@ import {
   PaginationControls,
   StatusBadge,
   formatDate,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/admin/AdminUi";
 import { OWNER_ROLE_DEFINITIONS } from "@/data/owner/workspace";
 import type { AdminAssignableRole, AdminMemberRecord } from "@/types/admin";
 

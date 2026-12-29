@@ -2,17 +2,25 @@
 @import "@heroui/styles/css";
 
 :root {
-  --background: #E5E5CB;
-  --foreground: #1A120B;
-  --sp-primary: #3C2A21;
-  --sp-secondary: #D5CEA3;
-  --sp-bg: #E5E5CB;
-  --sp-contrast: #1A120B;
-  --sp-surface: #FAF8F2;
+  --background: #EDF2F0;
+  --foreground: #0D221E;
+  --sp-primary: #14533C;
+  --sp-secondary: #DDF0E8;
+  --sp-accent: #10B981;
+  --sp-accent-soft: #E6F4EE;
+  --sp-coral: #E87A4A;
+  --sp-sidebar: #0B221E;
+  --sp-sidebar-elevated: #12352E;
+  --sp-sidebar-foreground: #ECFDF5;
+  --sp-bg: #EDF2F0;
+  --sp-contrast: #0D221E;
+  --sp-surface: #FFFFFF;
   --sp-surface-elevated: #FFFFFF;
-  --sp-surface-muted: #EFEBD6;
-  --sp-border: #D5CEA3;
-  --sp-text-muted: #6E5D53;
+  --sp-surface-muted: #F3F7F5;
+  --sp-border: #DCE6E1;
+  --sp-text-muted: #5F716A;
+  --sp-shadow-card: 0 1px 2px rgba(11, 34, 30, 0.04), 0 8px 24px -12px rgba(11, 34, 30, 0.09);
+  --sp-shadow-card-hover: 0 12px 28px -12px rgba(11, 34, 30, 0.16), 0 2px 8px rgba(11, 34, 30, 0.06);
 }
 html {
   scroll-behavior: smooth;
@@ -20,17 +28,25 @@ html {
 
 .dark,
 [data-theme="dark"] {
-  --background: #1A120B;
-  --foreground: #E5E5CB;
-  --sp-primary: #D5CEA3;
-  --sp-secondary: #3C2A21;
-  --sp-bg: #1A120B;
-  --sp-contrast: #F8F5ED;
-  --sp-surface: #241A14;
-  --sp-surface-elevated: #2B2019;
-  --sp-surface-muted: #33261E;
-  --sp-border: #4A382C;
-  --sp-text-muted: #BDB5AA;
+  --background: #081714;
+  --foreground: #ECFDF5;
+  --sp-primary: #34D399;
+  --sp-secondary: #12352E;
+  --sp-accent: #34D399;
+  --sp-accent-soft: #102D26;
+  --sp-coral: #F08A5D;
+  --sp-sidebar: #05110E;
+  --sp-sidebar-elevated: #0C231E;
+  --sp-sidebar-foreground: #ECFDF5;
+  --sp-bg: #081714;
+  --sp-contrast: #F0FDF9;
+  --sp-surface: #0D211C;
+  --sp-surface-elevated: #122B25;
+  --sp-surface-muted: #16332C;
+  --sp-border: #1E4239;
+  --sp-text-muted: #98B0A7;
+  --sp-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --sp-shadow-card-hover: 0 14px 30px -12px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(16, 185, 129, 0.12);
 }
 
 @theme inline {
@@ -55,23 +71,27 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Subtle 3D layered card elevation for StockPilot 360 dashboards */
+/* V22-inspired layered card elevation & subtle lift */
 .sp-kpi-card {
   position: relative;
-  transform: perspective(900px) translateZ(0);
+  transform: translate3d(0, 0, 0);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
-  box-shadow: 0 1px 2px rgba(26, 18, 11, 0.06), 0 6px 16px -8px rgba(60, 42, 33, 0.12);
+    border-color 200ms ease;
+  box-shadow: var(--sp-shadow-card);
 }
 
 .sp-kpi-card:hover {
-  transform: perspective(900px) translateY(-3px) rotateX(1.25deg);
-  box-shadow: 0 10px 24px -10px rgba(26, 18, 11, 0.18), 0 2px 6px rgba(60, 42, 33, 0.08);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: var(--sp-shadow-card-hover);
 }
 
 .sp-card-surface {
-  box-shadow: 0 1px 3px rgba(26, 18, 11, 0.05), 0 8px 20px -12px rgba(60, 42, 33, 0.1);
+  box-shadow: var(--sp-shadow-card);
+}
+
+.sp-tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

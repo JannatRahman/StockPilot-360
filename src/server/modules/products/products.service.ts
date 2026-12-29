@@ -1,4 +1,4 @@
-import type { ProductStatus } from "../../../generated/prisma/enums.ts";
+import type { ProductStatus } from "../../../generated/prisma-client/enums.ts";
 import type { PaginatedResult, PaginationParams } from "../../../types/api.ts";
 import { ConflictError, NotFoundError } from "../../shared/errors/app-error.ts";
 import { runInTransaction } from "../../shared/transactions/index.ts";

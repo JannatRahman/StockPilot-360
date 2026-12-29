@@ -23,11 +23,15 @@ export function RoleDistributionChart({
         layout="vertical"
         margin={{ top: 4, right: 16, left: 24, bottom: 4 }}
       >
-        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke="var(--sp-border)"
+          horizontal={false}
+        />
         <XAxis
           type="number"
           allowDecimals={false}
-          tick={{ fontSize: 11, fill: "#64748B" }}
+          tick={{ fontSize: 11, fill: "var(--sp-text-muted)" }}
           axisLine={false}
           tickLine={false}
         />
@@ -35,21 +39,23 @@ export function RoleDistributionChart({
           type="category"
           dataKey="role"
           width={130}
-          tick={{ fontSize: 11, fill: "#1A120B" }}
+          tick={{ fontSize: 11, fill: "var(--foreground)" }}
           axisLine={false}
           tickLine={false}
         />
         <Tooltip
           contentStyle={{
             borderRadius: "10px",
-            borderColor: "#D5CEA3",
+            borderColor: "var(--sp-border)",
             fontSize: "12px",
+            backgroundColor: "var(--sp-surface)",
+            color: "var(--foreground)",
           }}
         />
         <Bar
           dataKey="count"
           name="Members"
-          fill="#3C2A21"
+          fill="#14533C"
           radius={[0, 6, 6, 0]}
           maxBarSize={22}
         />

@@ -13,7 +13,7 @@ import { useOwner } from "@/components/dashboards/organization-owner/OwnerContex
 import {
   ConfirmDialog,
   PageHeader,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/organization-owner/OwnerUi";
 import type { OwnerOrganizationSettings } from "@/types/owner";
 
 export default function OwnerOrganizationSettingsPage() {
@@ -82,13 +82,13 @@ export default function OwnerOrganizationSettingsPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
+              className="rounded-lg border border-[var(--sp-border)] bg-white px-4 py-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
             >
               Reset
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
+              className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#14533C]"
             >
               Save Changes
             </button>
@@ -116,29 +116,29 @@ export default function OwnerOrganizationSettingsPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* A. Organization Information */}
-        <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
-            <Building2 className="h-4 w-4 text-[#3C2A21]" />
-            <h2 className="text-sm font-semibold text-[#1A120B]">
+        <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
+          <div className="mb-4 flex items-center gap-2 border-b border-[var(--sp-border)] pb-3">
+            <Building2 className="h-4 w-4 text-[var(--sp-primary)]" />
+            <h2 className="text-sm font-semibold text-[var(--foreground)]">
               Organization Information
             </h2>
           </div>
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Organization Name
               </label>
               <input
                 type="text"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Business Description
               </label>
               <textarea
@@ -147,13 +147,13 @@ export default function OwnerOrganizationSettingsPage() {
                 onChange={(e) =>
                   setForm({ ...form, description: e.target.value })
                 }
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Contact Email
                 </label>
                 <input
@@ -162,11 +162,11 @@ export default function OwnerOrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, contactEmail: e.target.value })
                   }
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Contact Phone
                 </label>
                 <input
@@ -175,37 +175,37 @@ export default function OwnerOrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, contactPhone: e.target.value })
                   }
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Business Address
               </label>
               <input
                 type="text"
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* B. Regional Preferences */}
-        <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
-            <Globe className="h-4 w-4 text-[#3C2A21]" />
-            <h2 className="text-sm font-semibold text-[#1A120B]">
+        <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
+          <div className="mb-4 flex items-center gap-2 border-b border-[var(--sp-border)] pb-3">
+            <Globe className="h-4 w-4 text-[var(--sp-primary)]" />
+            <h2 className="text-sm font-semibold text-[var(--foreground)]">
               Regional Preferences
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Currency
               </label>
               <select
@@ -216,7 +216,7 @@ export default function OwnerOrganizationSettingsPage() {
                     currency: e.target.value as OwnerOrganizationSettings["currency"],
                   })
                 }
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               >
                 <option value="USD">USD ($)</option>
                 <option value="CAD">CAD ($)</option>
@@ -226,13 +226,13 @@ export default function OwnerOrganizationSettingsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Timezone
               </label>
               <select
                 value={form.timezone}
                 onChange={(e) => setForm({ ...form, timezone: e.target.value })}
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               >
                 <option value="America/Chicago (UTC-6)">
                   America/Chicago (UTC-6)
@@ -250,7 +250,7 @@ export default function OwnerOrganizationSettingsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Date Format
               </label>
               <select
@@ -261,7 +261,7 @@ export default function OwnerOrganizationSettingsPage() {
                     dateFormat: e.target.value as OwnerOrganizationSettings["dateFormat"],
                   })
                 }
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               >
                 <option value="MMM D, YYYY">Dec 25, 2026</option>
                 <option value="YYYY-MM-DD">2026-12-25</option>
@@ -270,7 +270,7 @@ export default function OwnerOrganizationSettingsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Measurement Units
               </label>
               <select
@@ -282,7 +282,7 @@ export default function OwnerOrganizationSettingsPage() {
                       e.target.value as OwnerOrganizationSettings["measurementUnit"],
                   })
                 }
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               >
                 <option value="Units / lb">Units / lb</option>
                 <option value="Units / kg">Units / kg</option>
@@ -292,18 +292,18 @@ export default function OwnerOrganizationSettingsPage() {
         </section>
 
         {/* C. Tax Configuration */}
-        <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
-            <Receipt className="h-4 w-4 text-[#3C2A21]" />
-            <h2 className="text-sm font-semibold text-[#1A120B]">
+        <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
+          <div className="mb-4 flex items-center gap-2 border-b border-[var(--sp-border)] pb-3">
+            <Receipt className="h-4 w-4 text-[var(--sp-primary)]" />
+            <h2 className="text-sm font-semibold text-[var(--foreground)]">
               Tax Configuration
             </h2>
           </div>
 
           <div className="space-y-4 text-xs">
-            <label className="flex items-center justify-between rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3.5 py-2.5">
+            <label className="flex items-center justify-between rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3.5 py-2.5">
               <div>
-                <p className="font-medium text-[#1A120B]">
+                <p className="font-medium text-[var(--foreground)]">
                   Enable Organization Tax Calculation
                 </p>
                 <p className="text-[11px] text-slate-500">
@@ -316,13 +316,13 @@ export default function OwnerOrganizationSettingsPage() {
                 onChange={(e) =>
                   setForm({ ...form, taxEnabled: e.target.checked })
                 }
-                className="h-4 w-4 rounded border-slate-300 text-[#1A120B]"
+                className="h-4 w-4 rounded border-slate-300 text-[var(--foreground)]"
               />
             </label>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Tax Label
                 </label>
                 <input
@@ -332,11 +332,11 @@ export default function OwnerOrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, taxLabel: e.target.value })
                   }
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] disabled:bg-[#FAF8F2] disabled:text-slate-400 focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] disabled:bg-[var(--sp-surface-muted)] disabled:text-slate-400 focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Default Rate (%)
                 </label>
                 <input
@@ -348,13 +348,13 @@ export default function OwnerOrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, taxRatePercent: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] disabled:bg-[#FAF8F2] disabled:text-slate-400 focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] disabled:bg-[var(--sp-surface-muted)] disabled:text-slate-400 focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Tax Registration / VAT ID
               </label>
               <input
@@ -363,29 +363,29 @@ export default function OwnerOrganizationSettingsPage() {
                 onChange={(e) =>
                   setForm({ ...form, taxRegistrationId: e.target.value })
                 }
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* D. Organization Branding */}
-        <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
-            <Palette className="h-4 w-4 text-[#3C2A21]" />
-            <h2 className="text-sm font-semibold text-[#1A120B]">
+        <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
+          <div className="mb-4 flex items-center gap-2 border-b border-[var(--sp-border)] pb-3">
+            <Palette className="h-4 w-4 text-[var(--sp-primary)]" />
+            <h2 className="text-sm font-semibold text-[var(--foreground)]">
               Organization Branding
             </h2>
           </div>
 
           <div className="space-y-4 text-xs">
-            <div className="flex items-center gap-4 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] p-3.5">
+            <div className="flex items-center gap-4 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] p-3.5">
               {form.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={form.logoUrl}
                   alt={form.name}
-                  className="h-12 w-12 rounded-xl border border-[#D5CEA3] object-cover"
+                  className="h-12 w-12 rounded-xl border border-[var(--sp-border)] object-cover"
                 />
               ) : (
                 <div
@@ -396,7 +396,7 @@ export default function OwnerOrganizationSettingsPage() {
                 </div>
               )}
               <div>
-                <p className="font-semibold text-[#1A120B]">
+                <p className="font-semibold text-[var(--foreground)]">
                   Organization Logo Preview
                 </p>
                 <p className="text-[11px] text-slate-500">
@@ -406,7 +406,7 @@ export default function OwnerOrganizationSettingsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Organization Logo URL
               </label>
               <input
@@ -414,12 +414,12 @@ export default function OwnerOrganizationSettingsPage() {
                 value={form.logoUrl}
                 onChange={(e) => setForm({ ...form, logoUrl: e.target.value })}
                 placeholder="https://example.com/logo.png"
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Accent Color (Organization Documents)
               </label>
               <div className="flex items-center gap-3">
@@ -429,7 +429,7 @@ export default function OwnerOrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, brandAccentColor: e.target.value })
                   }
-                  className="h-9 w-14 cursor-pointer rounded border border-[#D5CEA3]"
+                  className="h-9 w-14 cursor-pointer rounded border border-[var(--sp-border)]"
                 />
                 <span className="font-mono text-xs text-slate-600">
                   {form.brandAccentColor}

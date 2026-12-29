@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
@@ -14,6 +14,9 @@ import {
   ArrowUpRight,
   LogOut,
   Sparkles,
+  CreditCard,
+  Info,
+  Mail,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSession, signOut } from "@/lib/auth-client";
@@ -46,9 +49,9 @@ const productLinks = [
 ];
 
 const navLinks = [
-  { name: "Pricing", href: "/pricing" },
-  { name: "About", href: "/#about" },
-  { name: "Contact", href: "/#contact" },
+  { id: "pricing", name: "Pricing", href: "/pricing", icon: CreditCard },
+  { id: "about", name: "About", href: "/#about", icon: Info },
+  { id: "contact", name: "Contact", href: "/#contact", icon: Mail },
 ];
 
 const dropdownVariants = {
@@ -77,9 +80,12 @@ const dropdownVariants = {
 };
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHash, setActiveHash] = useState<string>("");
+  const [hoveredPillId, setHoveredPillId] = useState<string | null>(null);
 
   const { data: session, isPending } = useSession();
   const user = session?.user;
@@ -92,12 +98,31 @@ export default function Navbar() {
       setScrolled(window.scrollY > 24);
     };
 
+    const syncHash = () => {
+      setActiveHash(window.location.hash || "");
+    };
+
     handleScroll();
+    syncHash();
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("hashchange", syncHash);
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", syncHash);
+    };
+  }, [pathname]);
+
+  const routeActiveId = (() => {
+    if (productsOpen || pathname.startsWith("/features")) return "products";
+    if (pathname.startsWith("/pricing")) return "pricing";
+    if (pathname === "/" && activeHash === "#about") return "about";
+    if (pathname === "/" && activeHash === "#contact") return "contact";
+    return "products";
+  })();
+
+  const expandedPillId = hoveredPillId ?? routeActiveId;
 
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
@@ -122,9 +147,9 @@ export default function Navbar() {
         variants: dropdownVariants,
       };
 
-  const navTextClass = scrolled
-    ? "text-[#3C2A21] hover:text-[#8A735D] dark:text-[#E5E5CB] dark:hover:text-white"
-    : "text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] hover:text-[#E5E5CB]";
+  const pillSpring = shouldReduceMotion
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 390, damping: 32, mass: 0.85 };
 
   const logoTextClass = scrolled
     ? "text-[#1A1A18] dark:text-[#F8F5ED]"
@@ -138,6 +163,18 @@ export default function Navbar() {
     ? "hover:text-[#8A735D] dark:hover:text-[#E5E5CB]"
     : "hover:text-[#E5E5CB]";
 
+  const dockSurfaceClass = scrolled
+    ? "border-[#D5CEA3]/55 bg-[#FAFAF6]/80 shadow-[0_10px_28px_rgba(60,42,33,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:border-white/15 dark:bg-[#231E1A]/80"
+    : "border-white/20 bg-[#1A1A18]/55 shadow-[0_10px_30px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.18)]";
+
+  const activePillSurfaceClass = scrolled
+    ? "border-[#8A735D]/35 bg-[#3C2A21] text-[#F8F5ED] shadow-[0_6px_18px_rgba(60,42,33,0.22),inset_0_1px_0_rgba(255,255,255,0.2)] dark:border-[#E5E5CB]/30 dark:bg-[#D5CEA3] dark:text-[#1A1A18]"
+    : "border-[#E5E5CB]/45 bg-[#E5E5CB] text-[#3C2A21] shadow-[0_6px_18px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.75)]";
+
+  const inactiveIconClass = scrolled
+    ? "text-[#5B4936] hover:text-[#3C2A21] dark:text-[#D5CEA3] dark:hover:text-white"
+    : "text-white/80 hover:text-white";
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-500 ${
@@ -147,6 +184,7 @@ export default function Navbar() {
       }`}
     >
       <nav
+        aria-label="Primary navigation"
         className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-500 sm:px-8 lg:px-10 ${
           scrolled ? "h-[68px] lg:h-[74px]" : "h-[76px] lg:h-[88px]"
         }`}
@@ -202,110 +240,215 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-9 lg:flex">
-          {/* Products Dropdown */}
+        {/* Desktop Liquid Glass "04 Name Pill" Navigation */}
+        <div
+          className="relative hidden items-center lg:flex"
+          onMouseLeave={() => setHoveredPillId(null)}
+        >
           <div
-            className="relative"
-            onMouseEnter={() => setProductsOpen(true)}
-            onMouseLeave={() => setProductsOpen(false)}
+            className={`flex items-center gap-1 rounded-full border p-1.5 backdrop-blur-xl transition-all duration-300 ${dockSurfaceClass}`}
           >
-            <button
-              type="button"
-              onClick={() => setProductsOpen((prev) => !prev)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape") setProductsOpen(false);
+            {/* Products Expandable Pill + Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setHoveredPillId("products");
+                setProductsOpen(true);
               }}
-              className={`flex items-center gap-1.5 text-[13px] font-semibold transition-colors duration-300 ${navTextClass}`}
-              aria-expanded={productsOpen}
-              aria-haspopup="true"
+              onMouseLeave={() => setProductsOpen(false)}
             >
-              Products
-
-              <ChevronDown
-                size={14}
-                className={`transition-transform duration-300 ${
-                  productsOpen ? "rotate-180" : ""
+              <button
+                type="button"
+                onClick={() => setProductsOpen((prev) => !prev)}
+                onFocus={() => setHoveredPillId("products")}
+                onBlur={() => setHoveredPillId(null)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") setProductsOpen(false);
+                }}
+                aria-label="Products"
+                aria-expanded={productsOpen}
+                aria-haspopup="true"
+                aria-current={routeActiveId === "products" ? "page" : undefined}
+                className={`relative flex h-10 items-center justify-center rounded-full px-3.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A735D] ${
+                  expandedPillId === "products"
+                    ? activePillSurfaceClass
+                    : inactiveIconClass
                 }`}
-              />
-            </button>
+              >
+                {expandedPillId === "products" && (
+                  <motion.span
+                    layoutId="liquidNamePillBg"
+                    transition={pillSpring}
+                    className="pointer-events-none absolute inset-0 rounded-full border border-white/25 bg-current/10"
+                  />
+                )}
 
-            <AnimatePresence>
-              {productsOpen && (
-                <motion.div
-                  {...menuAnimation}
-                  className="absolute left-0 top-full w-[365px] pt-5"
-                >
-                  <div className="overflow-hidden rounded-2xl border border-[#D5CEA3]/45 bg-[#FAFAF6]/95 p-3 shadow-[0_24px_65px_rgba(60,42,33,0.14)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#211B17]/95">
-                    <div className="px-3 pb-3 pt-2">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#8A735D] dark:text-[#D5CEA3]">
-                        Explore our platform
-                      </span>
+                <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
+                  <Boxes size={16} strokeWidth={1.9} />
 
-                      <p className="mt-1 text-xs text-[#8A8176] dark:text-[#AFA79C]">
-                        Everything your operations need.
-                      </p>
-                    </div>
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {expandedPillId === "products" && (
+                      <motion.span
+                        key="products-label"
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 1, width: "auto" }
+                            : { opacity: 0, width: 0, marginLeft: -4 }
+                        }
+                        animate={{ opacity: 1, width: "auto", marginLeft: 0 }}
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, width: 0, marginLeft: -4 }
+                        }
+                        transition={pillSpring}
+                        className="inline-flex items-center gap-1 overflow-hidden"
+                      >
+                        <span>Products</span>
+                        <ChevronDown
+                          size={13}
+                          className={`transition-transform duration-300 ${
+                            productsOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </span>
+              </button>
 
-                    <div className="space-y-1">
-                      {productLinks.map((item, index) => {
-                        const Icon = item.icon;
+              <AnimatePresence>
+                {productsOpen && (
+                  <motion.div
+                    {...menuAnimation}
+                    className="absolute left-1/2 top-full w-[365px] -translate-x-1/2 pt-4"
+                  >
+                    <div className="overflow-hidden rounded-2xl border border-[#D5CEA3]/45 bg-[#FAFAF6]/95 p-3 shadow-[0_24px_65px_rgba(60,42,33,0.14)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#211B17]/95">
+                      <div className="px-3 pb-3 pt-2">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#8A735D] dark:text-[#D5CEA3]">
+                          Explore our platform
+                        </span>
 
-                        return (
-                          <motion.div
-                            key={item.name}
-                            initial={
-                              shouldReduceMotion
-                                ? false
-                                : { opacity: 0, x: -8 }
-                            }
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.045 }}
-                          >
-                            <Link
-                              href={item.href}
-                              onClick={() => setProductsOpen(false)}
-                              className="group flex gap-3 rounded-xl p-3 transition-colors duration-200 hover:bg-[#E5E5CB]/40 dark:hover:bg-white/[0.05]"
+                        <p className="mt-1 text-xs text-[#8A8176] dark:text-[#AFA79C]">
+                          Everything your operations need.
+                        </p>
+                      </div>
+
+                      <div className="space-y-1">
+                        {productLinks.map((item, index) => {
+                          const Icon = item.icon;
+
+                          return (
+                            <motion.div
+                              key={item.name}
+                              initial={
+                                shouldReduceMotion
+                                  ? false
+                                  : { opacity: 0, x: -8 }
+                              }
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: index * 0.045 }}
                             >
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5CEA3]/40 bg-[#E5E5CB]/50 text-[#5B4936] transition-all duration-300 group-hover:border-[#D5CEA3] group-hover:bg-[#D5CEA3] dark:border-[#D5CEA3]/10 dark:bg-[#3C2A21] dark:text-[#E5E5CB] dark:group-hover:bg-[#594333]">
-                                <Icon size={19} strokeWidth={1.8} />
-                              </div>
+                              <Link
+                                href={item.href}
+                                onClick={() => setProductsOpen(false)}
+                                className="group flex gap-3 rounded-xl p-3 transition-colors duration-200 hover:bg-[#E5E5CB]/40 dark:hover:bg-white/[0.05]"
+                              >
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5CEA3]/40 bg-[#E5E5CB]/50 text-[#5B4936] transition-all duration-300 group-hover:border-[#D5CEA3] group-hover:bg-[#D5CEA3] dark:border-[#D5CEA3]/10 dark:bg-[#3C2A21] dark:text-[#E5E5CB] dark:group-hover:bg-[#594333]">
+                                  <Icon size={19} strokeWidth={1.8} />
+                                </div>
 
-                              <div className="min-w-0">
-                                <p className="text-sm font-semibold text-[#3C2A21] transition-colors group-hover:text-[#8A735D] dark:text-[#F8F5ED] dark:group-hover:text-[#D5CEA3]">
-                                  {item.name}
-                                </p>
+                                <div className="min-w-0">
+                                  <p className="text-sm font-semibold text-[#3C2A21] transition-colors group-hover:text-[#8A735D] dark:text-[#F8F5ED] dark:group-hover:text-[#D5CEA3]">
+                                    {item.name}
+                                  </p>
 
-                                <p className="mt-1 text-xs leading-5 text-[#81776D] dark:text-[#BDB5AA]">
-                                  {item.description}
-                                </p>
-                              </div>
+                                  <p className="mt-1 text-xs leading-5 text-[#81776D] dark:text-[#BDB5AA]">
+                                    {item.description}
+                                  </p>
+                                </div>
 
-                              <ArrowUpRight
-                                size={15}
-                                className="ml-auto mt-1 shrink-0 text-[#A39A7A] opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
-                              />
-                            </Link>
-                          </motion.div>
-                        );
-                      })}
+                                <ArrowUpRight
+                                  size={15}
+                                  className="ml-auto mt-1 shrink-0 text-[#A39A7A] opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                                />
+                              </Link>
+                            </motion.div>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
-          {/* Other Navigation Links */}
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={`text-[13px] font-semibold transition-colors duration-300 ${navTextClass}`}
-            >
-              {link.name}
-            </Link>
-          ))}
+            {/* Pricing, About, Contact Pills */}
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const isExpanded = expandedPillId === link.id;
+              const isCurrent = routeActiveId === link.id;
+
+              return (
+                <Link
+                  key={link.id}
+                  href={link.href}
+                  aria-label={link.name}
+                  aria-current={isCurrent ? "page" : undefined}
+                  onMouseEnter={() => setHoveredPillId(link.id)}
+                  onFocus={() => setHoveredPillId(link.id)}
+                  onBlur={() => setHoveredPillId(null)}
+                  onClick={() => {
+                    if (link.href.includes("#")) {
+                      setActiveHash(`#${link.href.split("#")[1]}`);
+                    }
+                  }}
+                  className={`relative flex h-10 items-center justify-center rounded-full px-3.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A735D] ${
+                    isExpanded ? activePillSurfaceClass : inactiveIconClass
+                  }`}
+                >
+                  {isExpanded && (
+                    <motion.span
+                      layoutId="liquidNamePillBg"
+                      transition={pillSpring}
+                      className="pointer-events-none absolute inset-0 rounded-full border border-white/25 bg-current/10"
+                    />
+                  )}
+
+                  <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
+                    <Icon size={16} strokeWidth={1.9} />
+
+                    <AnimatePresence initial={false} mode="popLayout">
+                      {isExpanded && (
+                        <motion.span
+                          key={`${link.id}-label`}
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 1, width: "auto" }
+                              : { opacity: 0, width: 0, marginLeft: -4 }
+                          }
+                          animate={{
+                            opacity: 1,
+                            width: "auto",
+                            marginLeft: 0,
+                          }}
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, width: 0, marginLeft: -4 }
+                          }
+                          transition={pillSpring}
+                          className="overflow-hidden"
+                        >
+                          {link.name}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         {/* Desktop Authentication Actions */}
@@ -453,7 +596,7 @@ export default function Navbar() {
               {/* Other Navigation Links */}
               {navLinks.map((link) => (
                 <Link
-                  key={link.name}
+                  key={link.id}
                   href={link.href}
                   onClick={closeMobileMenu}
                   className="block rounded-xl px-3 py-3 text-sm font-semibold text-[#3C2A21] transition-colors hover:bg-[#E5E5CB]/40 dark:text-[#F8F5ED] dark:hover:bg-white/[0.05]"

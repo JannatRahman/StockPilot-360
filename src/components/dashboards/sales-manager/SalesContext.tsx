@@ -16,6 +16,7 @@ import {
   computeEligibleAvailableStock,
   computeReturnableQtyForOrderItem,
 } from "@/lib/sales-manager/calculations";
+import { useDashboardSound } from "@/components/shared/sound-system";
 import type { StockBalance } from "@/types/inventory-manager";
 import type {
   SalesCustomer,
@@ -96,6 +97,7 @@ interface SalesContextValue {
 const SalesContext = createContext<SalesContextValue | null>(null);
 
 export function SalesProvider({ children }: { children: React.ReactNode }) {
+  const { playSound } = useDashboardSound();
   const [customers, setCustomers] = useState<SalesCustomer[]>(INITIAL_SALES_CUSTOMERS);
   const [orders, setOrders] = useState<SalesOrder[]>(INITIAL_SALES_ORDERS);
   const [reservations, setReservations] = useState<StockReservation[]>(
@@ -110,9 +112,23 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
   const dismissToast = useCallback(() => setToast(null), []);
   const notify = useCallback(
     (message: string, tone: SalesToast["tone"] = "success") => {
+      playSound(
+        tone === "warning"
+          ? "warning"
+          : tone === "info"
+            ? "notification"
+            : "success",
+      );
       setToast({ id: `${Date.now()}`, tone, message });
     },
-    []
+    [playSound]
+  );
+  const reportActionError = useCallback(
+    (error: string) => {
+      playSound("error");
+      return { ok: false as const, error };
+    },
+    [playSound]
   );
 
   const getCustomer = useCallback(
@@ -200,26 +216,24 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       confirmAndReserve: boolean
     ): { ok: boolean; orderId?: string; error?: string } => {
       if (input.items.length === 0) {
-        return { ok: false, error: "Add at least one product line item." };
+      return reportActionError("Add at least one product line item.");
       }
 
       for (const line of input.items) {
         if (line.quantity <= 0) {
-          return { ok: false, error: "Line quantity must be greater than zero." };
+        return reportActionError("Line quantity must be greater than zero.");
         }
         if (confirmAndReserve) {
           if (!permissions.canReserveStock) {
-            return {
-              ok: false,
-              error: "Permission denied: stock reservation is disabled for this role.",
-            };
+          return reportActionError(
+            "Permission denied: stock reservation is disabled for this role.",
+          );
           }
           const available = getAvailableStock(line.productId, input.warehouseId);
           if (line.quantity > available) {
-            return {
-              ok: false,
-              error: `Insufficient stock for ${getProductName(line.productId)} at ${getWarehouseName(input.warehouseId)}: requested ${line.quantity}, available ${available}.`,
-            };
+          return reportActionError(
+            `Insufficient stock for ${getProductName(line.productId)} at ${getWarehouseName(input.warehouseId)}: requested ${line.quantity}, available ${available}.`,
+          );
           }
         }
       }
@@ -313,6 +327,7 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       getProductName,
       getWarehouseName,
       notify,
+      reportActionError,
     ]
   );
 
@@ -322,12 +337,11 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       patch: Partial<Pick<SalesOrder, "expectedDispatchDate" | "notes" | "orderDiscountCents">>
     ): { ok: boolean; error?: string } => {
       const target = orders.find((o) => o.id === orderId);
-      if (!target) return { ok: false, error: "Order not found." };
+      if (!target) return reportActionError("Order not found.");
       if (target.status !== "Draft" && target.status !== "Pending Confirmation") {
-        return {
-          ok: false,
-          error: "Only Draft or Pending Confirmation orders can be edited.",
-        };
+        return reportActionError(
+          "Only Draft or Pending Confirmation orders can be edited.",
+        );
       }
       setOrders((prev) =>
         prev.map((o) => (o.id === orderId ? { ...o, ...patch } : o))
@@ -335,30 +349,29 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       notify(`Order ${target.orderNumber} updated in local state.`);
       return { ok: true };
     },
-    [orders, notify]
+    [orders, notify, reportActionError]
   );
 
   const confirmAndReserveOrder = useCallback(
     (orderId: string): { ok: boolean; error?: string } => {
       if (!permissions.canReserveStock) {
-        return { ok: false, error: "Permission denied: cannot reserve stock." };
+        return reportActionError("Permission denied: cannot reserve stock.");
       }
       const target = orders.find((o) => o.id === orderId);
-      if (!target) return { ok: false, error: "Order not found." };
+      if (!target) return reportActionError("Order not found.");
       if (
         target.status !== "Draft" &&
         target.status !== "Pending Confirmation"
       ) {
-        return { ok: false, error: "Order is already confirmed or closed." };
+        return reportActionError("Order is already confirmed or closed.");
       }
 
       for (const item of target.items) {
         const available = getAvailableStock(item.productId, target.warehouseId);
         if (item.quantity > available) {
-          return {
-            ok: false,
-            error: `Insufficient stock for ${getProductName(item.productId)}: requested ${item.quantity}, available ${available}.`,
-          };
+          return reportActionError(
+            `Insufficient stock for ${getProductName(item.productId)}: requested ${item.quantity}, available ${available}.`,
+          );
         }
       }
 
@@ -420,25 +433,25 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       getProductName,
       getWarehouseName,
       notify,
+      reportActionError,
     ]
   );
 
   const cancelOrder = useCallback(
     (orderId: string): { ok: boolean; error?: string } => {
       if (!permissions.canCancelOrders) {
-        return { ok: false, error: "Permission denied: cannot cancel orders." };
+        return reportActionError("Permission denied: cannot cancel orders.");
       }
       const target = orders.find((o) => o.id === orderId);
-      if (!target) return { ok: false, error: "Order not found." };
+      if (!target) return reportActionError("Order not found.");
       if (
         target.status === "Fulfilled" ||
         target.status === "Dispatched" ||
         target.status === "Cancelled"
       ) {
-        return {
-          ok: false,
-          error: "Fulfilled, dispatched, or already cancelled orders cannot be cancelled.",
-        };
+        return reportActionError(
+          "Fulfilled, dispatched, or already cancelled orders cannot be cancelled.",
+        );
       }
 
       // Release only unfulfilled reservation quantities (reservedQty - dispatchedQty)
@@ -503,20 +516,19 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       notify(`Order ${target.orderNumber} cancelled and unfulfilled reservations released.`, "warning");
       return { ok: true };
     },
-    [permissions.canCancelOrders, orders, profile.name, notify]
+    [permissions.canCancelOrders, orders, profile.name, notify, reportActionError]
   );
 
   const releaseReservation = useCallback(
     (reservationId: string): { ok: boolean; error?: string } => {
       if (!permissions.canReleaseReservations) {
-        return {
-          ok: false,
-          error: "Permission denied: cannot release stock reservations.",
-        };
+        return reportActionError(
+          "Permission denied: cannot release stock reservations.",
+        );
       }
       const resv = reservations.find((r) => r.id === reservationId);
       if (!resv || resv.status !== "Active") {
-        return { ok: false, error: "Only active reservations can be released." };
+        return reportActionError("Only active reservations can be released.");
       }
 
       const linkedOrder = orders.find((o) => o.id === resv.orderId);
@@ -545,7 +557,7 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       notify(`Reservation ${resv.reservationNumber} released (${eligibleReleaseQty} units).`, "info");
       return { ok: true };
     },
-    [permissions.canReleaseReservations, reservations, orders, notify]
+    [permissions.canReleaseReservations, reservations, orders, notify, reportActionError]
   );
 
   const createReturn = useCallback(
@@ -557,10 +569,10 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       notes: string;
     }): { ok: boolean; error?: string } => {
       if (!permissions.canCreateReturns) {
-        return { ok: false, error: "Permission denied: cannot create sales returns." };
+        return reportActionError("Permission denied: cannot create sales returns.");
       }
       const order = orders.find((o) => o.id === input.orderId);
-      if (!order) return { ok: false, error: "Original order not found." };
+      if (!order) return reportActionError("Original order not found.");
 
       const maxReturnable = computeReturnableQtyForOrderItem(
         input.orderId,
@@ -569,13 +581,12 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
         returns
       );
       if (input.requestedQty <= 0) {
-        return { ok: false, error: "Return quantity must be greater than zero." };
+        return reportActionError("Return quantity must be greater than zero.");
       }
       if (input.requestedQty > maxReturnable) {
-        return {
-          ok: false,
-          error: `Return quantity (${input.requestedQty}) exceeds fulfilled/returnable units (${maxReturnable}).`,
-        };
+        return reportActionError(
+          `Return quantity (${input.requestedQty}) exceeds fulfilled/returnable units (${maxReturnable}).`,
+        );
       }
 
       const created: SalesReturn = {
@@ -598,7 +609,7 @@ export function SalesProvider({ children }: { children: React.ReactNode }) {
       notify(`Sales return ${created.returnNumber} recorded for warehouse inspection.`);
       return { ok: true };
     },
-    [permissions.canCreateReturns, orders, returns, notify]
+    [permissions.canCreateReturns, orders, returns, notify, reportActionError]
   );
 
   const updateReturnStatus = useCallback(

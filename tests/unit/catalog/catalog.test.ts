@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { ProductStatus } from "../../../src/generated/prisma/enums.ts";
+import type { ProductStatus } from "../../../src/generated/prisma-client/enums.ts";
 import { PERMISSIONS } from "../../../src/lib/permissions.ts";
 import { createAuthorizer } from "../../../src/server/middleware/authorize.ts";
 import {

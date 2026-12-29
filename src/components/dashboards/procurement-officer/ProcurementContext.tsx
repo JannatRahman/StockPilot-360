@@ -13,6 +13,7 @@ import {
   INITIAL_SUPPLIER_PAYMENTS,
 } from "@/data/procurement-officer/workspace";
 import { computeReturnableQtyForPoItem } from "@/lib/procurement-officer/calculations";
+import { useDashboardSound } from "@/components/shared/sound-system";
 import type {
   DiscrepancyResolutionStatus,
   ProcurementGrnSummary,
@@ -91,6 +92,7 @@ interface ProcurementContextValue {
 const ProcurementContext = createContext<ProcurementContextValue | null>(null);
 
 export function ProcurementProvider({ children }: { children: React.ReactNode }) {
+  const { playSound } = useDashboardSound();
   const [suppliers, setSuppliers] = useState<Supplier[]>(INITIAL_SUPPLIERS);
   const [requisitions, setRequisitions] = useState<PurchaseRequisition[]>(INITIAL_REQUISITIONS);
   const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>(INITIAL_PURCHASE_ORDERS);
@@ -106,9 +108,16 @@ export function ProcurementProvider({ children }: { children: React.ReactNode })
 
   const notify = useCallback(
     (message: string, tone: ProcurementToast["tone"] = "success") => {
+      playSound(
+        tone === "warning"
+          ? "warning"
+          : tone === "info"
+            ? "notification"
+            : "success",
+      );
       setToast({ id: `${Date.now()}`, tone, message });
     },
-    []
+    [playSound]
   );
 
   const getSupplier = useCallback(
@@ -363,9 +372,11 @@ export function ProcurementProvider({ children }: { children: React.ReactNode })
           returns
         );
         if (item.returnQty <= 0) {
+          playSound("error");
           return { ok: false, error: "Return quantity must be greater than zero." };
         }
         if (item.returnQty > maxReturnable) {
+          playSound("error");
           return {
             ok: false,
             error: `Return quantity (${item.returnQty}) exceeds available received units (${maxReturnable}) for this PO line.`,
@@ -390,7 +401,7 @@ export function ProcurementProvider({ children }: { children: React.ReactNode })
       );
       return { ok: true };
     },
-    [purchaseOrders, returns, notify]
+    [purchaseOrders, returns, notify, playSound]
   );
 
   const submitReturn = useCallback(

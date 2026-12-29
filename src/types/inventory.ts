@@ -2,7 +2,7 @@ import type {
   ReservationStatus,
   StockMovementDirection,
   StockMovementType,
-} from "../generated/prisma/enums.ts";
+} from "../generated/prisma-client/enums.ts";
 
 export interface InventoryBalanceDto {
   organizationId: string;

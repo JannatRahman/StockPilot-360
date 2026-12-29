@@ -1,4 +1,4 @@
-import type { MembershipStatus } from "../../../generated/prisma/enums.ts";
+import type { MembershipStatus } from "../../../generated/prisma-client/enums.ts";
 import type { PaginatedResult, PaginationParams } from "../../../types/api.ts";
 import {
   ConflictError,

@@ -4,6 +4,7 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { AppSidebar } from "@/components/shared/sidebar/app-sidebar";
+import { DashboardTopBar } from "@/components/shared/dashboard";
 import { getNavigationForRole } from "@/config/navigation";
 import { useProcurement } from "./ProcurementContext";
 
@@ -27,7 +28,7 @@ export function ProcurementShell({ children }: { children: React.ReactNode }) {
   ).length;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-[#E5E5CB]/45 dark:bg-[#1A120B] lg:flex-row">
+    <div className="flex h-full flex-col overflow-hidden bg-[var(--sp-bg)] lg:flex-row">
       <AppSidebar
         role="PROCUREMENT_OFFICER"
         userName="Nadia Patel"
@@ -37,41 +38,38 @@ export function ProcurementShell({ children }: { children: React.ReactNode }) {
       />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 hidden items-center justify-between border-b border-[#D5CEA3]/70 bg-[#FAF8F2]/95 px-6 py-3 backdrop-blur-xs dark:border-[#4A382C] dark:bg-[#211813]/95 lg:flex">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-[#8A735D] dark:text-[#D5CEA3]">
-              Procurement Operations
-            </span>
-            <span className="text-[#D5CEA3] dark:text-[#4A382C]">/</span>
-            <span className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
-              {currentItem?.label ?? "Dashboard"}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 text-xs">
-            <span className="rounded-lg border border-[#D5CEA3]/70 bg-white px-2.5 py-1 font-medium text-[#6E5D53] dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#BDB5AA]">
-              Active Suppliers: <strong className="text-[#1A120B] dark:text-[#F8F5ED]">{activeSuppliersCount}</strong>
-            </span>
-            <span className="rounded-lg border border-[#D5CEA3]/70 bg-white px-2.5 py-1 font-medium text-[#6E5D53] dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#BDB5AA]">
-              Open POs: <strong className="text-[#1A120B] dark:text-[#F8F5ED]">{openPoCount}</strong>
-            </span>
-            <div className="flex items-center gap-2 rounded-lg border border-[#D5CEA3]/70 bg-white px-2.5 py-1.5 font-medium text-[#1A120B] dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#F8F5ED]">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3C2A21] text-[10px] font-semibold text-[#E5E5CB] dark:bg-[#D5CEA3] dark:text-[#1A120B]">
-                NP
+        <DashboardTopBar
+          sectionLabel="Procurement Operations"
+          currentLabel={currentItem?.label ?? "Dashboard"}
+          navItems={navConfig.items}
+          rightSlot={
+            <div className="flex items-center gap-2 text-xs">
+              <span className="rounded-xl border border-[var(--sp-border)] bg-[var(--sp-surface)] px-2.5 py-1.5 font-medium text-[var(--sp-text-muted)]">
+                Active Suppliers:{" "}
+                <strong className="text-[var(--foreground)]">
+                  {activeSuppliersCount}
+                </strong>
               </span>
-              <span>Nadia Patel</span>
+              <span className="rounded-xl border border-[var(--sp-border)] bg-[var(--sp-surface)] px-2.5 py-1.5 font-medium text-[var(--sp-text-muted)]">
+                Open POs:{" "}
+                <strong className="text-[var(--foreground)]">{openPoCount}</strong>
+              </span>
             </div>
-          </div>
-        </header>
+          }
+          profile={{
+            name: "Nadia Patel",
+            initials: "NP",
+          }}
+        />
 
         {toast && (
-          <div className="border-b border-[#D5CEA3] bg-white px-4 py-2.5 sm:px-6 lg:px-8">
+          <div className="border-b border-[var(--sp-border)] bg-[var(--sp-surface)] px-4 py-2.5 sm:px-6 lg:px-8">
             <div
-              className={`mx-auto flex max-w-7xl items-center justify-between rounded-lg border px-3.5 py-2 text-xs font-medium ${
+              className={`mx-auto flex max-w-7xl items-center justify-between rounded-xl border px-3.5 py-2 text-xs font-medium ${
                 toast.tone === "warning"
                   ? "border-amber-200 bg-amber-50 text-amber-900"
                   : toast.tone === "info"
-                    ? "border-[#D5CEA3] bg-[#FAF8F2] text-[#1A120B]"
+                    ? "border-[var(--sp-border)] bg-[var(--sp-surface-muted)] text-[var(--foreground)]"
                     : "border-emerald-200 bg-emerald-50 text-emerald-900"
               }`}
             >

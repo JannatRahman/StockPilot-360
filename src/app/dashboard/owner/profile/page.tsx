@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
 import { useOwner } from "@/components/dashboards/organization-owner/OwnerContext";
-import { PageHeader } from "@/components/dashboards/super-admin/ui";
+import { PageHeader } from "@/components/dashboards/organization-owner/OwnerUi";
 
 export default function OwnerProfilePage() {
   const router = useRouter();
@@ -128,34 +128,34 @@ export default function OwnerProfilePage() {
       />
 
       {/* Profile Header */}
-      <section className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+      <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={avatarUrl}
               alt={profile.name}
-              className="h-16 w-16 rounded-full border border-[#D5CEA3] object-cover"
+              className="h-16 w-16 rounded-full border border-[var(--sp-border)] object-cover"
             />
           ) : (
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#1A120B] text-lg font-bold text-white">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#0B221E] text-lg font-bold text-white">
               {profile.avatarInitials}
             </div>
           )}
 
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold text-[#1A120B]">
+              <h2 className="text-lg font-semibold text-[var(--foreground)]">
                 {profile.name}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#1A120B] px-2.5 py-0.5 text-xs font-medium text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#0B221E] px-2.5 py-0.5 text-xs font-medium text-white">
                 <Shield className="h-3 w-3" />
                 Organization Owner
               </span>
             </div>
             <p className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1">
-                <Mail className="h-3.5 w-3.5 text-[#3C2A21]" />
+                <Mail className="h-3.5 w-3.5 text-[var(--sp-primary)]" />
                 {profile.email}
               </span>
               <span>Workspace: {organization.name}</span>
@@ -168,11 +168,11 @@ export default function OwnerProfilePage() {
         {/* Personal Profile */}
         <form
           onSubmit={handleProfileSave}
-          className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
+          className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs"
         >
-          <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
-            <User className="h-4 w-4 text-[#3C2A21]" />
-            <h2 className="text-sm font-semibold text-[#1A120B]">
+          <div className="mb-4 flex items-center gap-2 border-b border-[var(--sp-border)] pb-3">
+            <User className="h-4 w-4 text-[var(--sp-primary)]" />
+            <h2 className="text-sm font-semibold text-[var(--foreground)]">
               Personal Profile
             </h2>
           </div>
@@ -196,49 +196,49 @@ export default function OwnerProfilePage() {
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Full Name
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Email Address (Verification Required to Change)
               </label>
               <input
                 type="email"
                 value={profile.email}
                 disabled
-                className="w-full cursor-not-allowed rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-sm text-slate-500"
+                className="w-full cursor-not-allowed rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-2 text-sm text-slate-500"
               />
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Contact Phone
                 </label>
                 <input
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Timezone
                 </label>
                 <select
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
                 >
                   <option value="America/Chicago (UTC-6)">
                     America/Chicago (UTC-6)
@@ -254,7 +254,7 @@ export default function OwnerProfilePage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Profile Image URL
               </label>
               <input
@@ -262,13 +262,13 @@ export default function OwnerProfilePage() {
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
                 placeholder="https://example.com/avatar.png"
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
+              className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#14533C]"
             >
               Save Profile
             </button>
@@ -279,11 +279,11 @@ export default function OwnerProfilePage() {
         <div className="space-y-6">
           <form
             onSubmit={handlePasswordSubmit}
-            className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
+            className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-[#D5CEA3] pb-3">
-              <KeyRound className="h-4 w-4 text-[#3C2A21]" />
-              <h2 className="text-sm font-semibold text-[#1A120B]">
+            <div className="mb-4 flex items-center gap-2 border-b border-[var(--sp-border)] pb-3">
+              <KeyRound className="h-4 w-4 text-[var(--sp-primary)]" />
+              <h2 className="text-sm font-semibold text-[var(--foreground)]">
                 Change Password
               </h2>
             </div>
@@ -307,64 +307,64 @@ export default function OwnerProfilePage() {
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Current Password
                 </label>
                 <input
                   type="password"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   New Password
                 </label>
                 <input
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#1A120B]">
+                <label className="mb-1 block font-medium text-[var(--foreground)]">
                   Confirm New Password
                 </label>
                 <input
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-4 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#D5CEA3]/50"
+                className="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-4 py-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--sp-accent-soft)]"
               >
                 Update Password
               </button>
             </div>
           </form>
 
-          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+          <div className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
             <div className="mb-3 flex items-center gap-2">
-              <Monitor className="h-4 w-4 text-[#3C2A21]" />
-              <h2 className="text-sm font-semibold text-[#1A120B]">
+              <Monitor className="h-4 w-4 text-[var(--sp-primary)]" />
+              <h2 className="text-sm font-semibold text-[var(--foreground)]">
                 Account Security Summary
               </h2>
             </div>
             <dl className="space-y-2 text-xs">
               <div className="flex justify-between">
                 <dt className="text-slate-500">Last Login</dt>
-                <dd className="font-mono text-[#1A120B]">
+                <dd className="font-mono text-[var(--foreground)]">
                   {profile.lastLoginAt}
                 </dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Active Sessions</dt>
-                <dd className="font-medium text-[#1A120B]">
+                <dd className="font-medium text-[var(--foreground)]">
                   {profile.activeSessions} devices
                 </dd>
               </div>

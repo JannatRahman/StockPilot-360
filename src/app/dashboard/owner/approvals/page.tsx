@@ -19,7 +19,7 @@ import {
   PageHeader,
   StatusBadge,
   formatDate,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/organization-owner/OwnerUi";
 import type { ApprovalRequest } from "@/types/owner";
 
 export default function OwnerApprovalsPage() {
@@ -123,7 +123,7 @@ export default function OwnerApprovalsPage() {
       </section>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
+      <div className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -132,7 +132,7 @@ export default function OwnerApprovalsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by request ID, title, or submitter..."
-              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] py-2 pl-9 pr-3 text-xs text-[var(--foreground)] placeholder:text-slate-400 focus:border-[var(--sp-primary)] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -140,7 +140,7 @@ export default function OwnerApprovalsPage() {
             aria-label="Filter by category"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+            className="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
           >
             <option value="all">All Categories</option>
             <option value="High-Value Stock Adjustment">
@@ -160,7 +160,7 @@ export default function OwnerApprovalsPage() {
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="pending">Pending</option>
@@ -171,7 +171,7 @@ export default function OwnerApprovalsPage() {
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
+              className="inline-flex shrink-0 items-center rounded-lg border border-[var(--sp-border)] bg-white p-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -188,17 +188,17 @@ export default function OwnerApprovalsPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
+              className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white hover:bg-[#14533C]"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
+              <thead className="border-b border-[var(--sp-border)] bg-[var(--sp-surface-muted)] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">Request ID</th>
                   <th className="px-4 py-3.5 font-medium">Category</th>
@@ -209,21 +209,21 @@ export default function OwnerApprovalsPage() {
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D5CEA3]/70">
+              <tbody className="divide-y divide-[var(--sp-border)]">
                 {filtered.map((req) => (
-                  <tr key={req.id} className="hover:bg-[#FAF8F2]">
-                    <td className="px-5 py-3.5 font-mono font-semibold text-[#1A120B]">
+                  <tr key={req.id} className="hover:bg-[var(--sp-surface-muted)]">
+                    <td className="px-5 py-3.5 font-mono font-semibold text-[var(--foreground)]">
                       {req.id}
                     </td>
                     <td className="px-4 py-3.5 text-slate-700">{req.category}</td>
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-[#1A120B]">{req.title}</p>
+                      <p className="font-semibold text-[var(--foreground)]">{req.title}</p>
                       <p className="text-[11px] text-slate-500">
                         {req.amountOrImpact}
                       </p>
                     </td>
                     <td className="px-4 py-3.5">
-                      <p className="font-medium text-[#1A120B]">
+                      <p className="font-medium text-[var(--foreground)]">
                         {req.submittedBy}
                       </p>
                       <p className="text-[11px] text-slate-500">
@@ -253,7 +253,7 @@ export default function OwnerApprovalsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedReq(req)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[var(--sp-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
                         >
                           <Eye className="h-3 w-3" />
                           Details
@@ -295,9 +295,9 @@ export default function OwnerApprovalsPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
-              <h2 className="text-base font-semibold text-[#1A120B]">
+          <div className="w-full max-w-lg rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[var(--sp-border)] pb-3">
+              <h2 className="text-base font-semibold text-[var(--foreground)]">
                 Request {selectedReq.id} — {selectedReq.category}
               </h2>
               <button
@@ -309,26 +309,26 @@ export default function OwnerApprovalsPage() {
               </button>
             </div>
             <div className="mt-4 space-y-3 text-xs">
-              <p className="text-sm font-semibold text-[#1A120B]">
+              <p className="text-sm font-semibold text-[var(--foreground)]">
                 {selectedReq.title}
               </p>
               <p className="text-slate-600">{selectedReq.description}</p>
-              <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#FAF8F2] p-3">
+              <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[var(--sp-surface-muted)] p-3">
                 <div>
                   <dt className="text-slate-500">Submitted By</dt>
-                  <dd className="font-semibold text-[#1A120B]">
+                  <dd className="font-semibold text-[var(--foreground)]">
                     {selectedReq.submittedBy} ({selectedReq.submittedByRole})
                   </dd>
                 </div>
                 <div>
                   <dt className="text-slate-500">Impact / Value</dt>
-                  <dd className="font-semibold text-[#1A120B]">
+                  <dd className="font-semibold text-[var(--foreground)]">
                     {selectedReq.amountOrImpact}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-slate-500">Submitted Date</dt>
-                  <dd className="text-[#1A120B]">
+                  <dd className="text-[var(--foreground)]">
                     {formatDate(selectedReq.submittedAt)}
                   </dd>
                 </div>
@@ -355,7 +355,7 @@ export default function OwnerApprovalsPage() {
               ) : null}
             </div>
             {selectedReq.status === "pending" ? (
-              <div className="mt-6 flex justify-end gap-2.5 border-t border-[#D5CEA3] pt-4">
+              <div className="mt-6 flex justify-end gap-2.5 border-t border-[var(--sp-border)] pt-4">
                 <button
                   type="button"
                   onClick={() => setRejectTarget(selectedReq)}
@@ -385,10 +385,10 @@ export default function OwnerApprovalsPage() {
         >
           <form
             onSubmit={handleRejectSubmit}
-            className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
-              <h2 className="text-base font-semibold text-[#1A120B]">
+            <div className="flex items-center justify-between border-b border-[var(--sp-border)] pb-3">
+              <h2 className="text-base font-semibold text-[var(--foreground)]">
                 Reject Request {rejectTarget.id}
               </h2>
               <button
@@ -400,7 +400,7 @@ export default function OwnerApprovalsPage() {
               </button>
             </div>
             <div className="mt-4 text-xs">
-              <label className="mb-1 block font-medium text-[#1A120B]">
+              <label className="mb-1 block font-medium text-[var(--foreground)]">
                 Rejection Reason
               </label>
               <textarea
@@ -409,14 +409,14 @@ export default function OwnerApprovalsPage() {
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 placeholder="Explain why this request is being declined..."
-                className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               />
             </div>
             <div className="mt-6 flex justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setRejectTarget(null)}
-                className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
+                className="rounded-lg border border-[var(--sp-border)] bg-white px-4 py-2 text-xs font-medium text-[var(--foreground)]"
               >
                 Cancel
               </button>

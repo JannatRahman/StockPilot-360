@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
 import { useAdmin } from "@/components/dashboards/admin/AdminContext";
-import { PageHeader } from "@/components/dashboards/super-admin/ui";
+import { PageHeader } from "@/components/dashboards/admin/AdminUi";
 
 export default function AdminProfilePage() {
   const router = useRouter();

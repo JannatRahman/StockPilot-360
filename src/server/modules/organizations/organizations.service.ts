@@ -1,4 +1,4 @@
-import type { OrganizationStatus } from "../../../generated/prisma/enums.ts";
+import type { OrganizationStatus } from "../../../generated/prisma-client/enums.ts";
 import { BadRequestError, NotFoundError } from "../../shared/errors/app-error.ts";
 import { runInTransaction } from "../../shared/transactions/index.ts";
 import { recordAuditLog, type AuditLogWriter } from "../audit/audit.service.ts";

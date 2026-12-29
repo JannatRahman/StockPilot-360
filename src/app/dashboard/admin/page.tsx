@@ -21,8 +21,8 @@ import {
   PageHeader,
   StatusBadge,
   formatDate,
-} from "@/components/dashboards/super-admin/ui";
-import { ChartCard } from "@/components/dashboards/super-admin/PlatformCharts";
+  ChartCard,
+} from "@/components/dashboards/admin/AdminUi";
 import { RoleDistributionChart } from "@/components/dashboards/admin/AdminCharts";
 import { OWNER_ROLE_DEFINITIONS } from "@/data/owner/workspace";
 

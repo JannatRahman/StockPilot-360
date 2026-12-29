@@ -4,8 +4,8 @@ import type {
   ProductStatus,
   StockMovementDirection,
   StockMovementType,
-} from "../../../src/generated/prisma/enums.ts";
-import { Decimal } from "../../../src/generated/prisma/internal/prismaNamespace.ts";
+} from "../../../src/generated/prisma-client/enums.ts";
+import { Decimal } from "../../../src/generated/prisma-client/internal/prismaNamespace.ts";
 import { PERMISSIONS } from "../../../src/lib/permissions.ts";
 import { assertPermission } from "../../../src/server/middleware/authorize.ts";
 import {

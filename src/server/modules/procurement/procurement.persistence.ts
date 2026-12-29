@@ -1,10 +1,10 @@
-import type { Prisma } from "../../../generated/prisma/client.ts";
+import type { Prisma } from "../../../generated/prisma-client/client.ts";
 import type {
   PurchaseOrderStatus,
   StockMovementDirection,
   StockMovementType,
-} from "../../../generated/prisma/enums.ts";
-import type { Decimal } from "../../../generated/prisma/internal/prismaNamespace.ts";
+} from "../../../generated/prisma-client/enums.ts";
+import type { Decimal } from "../../../generated/prisma-client/internal/prismaNamespace.ts";
 import type { TransactionClient } from "../../shared/transactions/index.ts";
 import type { AuditLogWriter } from "../audit/audit.service.ts";
 import { formatDecimal, toDecimal } from "../inventory/inventory.decimal.ts";
