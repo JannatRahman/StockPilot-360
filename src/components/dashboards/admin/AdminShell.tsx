@@ -1,17 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell } from "lucide-react";
-import { AppSidebar } from "@/components/shared/sidebar/app-sidebar";
+import { PageTransition } from "@/components/shared/dashboard";
+import { DashboardTopBar } from "@/components/shared/dashboard";
 import { getNavigationForRole } from "@/config/navigation";
 import { useAdmin } from "./AdminContext";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { orgName, profile, notifications, unreadCount } = useAdmin();
-  const [notifOpen, setNotifOpen] = useState(false);
 
   const navConfig = getNavigationForRole("ORGANIZATION_ADMIN");
   const currentItem = navConfig.items.find((item) =>
@@ -21,86 +20,134 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-[#E5E5CB]/45 dark:bg-[#1A120B] lg:flex-row">
-      <AppSidebar
-        role="ORGANIZATION_ADMIN"
-        userName={profile.name}
-        userEmail={profile.email}
-        userInitials={profile.avatarInitials}
-        profileHref="/dashboard/admin/profile"
-      />
-
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 hidden items-center justify-between border-b border-[#D5CEA3]/70 bg-[#FAF8F2]/95 px-6 py-3 backdrop-blur-xs dark:border-[#4A382C] dark:bg-[#211813]/95 lg:flex">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-[#8A735D] dark:text-[#D5CEA3]">{orgName}</span>
-            <span className="text-[#D5CEA3] dark:text-[#4A382C]">/</span>
-            <span className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
-              {currentItem?.label ?? "Administration"}
+    <div className="flex min-h-full flex-col bg-[var(--sp-bg)] text-[var(--foreground)] lg:min-h-screen lg:flex-row">
+      <aside
+        aria-label="Organization Admin navigation"
+        className="z-30 shrink-0 px-3 pt-3 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:w-[272px] lg:py-0"
+      >
+        <div className="rounded-3xl bg-gradient-to-br from-[#0B221E] via-[#0F2F28] to-[#154438] p-4 text-white shadow-xl shadow-[#0B221E]/15 lg:flex lg:h-full lg:flex-col lg:p-5">
+          <Link
+            href="/dashboard/admin"
+            className="flex items-center gap-3 rounded-2xl px-1 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-400/15 text-sm font-bold tracking-tight text-emerald-200 ring-1 ring-emerald-200/20">
+              SP
             </span>
-          </div>
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold tracking-tight">
+                StockPilot 360
+              </span>
+              <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-emerald-100/65">
+                Admin workspace
+              </span>
+            </span>
+          </Link>
 
-          <div className="relative flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setNotifOpen((prev) => !prev)}
-              aria-label="Toggle administrative notifications"
-              className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#D5CEA3]/70 bg-white text-[#1A120B] transition-colors hover:bg-[#EFEBD6] dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#E5E5CB]"
-            >
-              <Bell className="h-4 w-4" />
-              {unreadCount > 0 ? (
-                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#3C2A21] dark:bg-[#D5CEA3]" />
-              ) : null}
-            </button>
+          <nav
+            aria-label="Admin pages"
+            className="mt-4 flex gap-1.5 overflow-x-auto pb-1 lg:mt-8 lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0"
+          >
+            {navConfig.items.map((item) => {
+              const active = item.exact
+                ? pathname === item.href
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const Icon = item.icon;
 
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`group relative inline-flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors duration-200 motion-reduce:transition-none lg:w-full ${
+                    active
+                      ? "bg-emerald-400/15 text-white ring-1 ring-inset ring-emerald-300/20"
+                      : "text-emerald-50/70 hover:bg-white/[0.07] hover:text-white"
+                  }`}
+                >
+                  {active ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-emerald-300"
+                    />
+                  ) : null}
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${
+                      active
+                        ? "text-emerald-300"
+                        : "text-emerald-100/55 group-hover:text-emerald-200"
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-4 hidden border-t border-white/10 pt-4 lg:block">
             <Link
               href="/dashboard/admin/profile"
-              className="flex items-center gap-2 rounded-lg border border-[#D5CEA3]/70 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1A120B] transition-colors hover:bg-[#EFEBD6] dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#F8F5ED]"
+              className="flex min-w-0 items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.07] motion-reduce:transition-none"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3C2A21] text-[10px] font-semibold text-[#E5E5CB] dark:bg-[#D5CEA3] dark:text-[#1A120B]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-300/15 text-xs font-semibold text-emerald-100 ring-1 ring-emerald-200/15">
                 {profile.avatarInitials}
               </span>
-              <span>{profile.name}</span>
+              <span className="min-w-0">
+                <span className="block truncate text-xs font-semibold text-white">
+                  {profile.name}
+                </span>
+                <span className="mt-0.5 block truncate text-[10px] text-emerald-100/60">
+                  Organization Admin
+                </span>
+              </span>
             </Link>
-
-            {notifOpen ? (
-              <div className="absolute right-0 top-11 z-40 w-80 rounded-xl border border-[#D5CEA3] bg-[#FAF8F2] p-3 shadow-lg dark:border-[#4A382C] dark:bg-[#241A14]">
-                <div className="mb-2 flex items-center justify-between border-b border-[#D5CEA3]/70 pb-2 dark:border-[#4A382C]">
-                  <span className="text-xs font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
-                    Notifications ({unreadCount} unread)
-                  </span>
-                  <Link
-                    href="/dashboard/admin/notifications"
-                    onClick={() => setNotifOpen(false)}
-                    className="text-[11px] font-medium text-[#3C2A21] hover:underline dark:text-[#D5CEA3]"
-                  >
-                    Open center
-                  </Link>
-                </div>
-                <div className="space-y-2">
-                  {notifications.slice(0, 4).map((item) => (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      onClick={() => setNotifOpen(false)}
-                      className="block rounded-lg p-1.5 text-xs hover:bg-[#EFEBD6]/70 dark:hover:bg-[#33261E]"
-                    >
-                      <p className="font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
-                        {item.title}
-                      </p>
-                      <p className="mt-0.5 line-clamp-2 text-[11px] text-[#6E5D53] dark:text-[#BDB5AA]">
-                        {item.description}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : null}
           </div>
+        </div>
+      </aside>
+
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between gap-3 px-5 pb-3 pt-4 lg:hidden">
+          <div className="min-w-0">
+            <p className="truncate text-[11px] font-medium text-[var(--sp-text-muted)]">
+              {orgName}
+            </p>
+            <h1 className="truncate text-base font-semibold text-[var(--foreground)]">
+              {currentItem?.label ?? "Administration"}
+            </h1>
+          </div>
+          <Link
+            href="/dashboard/admin/profile"
+            aria-label={`Open profile for ${profile.name}`}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B221E] text-xs font-semibold text-emerald-200 ring-2 ring-emerald-200/30"
+          >
+            {profile.avatarInitials}
+          </Link>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">{children}</div>
+        <DashboardTopBar
+          sectionLabel={orgName}
+          currentLabel={currentItem?.label ?? "Administration"}
+          navItems={navConfig.items}
+          notifications={{
+            title: `Notifications (${unreadCount} unread)`,
+            unreadCount,
+            viewAllHref: "/dashboard/admin/notifications",
+            items: notifications.slice(0, 4).map((item) => ({
+              id: item.id,
+              title: item.title,
+              timestamp: item.description,
+            })),
+          }}
+          profile={{
+            name: profile.name,
+            initials: profile.avatarInitials,
+            href: "/dashboard/admin/profile",
+          }}
+        />
+
+        <main className="min-h-0 flex-1 px-4 pb-8 pt-3 sm:px-6 lg:overflow-y-auto lg:px-8 lg:pt-6">
+          <div className="mx-auto max-w-7xl">
+            <PageTransition>{children}</PageTransition>
+          </div>
         </main>
       </div>
     </div>

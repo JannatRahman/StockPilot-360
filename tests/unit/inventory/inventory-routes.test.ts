@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { ProductStatus } from "../../../src/generated/prisma/enums.ts";
-import { Decimal } from "../../../src/generated/prisma/internal/prismaNamespace.ts";
+import type { ProductStatus } from "../../../src/generated/prisma-client/enums.ts";
+import { Decimal } from "../../../src/generated/prisma-client/internal/prismaNamespace.ts";
 import { assertPermissionRequirement } from "../../../src/server/middleware/authorize.ts";
 import { createInventoryRouteHandlers } from "../../../src/server/modules/inventory/inventory.handlers.ts";
 import { toDecimal } from "../../../src/server/modules/inventory/inventory.decimal.ts";

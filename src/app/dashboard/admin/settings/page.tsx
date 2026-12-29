@@ -11,7 +11,7 @@ import {
   Sliders,
 } from "lucide-react";
 import { useAdmin } from "@/components/dashboards/admin/AdminContext";
-import { PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
+import { PageHeader, StatusBadge } from "@/components/dashboards/admin/AdminUi";
 
 export default function AdminSettingsPage() {
   const { settings, updateOperationalSettings } = useAdmin();

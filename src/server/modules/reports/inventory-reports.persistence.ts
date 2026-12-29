@@ -1,5 +1,5 @@
-import type { StockMovementDirection, StockMovementType } from "../../../generated/prisma/enums.ts";
-import type { Prisma } from "../../../generated/prisma/client.ts";
+import type { StockMovementDirection, StockMovementType } from "../../../generated/prisma-client/enums.ts";
+import type { Prisma } from "../../../generated/prisma-client/client.ts";
 import type { UtcDateRange } from "./inventory-reports.schemas.ts";
 import type {
   InventoryReportBalanceRow,

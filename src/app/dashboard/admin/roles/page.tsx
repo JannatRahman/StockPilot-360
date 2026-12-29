@@ -16,7 +16,7 @@ import {
 import {
   PageHeader,
   StatusBadge,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/admin/AdminUi";
 import { OWNER_ROLE_DEFINITIONS } from "@/data/owner/workspace";
 import type { AdminAssignableRole } from "@/types/admin";
 import type { RoleDefinition } from "@/types/owner";

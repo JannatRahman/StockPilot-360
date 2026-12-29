@@ -21,7 +21,7 @@ import {
   PageHeader,
   StatusBadge,
   formatDate,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/admin/AdminUi";
 import type { AdminAssignableRole } from "@/types/admin";
 
 export default function AdminInvitationsPage() {

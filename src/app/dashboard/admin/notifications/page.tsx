@@ -17,7 +17,7 @@ import {
   KpiCard,
   PageHeader,
   StatusBadge,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/admin/AdminUi";
 
 export default function AdminNotificationsPage() {
   const {

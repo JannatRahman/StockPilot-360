@@ -1,5 +1,5 @@
-import type { StockMovementDirection, StockMovementType } from "../../../generated/prisma/enums.ts";
-import { Decimal } from "../../../generated/prisma/internal/prismaNamespace.ts";
+import type { StockMovementDirection, StockMovementType } from "../../../generated/prisma-client/enums.ts";
+import { Decimal } from "../../../generated/prisma-client/internal/prismaNamespace.ts";
 import type { PaginatedResult, PaginationMeta } from "../../../types/api.ts";
 import { NotFoundError } from "../../shared/errors/app-error.ts";
 import { formatDecimal, toDecimal } from "../inventory/inventory.decimal.ts";

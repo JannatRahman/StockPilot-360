@@ -1,4 +1,4 @@
-﻿import type { PurchaseOrderStatus } from "../generated/prisma/enums.ts";
+﻿import type { PurchaseOrderStatus } from "../generated/prisma-client/enums.ts";
 import type { InventoryBalanceDto, StockMovementDto } from "./inventory.ts";
 
 export interface PurchaseOrderItemDto {

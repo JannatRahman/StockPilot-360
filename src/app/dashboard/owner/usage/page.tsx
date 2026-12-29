@@ -18,7 +18,12 @@ import {
   PageHeader,
   UsageProgressBar,
   formatNumber,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/organization-owner/OwnerUi";
+import {
+  MotionCard,
+  PageTransition,
+  StaggerSection,
+} from "@/components/shared/dashboard";
 
 export default function OwnerUsagePage() {
   const { currentPlan, usage } = useOwner();
@@ -55,7 +60,7 @@ export default function OwnerUsagePage() {
   );
 
   return (
-    <div className="space-y-6">
+    <PageTransition className="space-y-6">
       <PageHeader
         title="Usage & Limits"
         description={`Track resource consumption against your ${currentPlan.name} plan allowances.`}
@@ -63,7 +68,7 @@ export default function OwnerUsagePage() {
         actions={
           <Link
             href="/dashboard/owner/subscription"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#E87A4A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#DC6A3A]"
           >
             Upgrade Plan
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -72,7 +77,7 @@ export default function OwnerUsagePage() {
       />
 
       {/* Summary Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerSection className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard
           title="Users"
           value={`${usage.usersUsed} / ${currentPlan.maxUsers}`}
@@ -97,12 +102,12 @@ export default function OwnerUsagePage() {
           icon={HardDrive}
           subtitle={`${Math.max(0, currentPlan.maxStorageGb - usage.storageUsedGb).toFixed(1)} GB remaining`}
         />
-      </section>
+      </StaggerSection>
 
       {/* Usage Bars + Warnings */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-          <h2 className="mb-4 text-sm font-semibold text-[#1A120B]">
+        <MotionCard interactive={false} className="lg:col-span-2 p-5">
+          <h2 className="mb-4 text-sm font-semibold text-[var(--foreground)]">
             Resource Utilization
           </h2>
           <div className="space-y-5">
@@ -116,14 +121,14 @@ export default function OwnerUsagePage() {
               />
             ))}
           </div>
-        </div>
+        </MotionCard>
 
-        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
+        <MotionCard interactive={false} className="p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#1A120B]">
+            <h2 className="text-sm font-semibold text-[var(--foreground)]">
               Capacity Warnings
             </h2>
-            <AlertTriangle className="h-4 w-4 text-amber-500" />
+            <AlertTriangle className="h-4 w-4 text-[#E87A4A]" />
           </div>
           {warnings.length === 0 ? (
             <p className="text-xs text-slate-500">
@@ -151,45 +156,45 @@ export default function OwnerUsagePage() {
               })}
             </div>
           )}
-        </div>
+        </MotionCard>
       </section>
 
       {/* Plan Features & Restrictions */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
+        <MotionCard interactive={false} className="p-5">
+          <h2 className="mb-3 text-sm font-semibold text-[var(--foreground)]">
             Included in {currentPlan.name} Plan
           </h2>
-          <ul className="space-y-2 text-xs text-slate-700">
+          <ul className="space-y-2 text-xs text-[var(--foreground)]">
             {currentPlan.features.map((f) => (
               <li key={f} className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
                 <span>{f}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </MotionCard>
 
-        <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
+        <MotionCard interactive={false} className="p-5">
+          <h2 className="mb-3 text-sm font-semibold text-[var(--foreground)]">
             Enterprise Capabilities (Upgrade Required)
           </h2>
-          <ul className="space-y-2 text-xs text-slate-500">
+          <ul className="space-y-2 text-xs text-[var(--sp-text-muted)]">
             <li className="flex items-center gap-2">
-              <Lock className="h-4 w-4 shrink-0 text-slate-400" />
+              <Lock className="h-4 w-4 shrink-0 text-[var(--sp-text-muted)]" />
               SAML SSO & enterprise identity provider integration
             </li>
             <li className="flex items-center gap-2">
-              <Lock className="h-4 w-4 shrink-0 text-slate-400" />
+              <Lock className="h-4 w-4 shrink-0 text-[var(--sp-text-muted)]" />
               Dedicated account manager & 99.95% uptime SLA
             </li>
             <li className="flex items-center gap-2">
-              <Lock className="h-4 w-4 shrink-0 text-slate-400" />
+              <Lock className="h-4 w-4 shrink-0 text-[var(--sp-text-muted)]" />
               Up to 150 users, 50 warehouses, and 500 GB storage
             </li>
           </ul>
-        </div>
+        </MotionCard>
       </section>
-    </div>
+    </PageTransition>
   );
 }

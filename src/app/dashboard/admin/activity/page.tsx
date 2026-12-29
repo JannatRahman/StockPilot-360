@@ -19,7 +19,7 @@ import {
   PageHeader,
   PaginationControls,
   StatusBadge,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/admin/AdminUi";
 import type { AdminActivityLog } from "@/types/admin";
 
 const PAGE_SIZE = 7;

@@ -12,13 +12,13 @@ import { useOwner } from "@/components/dashboards/organization-owner/OwnerContex
 import {
   PageHeader,
   StatusBadge,
-} from "@/components/dashboards/super-admin/ui";
+} from "@/components/dashboards/organization-owner/OwnerUi";
 import { OWNER_ROLE_DEFINITIONS } from "@/data/owner/workspace";
 import type { OrgAssignableRole, RoleDefinition } from "@/types/owner";
 
 const ACCESS_BADGE: Record<string, string> = {
-  Manage: "bg-[#1A120B] text-white",
-  Write: "bg-[#D5CEA3] text-[#1A120B]",
+  Manage: "bg-[#0B221E] text-white",
+  Write: "bg-[var(--sp-accent-soft)] text-[var(--foreground)]",
   Read: "bg-sky-50 text-sky-700 border border-sky-200",
   None: "bg-slate-100 text-slate-400",
 };
@@ -75,9 +75,9 @@ export default function OwnerRolesPage() {
         actions={
           <Link
             href="/dashboard/owner/members"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3.5 py-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sp-border)] bg-white px-3.5 py-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
           >
-            <Users className="h-3.5 w-3.5 text-[#3C2A21]" />
+            <Users className="h-3.5 w-3.5 text-[var(--sp-primary)]" />
             Manage Members
           </Link>
         }
@@ -116,8 +116,8 @@ export default function OwnerRolesPage() {
                 onClick={() => setSelectedRole(role)}
                 className={`w-full rounded-xl border p-4 text-left transition-all ${
                   active
-                    ? "border-[#1A120B] bg-[#1A120B] text-white shadow-sm"
-                    : "border-[#D5CEA3] bg-white text-[#1A120B] hover:bg-[#FAF8F2]"
+                    ? "border-[#1A120B] bg-[#0B221E] text-white shadow-sm"
+                    : "border-[var(--sp-border)] bg-white text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -126,7 +126,7 @@ export default function OwnerRolesPage() {
                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                       active
                         ? "bg-white/15 text-white"
-                        : "bg-[#D5CEA3]/70 text-[#1A120B]"
+                        : "bg-[var(--sp-accent-soft)]/70 text-[var(--foreground)]"
                     }`}
                   >
                     {roleCounts[role.name] ?? 0} members
@@ -146,12 +146,12 @@ export default function OwnerRolesPage() {
 
         {/* Role Details + Quick Assignment */}
         <section className="space-y-6 lg:col-span-2">
-          <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#D5CEA3] pb-4">
+          <div className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--sp-border)] pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-[#3C2A21]" />
-                  <h2 className="text-base font-semibold text-[#1A120B]">
+                  <Shield className="h-4 w-4 text-[var(--sp-primary)]" />
+                  <h2 className="text-base font-semibold text-[var(--foreground)]">
                     {selectedRole.name}
                   </h2>
                 </div>
@@ -178,9 +178,9 @@ export default function OwnerRolesPage() {
               {selectedRole.permissions.map((perm) => (
                 <div
                   key={perm.module}
-                  className="flex items-center justify-between rounded-lg border border-[#D5CEA3]/80 bg-[#FAF8F2] px-3 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-[var(--sp-border)]/80 bg-[var(--sp-surface-muted)] px-3 py-2.5 text-xs"
                 >
-                  <span className="font-medium text-[#1A120B]">{perm.module}</span>
+                  <span className="font-medium text-[var(--foreground)]">{perm.module}</span>
                   <span
                     className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                       ACCESS_BADGE[perm.access]
@@ -204,9 +204,9 @@ export default function OwnerRolesPage() {
                 {assignedMembers.map((m) => (
                   <span
                     key={m.id}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-1.5 text-xs font-medium text-[#1A120B]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)]"
                   >
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1A120B] text-[10px] text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0B221E] text-[10px] text-white">
                       {m.avatarInitials}
                     </span>
                     {m.name}
@@ -219,9 +219,9 @@ export default function OwnerRolesPage() {
           {/* Assign Role to Member */}
           <form
             onSubmit={handleAssignSubmit}
-            className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs"
+            className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs"
           >
-            <h2 className="text-sm font-semibold text-[#1A120B]">
+            <h2 className="text-sm font-semibold text-[var(--foreground)]">
               Quick Role Assignment
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -234,7 +234,7 @@ export default function OwnerRolesPage() {
                 aria-label="Select member"
                 value={assignMemberId}
                 onChange={(e) => setAssignMemberId(e.target.value)}
-                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               >
                 {members.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -248,7 +248,7 @@ export default function OwnerRolesPage() {
                 onChange={(e) =>
                   setAssignRole(e.target.value as OrgAssignableRole)
                 }
-                className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
+                className="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
               >
                 {OWNER_ROLE_DEFINITIONS.map((r) => (
                   <option key={r.id} value={r.name}>
@@ -258,7 +258,7 @@ export default function OwnerRolesPage() {
               </select>
               <button
                 type="submit"
-                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21]"
+                className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#14533C]"
               >
                 Assign Role
               </button>
