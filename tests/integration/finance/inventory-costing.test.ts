@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createOpeningInventoryCostLayer, listInventoryCostLayers } from "@/server/modules/finance/inventory-costing.service";
+import { listInventoryCostLayers } from "@/server/modules/finance/inventory-costing.service";
 import { expectUnavailable, financeActor, noWritePrismaProbe } from "./unavailable-test-helpers";
 
 describe("inventory costing deployment gate", () => {
@@ -8,9 +8,9 @@ describe("inventory costing deployment gate", () => {
     await expectUnavailable(listInventoryCostLayers(probe.prisma, financeActor(["INVENTORY_COST_READ"])), probe.writes);
   });
 
-  it("keeps opening valuation unavailable and permission protected", async () => {
+  it("keeps costing read authorization enforced", async () => {
     const probe = noWritePrismaProbe();
-    await expect(createOpeningInventoryCostLayer(probe.prisma, financeActor([]), {})).rejects.toMatchObject({ status: 403 });
-    await expectUnavailable(createOpeningInventoryCostLayer(probe.prisma, financeActor(["INVENTORY_COST_WRITE"]), {}), probe.writes);
+    await expect(listInventoryCostLayers(probe.prisma, financeActor([]))).rejects.toMatchObject({ status: 403 });
+    expect(probe.writes()).toBe(0);
   });
 });

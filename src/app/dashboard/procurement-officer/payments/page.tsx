@@ -72,7 +72,7 @@ export default function SupplierPaymentsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Supplier Payments"
-        description="Track supplier invoices linked to purchase orders and monitor settlement status (simulated prototype)."
+        description="Supplier invoice and payment backend services are currently unavailable; the local ledger below is demo data only."
         badge="Demo Ledger"
       />
 
@@ -111,6 +111,10 @@ export default function SupplierPaymentsPage() {
           </div>
         ) : null}
       </section>
+
+      <div role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        Supplier invoice and payment operations currently return HTTP 503 from the backend. No invoice or payment action on this page persists to the database.
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

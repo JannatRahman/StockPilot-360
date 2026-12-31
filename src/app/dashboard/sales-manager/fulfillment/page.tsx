@@ -9,8 +9,18 @@ import {
   computeOrderDispatchedUnits,
   computeOrderTotalUnits,
 } from "@/lib/sales-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveOrder { id: string; orderNumber: string; status: string; customerId: string; customer?: { name: string }; warehouseId: string; warehouse?: { name: string }; items: Array<{ id: string; quantity: string; pickedQty: string; productId: string; product?: { name: string; sku: string }; reservation?: { status: string; quantity: string } | null }> }
+interface LiveOrdersResponse { items: LiveOrder[]; total: number }
+interface LiveFulfillment { id: string; fulfillmentNo: string; salesOrderId: string; dispatchDate: string; salesOrder?: { orderNumber: string; customer?: { name: string } }; items: Array<{ salesOrderItemId: string; quantity: string }> }
+interface LiveFulfillmentsResponse { organizationId: string; data: LiveFulfillment[] }
 
 export default function OrderFulfillmentMonitoringPage() {
+  const organization = useOrganization();
+  const liveOrders = useLiveApiQuery<LiveOrdersResponse>(organization.organizationId ? `/api/v1/sales-orders?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
+  const liveFulfillments = useLiveApiQuery<LiveFulfillmentsResponse>(organization.organizationId ? `/api/v1/fulfillments?organizationId=${encodeURIComponent(organization.organizationId)}` : null);
   const { orders, getCustomerName, getWarehouseName } = useSales();
 
   const [search, setSearch] = useState("");
@@ -30,6 +40,10 @@ export default function OrderFulfillmentMonitoringPage() {
       return true;
     });
   }, [orders, search, stageFilter, getCustomerName]);
+  const dispatchedByOrder = new Map<string, number>();
+  for (const fulfillment of liveFulfillments.data?.data ?? []) {
+    dispatchedByOrder.set(fulfillment.salesOrderId, (dispatchedByOrder.get(fulfillment.salesOrderId) ?? 0) + fulfillment.items.reduce((sum, item) => sum + Number(item.quantity), 0));
+  }
 
   return (
     <div className="space-y-6">
@@ -38,6 +52,14 @@ export default function OrderFulfillmentMonitoringPage() {
         description="Read-only visibility into warehouse picking, packing, partial fulfillment, and outbound dispatch."
         badge="Warehouse Read-Only"
       />
+
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs">
+        <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">Live Fulfillment Queue & Dispatch History</h2>
+        <LiveDataStatusStrip label="sales orders" loading={organization.loading || liveOrders.loading || liveFulfillments.loading} error={organization.error || liveOrders.error || liveFulfillments.error} empty={!organization.loading && !liveOrders.loading && !liveFulfillments.loading && !organization.error && !liveOrders.error && !liveFulfillments.error && !(liveOrders.data?.total || liveFulfillments.data?.data.length)} organizationName={organization.organization?.name} onRefresh={() => { liveOrders.refetch(); liveFulfillments.refetch(); }} emptyMessage="No live sales orders or dispatch history found." />
+        {liveOrders.data?.items.length ? <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="bg-[#FAF8F2]"><tr><th className="p-2">Order</th><th className="p-2">Customer</th><th className="p-2">Warehouse</th><th className="p-2">Reserved lines</th><th className="p-2">Picked units</th><th className="p-2">Dispatched units</th><th className="p-2">Status</th></tr></thead><tbody className="divide-y">{liveOrders.data.items.map((order) => <tr key={order.id}><td className="p-2 font-semibold">{order.orderNumber}</td><td className="p-2">{order.customer?.name ?? order.customerId}</td><td className="p-2">{order.warehouse?.name ?? order.warehouseId}</td><td className="p-2">{order.items.filter((item) => item.reservation?.status === "ACTIVE").length} / {order.items.length}</td><td className="p-2">{order.items.reduce((sum, item) => sum + Number(item.pickedQty), 0)}</td><td className="p-2">{dispatchedByOrder.get(order.id) ?? 0}</td><td className="p-2"><StatusBadge status={order.status} /></td></tr>)}</tbody></table></div> : null}
+        {liveFulfillments.data?.data.length ? <div className="mt-4 space-y-2">{liveFulfillments.data.data.map((item) => <article key={item.id} className="rounded-lg border p-3 text-xs"><strong>{item.fulfillmentNo}</strong> · {item.salesOrder?.orderNumber ?? "Sales order"} · {item.salesOrder?.customer?.name ?? "Customer"} · dispatched {item.dispatchDate} · {item.items.length} lines</article>)}</div> : null}
+      </section>
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">The workflow table and metrics below use browser-only demo fixtures.</div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

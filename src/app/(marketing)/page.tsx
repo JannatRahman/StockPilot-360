@@ -98,12 +98,12 @@ const MarketingHomePage = () => {
       </span>
 
       <h2 className="mt-5 max-w-xl text-3xl font-extrabold leading-tight tracking-[-0.045em] text-[#3C2A21] sm:text-5xl">
-        Let's make your business operations simpler.
+        Let&apos;s make your business operations simpler.
       </h2>
 
       <p className="mt-6 max-w-lg text-base leading-8 text-[#746B62]">
         Have questions about StockPilot 360? Want to learn more about
-        the platform or share your feedback? We're always happy to hear
+        the platform or share your feedback? We&apos;re always happy to hear
         from you.
       </p>
 
@@ -134,7 +134,7 @@ const MarketingHomePage = () => {
         </div>
 
         <h3 className="mt-7 text-2xl font-bold tracking-tight text-[#3C2A21]">
-          We'd love to hear from you.
+          We&apos;d love to hear from you.
         </h3>
 
         <p className="mt-3 max-w-sm text-sm leading-7 text-[#81776D]">

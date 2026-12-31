@@ -2,8 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Eye, Lock, MapPin, Search } from "lucide-react";
-import { useWarehouse } from "@/components/dashboards/warehouse-manager/WarehouseContext";
+import { Eye, Search } from "lucide-react";
 import {
   PageHeader,
   StatusBadge,
@@ -12,7 +11,7 @@ import {
 import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
 import { useOrganization } from "@/hooks/use-organization";
 
-const LIVE_WAREHOUSE_PAGE_SIZE = 7;
+const LIVE_WAREHOUSE_PAGE_SIZE = 100;
 
 interface LiveWarehouse {
   id: string;
@@ -36,42 +35,32 @@ export default function WarehouseListingPage() {
       ? `/api/v1/warehouses?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_WAREHOUSE_PAGE_SIZE}`
       : null,
   );
-  const { warehouses, locations, balances } = useWarehouse();
+  const liveBalances = useLiveApiQuery<{ items: Array<{ warehouseId: string; quantity: string }> }>(
+    organization.organizationId
+      ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100`
+      : null,
+  );
 
   const [tab, setTab] = useState<"warehouses" | "locations">("warehouses");
   const [search, setSearch] = useState("");
-  const [warehouseFilter, setWarehouseFilter] = useState("all");
 
+  const warehouses = useMemo(() => liveWarehouses.data?.items ?? [], [liveWarehouses.data?.items]);
   const filteredWarehouses = useMemo(() => {
     const q = search.trim().toLowerCase();
     return warehouses.filter(
       (w) =>
         !q ||
         w.name.toLowerCase().includes(q) ||
-        w.code.toLowerCase().includes(q) ||
-        w.contactPerson.toLowerCase().includes(q)
+        w.code.toLowerCase().includes(q)
     );
   }, [warehouses, search]);
-
-  const filteredLocations = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return locations.filter((l) => {
-      const matchesSearch =
-        !q ||
-        l.code.toLowerCase().includes(q) ||
-        l.zone.toLowerCase().includes(q);
-      const matchesWh =
-        warehouseFilter === "all" || l.warehouseId === warehouseFilter;
-      return matchesSearch && matchesWh;
-    });
-  }, [locations, search, warehouseFilter]);
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Warehouses & Storage Locations"
-        description="View assigned warehouses, operational contacts, and read-only bin locations."
-        badge={`${warehouses.length} Assigned Hubs`}
+        description="View organization warehouses and current stock totals."
+        badge={`${liveWarehouses.data?.total ?? 0} Warehouses`}
       />
 
       <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
@@ -99,6 +88,7 @@ export default function WarehouseListingPage() {
           }}
           emptyMessage="No live warehouses found for this organization."
         />
+        <div className="mt-2"><LiveDataStatusStrip label="warehouse inventory totals" loading={organization.loading || liveBalances.loading} error={organization.error || liveBalances.error} empty={!organization.loading && !liveBalances.loading && !organization.error && !liveBalances.error && (liveBalances.data?.items.length ?? 0) === 0} onRefresh={liveBalances.refetch} emptyMessage="No inventory balances are recorded yet." /></div>
         {!organization.loading &&
         !liveWarehouses.loading &&
         !organization.error &&
@@ -125,6 +115,8 @@ export default function WarehouseListingPage() {
         ) : null}
       </section>
 
+      <LiveDataStatusStrip label="warehouses" loading={organization.loading || liveWarehouses.loading} error={organization.error || liveWarehouses.error} empty={!organization.loading && !liveWarehouses.loading && !organization.error && !liveWarehouses.error && warehouses.length === 0} organizationName={organization.organization?.name} onRefresh={() => { organization.refetch(); liveWarehouses.refetch(); liveBalances.refetch(); }} emptyMessage="No warehouses are configured for this organization." />
+
       <div className="flex flex-wrap items-center gap-2 border-b border-[#D5CEA3] pb-3">
         <button
           type="button"
@@ -146,7 +138,7 @@ export default function WarehouseListingPage() {
               : "border border-[#D5CEA3] bg-white text-[#1A120B]"
           }`}
         >
-          Storage Locations & Bins ({locations.length})
+          Storage Locations & Bins (Unavailable)
         </button>
       </div>
 
@@ -159,29 +151,10 @@ export default function WarehouseListingPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                tab === "warehouses"
-                  ? "Search by warehouse name, code, or contact..."
-                  : "Search by location code or zone..."
-              }
+          placeholder="Search by warehouse name or code..."
               className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
             />
           </div>
-          {tab === "locations" ? (
-            <select
-              aria-label="Filter by warehouse"
-              value={warehouseFilter}
-              onChange={(e) => setWarehouseFilter(e.target.value)}
-              className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
-            >
-              <option value="all">All Warehouses</option>
-              {warehouses.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.name}
-                </option>
-              ))}
-            </select>
-          ) : null}
         </div>
       </div>
 
@@ -192,21 +165,16 @@ export default function WarehouseListingPage() {
               <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">Warehouse</th>
-                  <th className="px-4 py-3.5 font-medium">Contact</th>
                   <th className="px-4 py-3.5 font-medium">Products</th>
                   <th className="px-4 py-3.5 font-medium">Stock Units</th>
-                  <th className="px-4 py-3.5 font-medium">Locations</th>
                   <th className="px-4 py-3.5 font-medium">Status</th>
                   <th className="px-5 py-3.5 text-right font-medium">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredWarehouses.map((w) => {
-                  const whBal = balances.filter((b) => b.warehouseId === w.id);
-                  const totalUnits = whBal.reduce((s, b) => s + b.onHandQty, 0);
-                  const locCount = locations.filter(
-                    (l) => l.warehouseId === w.id
-                  ).length;
+                  const whBal = (liveBalances.data?.items ?? []).filter((b) => b.warehouseId === w.id);
+                  const totalUnits = whBal.reduce((sum, balance) => sum + Number(balance.quantity), 0);
 
                   return (
                     <tr key={w.id} className="hover:bg-[#FAF8F2]">
@@ -217,13 +185,7 @@ export default function WarehouseListingPage() {
                         >
                           {w.name} ({w.code})
                         </Link>
-                        <p className="text-[11px] text-slate-500">{w.address}</p>
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <p className="font-medium text-[#1A120B]">
-                          {w.contactPerson}
-                        </p>
-                        <p className="text-[11px] text-slate-500">{w.email}</p>
+                        <p className="text-[11px] text-slate-500">Organization warehouse record</p>
                       </td>
                       <td className="px-4 py-3.5 font-medium text-[#1A120B]">
                         {whBal.length}
@@ -231,9 +193,8 @@ export default function WarehouseListingPage() {
                       <td className="px-4 py-3.5 font-semibold text-[#1A120B]">
                         {formatNumber(totalUnits)}
                       </td>
-                      <td className="px-4 py-3.5 text-slate-600">{locCount}</td>
                       <td className="px-4 py-3.5">
-                        <StatusBadge status="active" label={w.status} />
+                        <StatusBadge status={w.isActive ? "active" : "suspended"} label={w.isActive ? "Active" : "Inactive"} />
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <Link
@@ -252,63 +213,8 @@ export default function WarehouseListingPage() {
           </div>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-3 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#1A120B]">
-              <MapPin className="h-3.5 w-3.5 text-[#3C2A21]" />
-              Storage Locations & Bins
-            </span>
-            <span className="inline-flex items-center gap-1 text-slate-500">
-              <Lock className="h-3.5 w-3.5 text-[#3C2A21]" />
-              Read-Only Configuration
-            </span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Location Code</th>
-                  <th className="px-3 py-3 font-medium">Warehouse</th>
-                  <th className="px-3 py-3 font-medium">Zone</th>
-                  <th className="px-3 py-3 font-medium">Aisle / Rack / Shelf / Bin</th>
-                  <th className="px-3 py-3 font-medium">Occupancy / Cap.</th>
-                  <th className="px-4 py-3 font-medium">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#D5CEA3]/70">
-                {filteredLocations.map((loc) => {
-                  const wh = warehouses.find((w) => w.id === loc.warehouseId);
-                  return (
-                    <tr key={loc.id} className="hover:bg-[#FAF8F2]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
-                        {loc.code}
-                      </td>
-                      <td className="px-3 py-3 text-slate-700">{wh?.name}</td>
-                      <td className="px-3 py-3 text-slate-600">{loc.zone}</td>
-                      <td className="px-3 py-3 font-mono text-slate-600">
-                        {loc.aisle} / {loc.rack} / {loc.shelf} / {loc.bin}
-                      </td>
-                      <td className="px-3 py-3 font-medium text-[#1A120B]">
-                        {loc.occupancy} / {loc.capacity}
-                      </td>
-                      <td className="px-4 py-3">
-                        <StatusBadge
-                          status={
-                            loc.status === "Available"
-                              ? "active"
-                              : loc.status === "Near Full"
-                              ? "warning"
-                              : "suspended"
-                          }
-                          label={loc.status}
-                        />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="status">
+          Storage locations, bins, capacity, and occupancy are unavailable because the current backend has no organization-scoped storage-location endpoint.
         </div>
       )}
     </div>

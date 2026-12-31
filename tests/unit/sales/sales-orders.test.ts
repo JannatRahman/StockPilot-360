@@ -12,6 +12,7 @@ import {
   getSalesOrderWithRepo,
   listSalesOrdersWithRepo,
   updateSalesOrderWithRunner,
+  formatSalesOrderItemDto,
 } from "../../../src/server/modules/sales/sales.service.ts";
 import type {
   SalesOrderRecord,
@@ -429,6 +430,23 @@ test("audit failure rolls back order creation in the transaction runner", async 
   await assert.rejects(() => createOrder(runner), /audit unavailable/);
   assert.equal(getState().orders.size, 0);
   assert.equal(getState().audits.length, 0);
+});
+
+test("sales order item DTO exposes persisted picked quantity for fulfillment screens", () => {
+  const item = formatSalesOrderItemDto({
+    id: "item-1",
+    organizationId: "org-1",
+    salesOrderId: "order-1",
+    productId: "product-1",
+    reservationId: null,
+    quantity: new Decimal("8"),
+    unitPrice: new Decimal("2.50"),
+    pickedQty: new Decimal("3"),
+    createdAt: new Date("2026-01-01T00:00:00.000Z"),
+    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+  });
+  assert.equal(item.quantity, "8.0000");
+  assert.equal(item.pickedQty, "3.0000");
 });
 
 test("sales order list and details remain organization-scoped and searchable", async () => {

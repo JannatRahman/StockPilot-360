@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Eye, FileText, Plus, Search, Trash2 } from "lucide-react";
 import { useProcurement } from "@/components/dashboards/procurement-officer/ProcurementContext";
 import {
@@ -28,15 +28,13 @@ const LIVE_PO_PAGE_SIZE = 7;
 
 interface LivePurchaseOrder {
   id: string;
-  poNumber: string;
+  orderNumber: string;
   status: string;
-  currencyCode: string;
-  orderDate: string;
-  expectedDate: string | null;
+  expectedAt: string | null;
+  note: string | null;
   supplier: { name: string; code: string };
-  warehouse: { name: string; code: string };
-  itemCount: number;
-  items: Array<{ id: string; productId: string; productName: string; productSku: string; orderedQty: string; receivedQty: string; unitPrice: string; taxRate: string }>;
+  warehouse: { name: string; code: string } | null;
+  items: Array<{ id: string; productId: string; product?: { name: string; sku: string }; orderedQuantity: string; receivedQuantity: string; unitCost: string }>;
 }
 
 interface LivePurchaseOrdersResponse {
@@ -62,7 +60,7 @@ const LIVE_PO_ACTION_STATUS: Record<LivePurchaseOrderAction, string> = {
 };
 
 interface LiveSupplierOptionsResponse {
-  items: Array<{ id: string; name: string; code: string; status: string }>;
+  items: Array<{ id: string; name: string; code: string; isActive: boolean }>;
   total: number;
 }
 
@@ -85,6 +83,12 @@ interface PoLineDraft {
 
 export default function PurchaseOrdersPage() {
   const organization = useOrganization();
+  const currentOrganizationIdRef = useRef(organization.organizationId);
+  const organizationGenerationRef = useRef(0);
+  useEffect(() => {
+    currentOrganizationIdRef.current = organization.organizationId;
+    organizationGenerationRef.current += 1;
+  }, [organization.organizationId]);
   const [createOpen, setCreateOpen] = useState(false);
   const [livePoPagination, setLivePoPagination] = useState<{ orgId: string | null; page: number }>({
     orgId: null,
@@ -99,7 +103,7 @@ export default function PurchaseOrdersPage() {
   );
   const liveSuppliers = useLiveApiQuery<LiveSupplierOptionsResponse>(
     createOpen && organization.organizationId
-      ? `/api/v1/suppliers?organizationId=${encodeURIComponent(organization.organizationId)}&status=ACTIVE&page=1&pageSize=100`
+      ? `/api/v1/suppliers?organizationId=${encodeURIComponent(organization.organizationId)}&isActive=true&page=1&pageSize=100`
       : null,
   );
   const liveWarehouses = useLiveApiQuery<LiveWarehouseOptionsResponse>(
@@ -128,10 +132,12 @@ export default function PurchaseOrdersPage() {
   const [liveCancelTarget, setLiveCancelTarget] = useState<LivePurchaseOrder | null>(null);
   const [decisionTarget, setDecisionTarget] = useState<LivePurchaseOrder | null>(null);
   const [decisionReason, setDecisionReason] = useState("");
-  const [transitioningPoId, setTransitioningPoId] = useState<string | null>(null);
+  const [transitioningPo, setTransitioningPo] = useState<{ id: string; organizationId: string; generation: number } | null>(null);
+  const transitioningPoId = transitioningPo?.organizationId === organization.organizationId ? transitioningPo.id : null;
   const [poNumber, setPoNumber] = useState("");
   const [createError, setCreateError] = useState<string | null>(null);
-  const [creating, setCreating] = useState(false);
+  const [creatingScope, setCreatingScope] = useState<{ organizationId: string; generation: number } | null>(null);
+  const creating = creatingScope?.organizationId === organization.organizationId;
   const [actionNotice, setActionNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
   const roleKeys = organization.organization?.roleKeys ?? [];
@@ -268,10 +274,6 @@ export default function PurchaseOrdersPage() {
       setCreateError("Enter a purchase order number.");
       return;
     }
-    if (!organization.organization?.baseCurrencyCode) {
-      setCreateError("This organization has no base currency, and the purchase order API requires a currency code.");
-      return;
-    }
     if (requisitionId) {
       setCreateError("The persistent purchase order API does not support linking a requisition yet. Clear the requisition selection to save this draft.");
       return;
@@ -298,37 +300,38 @@ export default function PurchaseOrdersPage() {
       return;
     }
 
-    setCreating(true);
+    const requestOrganizationId = organization.organizationId;
+    const requestGeneration = organizationGenerationRef.current;
+    setCreatingScope({ organizationId: requestOrganizationId, generation: requestGeneration });
     try {
-      const created = await apiRequest<{ purchaseOrder: { id: string; poNumber: string; status: string } }>("/api/v1/purchase-orders", {
+      const created = await apiRequest<{ purchaseOrder: { id: string; orderNumber: string; status: string } }>("/api/v1/purchase-orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId },
         body: JSON.stringify({
-          organizationId: organization.organizationId,
-          poNumber: poNumber.trim(),
+          organizationId: requestOrganizationId,
+          orderNumber: poNumber.trim(),
           supplierId: selectedSupplierId,
           warehouseId: selectedWarehouseId,
-          currencyCode: organization.organization.baseCurrencyCode,
-          orderDate: new Date().toISOString().slice(0, 10),
-          expectedDate: expectedDeliveryDate || null,
-          notes: notes.trim() || null,
+          expectedAt: expectedDeliveryDate || null,
+          note: notes.trim() || null,
           items: lines.map((line) => ({
             productId: resolveLineProductId(line.productId),
-            orderedQty: Number(line.orderedQty).toFixed(4),
-            unitPrice: (Number(line.unitCostCents) / 100).toFixed(2),
+            orderedQuantity: Number(line.orderedQty).toFixed(4),
+            unitCost: (Number(line.unitCostCents) / 100).toFixed(4),
           })),
         }),
       });
+      if (currentOrganizationIdRef.current !== requestOrganizationId || organizationGenerationRef.current !== requestGeneration) return;
 
       if (submitForApproval) {
         try {
           const submitted = await apiRequest<{
-            purchaseOrder: { id: string; poNumber: string; status: string };
+            purchaseOrder: { id: string; orderNumber: string; status: string };
           }>("/api/v1/purchase-orders", {
             method: "PATCH",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId },
             body: JSON.stringify({
-              organizationId: organization.organizationId,
+              organizationId: requestOrganizationId,
               purchaseOrderId: created.purchaseOrder.id,
               action: "SUBMIT_FOR_APPROVAL",
             }),
@@ -336,31 +339,34 @@ export default function PurchaseOrdersPage() {
           if (submitted.purchaseOrder.status !== LIVE_PO_ACTION_STATUS.SUBMIT_FOR_APPROVAL) {
             throw new Error("The backend did not confirm submission for approval.");
           }
+          if (currentOrganizationIdRef.current !== requestOrganizationId || organizationGenerationRef.current !== requestGeneration) return;
           setActionNotice({
             tone: "success",
-            text: `Purchase order ${submitted.purchaseOrder.poNumber} was submitted for approval.`,
+            text: `Purchase order ${submitted.purchaseOrder.orderNumber} was submitted for approval.`,
           });
         } catch (error) {
+          if (currentOrganizationIdRef.current !== requestOrganizationId || organizationGenerationRef.current !== requestGeneration) return;
           setActionNotice({
             tone: "error",
-            text: `Purchase order ${created.purchaseOrder.poNumber} was saved as a persistent draft, but approval submission failed: ${error instanceof Error ? error.message : "request failed"}`,
+            text: `Purchase order ${created.purchaseOrder.orderNumber} was saved as a persistent draft, but approval submission failed: ${error instanceof Error ? error.message : "request failed"}`,
           });
         }
       } else {
         setActionNotice({
           tone: "success",
-          text: `Purchase order ${created.purchaseOrder.poNumber} was saved as a persistent draft. Payment terms are not stored by the current API.`,
+          text: `Purchase order ${created.purchaseOrder.orderNumber} was saved as a persistent draft. Payment terms are not stored by the current API.`,
         });
       }
-      livePurchaseOrders.refetch();
+      if (currentOrganizationIdRef.current !== requestOrganizationId || organizationGenerationRef.current !== requestGeneration) return;
+      if (organization.organizationId === requestOrganizationId) livePurchaseOrders.refetch();
       setCreateOpen(false);
       setPoNumber("");
       setNotes("");
       setRequisitionId("");
     } catch (error) {
-      setCreateError(error instanceof Error ? error.message : "Unable to save the purchase order.");
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setCreateError(error instanceof Error ? error.message : "Unable to save the purchase order.");
     } finally {
-      setCreating(false);
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setCreatingScope(null);
     }
   };
 
@@ -369,7 +375,9 @@ export default function PurchaseOrdersPage() {
     action: LivePurchaseOrderAction,
     reason?: string,
   ) => {
-    if (!organization.organizationId) {
+    const requestOrganizationId = organization.organizationId;
+    const requestGeneration = organizationGenerationRef.current;
+    if (!requestOrganizationId) {
       setActionNotice({ tone: "error", text: "Select an active organization before changing a purchase order." });
       return;
     }
@@ -377,16 +385,16 @@ export default function PurchaseOrdersPage() {
     setLiveCancelTarget(null);
     setDecisionTarget(null);
     setDecisionReason("");
-    setTransitioningPoId(purchaseOrder.id);
+    setTransitioningPo({ id: purchaseOrder.id, organizationId: requestOrganizationId, generation: requestGeneration });
     setActionNotice(null);
     try {
       const result = await apiRequest<{
-        purchaseOrder: { id: string; poNumber: string; status: string };
+        purchaseOrder: { id: string; orderNumber: string; status: string };
       }>("/api/v1/purchase-orders", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId },
         body: JSON.stringify({
-          organizationId: organization.organizationId,
+          organizationId: requestOrganizationId,
           purchaseOrderId: purchaseOrder.id,
           action,
           ...(reason ? { reason } : {}),
@@ -395,18 +403,20 @@ export default function PurchaseOrdersPage() {
       if (result.purchaseOrder.id !== purchaseOrder.id || result.purchaseOrder.status !== LIVE_PO_ACTION_STATUS[action]) {
         throw new Error("The backend response did not confirm the requested purchase-order status.");
       }
+      if (currentOrganizationIdRef.current !== requestOrganizationId || organizationGenerationRef.current !== requestGeneration) return;
       setActionNotice({
         tone: "success",
-        text: `${result.purchaseOrder.poNumber} is now ${result.purchaseOrder.status.replaceAll("_", " ")}.`,
+          text: `${result.purchaseOrder.orderNumber} is now ${result.purchaseOrder.status.replaceAll("_", " ")}.`,
       });
       livePurchaseOrders.refetch();
     } catch (error) {
+      if (currentOrganizationIdRef.current !== requestOrganizationId || organizationGenerationRef.current !== requestGeneration) return;
       setActionNotice({
         tone: "error",
         text: error instanceof Error ? error.message : "Unable to update the purchase order.",
       });
     } finally {
-      setTransitioningPoId(null);
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setTransitioningPo(null);
     }
   };
 
@@ -506,9 +516,9 @@ export default function PurchaseOrdersPage() {
             {livePurchaseOrders.data.items.map((po) => (
               <article key={po.id} className="rounded-lg border border-[#D5CEA3]/70 p-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold text-[#1A120B]">{po.poNumber}</h3>
+                  <h3 className="font-semibold text-[#1A120B]">{po.orderNumber}</h3>
                   <div className="flex flex-wrap items-center justify-end gap-2">
-                    <span className="text-slate-600">{po.status.replaceAll("_", " ")} · Ordered {po.orderDate} · Expected {po.expectedDate ?? "—"}</span>
+                    <span className="text-slate-600">{po.status.replaceAll("_", " ")} · Expected {po.expectedAt ? new Date(po.expectedAt).toLocaleDateString() : "—"}</span>
                     {po.status === "DRAFT" && canWritePurchaseOrders ? (
                       <>
                         <button type="button" disabled={transitioningPoId === po.id} onClick={() => void handleLivePurchaseOrderAction(po, "SUBMIT_FOR_APPROVAL")} className="rounded-md border border-[#D5CEA3] px-2.5 py-1.5 font-semibold text-[#3C2A21] hover:bg-[#FAF8F2] disabled:opacity-50">Submit for approval</button>
@@ -532,11 +542,11 @@ export default function PurchaseOrdersPage() {
                     {transitioningPoId === po.id ? <span className="text-slate-500">Updating…</span> : null}
                   </div>
                 </div>
-                <p className="mt-1 text-slate-600">Supplier: {po.supplier.name} ({po.supplier.code}) · Warehouse: {po.warehouse.name} ({po.warehouse.code}) · Currency: {po.currencyCode} · {po.itemCount} items</p>
+                <p className="mt-1 text-slate-600">Supplier: {po.supplier.name} ({po.supplier.code}) · Warehouse: {po.warehouse ? `${po.warehouse.name} (${po.warehouse.code})` : "—"} · {po.items.length} items</p>
                 <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
                   {po.items.map((item) => (
                     <li key={item.id} className="py-1.5 text-slate-600">
-                      {item.productName} ({item.productSku}) · Ordered {item.orderedQty} · Received {item.receivedQty} · Unit price {item.unitPrice} · Tax rate {item.taxRate}
+                      {item.product?.name ?? item.productId} ({item.product?.sku ?? "SKU unavailable"}) · Ordered {item.orderedQuantity} · Received {item.receivedQuantity} · Unit cost {item.unitCost}
                     </li>
                   ))}
                 </ul>
@@ -1080,7 +1090,7 @@ export default function PurchaseOrdersPage() {
       <ConfirmDialog
         open={Boolean(liveCancelTarget)}
         title="Cancel Purchase Order"
-        description={liveCancelTarget ? `Cancel persistent purchase order ${liveCancelTarget.poNumber}? This transition is limited to draft or submitted orders and will be recorded in the organization audit log.` : ""}
+        description={liveCancelTarget ? `Cancel persistent purchase order ${liveCancelTarget.orderNumber}? This transition will be recorded in the organization audit log.` : ""}
         confirmLabel="Cancel PO"
         confirmTone="danger"
         onConfirm={() => {
@@ -1092,7 +1102,7 @@ export default function PurchaseOrdersPage() {
       {decisionTarget ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
           <section role="dialog" aria-modal="true" aria-labelledby="reject-po-title" className="w-full max-w-md rounded-2xl border border-[#D5CEA3] bg-white p-5 shadow-xl">
-            <h2 id="reject-po-title" className="text-base font-semibold text-[#1A120B]">Reject {decisionTarget.poNumber}</h2>
+            <h2 id="reject-po-title" className="text-base font-semibold text-[#1A120B]">Reject {decisionTarget.orderNumber}</h2>
             <p className="mt-1 text-xs text-slate-600">A rejection returns the order to DRAFT for revision. The reason, actor, and timestamp are saved in the persistent audit log.</p>
             <label className="mt-4 block text-xs font-semibold text-[#1A120B]">
               Rejection reason

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Eye, PackageCheck, Plus, Search } from "lucide-react";
 import { useProcurement } from "@/components/dashboards/procurement-officer/ProcurementContext";
-import { ConfirmDialog, EmptyState, KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
+import { EmptyState, KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
 import { computePoOutstandingQty, isPoOverdue } from "@/lib/procurement-officer/calculations";
 import type {
   DiscrepancyResolutionStatus,
@@ -23,20 +23,16 @@ const LIVE_GRN_PAGE_SIZE = 7;
 interface LiveGrn {
   id: string;
   grnNumber: string;
-  status: string;
-  receivedDate: string;
-  supplier: { name: string; code: string };
-  warehouse: { name: string; code: string };
-  purchaseOrder: { poNumber: string } | null;
-  itemCount: number;
+  receivedAt: string;
+  purchaseOrderId: string;
+  purchaseOrder?: { orderNumber: string; status: string };
+  warehouse?: { name: string; code: string };
+  note: string | null;
   items: Array<{
     id: string;
-    productName: string;
-    productSku: string;
-    receivedQty: string;
-    invoicedQty: string;
-    estimatedUnitCost: string;
-    currencyCode: string;
+    productId: string;
+    product?: { name: string; sku: string };
+    receivedQuantity: string;
   }>;
 }
 
@@ -49,19 +45,18 @@ interface LiveGrnResponse {
 
 interface LivePurchaseOrder {
   id: string;
-  poNumber: string;
+  orderNumber: string;
   status: string;
-  currencyCode: string;
+  expectedAt: string | null;
   supplier: { id: string; name: string; code: string };
-  warehouse: { id: string; name: string; code: string };
+  warehouse: { id: string; name: string; code: string } | null;
   items: Array<{
     id: string;
     productId: string;
-    productName: string;
-    productSku: string;
-    orderedQty: string;
-    receivedQty: string;
-    unitPrice: string;
+    product?: { name: string; sku: string };
+    orderedQuantity: string;
+    receivedQuantity: string;
+    unitCost: string;
   }>;
 }
 
@@ -80,7 +75,6 @@ interface ReceiptDraftLine {
   orderedQty: string;
   alreadyReceivedQty: string;
   receivedQty: string;
-  estimatedUnitCost: string;
 }
 
 const RECEIVING_PO_STATUSES = new Set(["APPROVED", "SENT_TO_SUPPLIER", "PARTIALLY_RECEIVED"]);
@@ -88,17 +82,20 @@ const RECEIVING_REFERENCE_PAGE_SIZE = 100;
 
 export default function GoodsReceivedMonitoringPage() {
   const organization = useOrganization();
+  const currentOrganizationIdRef = useRef(organization.organizationId);
+  const organizationGenerationRef = useRef(0);
+  useEffect(() => {
+    currentOrganizationIdRef.current = organization.organizationId;
+    organizationGenerationRef.current += 1;
+  }, [organization.organizationId]);
   const [createOpen, setCreateOpen] = useState(false);
   const [selectedPurchaseOrderId, setSelectedPurchaseOrderId] = useState("");
   const [grnNumber, setGrnNumber] = useState("");
   const [receivedDate, setReceivedDate] = useState(new Date().toISOString().slice(0, 10));
   const [receiptNotes, setReceiptNotes] = useState("");
-  const [receiptLineEdits, setReceiptLineEdits] = useState<
-    Record<string, { receivedQty: string; estimatedUnitCost: string }>
-  >({});
-  const [savingDraft, setSavingDraft] = useState(false);
-  const [postingId, setPostingId] = useState<string | null>(null);
-  const [postTarget, setPostTarget] = useState<LiveGrn | null>(null);
+  const [receiptLineEdits, setReceiptLineEdits] = useState<Record<string, { receivedQty: string }>>({});
+  const [savingScope, setSavingScope] = useState<{ organizationId: string; generation: number } | null>(null);
+  const savingDraft = savingScope?.organizationId === organization.organizationId;
   const [workflowError, setWorkflowError] = useState<string | null>(null);
   const [workflowNotice, setWorkflowNotice] = useState<string | null>(null);
   const liveGrns = useLiveApiQuery<LiveGrnResponse>(
@@ -131,15 +128,15 @@ export default function GoodsReceivedMonitoringPage() {
   const roleKeys = organization.organization?.roleKeys ?? [];
   const isReadOnlyMember =
     roleKeys.length > 0 && roleKeys.every((key) => key === "VIEWER" || key === "AUDITOR");
-  const canWriteInventoryCost =
+  const canReceiveGoods =
     !isReadOnlyMember &&
-    (organization.organization?.permissions.includes("INVENTORY_COST_WRITE") ?? false);
+    (organization.organization?.permissions.includes("PROCUREMENT_RECEIVE") ?? false);
   const eligiblePurchaseOrders = useMemo(
     () =>
       (livePurchaseOrders.data?.items ?? []).filter(
         (po) =>
           RECEIVING_PO_STATUSES.has(po.status) &&
-          po.items.some((item) => Number(item.orderedQty) > Number(item.receivedQty)),
+          po.items.some((item) => Number(item.orderedQuantity) > Number(item.receivedQuantity)),
       ),
     [livePurchaseOrders.data],
   );
@@ -156,18 +153,17 @@ export default function GoodsReceivedMonitoringPage() {
   const receiptLines = useMemo<ReceiptDraftLine[]>(() => {
     if (!selectedPurchaseOrder) return [];
     return selectedPurchaseOrder.items
-      .filter((item) => Number(item.orderedQty) > Number(item.receivedQty))
+      .filter((item) => Number(item.orderedQuantity) > Number(item.receivedQuantity))
       .map((item) => {
         const edit = receiptLineEdits[item.id];
         return {
           poItemId: item.id,
           productId: item.productId,
-          productName: item.productName,
-          productSku: item.productSku,
-          orderedQty: item.orderedQty,
-          alreadyReceivedQty: item.receivedQty,
+          productName: item.product?.name ?? item.productId,
+          productSku: item.product?.sku ?? item.productId,
+          orderedQty: item.orderedQuantity,
+          alreadyReceivedQty: item.receivedQuantity,
           receivedQty: edit?.receivedQty ?? "0",
-          estimatedUnitCost: edit?.estimatedUnitCost ?? item.unitPrice,
         };
       });
   }, [selectedPurchaseOrder, receiptLineEdits]);
@@ -178,12 +174,14 @@ export default function GoodsReceivedMonitoringPage() {
   };
 
   const handleSaveGrnDraft = async () => {
+    const requestOrganizationId = organization.organizationId;
+    const requestGeneration = organizationGenerationRef.current;
     setWorkflowError(null);
-    if (!canWriteInventoryCost) {
-      setWorkflowError("Your active organization membership does not include INVENTORY_COST_WRITE.");
+    if (!canReceiveGoods) {
+      setWorkflowError("Your active organization membership does not include PROCUREMENT_RECEIVE.");
       return;
     }
-    if (!organization.organizationId || !selectedPurchaseOrder) {
+    if (!requestOrganizationId || !selectedPurchaseOrder?.warehouse) {
       setWorkflowError("Select an eligible persistent purchase order.");
       return;
     }
@@ -206,7 +204,6 @@ export default function GoodsReceivedMonitoringPage() {
       const ordered = Number(line.orderedQty);
       const alreadyReceived = Number(line.alreadyReceivedQty);
       const outstanding = ordered - alreadyReceived;
-      const estimatedCost = Number(line.estimatedUnitCost);
       if (
         !/^\d+(\.\d{1,4})?$/.test(line.receivedQty) ||
         !Number.isFinite(quantity) ||
@@ -216,93 +213,44 @@ export default function GoodsReceivedMonitoringPage() {
         setWorkflowError(`Received quantity for ${line.productSku} must be greater than zero and no more than the current outstanding PO quantity (${Math.max(0, outstanding)}).`);
         return;
       }
-      if (!/^\d+(\.\d{1,6})?$/.test(line.estimatedUnitCost) || !Number.isFinite(estimatedCost) || estimatedCost < 0) {
-        setWorkflowError(`Enter a valid non-negative estimated unit cost for ${line.productSku}.`);
-        return;
-      }
     }
 
-    setSavingDraft(true);
+    setSavingScope({ organizationId: requestOrganizationId, generation: requestGeneration });
     try {
       const result = await apiRequest<{
-        goodsReceivedNote: { id: string; grnNumber: string; status: string };
+        goodsReceivedNote: { id: string; grnNumber: string; organizationId: string; receivedAt: string };
       }>("/api/v1/goods-received-notes", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId },
         body: JSON.stringify({
-          organizationId: organization.organizationId,
+          organizationId: requestOrganizationId,
           grnNumber: grnNumber.trim(),
-          supplierId: selectedPurchaseOrder.supplier.id,
-          warehouseId: selectedPurchaseOrder.warehouse.id,
+          warehouseId: selectedPurchaseOrder.warehouse?.id,
           purchaseOrderId: selectedPurchaseOrder.id,
-          receivedDate,
-          notes: receiptNotes.trim() || null,
+          receivedAt: receivedDate,
+          note: receiptNotes.trim() || null,
           idempotencyKey: crypto.randomUUID(),
           items: submittedLines.map((line) => ({
-            productId: line.productId,
-            poItemId: line.poItemId,
-            receivedQty: Number(line.receivedQty).toFixed(4),
-            estimatedUnitCost: Number(line.estimatedUnitCost).toFixed(6),
-            currencyCode: selectedPurchaseOrder.currencyCode,
+            purchaseOrderItemId: line.poItemId,
+            receivedQuantity: Number(line.receivedQty).toFixed(4),
           })),
         }),
       });
 
-      if (result.goodsReceivedNote.status !== "DRAFT") {
-        throw new Error("The backend did not confirm that the GRN was saved as a draft.");
+      if (currentOrganizationIdRef.current !== requestOrganizationId || organizationGenerationRef.current !== requestGeneration) return;
+      if (result.goodsReceivedNote.organizationId !== requestOrganizationId) {
+        throw new Error("The backend returned a GRN outside the currently selected organization.");
       }
-      setWorkflowNotice(`GRN ${result.goodsReceivedNote.grnNumber} was saved as a persistent draft. It has not changed inventory yet.`);
+      setWorkflowNotice(`GRN ${result.goodsReceivedNote.grnNumber} was recorded. The backend updated inventory and purchase-order received quantities.`);
       setCreateOpen(false);
       setReceiptLineEdits({});
       setGrnNumber("");
       setReceiptNotes("");
-      invalidateLiveApiQueries(organization.organizationId);
+      invalidateLiveApiQueries(requestOrganizationId);
     } catch (error) {
-      setWorkflowError(error instanceof Error ? error.message : "Unable to save the GRN draft.");
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setWorkflowError(error instanceof Error ? error.message : "Unable to record the goods receipt.");
     } finally {
-      setSavingDraft(false);
-    }
-  };
-
-  const handlePostGrn = async () => {
-    const target = postTarget;
-    if (!target || !organization.organizationId || postingId) return;
-    setPostTarget(null);
-    if (!canWriteInventoryCost) {
-      setWorkflowError("Your active organization membership does not include INVENTORY_COST_WRITE.");
-      return;
-    }
-
-    setWorkflowError(null);
-    setPostingId(target.id);
-    try {
-      const result = await apiRequest<{
-        grn: { id: string; grnNumber: string; organizationId: string; status: string };
-        alreadyPosted: boolean;
-      }>(`/api/v1/inventory-costing/grn/${encodeURIComponent(target.id)}/post`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ organizationId: organization.organizationId }),
-      });
-
-      if (
-        result.grn.id !== target.id ||
-        result.grn.organizationId !== organization.organizationId ||
-        result.grn.status !== "POSTED"
-      ) {
-        throw new Error("The backend did not confirm this organization's GRN as posted.");
-      }
-
-      setWorkflowNotice(
-        result.alreadyPosted
-          ? `GRN ${result.grn.grnNumber} was already posted; the backend returned its existing result.`
-          : `GRN ${result.grn.grnNumber} was posted. Inventory and linked purchase-order quantities were updated by the backend.`,
-      );
-      invalidateLiveApiQueries(organization.organizationId);
-    } catch (error) {
-      setWorkflowError(error instanceof Error ? error.message : "Unable to post the GRN.");
-    } finally {
-      setPostingId(null);
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setSavingScope(null);
     }
   };
 
@@ -334,7 +282,7 @@ export default function GoodsReceivedMonitoringPage() {
     <div className="space-y-6">
       <PageHeader
         title="Receiving & GRN Monitoring"
-        description="Record supplier receipts, post confirmed drafts to inventory, and coordinate receiving discrepancies."
+        description="Record goods receipts against persistent purchase orders and review receipt history."
         badge="Goods Receiving"
         actions={
           <button
@@ -345,8 +293,8 @@ export default function GoodsReceivedMonitoringPage() {
               setReceiptLineEdits({});
               setCreateOpen(true);
             }}
-            disabled={!canWriteInventoryCost || organization.loading}
-            title={!canWriteInventoryCost ? "Requires INVENTORY_COST_WRITE permission" : undefined}
+            disabled={!canReceiveGoods || organization.loading}
+            title={!canReceiveGoods ? "Requires PROCUREMENT_RECEIVE permission" : undefined}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" />
@@ -408,32 +356,17 @@ export default function GoodsReceivedMonitoringPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-semibold text-[#1A120B]">{grn.grnNumber}</h3>
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-600">{grn.status} · Received {grn.receivedDate}</span>
-                    {grn.status === "DRAFT" ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setWorkflowError(null);
-                          setWorkflowNotice(null);
-                          setPostTarget(grn);
-                        }}
-                        disabled={!canWriteInventoryCost || postingId === grn.id}
-                        title={!canWriteInventoryCost ? "Requires INVENTORY_COST_WRITE permission" : undefined}
-                        className="rounded-md bg-[#3C2A21] px-2.5 py-1.5 font-semibold text-white hover:bg-[#1A120B] disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        {postingId === grn.id ? "Posting…" : "Post GRN"}
-                      </button>
-                    ) : null}
+                  <span className="text-slate-600">Received {new Date(grn.receivedAt).toLocaleDateString()}</span>
                   </div>
                 </div>
                 <p className="mt-1 text-slate-600">
-                  Supplier: {grn.supplier.name} ({grn.supplier.code}) · Warehouse: {grn.warehouse.name} ({grn.warehouse.code}) · PO: {grn.purchaseOrder?.poNumber ?? "—"}
+                  Warehouse: {grn.warehouse ? `${grn.warehouse.name} (${grn.warehouse.code})` : "—"} · PO: {grn.purchaseOrder?.orderNumber ?? grn.purchaseOrderId}
                 </p>
-                <p className="mt-2 font-medium text-slate-700">{grn.itemCount} items</p>
+                <p className="mt-2 font-medium text-slate-700">{grn.items.length} items</p>
                 <ul className="mt-1 divide-y divide-[#D5CEA3]/50">
                   {grn.items.map((item) => (
                     <li key={item.id} className="py-1.5 text-slate-600">
-                      {item.productName} ({item.productSku}) · Received {item.receivedQty} · Invoiced {item.invoicedQty} · Estimated cost {item.estimatedUnitCost} {item.currencyCode}
+                      {item.product?.name ?? item.productId} ({item.product?.sku ?? "SKU unavailable"}) · Received {item.receivedQuantity}
                     </li>
                   ))}
                 </ul>
@@ -442,6 +375,10 @@ export default function GoodsReceivedMonitoringPage() {
           </div>
         ) : null}
       </section>
+
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        The discrepancy coordination, expected-delivery table and related KPIs below use browser-only demo records. Persistent GRN history and receipt actions are shown above; backend finance posting and landed-cost features remain unavailable.
+      </div>
 
       {createOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/45 p-4">
@@ -454,7 +391,7 @@ export default function GoodsReceivedMonitoringPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="create-grn-title" className="text-base font-semibold text-[#1A120B]">Record Goods Received</h2>
-                <p className="mt-1 text-xs text-slate-600">Create a persistent draft from an approved purchase order. Inventory changes only after posting.</p>
+                <p className="mt-1 text-xs text-slate-600">Record a receipt against an approved purchase order. The backend updates inventory and received quantities immediately.</p>
               </div>
               <button type="button" onClick={closeCreateDialog} disabled={savingDraft} className="rounded-lg border border-[#D5CEA3] px-3 py-1.5 text-xs font-semibold text-slate-600 disabled:opacity-50">Close</button>
             </div>
@@ -465,9 +402,9 @@ export default function GoodsReceivedMonitoringPage() {
               </div>
             ) : null}
 
-            {!canWriteInventoryCost ? (
+            {!canReceiveGoods ? (
               <div role="alert" className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-                This organization membership does not include INVENTORY_COST_WRITE. Draft creation and posting are unavailable.
+                This organization membership does not include PROCUREMENT_RECEIVE. Receiving is unavailable.
               </div>
             ) : null}
 
@@ -491,13 +428,13 @@ export default function GoodsReceivedMonitoringPage() {
               </p>
             ) : null}
 
-            {selectedPurchaseOrder ? (
+            {selectedPurchaseOrder?.warehouse ? (
               <div className="mt-4 space-y-4">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="text-xs font-semibold text-[#1A120B]">
                     Purchase order
                     <select value={selectedPurchaseOrder.id} onChange={(event) => { setSelectedPurchaseOrderId(event.target.value); setReceiptLineEdits({}); }} className="mt-1 w-full rounded-lg border border-[#D5CEA3] bg-white px-3 py-2 text-xs font-normal">
-                      {eligiblePurchaseOrders.map((po) => <option key={po.id} value={po.id}>{po.poNumber} · {po.status}</option>)}
+                      {eligiblePurchaseOrders.map((po) => <option key={po.id} value={po.id}>{po.orderNumber} · {po.status}</option>)}
                     </select>
                   </label>
                   <label className="text-xs font-semibold text-[#1A120B]">
@@ -511,7 +448,7 @@ export default function GoodsReceivedMonitoringPage() {
                   <div className="rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] px-3 py-2 text-xs text-slate-700">
                     <div><span className="font-semibold">Supplier:</span> {selectedPurchaseOrder.supplier.name} ({selectedPurchaseOrder.supplier.code})</div>
                     <div className="mt-1"><span className="font-semibold">Warehouse:</span> {selectedPurchaseOrder.warehouse.name} ({selectedPurchaseOrder.warehouse.code})</div>
-                    <div className="mt-1"><span className="font-semibold">Currency:</span> {selectedPurchaseOrder.currencyCode}</div>
+                    <div className="mt-1"><span className="font-semibold">Order:</span> {selectedPurchaseOrder.orderNumber}</div>
                   </div>
                 </div>
 
@@ -528,7 +465,6 @@ export default function GoodsReceivedMonitoringPage() {
                         <th className="px-3 py-2 text-right">Ordered</th>
                         <th className="px-3 py-2 text-right">Previously received</th>
                         <th className="px-3 py-2">Receive now</th>
-                        <th className="px-3 py-2">Estimated unit cost ({selectedPurchaseOrder.currencyCode})</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -541,23 +477,20 @@ export default function GoodsReceivedMonitoringPage() {
                           <td className="px-3 py-2 text-right">{line.orderedQty}</td>
                           <td className="px-3 py-2 text-right">{line.alreadyReceivedQty}</td>
                           <td className="px-3 py-2">
-                            <input type="number" min="0" max={Math.max(0, Number(line.orderedQty) - Number(line.alreadyReceivedQty))} step="0.0001" value={line.receivedQty} onChange={(event) => setReceiptLineEdits((current) => ({ ...current, [line.poItemId]: { receivedQty: event.target.value, estimatedUnitCost: line.estimatedUnitCost } }))} className="w-28 rounded-md border border-[#D5CEA3] px-2 py-1.5" />
+                            <input type="number" min="0" max={Math.max(0, Number(line.orderedQty) - Number(line.alreadyReceivedQty))} step="0.0001" value={line.receivedQty} onChange={(event) => setReceiptLineEdits((current) => ({ ...current, [line.poItemId]: { receivedQty: event.target.value } }))} className="w-28 rounded-md border border-[#D5CEA3] px-2 py-1.5" />
                             <div className="mt-1 text-[10px] text-slate-500">Outstanding: {Math.max(0, Number(line.orderedQty) - Number(line.alreadyReceivedQty))}</div>
-                          </td>
-                          <td className="px-3 py-2">
-                            <input type="number" min="0" step="0.000001" value={line.estimatedUnitCost} onChange={(event) => setReceiptLineEdits((current) => ({ ...current, [line.poItemId]: { receivedQty: line.receivedQty, estimatedUnitCost: event.target.value } }))} className="w-36 rounded-md border border-[#D5CEA3] px-2 py-1.5" />
                           </td>
                         </tr>
                       ))}
-                      {receiptLines.length === 0 ? <tr><td colSpan={5} className="px-3 py-4 text-center text-slate-500">This purchase order has no outstanding item quantities.</td></tr> : null}
+                      {receiptLines.length === 0 ? <tr><td colSpan={4} className="px-3 py-4 text-center text-slate-500">This purchase order has no outstanding item quantities.</td></tr> : null}
                     </tbody>
                   </table>
                 </div>
 
                 <div className="flex flex-wrap justify-end gap-2">
                   <button type="button" onClick={closeCreateDialog} disabled={savingDraft} className="rounded-lg border border-[#D5CEA3] px-3.5 py-2 text-xs font-semibold text-slate-600 disabled:opacity-50">Cancel</button>
-                  <button type="button" onClick={() => void handleSaveGrnDraft()} disabled={savingDraft || !canWriteInventoryCost || !organization.organizationId || receiptOptionsLoading || Boolean(receiptOptionsError)} className="rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50">
-                    {savingDraft ? "Saving draft…" : "Save GRN Draft"}
+                  <button type="button" onClick={() => void handleSaveGrnDraft()} disabled={savingDraft || !canReceiveGoods || !organization.organizationId || receiptOptionsLoading || Boolean(receiptOptionsError)} className="rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50">
+                    {savingDraft ? "Recording receipt…" : "Record Goods Receipt"}
                   </button>
                 </div>
               </div>
@@ -857,14 +790,6 @@ export default function GoodsReceivedMonitoringPage() {
         </div>
       )}
 
-      <ConfirmDialog
-        open={Boolean(postTarget)}
-        title="Post Goods Received Note?"
-        description={`Post ${postTarget?.grnNumber ?? "this draft"} through the backend. Inventory and any linked purchase-order received quantities will be updated by the server.`}
-        confirmLabel="Post GRN"
-        onConfirm={() => void handlePostGrn()}
-        onClose={() => setPostTarget(null)}
-      />
     </div>
   );
 }

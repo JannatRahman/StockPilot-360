@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ADMIN_ORG_PLAN_LIMITS,
   INITIAL_ADMIN_ACTIVITIES,
@@ -20,6 +20,18 @@ import type {
   AdminOperationalSettings,
   AdminProfileState,
 } from "@/types/admin";
+import { useOrganization } from "@/hooks/use-organization";
+import {
+  assignOwnerMembershipRoles,
+  createOwnerInvitation,
+  listAllOwnerInvitations,
+  listAllOwnerMemberships,
+  listOwnerRoles,
+  removeOwnerMembership,
+  revokeOwnerInvitation,
+  updateOwnerMembershipStatus,
+} from "@/lib/owner-members-api";
+import type { OwnerInvitationView, OwnerMembershipView, OwnerRoleApiRecord } from "@/types/owner-api";
 
 export const ADMIN_ASSIGNABLE_ROLES: AdminAssignableRole[] = [
   "Inventory Manager",
@@ -40,6 +52,17 @@ interface AdminContextValue {
   settings: AdminOperationalSettings;
   profile: AdminProfileState;
   unreadCount: number;
+  apiMembers: OwnerMembershipView[];
+  apiInvitations: OwnerInvitationView[];
+  apiRoles: OwnerRoleApiRecord[];
+  apiLoading: boolean;
+  apiError: string | null;
+  reloadApiData: () => Promise<void>;
+  assignApiRole: (membershipId: string, roleId: string) => Promise<void>;
+  setApiMemberStatus: (membershipId: string, status: "ACTIVE" | "SUSPENDED") => Promise<void>;
+  removeApiMember: (membershipId: string) => Promise<void>;
+  createApiInvitation: (email: string, roleId: string) => Promise<void>;
+  revokeApiInvitation: (invitationId: string) => Promise<void>;
   assignOperationalRole: (
     memberId: string,
     role: AdminAssignableRole
@@ -84,6 +107,22 @@ function isProtectedRole(role: AdminMemberRecord["role"]): boolean {
 }
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
+  const activeOrganization = useOrganization();
+  const organizationId = activeOrganization.organizationId;
+  const scope = useMemo(() => ({ id: organizationId }), [organizationId]);
+  const currentScopeRef = useRef<typeof scope | null>(null);
+  useLayoutEffect(() => {
+    currentScopeRef.current = scope;
+    return () => { if (currentScopeRef.current === scope) currentScopeRef.current = null; };
+  }, [scope]);
+  const currentScope = useCallback((id: string | null, requestScope: typeof scope) => currentScopeRef.current === requestScope && requestScope.id === id, []);
+  const [apiMembers, setApiMembers] = useState<OwnerMembershipView[]>([]);
+  const [apiInvitations, setApiInvitations] = useState<OwnerInvitationView[]>([]);
+  const [apiRoles, setApiRoles] = useState<OwnerRoleApiRecord[]>([]);
+  const [apiDataOrganizationId, setApiDataOrganizationId] = useState<string | null>(null);
+  const [apiLoading, setApiLoading] = useState(true);
+  const [apiError, setApiError] = useState<string | null>(null);
+  const requestGeneration = useRef(0);
   const [members, setMembers] =
     useState<AdminMemberRecord[]>(INITIAL_ADMIN_MEMBERS);
   const [invitations, setInvitations] =
@@ -97,6 +136,82 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     useState<AdminOperationalSettings>(INITIAL_ADMIN_SETTINGS);
   const [profile, setProfile] =
     useState<AdminProfileState>(INITIAL_ADMIN_PROFILE);
+
+  const reloadApiData = useCallback(async () => {
+    const selectedId = organizationId;
+    const selectedScope = scope;
+    if (!selectedId || !currentScope(selectedId, selectedScope)) return;
+    const requestId = ++requestGeneration.current;
+    setApiLoading(true);
+    setApiError(null);
+    try {
+      const [nextMembers, nextInvitations, nextRoles] = await Promise.all([
+        listAllOwnerMemberships(selectedId),
+        listAllOwnerInvitations(selectedId),
+        listOwnerRoles(selectedId),
+      ]);
+      if (requestId !== requestGeneration.current || !currentScope(selectedId, selectedScope)) return;
+      setApiMembers(nextMembers);
+      setApiInvitations(nextInvitations);
+      setApiRoles(nextRoles);
+      setApiDataOrganizationId(selectedId);
+    } catch (error) {
+      if (requestId === requestGeneration.current && currentScope(selectedId, selectedScope)) {
+        setApiError(error instanceof Error ? error.message : "Unable to load organization administration data.");
+        setApiDataOrganizationId(selectedId);
+      }
+    } finally {
+      if (requestId === requestGeneration.current && currentScope(selectedId, selectedScope)) setApiLoading(false);
+    }
+  }, [currentScope, organizationId, scope]);
+
+  useEffect(() => {
+    requestGeneration.current += 1;
+    if (!organizationId) {
+      return;
+    }
+    startTransition(() => { void reloadApiData(); });
+    return () => { requestGeneration.current += 1; };
+  }, [activeOrganization.error, activeOrganization.loading, organizationId, reloadApiData]);
+
+  const assignApiRole = async (membershipId: string, roleId: string) => {
+    const selectedId = organizationId;
+    const selectedScope = scope;
+    if (!selectedId) throw new Error("Select an organization before assigning a role.");
+    const member = apiMembers.find((candidate) => candidate.id === membershipId);
+    if (!member) throw new Error("Membership is not available in the selected organization.");
+    const roleIds = member.roles.map((role) => role.id);
+    if (!roleIds.includes(roleId)) await assignOwnerMembershipRoles(selectedId, membershipId, [...roleIds, roleId]);
+    if (currentScope(selectedId, selectedScope)) await reloadApiData();
+  };
+  const setApiMemberStatus = async (membershipId: string, status: "ACTIVE" | "SUSPENDED") => {
+    const selectedId = organizationId;
+    const selectedScope = scope;
+    if (!selectedId) throw new Error("Select an organization before changing membership status.");
+    await updateOwnerMembershipStatus(selectedId, membershipId, status);
+    if (currentScope(selectedId, selectedScope)) await reloadApiData();
+  };
+  const removeApiMember = async (membershipId: string) => {
+    const selectedId = organizationId;
+    const selectedScope = scope;
+    if (!selectedId) throw new Error("Select an organization before removing a member.");
+    await removeOwnerMembership(selectedId, membershipId);
+    if (currentScope(selectedId, selectedScope)) await reloadApiData();
+  };
+  const createApiInvitation = async (email: string, roleId: string) => {
+    const selectedId = organizationId;
+    const selectedScope = scope;
+    if (!selectedId) throw new Error("Select an organization before creating an invitation.");
+    await createOwnerInvitation(selectedId, { email: email.trim(), roleId });
+    if (currentScope(selectedId, selectedScope)) await reloadApiData();
+  };
+  const revokeApiInvitation = async (invitationId: string) => {
+    const selectedId = organizationId;
+    const selectedScope = scope;
+    if (!selectedId) throw new Error("Select an organization before revoking an invitation.");
+    await revokeOwnerInvitation(selectedId, invitationId);
+    if (currentScope(selectedId, selectedScope)) await reloadApiData();
+  };
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
@@ -371,6 +486,17 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         settings,
         profile,
         unreadCount,
+        apiMembers: apiDataOrganizationId === organizationId ? apiMembers : [],
+        apiInvitations: apiDataOrganizationId === organizationId ? apiInvitations : [],
+        apiRoles: apiDataOrganizationId === organizationId ? apiRoles : [],
+        apiLoading: activeOrganization.loading || (!!organizationId && (apiLoading || apiDataOrganizationId !== organizationId)),
+        apiError: apiDataOrganizationId === organizationId ? apiError : null,
+        reloadApiData,
+        assignApiRole,
+        setApiMemberStatus,
+        removeApiMember,
+        createApiInvitation,
+        revokeApiInvitation,
         assignOperationalRole,
         updateMemberDepartment,
         toggleMemberStatus,

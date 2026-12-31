@@ -14,6 +14,7 @@ export interface SalesOrderItemRecord {
   reservationId: string | null;
   quantity: Decimal;
   unitPrice: Decimal;
+  pickedQty?: Decimal;
   createdAt: Date;
   updatedAt: Date;
   product?: { id: string; sku: string; name: string };

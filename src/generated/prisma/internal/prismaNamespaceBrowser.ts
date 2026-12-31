@@ -323,7 +323,8 @@ export const ProductScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   weightKg: 'weightKg',
-  volumeM3: 'volumeM3'
+  volumeM3: 'volumeM3',
+  reorderLevel: 'reorderLevel'
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]

@@ -139,8 +139,8 @@ export default function InventoryValuationPage() {
     <div className="space-y-6">
       <PageHeader
         title="Inventory Valuation"
-        description="Read-only stock valuation derived from chronological purchase cost layers (FIFO) and Weighted Average Cost (WAC)."
-        badge={`Active Method: ${valuationMethod}`}
+        description="Live FIFO inventory valuation is shown below. The legacy filter, chart, and valuation table use demo data."
+        badge="Live FIFO report + demo views"
       />
 
       <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">

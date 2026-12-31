@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "npm run test:vitest && npm run test:node",
+    "test:vitest": "vitest run",
+    "test:node": "node --experimental-strip-types --import ./tests/node-test-loader.mjs --test tests/unit/auth/auth.test.ts tests/unit/catalog/catalog.test.ts tests/unit/inventory/inventory-routes.test.ts tests/unit/inventory/inventory.test.ts tests/unit/inventory/low-stock.test.ts tests/unit/inventory/reservations.test.ts tests/unit/permissions/permissions.test.ts tests/unit/reports/inventory-reports.test.ts tests/unit/procurement/procurement.test.ts tests/unit/procurement/suppliers.test.ts tests/unit/sales/customers.test.ts tests/unit/sales/sales-orders.test.ts tests/integration/tenant-isolation/tenant-isolation.test.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.32",

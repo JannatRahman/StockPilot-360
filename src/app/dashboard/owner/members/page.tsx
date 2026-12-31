@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useOwner } from "@/components/dashboards/organization-owner/OwnerContext";
+import { useOrganization } from "@/hooks/use-organization";
 import {
   ConfirmDialog,
   EmptyState,
@@ -26,660 +27,183 @@ import {
   StatusBadge,
   formatDate,
 } from "@/components/dashboards/organization-owner/OwnerUi";
-import type { OrgAssignableRole, OrganizationMember } from "@/types/owner";
-
-const ASSIGNABLE_ROLES: Exclude<OrgAssignableRole, "Organization Owner">[] = [
-  "Organization Admin",
-  "Inventory Manager",
-  "Warehouse Manager",
-  "Procurement Officer",
-  "Sales Manager",
-  "Finance Officer",
-  "Viewer / Auditor",
-];
-
-const ALL_ORG_ROLES: OrgAssignableRole[] = [
-  "Organization Owner",
-  ...ASSIGNABLE_ROLES,
-];
+import type { OwnerMembershipApiStatus, OwnerMembershipView } from "@/types/owner-api";
 
 const PAGE_SIZE = 6;
 
 export default function OwnerMembersPage() {
+  const { organizationId } = useOrganization();
+  return <OwnerMembersContent key={organizationId ?? "no-organization"} />;
+}
+
+function OwnerMembersContent() {
   const {
-    members,
-    invitations,
+    apiMembers,
+    filteredApiMembers,
+    apiInvitations,
+    apiRoles,
+    apiMembersLoading,
+    apiInvitationsLoading,
+    apiRolesLoading,
+    apiMembersError,
+    apiInvitationsError,
+    apiActiveOwnersCount,
     currentPlan,
-    activeOwnersCount,
-    changeMemberRole,
-    toggleMemberStatus,
-    removeMember,
-    sendInvitation,
-    resendInvitation,
-    cancelInvitation,
+    searchApiMembers,
+    clearApiMemberFilter,
+    reloadApiWorkspace,
+    addApiMemberRole,
+    setApiMemberStatus,
+    removeApiMember,
+    createApiInvitation,
+    revokeApiInvitation,
   } = useOwner();
-
   const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("all");
   const [roleFilter, setRoleFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
-
-  const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
-  const [inviteRole, setInviteRole] =
-    useState<Exclude<OrgAssignableRole, "Organization Owner">>("Inventory Manager");
+  const [inviteRoleId, setInviteRoleId] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [detailMember, setDetailMember] = useState<OwnerMembershipView | null>(null);
+  const [confirmStatus, setConfirmStatus] = useState<{ member: OwnerMembershipView; status: OwnerMembershipApiStatus } | null>(null);
+  const [confirmRemove, setConfirmRemove] = useState<OwnerMembershipView | null>(null);
 
-  const [detailMember, setDetailMember] = useState<OrganizationMember | null>(null);
-  const [confirmToggle, setConfirmToggle] = useState<OrganizationMember | null>(null);
-  const [confirmRemove, setConfirmRemove] = useState<OrganizationMember | null>(null);
-  const [feedback, setFeedback] = useState<{
-    type: "success" | "error";
-    message: string;
-  } | null>(null);
-
+  const visibleMembers = filteredApiMembers ?? apiMembers;
   const pendingInvitations = useMemo(
-    () => invitations.filter((i) => i.status === "pending"),
-    [invitations]
+    () => apiInvitations.filter((item) => item.apiStatus === "PENDING"),
+    [apiInvitations],
   );
-
-  const userLimitReached =
-    members.length + pendingInvitations.length >= currentPlan.maxUsers;
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return members.filter((m) => {
-      const matchesSearch =
-        !q ||
-        m.name.toLowerCase().includes(q) ||
-        m.email.toLowerCase().includes(q);
-      const matchesRole = roleFilter === "all" || m.role === roleFilter;
-      const matchesStatus = statusFilter === "all" || m.status === statusFilter;
-      return matchesSearch && matchesRole && matchesStatus;
-    });
-  }, [members, search, roleFilter, statusFilter]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  // Suspended memberships continue to consume a seat, matching the previous
+  // inactive-member behavior. INVITED memberships are represented by pending
+  // invitation records here, so count those records once instead.
+  const seatUsage = apiMembers.filter((member) => member.apiStatus !== "INVITED").length + pendingInvitations.length;
+  const seatLimitReached = seatUsage >= currentPlan.maxUsers;
+  const filteredMembers = useMemo(
+    () => roleFilter === "all"
+      ? visibleMembers
+      : visibleMembers.filter((member) => member.roles.some((role) => role.id === roleFilter)),
+    [roleFilter, visibleMembers],
+  );
+  const totalPages = Math.max(1, Math.ceil(filteredMembers.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
-  const paginated = filtered.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE
-  );
+  const paginatedMembers = filteredMembers.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
-  const handleInviteSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = sendInvitation(inviteEmail, inviteRole);
-    if (!res.ok) {
-      setFeedback({ type: "error", message: res.error ?? "Unable to send invite." });
-      return;
+  const run = async (action: () => Promise<void>, successMessage: string) => {
+    setBusy(true);
+    try {
+      await action();
+      setFeedback({ type: "success", message: successMessage });
+    } catch (error) {
+      setFeedback({ type: "error", message: error instanceof Error ? error.message : "The request failed." });
+    } finally {
+      setBusy(false);
     }
-    setInviteEmail("");
-    setInviteOpen(false);
-    setFeedback({
-      type: "success",
-      message: `Invitation created for ${inviteEmail.trim()} (${inviteRole}).`,
-    });
   };
 
-  const handleRoleChange = (memberId: string, nextRole: OrgAssignableRole) => {
-    const res = changeMemberRole(memberId, nextRole);
-    if (!res.ok) {
-      setFeedback({ type: "error", message: res.error ?? "Role update blocked." });
-    } else {
-      setFeedback({ type: "success", message: "Member role updated." });
-    }
+  const applyFilters = (nextSearch = search, nextStatus = status) => {
+    setCurrentPage(1);
+    void searchApiMembers({
+      search: nextSearch.trim() || undefined,
+      status: nextStatus === "all" ? undefined : nextStatus === "active" ? "ACTIVE" : nextStatus === "invited" ? "INVITED" : "SUSPENDED",
+    });
   };
 
   const resetFilters = () => {
     setSearch("");
+    setStatus("all");
     setRoleFilter("all");
-    setStatusFilter("all");
     setCurrentPage(1);
+    clearApiMemberFilter();
+    void searchApiMembers({});
   };
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Organization Members"
-        description="Manage team members, role assignments, and pending workspace invitations."
-        badge={`${members.length} / ${currentPlan.maxUsers} Seats`}
-        actions={
+        description="Manage organization memberships, role assignments, and invitations."
+        badge={`${seatUsage} / ${currentPlan.maxUsers} Seats`}
+        actions={(
           <button
             type="button"
-            disabled={userLimitReached}
-            onClick={() => setInviteOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={busy || seatLimitReached || apiRolesLoading || apiRoles.length === 0}
+            onClick={() => document.getElementById("owner-invitation-form")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <UserPlus className="h-4 w-4" />
-            Invite Member
+            <UserPlus className="h-4 w-4" /> Invite Member
           </button>
-        }
+        )}
       />
+      <p className="text-[11px] text-slate-500">Seat usage is an informational plan estimate; the invitation endpoint does not enforce this limit.</p>
 
-      {feedback ? (
-        <div
-          role="status"
-          className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs font-medium ${
-            feedback.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-800"
-          }`}
-        >
-          <span className="flex items-center gap-2">
-            {feedback.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
-            ) : (
-              <AlertCircle className="h-4 w-4 shrink-0" />
-            )}
-            {feedback.message}
-          </span>
-          <button
-            type="button"
-            onClick={() => setFeedback(null)}
-            aria-label="Dismiss notice"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      ) : null}
-
-      {/* Overview KPIs */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard title="Total Members" value={members.length} icon={Users} />
-        <KpiCard
-          title="Active Members"
-          value={members.filter((m) => m.status === "active").length}
-          icon={UserCheck}
-        />
-        <KpiCard
-          title="Inactive Members"
-          value={members.filter((m) => m.status === "inactive").length}
-          icon={UserMinus}
-        />
-        <KpiCard
-          title="Pending Invitations"
-          value={pendingInvitations.length}
-          icon={Mail}
-        />
-      </section>
-
-      {/* Filters */}
-      <div className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4 shadow-xs">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setCurrentPage(1);
-              }}
-              placeholder="Search members by name or email..."
-              className="w-full rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] py-2 pl-9 pr-3 text-xs text-[var(--foreground)] placeholder:text-slate-400 focus:border-[var(--sp-primary)] focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <select
-            aria-label="Filter by role"
-            value={roleFilter}
-            onChange={(e) => {
-              setRoleFilter(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
-          >
-            <option value="all">All Roles</option>
-            {ALL_ORG_ROLES.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
-
-          <div className="flex items-center gap-2">
-            <select
-              aria-label="Filter by status"
-              value={statusFilter}
-              onChange={(e) => {
-                setStatusFilter(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="w-full rounded-lg border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
-            >
-              <option value="all">All Statuses</option>
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
-            </select>
-            <button
-              type="button"
-              onClick={resetFilters}
-              title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[var(--sp-border)] bg-white p-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Members Table */}
-      {paginated.length === 0 ? (
-        <EmptyState
-          title="No members found"
-          description="Try clearing your search or role filters."
-          action={
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white hover:bg-[#14533C]"
-            >
-              Reset Filters
-            </button>
-          }
-        />
-      ) : (
-        <div className="overflow-hidden rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] shadow-xs">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[var(--sp-border)] bg-[var(--sp-surface-muted)] text-slate-500">
-                <tr>
-                  <th className="px-5 py-3.5 font-medium">Member</th>
-                  <th className="px-4 py-3.5 font-medium">Assigned Role</th>
-                  <th className="px-4 py-3.5 font-medium">Status</th>
-                  <th className="px-4 py-3.5 font-medium">Joined</th>
-                  <th className="px-4 py-3.5 font-medium">Last Active</th>
-                  <th className="px-5 py-3.5 text-right font-medium">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--sp-border)]">
-                {paginated.map((member) => {
-                  const isLastActiveOwner =
-                    member.role === "Organization Owner" &&
-                    member.status === "active" &&
-                    activeOwnersCount <= 1;
-
-                  return (
-                    <tr key={member.id} className="hover:bg-[var(--sp-surface-muted)]">
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--sp-accent-soft)] text-xs font-semibold text-[var(--foreground)]">
-                            {member.avatarInitials}
-                          </span>
-                          <div>
-                            <p className="font-semibold text-[var(--foreground)]">
-                              {member.name}
-                            </p>
-                            <p className="text-[11px] text-slate-500">
-                              {member.email}
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <select
-                          aria-label={`Assign role for ${member.name}`}
-                          value={member.role}
-                          disabled={isLastActiveOwner}
-                          onChange={(e) =>
-                            handleRoleChange(
-                              member.id,
-                              e.target.value as OrgAssignableRole
-                            )
-                          }
-                          className="rounded-lg border border-[var(--sp-border)] bg-white px-2.5 py-1 text-xs font-medium text-[var(--foreground)] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
-                        >
-                          {ALL_ORG_ROLES.map((r) => (
-                            <option key={r} value={r}>
-                              {r}
-                            </option>
-                          ))}
-                        </select>
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <StatusBadge status={member.status} />
-                      </td>
-                      <td className="px-4 py-3.5 text-slate-500">
-                        {formatDate(member.joinedAt)}
-                      </td>
-                      <td className="px-4 py-3.5 text-slate-500">
-                        {formatDate(member.lastActiveAt)}
-                      </td>
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setDetailMember(member)}
-                            className="inline-flex items-center gap-1 rounded-md border border-[var(--sp-border)] bg-white px-2 py-1 text-[11px] font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
-                          >
-                            <Eye className="h-3 w-3" />
-                            View
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isLastActiveOwner}
-                            onClick={() => setConfirmToggle(member)}
-                            title={
-                              isLastActiveOwner
-                                ? "Last active Organization Owner is protected"
-                                : undefined
-                            }
-                            className="rounded-md border border-[var(--sp-border)] bg-white px-2 py-1 text-[11px] font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)] disabled:cursor-not-allowed disabled:opacity-40"
-                          >
-                            {member.status === "active"
-                              ? "Deactivate"
-                              : "Activate"}
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isLastActiveOwner}
-                            onClick={() => setConfirmRemove(member)}
-                            title={
-                              isLastActiveOwner
-                                ? "Cannot remove the last active Organization Owner"
-                                : "Remove member"
-                            }
-                            className="rounded-md border border-rose-200 bg-rose-50 p-1 text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-40"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <PaginationControls
-            currentPage={safePage}
-            totalPages={totalPages}
-            totalItems={filtered.length}
-            pageSize={PAGE_SIZE}
-            onPageChange={setCurrentPage}
-          />
+      {feedback && (
+        <div role="status" className={`flex items-center justify-between rounded-xl border px-4 py-3 text-xs ${feedback.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-rose-200 bg-rose-50 text-rose-800"}`}>
+          <span className="flex items-center gap-2">{feedback.type === "success" ? <CheckCircle2 className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}{feedback.message}</span>
+          <button type="button" onClick={() => setFeedback(null)} aria-label="Dismiss notice"><X className="h-3.5 w-3.5" /></button>
         </div>
       )}
 
-      {/* Pending Invitations */}
-      <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] shadow-xs">
-        <div className="flex items-center justify-between border-b border-[var(--sp-border)] px-5 py-4">
-          <div>
-            <h2 className="text-sm font-semibold text-[var(--foreground)]">
-              Invitations
-            </h2>
-            <p className="text-xs text-slate-500">
-              Track pending, accepted, or cancelled member invitations
-            </p>
-          </div>
-          <span className="text-xs text-slate-500">
-            {pendingInvitations.length} pending
-          </span>
-        </div>
-        {invitations.length === 0 ? (
-          <div className="p-6 text-center text-xs text-slate-500">
-            No invitations have been sent.
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[var(--sp-border)] bg-[var(--sp-surface-muted)] text-slate-500">
-                <tr>
-                  <th className="px-5 py-3 font-medium">Email</th>
-                  <th className="px-4 py-3 font-medium">Assigned Role</th>
-                  <th className="px-4 py-3 font-medium">Invited By</th>
-                  <th className="px-4 py-3 font-medium">Sent</th>
-                  <th className="px-4 py-3 font-medium">Status</th>
-                  <th className="px-5 py-3 text-right font-medium">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--sp-border)]">
-                {invitations.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-[var(--sp-surface-muted)]">
-                    <td className="px-5 py-3 font-medium text-[var(--foreground)]">
-                      {inv.email}
-                    </td>
-                    <td className="px-4 py-3 text-slate-700">{inv.role}</td>
-                    <td className="px-4 py-3 text-slate-600">{inv.invitedBy}</td>
-                    <td className="px-4 py-3 text-slate-500">
-                      {formatDate(inv.sentAt)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge
-                        status={
-                          inv.status === "pending"
-                            ? "trial"
-                            : inv.status === "accepted"
-                            ? "active"
-                            : "cancelled"
-                        }
-                        label={
-                          inv.status.charAt(0).toUpperCase() + inv.status.slice(1)
-                        }
-                      />
-                    </td>
-                    <td className="px-5 py-3">
-                      {inv.status === "pending" ? (
-                        <div className="flex justify-end gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              resendInvitation(inv.id);
-                              setFeedback({
-                                type: "success",
-                                message: `Invitation resent to ${inv.email}.`,
-                              });
-                            }}
-                            className="inline-flex items-center gap-1 rounded-md border border-[var(--sp-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--foreground)] hover:bg-[var(--sp-surface-muted)]"
-                          >
-                            <RefreshCw className="h-3 w-3" />
-                            Resend
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => cancelInvitation(inv.id)}
-                            className="rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100"
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="block text-right text-[11px] text-slate-400">
-                          —
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <KpiCard title="Total Memberships" value={apiMembers.length} icon={Users} />
+        <KpiCard title="Active Members" value={apiMembers.filter((member) => member.apiStatus === "ACTIVE").length} icon={UserCheck} />
+        <KpiCard title="Suspended Members" value={apiMembers.filter((member) => member.apiStatus === "SUSPENDED").length} icon={UserMinus} />
+        <KpiCard title="Pending Invitations" value={pendingInvitations.length} icon={Mail} />
       </section>
 
-      {/* Invite Modal */}
-      {inviteOpen ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <form
-            onSubmit={handleInviteSubmit}
-            className="w-full max-w-md rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-6 shadow-xl"
-          >
-            <div className="flex items-center justify-between border-b border-[var(--sp-border)] pb-3">
-              <h2 className="text-base font-semibold text-[var(--foreground)]">
-                Invite Organization Member
-              </h2>
-              <button
-                type="button"
-                onClick={() => setInviteOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="mt-4 space-y-4 text-xs">
-              <div>
-                <label className="mb-1 block font-medium text-[var(--foreground)]">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={inviteEmail}
-                  onChange={(e) => setInviteEmail(e.target.value)}
-                  placeholder="colleague@apexsupply.io"
-                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block font-medium text-[var(--foreground)]">
-                  Organization Role
-                </label>
-                <select
-                  value={inviteRole}
-                  onChange={(e) =>
-                    setInviteRole(
-                      e.target.value as Exclude<
-                        OrgAssignableRole,
-                        "Organization Owner"
-                      >
-                    )
-                  }
-                  className="w-full rounded-lg border border-[var(--sp-border)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[var(--sp-primary)] focus:outline-none"
-                >
-                  {ASSIGNABLE_ROLES.map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div className="mt-6 flex justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setInviteOpen(false)}
-                className="rounded-lg border border-[var(--sp-border)] bg-white px-4 py-2 text-xs font-medium text-[var(--foreground)]"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs font-medium text-white hover:bg-[#14533C]"
-              >
-                Send Invitation
-              </button>
-            </div>
-          </form>
-        </div>
-      ) : null}
-
-      {/* Member Details Modal */}
-      {detailMember ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-md rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[var(--sp-border)] pb-3">
-              <h2 className="text-base font-semibold text-[var(--foreground)]">
-                Member Details
-              </h2>
-              <button
-                type="button"
-                onClick={() => setDetailMember(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <dl className="mt-4 space-y-2.5 text-xs">
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Full Name</dt>
-                <dd className="font-semibold text-[var(--foreground)]">{detailMember.name}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Email</dt>
-                <dd className="text-[var(--foreground)]">{detailMember.email}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Role</dt>
-                <dd className="font-medium text-[var(--foreground)]">{detailMember.role}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Department</dt>
-                <dd className="text-[var(--foreground)]">{detailMember.department}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Status</dt>
-                <dd>
-                  <StatusBadge status={detailMember.status} />
-                </dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Joined</dt>
-                <dd className="text-[var(--foreground)]">{formatDate(detailMember.joinedAt)}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Last Active</dt>
-                <dd className="text-[var(--foreground)]">
-                  {formatDate(detailMember.lastActiveAt)}
-                </dd>
-              </div>
-            </dl>
+      <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-4 shadow-xs">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative lg:col-span-2">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input aria-label="Search members" value={search} onChange={(event) => { setSearch(event.target.value); applyFilters(event.target.value); }} placeholder="Search name or email" className="w-full rounded-lg border border-[var(--sp-border)] py-2 pl-9 pr-3 text-xs" />
+          </div>
+          <select aria-label="Filter by role" value={roleFilter} onChange={(event) => { setRoleFilter(event.target.value); setCurrentPage(1); }} className="rounded-lg border border-[var(--sp-border)] px-3 py-2 text-xs">
+            <option value="all">All roles</option>
+            {apiRoles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}
+          </select>
+          <div className="flex gap-2">
+            <select aria-label="Filter by status" value={status} onChange={(event) => { setStatus(event.target.value); applyFilters(search, event.target.value); }} className="min-w-0 flex-1 rounded-lg border border-[var(--sp-border)] px-3 py-2 text-xs">
+              <option value="all">All statuses</option><option value="active">Active</option><option value="invited">Invited</option><option value="suspended">Suspended</option>
+            </select>
+            <button type="button" onClick={resetFilters} title="Reset filters" className="rounded-lg border border-[var(--sp-border)] bg-white p-2"><RotateCcw className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={() => void reloadApiWorkspace()} className="rounded-lg border border-[var(--sp-border)] bg-white p-2" aria-label="Refresh members"><RefreshCw className="h-3.5 w-3.5" /></button>
           </div>
         </div>
-      ) : null}
 
-      <ConfirmDialog
-        open={Boolean(confirmToggle)}
-        title={
-          confirmToggle?.status === "active"
-            ? `Deactivate ${confirmToggle.name}?`
-            : `Activate ${confirmToggle?.name}?`
-        }
-        description={
-          confirmToggle?.status === "active"
-            ? "This member will lose access to the organization workspace until reactivated."
-            : "This member will regain access to the organization workspace."
-        }
-        confirmLabel={
-          confirmToggle?.status === "active" ? "Deactivate" : "Activate"
-        }
-        confirmTone={confirmToggle?.status === "active" ? "danger" : "primary"}
-        onConfirm={() => {
-          if (!confirmToggle) return;
-          const res = toggleMemberStatus(confirmToggle.id);
-          if (!res.ok) {
-            setFeedback({ type: "error", message: res.error ?? "Action blocked." });
-          }
-        }}
-        onClose={() => setConfirmToggle(null)}
-      />
+        {apiMembersLoading ? <p className="p-8 text-center text-xs text-slate-500">Loading organization members…</p>
+          : apiMembersError ? <p role="alert" className="p-8 text-center text-xs text-rose-700">{apiMembersError}</p>
+            : filteredMembers.length === 0 ? <EmptyState title="No members found" description="No organization memberships match these filters." action={<button type="button" onClick={resetFilters} className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs text-white">Reset Filters</button>} />
+              : <div className="mt-4 overflow-hidden rounded-xl border border-[var(--sp-border)]"><div className="overflow-x-auto"><table className="w-full text-left text-xs">
+                <thead className="bg-[var(--sp-surface-muted)] text-slate-500"><tr><th className="p-3">Member</th><th className="p-3">Assigned roles</th><th className="p-3">Status</th><th className="p-3">Joined</th><th className="p-3 text-right">Actions</th></tr></thead>
+                <tbody className="divide-y divide-[var(--sp-border)]">{paginatedMembers.map((member) => {
+                  const isLastActiveOwner = member.apiStatus === "ACTIVE" && member.roles.some((role) => role.key === "owner") && apiActiveOwnersCount <= 1;
+                  return <tr key={member.id}>
+                    <td className="p-3"><div className="font-medium">{member.name || "Unnamed user"}</div><div className="text-slate-500">{member.email}</div></td>
+                    <td className="p-3"><div className="flex flex-wrap gap-1">{member.roles.map((role) => <span key={role.id} className="rounded bg-slate-100 px-2 py-1">{role.name}</span>)}</div><select aria-label={`Add role for ${member.name || member.email}`} disabled={busy || apiRolesLoading} value="" onChange={(event) => { if (event.target.value) void run(() => addApiMemberRole(member.id, event.target.value), "Role assignment saved."); }} className="mt-2 rounded border border-[var(--sp-border)] px-2 py-1"><option value="">Add role…</option>{apiRoles.filter((role) => !member.roles.some((assigned) => assigned.id === role.id)).map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select></td>
+                    <td className="p-3"><StatusBadge status={member.status} label={member.apiStatus} /></td>
+                    <td className="p-3">{formatDate(member.createdAt)}</td>
+                    <td className="p-3"><div className="flex justify-end gap-2"><button type="button" onClick={() => setDetailMember(member)} className="inline-flex items-center gap-1 rounded border border-[var(--sp-border)] px-2 py-1"><Eye className="h-3 w-3" /> View</button><button type="button" disabled={busy || isLastActiveOwner} onClick={() => setConfirmStatus({ member, status: member.apiStatus === "ACTIVE" ? "SUSPENDED" : "ACTIVE" })} title={isLastActiveOwner ? "Last active owner is protected" : undefined} className="rounded border border-[var(--sp-border)] px-2 py-1 disabled:opacity-40">{member.apiStatus === "ACTIVE" ? "Suspend" : "Activate"}</button><button type="button" disabled={busy || isLastActiveOwner} onClick={() => setConfirmRemove(member)} aria-label={`Remove ${member.name || member.email}`} className="rounded border border-rose-200 p-1 text-rose-700 disabled:opacity-40"><Trash2 className="h-3.5 w-3.5" /></button></div></td>
+                  </tr>;
+                })}</tbody>
+              </table></div><PaginationControls currentPage={safePage} totalPages={totalPages} totalItems={filteredMembers.length} pageSize={PAGE_SIZE} onPageChange={setCurrentPage} /></div>}
+      </section>
 
-      <ConfirmDialog
-        open={Boolean(confirmRemove)}
-        title={`Remove ${confirmRemove?.name} from organization?`}
-        description="Removing this member revokes all workspace roles and access immediately."
-        confirmLabel="Remove Member"
-        confirmTone="danger"
-        onConfirm={() => {
-          if (!confirmRemove) return;
-          const res = removeMember(confirmRemove.id);
-          if (!res.ok) {
-            setFeedback({ type: "error", message: res.error ?? "Removal blocked." });
-          } else {
-            setFeedback({
-              type: "success",
-              message: `${confirmRemove.name} removed from organization.`,
-            });
-          }
-        }}
-        onClose={() => setConfirmRemove(null)}
-      />
+      <section className="rounded-2xl border border-[var(--sp-border)] bg-[var(--sp-surface)] p-5 shadow-xs">
+        <h2 className="text-sm font-semibold">Invitations</h2><p className="mb-3 text-xs text-slate-500">Invitation records and their current backend status.</p>
+        {apiInvitationsLoading ? <p className="py-4 text-xs text-slate-500">Loading invitations…</p> : apiInvitationsError ? <p role="alert" className="py-4 text-xs text-rose-700">{apiInvitationsError}</p> : apiInvitations.length === 0 ? <p className="py-4 text-xs text-slate-500">No invitation records.</p> : <div className="space-y-2">{apiInvitations.map((invitation) => <div key={invitation.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sp-border)] py-3 text-xs"><span>{invitation.email}</span><span>{invitation.role?.name ?? "Role unavailable"}</span><span>{invitation.invitedBy?.name ?? invitation.invitedBy?.email ?? "Unknown inviter"}</span><span>{invitation.apiStatus} · expires {formatDate(invitation.expiresAt)}</span>{invitation.apiStatus === "PENDING" && <button type="button" disabled={busy} onClick={() => void run(() => revokeApiInvitation(invitation.id), "Invitation revoked.")} className="rounded border border-rose-200 px-2 py-1 text-rose-700">Revoke</button>}</div>)}</div>}
+        <form id="owner-invitation-form" onSubmit={(event) => { event.preventDefault(); const roleId = inviteRoleId || apiRoles[0]?.id; if (seatLimitReached) { setFeedback({ type: "error", message: "The informational plan seat limit has been reached." }); return; } if (!inviteEmail.trim() || !roleId) { setFeedback({ type: "error", message: "Enter an email and select an organization role." }); return; } void run(async () => { await createApiInvitation(inviteEmail, roleId); setInviteEmail(""); setInviteRoleId(""); }, "Invitation record created."); }} className="mt-4 flex flex-wrap gap-2 border-t border-[var(--sp-border)] pt-4">
+          <input aria-label="Invite email" type="email" required value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} placeholder="name@example.com" className="min-w-52 flex-1 rounded-lg border border-[var(--sp-border)] px-3 py-2 text-xs" />
+          <select aria-label="Invitation role" required disabled={apiRolesLoading || apiRoles.length === 0} value={inviteRoleId} onChange={(event) => setInviteRoleId(event.target.value)} className="rounded-lg border border-[var(--sp-border)] px-3 py-2 text-xs"><option value="">Select role</option>{apiRoles.filter((role) => role.key !== "owner").map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select>
+          <button type="submit" disabled={busy || seatLimitReached || apiRolesLoading || apiRoles.length === 0} className="rounded-lg bg-[#0B221E] px-4 py-2 text-xs text-white disabled:opacity-50">Create invitation</button>
+        </form>
+        <p className="mt-2 text-[11px] text-slate-500">Creating an invitation saves the backend record. Email delivery is not confirmed by this action.</p>
+      </section>
+
+      {detailMember && <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Member details"><div className="w-full max-w-md rounded-2xl border bg-white p-5 shadow-xl"><div className="flex items-start justify-between"><div><h2 className="text-base font-semibold">{detailMember.name || "Unnamed user"}</h2><p className="text-xs text-slate-500">{detailMember.email}</p></div><button type="button" onClick={() => setDetailMember(null)} aria-label="Close member details"><X className="h-4 w-4" /></button></div><dl className="mt-4 space-y-3 text-xs"><div><dt className="text-slate-500">Roles</dt><dd>{detailMember.roles.length ? detailMember.roles.map((role) => role.name).join(", ") : "No assigned roles"}</dd></div><div><dt className="text-slate-500">Status</dt><dd>{detailMember.apiStatus}</dd></div><div><dt className="text-slate-500">Joined</dt><dd>{formatDate(detailMember.createdAt)}</dd></div><div><dt className="text-slate-500">Updated</dt><dd>{formatDate(detailMember.updatedAt)}</dd></div></dl></div></div>}
+
+      <ConfirmDialog open={Boolean(confirmStatus)} title={`${confirmStatus?.status === "SUSPENDED" ? "Suspend" : "Activate"} ${confirmStatus?.member.name || confirmStatus?.member.email}?`} description={confirmStatus?.status === "SUSPENDED" ? "This membership will lose access to the organization workspace." : "This membership will regain access to the organization workspace."} confirmLabel={confirmStatus?.status === "SUSPENDED" ? "Suspend member" : "Activate member"} confirmTone={confirmStatus?.status === "SUSPENDED" ? "danger" : "primary"} onClose={() => setConfirmStatus(null)} onConfirm={() => { if (confirmStatus) void run(() => setApiMemberStatus(confirmStatus.member.id, confirmStatus.status), "Membership status updated."); }} />
+      <ConfirmDialog open={Boolean(confirmRemove)} title={`Remove ${confirmRemove?.name || confirmRemove?.email} from organization?`} description="This removes the membership and its assigned roles." confirmLabel="Remove member" confirmTone="danger" onClose={() => setConfirmRemove(null)} onConfirm={() => { if (confirmRemove) void run(async () => { await removeApiMember(confirmRemove.id); setConfirmRemove(null); }, "Membership removed."); }} />
     </div>
   );
 }

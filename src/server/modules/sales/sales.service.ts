@@ -73,6 +73,7 @@ export interface SalesOrderItemDto {
   reservationId: string | null;
   quantity: string;
   unitPrice: string;
+  pickedQty: string;
   product?: { id: string; sku: string; name: string };
   reservation?: { id: string; status: "ACTIVE" | "RELEASED" | "CONSUMED"; quantity: string } | null;
 }
@@ -119,6 +120,7 @@ export function formatSalesOrderItemDto(item: SalesOrderItemRecord): SalesOrderI
     reservationId: item.reservationId,
     quantity: formatDecimal(item.quantity),
     unitPrice: formatDecimal(item.unitPrice),
+    pickedQty: formatDecimal(item.pickedQty ?? "0"),
     ...(item.product ? { product: item.product } : {}),
     ...(item.reservation !== undefined
       ? {

@@ -49,7 +49,7 @@ export default function PlatformSettingsPage() {
     <form onSubmit={handleSave} className="space-y-6">
       <PageHeader
         title="Platform Settings"
-        description="Configure global StockPilot 360 defaults, notifications, and security policies."
+        description="Demo settings editor. Changes are held in session state because no platform settings API is available."
         actions={
           <button
             type="submit"

@@ -109,9 +109,9 @@ describe("Currencies & RBAC permission policy definitions", () => {
     expect(ISO_4217_CURRENCIES.find((c) => c.code === "KWD")?.minorUnits).toBe(3);
   });
 
-  it("defines 17 financial permissions, 2 discrete PO permissions, and zero SUPER_ADMIN roles", () => {
+  it("defines the current finance, procurement, and sales permission catalog without SUPER_ADMIN", () => {
     expect(FINANCE_PERMISSION_KEYS.length).toBe(17);
-    expect(ORGANIZATION_PERMISSION_KEYS.length).toBe(19);
+    expect(ORGANIZATION_PERMISSION_KEYS.length).toBe(34);
     const roleKeys = DEFAULT_ORG_ROLE_TEMPLATES.map((r) => r.key);
     expect(roleKeys).not.toContain("SUPER_ADMIN");
     expect(

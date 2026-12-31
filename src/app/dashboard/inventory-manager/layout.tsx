@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { InventoryProvider } from "@/components/dashboards/inventory-manager/InventoryContext";
+import { InventoryLiveProvider } from "@/components/dashboards/inventory-manager/InventoryLiveContext";
 import { InventoryShell } from "@/components/dashboards/inventory-manager/InventoryShell";
 
 export default function InventoryManagerLayout({
@@ -7,7 +8,9 @@ export default function InventoryManagerLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <InventoryProvider>
-      <InventoryShell>{children}</InventoryShell>
+      <InventoryLiveProvider>
+        <InventoryShell>{children}</InventoryShell>
+      </InventoryLiveProvider>
     </InventoryProvider>
   );
 }

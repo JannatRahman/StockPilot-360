@@ -1,21 +1,39 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, {
+  createContext,
+  startTransition,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   AVAILABLE_OWNER_PLANS,
   INITIAL_OWNER_APPROVALS,
   INITIAL_OWNER_AUDIT_LOGS,
-  INITIAL_OWNER_INVITATIONS,
   INITIAL_OWNER_MEMBERS,
   INITIAL_OWNER_ORG,
   INITIAL_OWNER_PROFILE,
   INITIAL_OWNER_SUBSCRIPTION,
   OWNER_USAGE_METRICS,
 } from "@/data/owner/workspace";
+import {
+  assignOwnerMembershipRoles,
+  createOwnerInvitation,
+  listAllOwnerInvitations,
+  listAllOwnerMemberships,
+  listOwnerRoles,
+  removeOwnerMembership,
+  revokeOwnerInvitation,
+  updateOwnerMembershipStatus,
+} from "@/lib/owner-members-api";
+import { useOrganization } from "@/hooks/use-organization";
 import type {
   ApprovalRequest,
-  MemberInvitation,
-  OrgAssignableRole,
   OrgAuditCategory,
   OrgAuditLog,
   OrganizationMember,
@@ -24,12 +42,41 @@ import type {
   OwnerProfileState,
   OwnerSubscriptionState,
 } from "@/types/owner";
+import type { OwnerMembershipListOptions } from "@/lib/owner-members-api";
+import type {
+  OwnerInvitationView,
+  OwnerMembershipApiStatus,
+  OwnerMembershipView,
+  OwnerRoleApiRecord,
+} from "@/types/owner-api";
 
 interface OwnerContextValue {
   organization: OwnerOrganizationSettings;
   profile: OwnerProfileState;
+  // Legacy demo members remain isolated for the other Owner overview/report views.
   members: OrganizationMember[];
-  invitations: MemberInvitation[];
+  apiMembers: OwnerMembershipView[];
+  filteredApiMembers: OwnerMembershipView[] | null;
+  apiInvitations: OwnerInvitationView[];
+  apiRoles: OwnerRoleApiRecord[];
+  apiMembersLoading: boolean;
+  apiInvitationsLoading: boolean;
+  apiRolesLoading: boolean;
+  apiMembersError: string | null;
+  apiInvitationsError: string | null;
+  apiRolesError: string | null;
+  apiActiveOwnersCount: number;
+  reloadApiWorkspace: () => Promise<void>;
+  searchApiMembers: (options: OwnerMembershipListOptions) => Promise<void>;
+  clearApiMemberFilter: () => void;
+  addApiMemberRole: (membershipId: string, roleId: string) => Promise<void>;
+  setApiMemberStatus: (
+    membershipId: string,
+    status: OwnerMembershipApiStatus,
+  ) => Promise<void>;
+  removeApiMember: (membershipId: string) => Promise<void>;
+  createApiInvitation: (email: string, roleId: string) => Promise<void>;
+  revokeApiInvitation: (invitationId: string) => Promise<void>;
   subscription: OwnerSubscriptionState;
   plans: OwnerPlanTier[];
   currentPlan: OwnerPlanTier;
@@ -44,18 +91,6 @@ interface OwnerContextValue {
   activeOwnersCount: number;
   updateOrganization: (next: OwnerOrganizationSettings) => void;
   updateProfile: (next: OwnerProfileState) => void;
-  changeMemberRole: (
-    memberId: string,
-    role: OrgAssignableRole
-  ) => { ok: boolean; error?: string };
-  toggleMemberStatus: (memberId: string) => { ok: boolean; error?: string };
-  removeMember: (memberId: string) => { ok: boolean; error?: string };
-  sendInvitation: (
-    email: string,
-    role: Exclude<OrgAssignableRole, "Organization Owner">
-  ) => { ok: boolean; error?: string };
-  resendInvitation: (invitationId: string) => void;
-  cancelInvitation: (invitationId: string) => void;
   requestPlanUpgrade: (planId: string, billingCycle: "monthly" | "annual") => void;
   approveRequest: (approvalId: string) => void;
   rejectRequest: (approvalId: string, reason: string) => void;
@@ -75,14 +110,37 @@ function nowTimestamp(): string {
 }
 
 export function OwnerProvider({ children }: { children: React.ReactNode }) {
+  const activeOrganization = useOrganization();
+  const organizationId = activeOrganization.organizationId;
+  const organizationScope = useMemo(() => ({ id: organizationId }), [organizationId]);
+  const currentScopeRef = useRef<typeof organizationScope | null>(null);
+  useLayoutEffect(() => {
+    currentScopeRef.current = organizationScope;
+    return () => { if (currentScopeRef.current === organizationScope) currentScopeRef.current = null; };
+  }, [organizationScope]);
+  const isCurrentOrganization = useCallback((id: string | null, scope: typeof organizationScope) => currentScopeRef.current === scope && scope.id === id, []);
   const [organization, setOrganization] =
     useState<OwnerOrganizationSettings>(INITIAL_OWNER_ORG);
   const [profile, setProfile] =
     useState<OwnerProfileState>(INITIAL_OWNER_PROFILE);
-  const [members, setMembers] =
+  const [members] =
     useState<OrganizationMember[]>(INITIAL_OWNER_MEMBERS);
-  const [invitations, setInvitations] =
-    useState<MemberInvitation[]>(INITIAL_OWNER_INVITATIONS);
+  const [apiMembers, setApiMembers] = useState<OwnerMembershipView[]>([]);
+  const [filteredApiMembers, setFilteredApiMembers] =
+    useState<OwnerMembershipView[] | null>(null);
+  const [apiInvitations, setApiInvitations] = useState<OwnerInvitationView[]>([]);
+  const [apiRoles, setApiRoles] = useState<OwnerRoleApiRecord[]>([]);
+  const [apiDataOrganizationId, setApiDataOrganizationId] = useState<string | null>(null);
+  const [apiMembersLoading, setApiMembersLoading] = useState(true);
+  const [apiInvitationsLoading, setApiInvitationsLoading] = useState(true);
+  const [apiRolesLoading, setApiRolesLoading] = useState(true);
+  const [apiMembersError, setApiMembersError] = useState<string | null>(null);
+  const [apiInvitationsError, setApiInvitationsError] = useState<string | null>(null);
+  const [apiRolesError, setApiRolesError] = useState<string | null>(null);
+  const memberRequest = useRef(0);
+  const invitationRequest = useRef(0);
+  const rolesRequest = useRef(0);
+  const memberFilters = useRef<OwnerMembershipListOptions>({});
   const [subscription, setSubscription] =
     useState<OwnerSubscriptionState>(INITIAL_OWNER_SUBSCRIPTION);
   const [approvals, setApprovals] =
@@ -97,6 +155,180 @@ export function OwnerProvider({ children }: { children: React.ReactNode }) {
   const activeOwnersCount = members.filter(
     (m) => m.role === "Organization Owner" && m.status === "active"
   ).length;
+
+  const loadApiMembers = useCallback(async (options: OwnerMembershipListOptions = {}) => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!isCurrentOrganization(selectedOrganizationId, requestGeneration)) return;
+    const requestId = ++memberRequest.current;
+    const isFiltered = Boolean(options.search?.trim() || options.status);
+    memberFilters.current = options;
+
+    if (!selectedOrganizationId) {
+      setApiMembers([]);
+      setFilteredApiMembers(null);
+      setApiMembersError(null);
+      setApiMembersLoading(activeOrganization.loading);
+      return;
+    }
+
+    setApiMembersLoading(true);
+    setApiMembersError(null);
+    if (isFiltered) setFilteredApiMembers([]);
+    try {
+      const result = await listAllOwnerMemberships(selectedOrganizationId, options);
+      if (requestId !== memberRequest.current || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) return;
+      if (isFiltered) setFilteredApiMembers(result);
+      else {
+        setApiMembers(result);
+        setFilteredApiMembers(null);
+      }
+    } catch (error) {
+      if (requestId !== memberRequest.current || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) return;
+      setApiMembersError(error instanceof Error ? error.message : "Unable to load organization members.");
+    } finally {
+      if (requestId === memberRequest.current && isCurrentOrganization(selectedOrganizationId, requestGeneration)) {
+        setApiMembersLoading(false);
+      }
+    }
+  }, [activeOrganization.loading, isCurrentOrganization, organizationScope, organizationId]);
+
+  const loadApiInvitations = useCallback(async () => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!isCurrentOrganization(selectedOrganizationId, requestGeneration)) return;
+    const requestId = ++invitationRequest.current;
+    if (!selectedOrganizationId) {
+      setApiInvitations([]);
+      setApiInvitationsError(null);
+      setApiInvitationsLoading(activeOrganization.loading);
+      return;
+    }
+    setApiInvitationsLoading(true);
+    setApiInvitationsError(null);
+    try {
+      const result = await listAllOwnerInvitations(selectedOrganizationId);
+      if (requestId === invitationRequest.current && isCurrentOrganization(selectedOrganizationId, requestGeneration)) {
+        setApiInvitations(result);
+      }
+    } catch (error) {
+      if (requestId === invitationRequest.current && isCurrentOrganization(selectedOrganizationId, requestGeneration)) {
+        setApiInvitationsError(error instanceof Error ? error.message : "Unable to load invitations.");
+      }
+    } finally {
+      if (requestId === invitationRequest.current && isCurrentOrganization(selectedOrganizationId, requestGeneration)) {
+        setApiInvitationsLoading(false);
+      }
+    }
+  }, [activeOrganization.loading, isCurrentOrganization, organizationScope, organizationId]);
+
+  const loadApiRoles = useCallback(async () => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!isCurrentOrganization(selectedOrganizationId, requestGeneration)) return;
+    const requestId = ++rolesRequest.current;
+    if (!selectedOrganizationId) {
+      setApiRoles([]);
+      setApiRolesError(null);
+      setApiRolesLoading(activeOrganization.loading);
+      return;
+    }
+    setApiRolesLoading(true);
+    setApiRolesError(null);
+    try {
+      const result = await listOwnerRoles(selectedOrganizationId);
+      if (requestId === rolesRequest.current && isCurrentOrganization(selectedOrganizationId, requestGeneration)) {
+        setApiRoles(result);
+      }
+    } catch (error) {
+      if (requestId === rolesRequest.current && isCurrentOrganization(selectedOrganizationId, requestGeneration)) {
+        setApiRolesError(error instanceof Error ? error.message : "Unable to load organization roles.");
+      }
+    } finally {
+      if (requestId === rolesRequest.current && isCurrentOrganization(selectedOrganizationId, requestGeneration)) {
+        setApiRolesLoading(false);
+      }
+    }
+  }, [activeOrganization.loading, isCurrentOrganization, organizationScope, organizationId]);
+
+  const reloadApiWorkspace = useCallback(async () => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!selectedOrganizationId || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) return;
+    setApiDataOrganizationId(selectedOrganizationId);
+    setApiMembers([]);
+    setFilteredApiMembers(null);
+    setApiInvitations([]);
+    setApiRoles([]);
+    await Promise.all([loadApiMembers({}), loadApiInvitations(), loadApiRoles()]);
+  }, [isCurrentOrganization, loadApiInvitations, loadApiMembers, loadApiRoles, organizationScope, organizationId]);
+
+  useEffect(() => {
+    if (activeOrganization.loading) return;
+    if (!organizationId) {
+      memberRequest.current += 1;
+      invitationRequest.current += 1;
+      rolesRequest.current += 1;
+      return;
+    }
+    startTransition(() => { void reloadApiWorkspace(); });
+    return () => {
+      memberRequest.current += 1;
+      invitationRequest.current += 1;
+      rolesRequest.current += 1;
+    };
+  }, [activeOrganization.error, activeOrganization.loading, activeOrganization.status, organizationId, reloadApiWorkspace]);
+
+  const apiActiveOwnersCount = (apiDataOrganizationId === organizationId ? apiMembers : []).filter(
+    (member) => member.apiStatus === "ACTIVE" && member.roles.some((role) => role.key === "owner"),
+  ).length;
+
+  const addApiMemberRole = async (membershipId: string, roleId: string) => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!selectedOrganizationId || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) throw new Error("Select an organization before changing member roles.");
+    const member = apiMembers.find((candidate) => candidate.id === membershipId);
+    if (!member) throw new Error("Member is no longer in the loaded organization list. Refresh and try again.");
+    const existingRoleIds = member.roles.map((role) => role.id);
+    const nextRoleIds = existingRoleIds.includes(roleId)
+      ? existingRoleIds
+      : [...existingRoleIds, roleId];
+    if (nextRoleIds.length === existingRoleIds.length) return;
+    await assignOwnerMembershipRoles(selectedOrganizationId, membershipId, nextRoleIds);
+    if (isCurrentOrganization(selectedOrganizationId, requestGeneration)) await loadApiMembers(memberFilters.current);
+  };
+
+  const setApiMemberStatus = async (membershipId: string, status: OwnerMembershipApiStatus) => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!selectedOrganizationId || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) throw new Error("Select an organization before changing member status.");
+    await updateOwnerMembershipStatus(selectedOrganizationId, membershipId, status);
+    if (isCurrentOrganization(selectedOrganizationId, requestGeneration)) await loadApiMembers(memberFilters.current);
+  };
+
+  const removeApiMember = async (membershipId: string) => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!selectedOrganizationId || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) throw new Error("Select an organization before removing a member.");
+    await removeOwnerMembership(selectedOrganizationId, membershipId);
+    if (isCurrentOrganization(selectedOrganizationId, requestGeneration)) await loadApiMembers(memberFilters.current);
+  };
+
+  const createApiInvitation = async (email: string, roleId: string) => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!selectedOrganizationId || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) throw new Error("Select an organization before creating an invitation.");
+    await createOwnerInvitation(selectedOrganizationId, { email: email.trim(), roleId });
+    if (isCurrentOrganization(selectedOrganizationId, requestGeneration)) await loadApiInvitations();
+  };
+
+  const revokeApiInvitation = async (invitationId: string) => {
+    const selectedOrganizationId = organizationId;
+    const requestGeneration = organizationScope;
+    if (!selectedOrganizationId || !isCurrentOrganization(selectedOrganizationId, requestGeneration)) throw new Error("Select an organization before revoking an invitation.");
+    await revokeOwnerInvitation(selectedOrganizationId, invitationId);
+    if (isCurrentOrganization(selectedOrganizationId, requestGeneration)) await loadApiInvitations();
+  };
 
   const appendAudit = (
     activity: string,
@@ -131,174 +363,6 @@ export function OwnerProvider({ children }: { children: React.ReactNode }) {
 
   const updateProfile = (next: OwnerProfileState) => {
     setProfile(next);
-  };
-
-  const changeMemberRole = (
-    memberId: string,
-    role: OrgAssignableRole
-  ): { ok: boolean; error?: string } => {
-    const target = members.find((m) => m.id === memberId);
-    if (!target) return { ok: false, error: "Member not found." };
-
-    if (
-      target.role === "Organization Owner" &&
-      role !== "Organization Owner" &&
-      activeOwnersCount <= 1
-    ) {
-      return {
-        ok: false,
-        error: "Cannot demote the last active Organization Owner.",
-      };
-    }
-
-    setMembers((prev) =>
-      prev.map((m) => (m.id === memberId ? { ...m, role } : m))
-    );
-    appendAudit(
-      `Changed role for ${target.name} from ${target.role} to ${role}`,
-      "Role & Access",
-      target.id,
-      "success",
-      `Role assignment updated in ${organization.name}.`
-    );
-    return { ok: true };
-  };
-
-  const toggleMemberStatus = (
-    memberId: string
-  ): { ok: boolean; error?: string } => {
-    const target = members.find((m) => m.id === memberId);
-    if (!target) return { ok: false, error: "Member not found." };
-
-    if (
-      target.role === "Organization Owner" &&
-      target.status === "active" &&
-      activeOwnersCount <= 1
-    ) {
-      return {
-        ok: false,
-        error: "Cannot deactivate the last active Organization Owner.",
-      };
-    }
-
-    const nextStatus = target.status === "active" ? "inactive" : "active";
-    setMembers((prev) =>
-      prev.map((m) => (m.id === memberId ? { ...m, status: nextStatus } : m))
-    );
-    appendAudit(
-      nextStatus === "active"
-        ? `Activated member ${target.name}`
-        : `Deactivated member ${target.name}`,
-      "Member Management",
-      target.id,
-      nextStatus === "active" ? "success" : "warning",
-      `Member status set to ${nextStatus}.`
-    );
-    return { ok: true };
-  };
-
-  const removeMember = (memberId: string): { ok: boolean; error?: string } => {
-    const target = members.find((m) => m.id === memberId);
-    if (!target) return { ok: false, error: "Member not found." };
-
-    if (target.role === "Organization Owner" && activeOwnersCount <= 1) {
-      return {
-        ok: false,
-        error: "Cannot remove the last active Organization Owner.",
-      };
-    }
-
-    setMembers((prev) => prev.filter((m) => m.id !== memberId));
-    appendAudit(
-      `Removed member ${target.name} (${target.email}) from organization`,
-      "Member Management",
-      target.id,
-      "warning",
-      `Former role: ${target.role}.`
-    );
-    return { ok: true };
-  };
-
-  const sendInvitation = (
-    email: string,
-    role: Exclude<OrgAssignableRole, "Organization Owner">
-  ): { ok: boolean; error?: string } => {
-    const normalized = email.trim().toLowerCase();
-    if (!normalized || !normalized.includes("@")) {
-      return { ok: false, error: "Please enter a valid email address." };
-    }
-    if (members.some((m) => m.email.toLowerCase() === normalized)) {
-      return { ok: false, error: "This user is already a member of the organization." };
-    }
-    if (
-      invitations.some(
-        (i) => i.email.toLowerCase() === normalized && i.status === "pending"
-      )
-    ) {
-      return { ok: false, error: "A pending invitation already exists for this email." };
-    }
-    const pendingCount = invitations.filter((i) => i.status === "pending").length;
-    if (members.length + pendingCount >= currentPlan.maxUsers) {
-      return {
-        ok: false,
-        error: `User limit (${currentPlan.maxUsers}) reached for the ${currentPlan.name} plan. Upgrade to invite more members.`,
-      };
-    }
-
-    const today = new Date().toISOString().slice(0, 10);
-    const expires = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
-    const newInv: MemberInvitation = {
-      id: `inv-${Date.now()}`,
-      email: normalized,
-      role,
-      status: "pending",
-      invitedBy: profile.name,
-      sentAt: today,
-      expiresAt: expires,
-    };
-
-    setInvitations((prev) => [newInv, ...prev]);
-    appendAudit(
-      `Sent invitation to ${normalized} as ${role}`,
-      "Member Management",
-      newInv.id,
-      "info",
-      "Invitation created (demo session state; backend email dispatch pending)."
-    );
-    return { ok: true };
-  };
-
-  const resendInvitation = (invitationId: string) => {
-    const target = invitations.find((i) => i.id === invitationId);
-    if (!target) return;
-    const today = new Date().toISOString().slice(0, 10);
-    setInvitations((prev) =>
-      prev.map((i) => (i.id === invitationId ? { ...i, sentAt: today } : i))
-    );
-    appendAudit(
-      `Resent invitation to ${target.email}`,
-      "Member Management",
-      target.id,
-      "info",
-      `Role: ${target.role}.`
-    );
-  };
-
-  const cancelInvitation = (invitationId: string) => {
-    const target = invitations.find((i) => i.id === invitationId);
-    if (!target) return;
-    setInvitations((prev) =>
-      prev.map((i) =>
-        i.id === invitationId ? { ...i, status: "cancelled" } : i
-      )
-    );
-    appendAudit(
-      `Cancelled pending invitation for ${target.email}`,
-      "Member Management",
-      target.id,
-      "warning",
-      `Invitation cancelled by ${profile.name}.`
-    );
   };
 
   const requestPlanUpgrade = (
@@ -390,7 +454,29 @@ export function OwnerProvider({ children }: { children: React.ReactNode }) {
         organization,
         profile,
         members,
-        invitations,
+        apiMembers: apiDataOrganizationId === organizationId ? apiMembers : [],
+        filteredApiMembers: apiDataOrganizationId === organizationId ? filteredApiMembers : null,
+        apiInvitations: apiDataOrganizationId === organizationId ? apiInvitations : [],
+        apiRoles: apiDataOrganizationId === organizationId ? apiRoles : [],
+        apiMembersLoading: activeOrganization.loading || apiMembersLoading,
+        apiInvitationsLoading: activeOrganization.loading || apiInvitationsLoading,
+        apiRolesLoading: activeOrganization.loading || apiRolesLoading,
+        apiMembersError,
+        apiInvitationsError,
+        apiRolesError,
+        apiActiveOwnersCount,
+        reloadApiWorkspace,
+        searchApiMembers: loadApiMembers,
+        clearApiMemberFilter: () => {
+          memberFilters.current = {};
+          setFilteredApiMembers(null);
+          setApiMembersError(null);
+        },
+        addApiMemberRole,
+        setApiMemberStatus,
+        removeApiMember,
+        createApiInvitation,
+        revokeApiInvitation,
         subscription,
         plans: AVAILABLE_OWNER_PLANS,
         currentPlan,
@@ -403,12 +489,6 @@ export function OwnerProvider({ children }: { children: React.ReactNode }) {
         activeOwnersCount,
         updateOrganization,
         updateProfile,
-        changeMemberRole,
-        toggleMemberStatus,
-        removeMember,
-        sendInvitation,
-        resendInvitation,
-        cancelInvitation,
         requestPlanUpgrade,
         approveRequest,
         rejectRequest,

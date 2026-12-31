@@ -11,13 +11,17 @@ import {
   StatusBadge,
   formatNumber,
 } from "@/components/dashboards/super-admin/ui";
-import { calculateEligibleAvailableStock } from "@/lib/inventory-manager/calculations";
+import { useOrganization } from "@/hooks/use-organization";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+
+interface LiveWarehouseRecord { id: string; code: string; name: string; isActive: boolean }
+interface LiveWarehouseBalance { warehouseId: string; quantity: string; reservedQuantity: string; availableQuantity: string }
 
 export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
+  const organization = useOrganization();
+  const liveWarehouse = useLiveApiQuery<LiveWarehouseRecord>(organization.organizationId ? `/api/v1/warehouses/${encodeURIComponent(warehouseId)}?organizationId=${encodeURIComponent(organization.organizationId)}` : null);
+  const liveBalances = useLiveApiQuery<{ items: LiveWarehouseBalance[] }>(organization.organizationId ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&warehouseId=${encodeURIComponent(warehouseId)}&page=1&pageSize=100` : null);
   const {
-    warehouses,
-    locations,
-    balances,
     pendingPOs,
     transfers,
     fulfillments,
@@ -25,25 +29,21 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
     activities,
   } = useWarehouse();
 
-  const warehouse = warehouses.find((w) => w.id === warehouseId);
+  const warehouse = liveWarehouse.data;
 
   const summary = useMemo(() => {
-    const whBal = balances.filter((b) => b.warehouseId === warehouseId);
+    const whBal = (liveBalances.data?.items ?? []).filter((b) => b.warehouseId === warehouseId);
     return {
       productCount: whBal.length,
-      onHand: whBal.reduce((s, b) => s + b.onHandQty, 0),
-      reserved: whBal.reduce((s, b) => s + b.reservedQty, 0),
-      eligible: whBal.reduce(
-        (s, b) => s + calculateEligibleAvailableStock(b),
-        0
-      ),
-      damaged: whBal.reduce((s, b) => s + b.damagedQty, 0),
-      quarantined: whBal.reduce((s, b) => s + b.quarantinedQty, 0),
-      expired: whBal.reduce((s, b) => s + b.expiredQty, 0),
-      locationsCount: locations.filter((l) => l.warehouseId === warehouseId)
-        .length,
+      onHand: whBal.reduce((s, b) => s + Number(b.quantity), 0),
+      reserved: whBal.reduce((s, b) => s + Number(b.reservedQuantity), 0),
+      eligible: whBal.reduce((s, b) => s + Number(b.availableQuantity), 0),
     };
-  }, [balances, locations, warehouseId]);
+  }, [liveBalances.data?.items, warehouseId]);
+
+  if (!organization.organizationId && !organization.loading) return <div className="space-y-4"><PageHeader title="Select an organization" backHref="/dashboard/warehouse-manager/warehouses" backLabel="Back to Warehouses" /><p className="rounded-xl border border-[#D5CEA3] bg-white p-4 text-sm text-slate-600">Warehouse details load after an organization is selected.</p></div>;
+  if (organization.loading || liveWarehouse.loading) return <div className="space-y-4"><PageHeader title="Loading warehouse…" backHref="/dashboard/warehouse-manager/warehouses" backLabel="Back to Warehouses" /><LiveDataStatusStrip label="warehouse" loading error={null} /></div>;
+  if (organization.error || liveWarehouse.error) return <div className="space-y-4"><PageHeader title="Warehouse unavailable" backHref="/dashboard/warehouse-manager/warehouses" backLabel="Back to Warehouses" /><LiveDataStatusStrip label="warehouse" loading={false} error={organization.error || liveWarehouse.error} onRefresh={() => { organization.refetch(); liveWarehouse.refetch(); liveBalances.refetch(); }} /></div>;
 
   if (!warehouse) {
     return (
@@ -55,7 +55,7 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
         />
         <EmptyState
           title="Warehouse not found"
-          description={`No assigned warehouse matched ID "${warehouseId}".`}
+          description={`No organization warehouse matched ID "${warehouseId}".`}
           action={
             <Link
               href="/dashboard/warehouse-manager/warehouses"
@@ -87,10 +87,10 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
     <div className="space-y-6">
       <PageHeader
         title={`${warehouse.name} (${warehouse.code})`}
-        description={warehouse.address}
+        description="Persistent organization warehouse record"
         backHref="/dashboard/warehouse-manager/warehouses"
         backLabel="Back to Warehouses"
-        actions={<StatusBadge status="active" label={warehouse.status} />}
+        actions={<StatusBadge status={warehouse.isActive ? "active" : "suspended"} label={warehouse.isActive ? "Active" : "Inactive"} />}
       />
 
       {/* Contact & Stock Summary */}
@@ -98,8 +98,10 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
         <KpiCard title="On-Hand Stock" value={formatNumber(summary.onHand)} icon={Boxes} />
         <KpiCard title="Eligible Available" value={formatNumber(summary.eligible)} icon={Boxes} />
         <KpiCard title="Reserved Stock" value={formatNumber(summary.reserved)} icon={Boxes} />
-        <KpiCard title="Storage Locations" value={summary.locationsCount} icon={MapPin} />
+        <KpiCard title="Storage Locations" value="Unavailable" icon={MapPin} />
       </section>
+
+      <LiveDataStatusStrip label="warehouse inventory balances" loading={liveBalances.loading} error={liveBalances.error} empty={!liveBalances.loading && !liveBalances.error && (liveBalances.data?.items.length ?? 0) === 0} organizationName={organization.organization?.name} onRefresh={liveBalances.refetch} emptyMessage="No inventory balances are recorded for this warehouse." />
 
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
@@ -109,28 +111,26 @@ export function WarehouseDetailsView({ warehouseId }: { warehouseId: string }) {
           <dl className="space-y-2.5 text-xs">
             <div className="flex items-center gap-2 text-slate-600">
               <User className="h-3.5 w-3.5 text-[#3C2A21]" />
-              <span>{warehouse.contactPerson}</span>
+              <span>Contact details are not provided by the warehouse API.</span>
             </div>
             <div className="flex items-center gap-2 text-slate-600">
               <Mail className="h-3.5 w-3.5 text-[#3C2A21]" />
-              <span>{warehouse.email}</span>
+              <span>—</span>
             </div>
             <div className="flex items-center gap-2 text-slate-600">
               <Phone className="h-3.5 w-3.5 text-[#3C2A21]" />
-              <span>{warehouse.phone}</span>
+              <span>—</span>
             </div>
             <div className="border-t border-[#D5CEA3] pt-3 flex justify-between">
               <span className="text-slate-500">Damaged / Quarantined / Expired</span>
-              <strong className="text-[#1A120B]">
-                {summary.damaged} / {summary.quarantined} / {summary.expired}
-              </strong>
+              <strong className="text-[#1A120B]">Not provided by inventory API</strong>
             </div>
           </dl>
         </div>
 
         <div className="rounded-xl border border-[#D5CEA3] bg-white p-5 shadow-xs">
           <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">
-            Operational Queues
+            Demo operational queues (not live)
           </h2>
           <dl className="space-y-2.5 text-xs">
             <div className="flex justify-between">

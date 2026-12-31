@@ -14,22 +14,23 @@ import { apiRequest } from "@/lib/api-client";
 import { useOrganization } from "@/hooks/use-organization";
 
 interface LiveSalesOrder {
-  id: string; orderNumber: string; customerName: string; warehouseId: string; status: string;
-  items: Array<{ id: string; productId: string; orderedQty: string; reservedQty: string; pickedQty: string; dispatchedQty: string; product: { name: string } }>;
+  id: string; orderNumber: string; customerId: string; customer?: { name: string }; warehouseId: string; status: string;
+  items: Array<{ id: string; productId: string; quantity: string; pickedQty: string; reservation?: { status: string; quantity: string } | null; product?: { name: string } }>;
 }
-interface LiveSalesOrderResponse { data: LiveSalesOrder[] }
+interface LiveSalesOrderResponse { items: LiveSalesOrder[]; total: number }
 
 export default function WarehousePickingPage() {
   const { warehouses, products } = useWarehouse();
   const organization = useOrganization();
   const ordersQuery = useLiveApiQuery<LiveSalesOrderResponse>(organization.organizationId ? `/api/v1/sales-orders?organizationId=${encodeURIComponent(organization.organizationId)}` : null);
-  const fulfillments = (ordersQuery.data?.data ?? []).flatMap((order) => order.items
-    .filter((item) => (order.status === "RESERVED" || order.status === "PACKED") && Number(item.reservedQty) > Number(item.dispatchedQty))
-    .map((item) => ({ id: order.id, salesOrderItemId: item.id, orderNumber: order.orderNumber, customer: order.customerName, warehouseId: order.warehouseId, productId: item.productId, locationCode: "—", requiredQty: Number(item.orderedQty) - Number(item.dispatchedQty), reservedQty: Number(item.reservedQty) - Number(item.dispatchedQty), pickedQty: Number(item.pickedQty), packedQty: 0, dispatchedQty: Number(item.dispatchedQty), orderDate: "", priority: "Standard" as const, status: Number(item.pickedQty) > 0 ? "Picking" as const : "Pending Picking" as const, notes: item.product.name })));
+  const fulfillments = (ordersQuery.data?.items ?? []).flatMap((order) => order.items
+    .filter((item) => order.status === "CONFIRMED" && item.reservation?.status === "ACTIVE" && Number(item.pickedQty) < Math.min(Number(item.quantity), Number(item.reservation.quantity)))
+    .map((item) => ({ id: order.id, salesOrderItemId: item.id, orderNumber: order.orderNumber, customer: order.customer?.name ?? order.customerId, warehouseId: order.warehouseId, productId: item.productId, locationCode: "—", requiredQty: Number(item.quantity), reservedQty: Number(item.reservation?.quantity ?? 0), pickedQty: Number(item.pickedQty), packedQty: 0, dispatchedQty: 0, orderDate: "", priority: "Standard" as const, status: Number(item.pickedQty) > 0 ? "Picking" as const : "Pending Picking" as const, notes: item.product?.name ?? item.productId })));
 
   const [search, setSearch] = useState("");
   const [warehouseFilter, setWarehouseFilter] = useState("all");
   const [activeOrder, setActiveOrder] = useState<FulfillmentOrder | null>(null);
+  const [activeOrderOrganizationId, setActiveOrderOrganizationId] = useState<string | null>(null);
   const [pickedQty, setPickedQty] = useState("0");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
@@ -52,18 +53,22 @@ export default function WarehousePickingPage() {
     e.preventDefault();
     if (!activeOrder) return;
     const qty = Number(pickedQty);
-    const maxAllowed = Math.min(activeOrder.requiredQty, activeOrder.reservedQty);
+    const maxAllowed = Math.min(activeOrder.requiredQty, activeOrder.reservedQty) - activeOrder.pickedQty;
     if (Number.isNaN(qty) || qty <= 0 || qty > maxAllowed) {
       setError(`Picked quantity must be between 1 and ${maxAllowed}.`);
       return;
     }
+    const requestOrganizationId = activeOrderOrganizationId;
+    if (!requestOrganizationId || requestOrganizationId !== organization.organizationId) { setError("The organization changed. Reopen the order in the current organization before saving picking."); return; }
     try {
-      await apiRequest("/api/v1/fulfillments", { method: "POST", headers: { "Content-Type": "application/json", "x-organization-id": organization.organizationId ?? "" }, body: JSON.stringify({ action: "PICK", orderId: activeOrder.id, salesOrderItemId: (activeOrder as FulfillmentOrder & { salesOrderItemId: string }).salesOrderItemId, quantity: qty }) });
-      setFeedback(`Picking saved for ${activeOrder.orderNumber} (${qty} units).`);
-      ordersQuery.refetch();
-      setActiveOrder(null);
-      setError("");
-    } catch (err) { setError(err instanceof Error ? err.message : "Unable to save picking."); }
+      await apiRequest("/api/v1/fulfillments", { method: "POST", headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId }, body: JSON.stringify({ action: "PICK", orderId: activeOrder.id, salesOrderItemId: (activeOrder as FulfillmentOrder & { salesOrderItemId: string }).salesOrderItemId, quantity: qty }) });
+      if (organization.organizationId === requestOrganizationId) {
+        setFeedback(`Picking saved for ${activeOrder.orderNumber} (${qty} units).`);
+        ordersQuery.refetch();
+        setActiveOrder(null);
+        setError("");
+      }
+    } catch (err) { if (organization.organizationId === requestOrganizationId) setError(err instanceof Error ? err.message : "Unable to save picking."); }
   };
 
   return (
@@ -187,7 +192,8 @@ export default function WarehousePickingPage() {
                           type="button"
                           onClick={() => {
                             setActiveOrder(f);
-                            setPickedQty(String(f.requiredQty));
+                            setActiveOrderOrganizationId(organization.organizationId);
+                  setPickedQty(String(Math.min(f.requiredQty, f.reservedQty) - f.pickedQty));
                             setNotes(f.notes);
                             setError("");
                           }}
@@ -209,7 +215,7 @@ export default function WarehousePickingPage() {
         </div>
       </div>
 
-      {activeOrder ? (
+      {activeOrder && activeOrderOrganizationId === organization.organizationId ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
           role="dialog"
@@ -235,7 +241,7 @@ export default function WarehousePickingPage() {
               {error ? <p className="text-rose-600">{error}</p> : null}
               <p className="text-slate-600">
                 Location: <strong className="font-mono">{activeOrder.locationCode}</strong> •
-                Max Allowed: <strong>{Math.min(activeOrder.requiredQty, activeOrder.reservedQty)}</strong>
+                Max Allowed: <strong>{Math.min(activeOrder.requiredQty, activeOrder.reservedQty) - activeOrder.pickedQty}</strong>
               </p>
               <div>
                 <label className="mb-1 block font-medium text-[#1A120B]">
@@ -244,7 +250,7 @@ export default function WarehousePickingPage() {
                 <input
                   type="number"
                   min={0}
-                  max={Math.min(activeOrder.requiredQty, activeOrder.reservedQty)}
+                  max={Math.min(activeOrder.requiredQty, activeOrder.reservedQty) - activeOrder.pickedQty}
                   value={pickedQty}
                   onChange={(e) => setPickedQty(e.target.value)}
                   className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"

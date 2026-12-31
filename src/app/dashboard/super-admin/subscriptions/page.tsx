@@ -115,7 +115,7 @@ export default function SubscriptionsManagementPage() {
     <div className="space-y-6">
       <PageHeader
         title="Subscriptions"
-        description="Monitor billing cycles, trial conversions, renewals, and plan assignments."
+        description="Demo subscription and billing view. Current subscription APIs are organization-scoped and do not provide platform-wide billing visibility."
       />
 
       {/* Summary Cards */}

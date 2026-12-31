@@ -87,7 +87,7 @@ export default function OrganizationsManagementPage() {
     <div className="space-y-6">
       <PageHeader
         title="Organizations"
-        description="Monitor and manage all multi-tenant workspaces registered on StockPilot 360."
+        description="Demo organization directory and controls. The available organization API returns only the authenticated user’s organizations, not a platform-wide tenant list."
         badge={`${organizations.length} Total`}
       />
 

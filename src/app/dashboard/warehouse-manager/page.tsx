@@ -31,16 +31,14 @@ import { calculatePOQuantities } from "@/lib/warehouse-manager/calculations";
 import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
 import { useOrganization } from "@/hooks/use-organization";
 
-const LIVE_SNAPSHOT_PAGE_SIZE = 7;
+const LIVE_SNAPSHOT_PAGE_SIZE = 100;
 
 interface LiveInventoryRecord {
   productId: string;
-  productName: string;
-  productSku: string;
-  productStatus: string;
-  warehouseName: string;
-  warehouseCode: string;
+  warehouseId: string;
   quantity: string;
+  product?: { name: string; sku: string; status: string };
+  warehouse?: { name: string; code: string };
   updatedAt: string;
 }
 
@@ -54,12 +52,10 @@ interface LiveInventoryResponse {
 interface LiveGrnRecord {
   id: string;
   grnNumber: string;
-  status: string;
-  receivedDate: string;
-  supplier: { name: string; code: string };
+  receivedAt: string;
   warehouse: { name: string; code: string };
-  purchaseOrder: { poNumber: string } | null;
-  itemCount: number;
+  purchaseOrder: { orderNumber: string } | null;
+  items: Array<{ receivedQuantity: string }>;
 }
 
 interface LiveGrnResponse {
@@ -90,6 +86,7 @@ export default function WarehouseDashboardPage() {
       ? `/api/v1/goods-received-notes?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_SNAPSHOT_PAGE_SIZE}`
       : null,
   );
+  const liveWarehouses = useLiveApiQuery<{ items: Array<{ id: string; name: string; code: string; isActive: boolean }>; total: number }>(organization.organizationId ? `/api/v1/warehouses?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
   const {
     warehouses,
     products,
@@ -306,12 +303,12 @@ export default function WarehouseDashboardPage() {
             liveInventory.data?.items.length ? (
               <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
                 {liveInventory.data.items.slice(0, 3).map((item) => (
-                  <li key={`${item.warehouseCode}:${item.productId}`} className="py-2 text-xs">
+                  <li key={`${item.warehouseId}:${item.productId}`} className="py-2 text-xs">
                     <p className="font-medium text-[#1A120B]">
-                      {item.productName} ({item.productSku}) · {item.productStatus}
+                      {item.product?.name ?? item.productId} ({item.product?.sku ?? "SKU unavailable"}) · {item.product?.status ?? "Status unavailable"}
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      {item.warehouseName} ({item.warehouseCode}) · Quantity {item.quantity}
+                      {item.warehouse?.name ?? item.warehouseId} ({item.warehouse?.code ?? ""}) · Quantity {item.quantity}
                     </p>
                   </li>
                 ))}
@@ -353,13 +350,13 @@ export default function WarehouseDashboardPage() {
                 {liveGrns.data.items.slice(0, 3).map((grn) => (
                   <li key={grn.id} className="py-2 text-xs">
                     <p className="font-medium text-[#1A120B]">
-                      {grn.grnNumber} · {grn.status} · Received {grn.receivedDate}
+                      {grn.grnNumber} · Received {grn.receivedAt}
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      {grn.supplier.name} ({grn.supplier.code}) · {grn.warehouse.name} ({grn.warehouse.code}) · {grn.itemCount} items
+                      {grn.warehouse.name} ({grn.warehouse.code}) · {grn.items.length} items · {grn.items.reduce((sum, item) => sum + Number(item.receivedQuantity), 0)} units
                     </p>
                     {grn.purchaseOrder ? (
-                      <p className="mt-0.5 text-slate-600">PO: {grn.purchaseOrder.poNumber}</p>
+                      <p className="mt-0.5 text-slate-600">PO: {grn.purchaseOrder.orderNumber}</p>
                     ) : null}
                   </li>
                 ))}
@@ -368,6 +365,14 @@ export default function WarehouseDashboardPage() {
           </div>
         </div>
       </section>
+
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Live warehouse summary">
+        <div className="rounded-xl border border-emerald-200 bg-white p-4"><p className="text-xs text-slate-500">Live Warehouses</p><p className="mt-1 text-2xl font-bold">{liveWarehouses.data?.total ?? "—"}</p><LiveDataStatusStrip label="warehouses" loading={organization.loading || liveWarehouses.loading} error={organization.error || liveWarehouses.error} onRefresh={() => { organization.refetch(); liveWarehouses.refetch(); }} /></div>
+        <div className="rounded-xl border border-emerald-200 bg-white p-4"><p className="text-xs text-slate-500">Live Inventory Balance Rows</p><p className="mt-1 text-2xl font-bold">{liveInventory.data?.total ?? "—"}</p></div>
+        <div className="rounded-xl border border-emerald-200 bg-white p-4"><p className="text-xs text-slate-500">Live Goods Received Notes</p><p className="mt-1 text-2xl font-bold">{liveGrns.data?.total ?? "—"}</p></div>
+      </section>
+
+      <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Live organization data is shown in the snapshot above. The operational charts, activity feed, and legacy queue cards below still use dashboard demo fixtures and are not database-backed.</p>
 
       {/* Quick Actions */}
       <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">

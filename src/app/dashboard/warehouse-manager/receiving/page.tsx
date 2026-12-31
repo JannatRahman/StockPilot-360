@@ -5,12 +5,10 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  Eye,
   PackageCheck,
   Search,
   X,
 } from "lucide-react";
-import { useWarehouse } from "@/components/dashboards/warehouse-manager/WarehouseContext";
 import {
   KpiCard,
   PageHeader,
@@ -22,31 +20,24 @@ import {
   validateReceivingBreakdown,
 } from "@/lib/warehouse-manager/calculations";
 import type {
-  GoodsReceivedNote,
   PendingPurchaseOrder,
 } from "@/types/warehouse-manager";
 import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
 import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
 
-const LIVE_GRN_PAGE_SIZE = 7;
+const LIVE_GRN_PAGE_SIZE = 100;
 
 interface LiveGrn {
   id: string;
   grnNumber: string;
-  status: string;
-  receivedDate: string;
-  supplier: { name: string; code: string };
-  warehouse: { name: string; code: string };
-  purchaseOrder: { poNumber: string } | null;
-  itemCount: number;
+  receivedAt: string;
+  warehouse: { id: string; name: string; code: string };
+  purchaseOrder: { orderNumber: string; status: string } | null;
   items: Array<{
     id: string;
-    productSku: string;
-    productName: string;
-    receivedQty: string;
-    invoicedQty: string;
-    estimatedUnitCost: string;
-    currencyCode: string;
+    receivedQuantity: string;
+    product?: { name: string; sku: string };
   }>;
 }
 
@@ -57,6 +48,17 @@ interface LiveGrnResponse {
   pageSize: number;
 }
 
+interface LivePurchaseOrder {
+  id: string;
+  orderNumber: string;
+  status: string;
+  expectedAt: string | null;
+  warehouseId: string | null;
+  supplier?: { name: string };
+  items: Array<{ id: string; productId: string; orderedQuantity: string; receivedQuantity: string; product?: { name: string } }>;
+}
+interface LivePurchaseOrderResponse { items: LivePurchaseOrder[] }
+
 export default function WarehouseReceivingPage() {
   const organization = useOrganization();
   const liveGrns = useLiveApiQuery<LiveGrnResponse>(
@@ -64,31 +66,41 @@ export default function WarehouseReceivingPage() {
       ? `/api/v1/goods-received-notes?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_GRN_PAGE_SIZE}`
       : null,
   );
-  const {
-    warehouses,
-    locations,
-    products,
-    pendingPOs,
-    grns,
-    recordReceiving,
-  } = useWarehouse();
+  const livePurchaseOrders = useLiveApiQuery<LivePurchaseOrderResponse>(
+    organization.organizationId
+      ? `/api/v1/purchase-orders?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100`
+      : null,
+  );
+  const liveWarehouses = useLiveApiQuery<{ items: Array<{ id: string; name: string; code: string }> }>(organization.organizationId ? `/api/v1/warehouses?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
+
+  const pendingPOs: PendingPurchaseOrder[] = (livePurchaseOrders.data?.items ?? [])
+    .filter((po) => po.status !== "CANCELLED" && po.warehouseId)
+    .map((po) => ({
+      id: po.id,
+      poNumber: po.orderNumber,
+      supplier: po.supplier?.name ?? "Supplier",
+      orderDate: "",
+      expectedDate: po.expectedAt ?? "",
+      warehouseId: po.warehouseId as string,
+      status: po.status === "RECEIVED" ? "Received" : po.status === "PARTIALLY_RECEIVED" ? "Partially Received" : "Pending",
+      items: po.items.map((item) => ({ id: item.id, productId: item.productId, orderedQty: Number(item.orderedQuantity), previouslyAcceptedQty: Number(item.receivedQuantity) })),
+    }));
 
   const [tab, setTab] = useState<"pending" | "history">("pending");
   const [search, setSearch] = useState("");
   const [warehouseFilter, setWarehouseFilter] = useState("all");
 
   const [activePO, setActivePO] = useState<PendingPurchaseOrder | null>(null);
+  const [activePOOrganizationId, setActivePOOrganizationId] = useState<string | null>(null);
   const [physicallyReceived, setPhysicallyReceived] = useState("0");
   const [accepted, setAccepted] = useState("0");
   const [damaged, setDamaged] = useState("0");
   const [rejected, setRejected] = useState("0");
-  const [locationCode, setLocationCode] = useState("");
   const [batchNumber, setBatchNumber] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
   const [notes, setNotes] = useState("");
   const [formError, setFormError] = useState("");
 
-  const [detailGrn, setDetailGrn] = useState<GoodsReceivedNote | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const summary = useMemo(
@@ -99,10 +111,9 @@ export default function WarehouseReceivingPage() {
         .length,
       received: pendingPOs.filter((p) => p.status === "Received").length,
       overdue: pendingPOs.filter((p) => p.status === "Overdue").length,
-      discrepancies: grns.filter((g) => g.damagedQty > 0 || g.rejectedQty > 0)
-        .length,
+      discrepancies: 0,
     }),
-    [pendingPOs, grns]
+    [pendingPOs]
   );
 
   const filteredPOs = useMemo(() => {
@@ -120,34 +131,32 @@ export default function WarehouseReceivingPage() {
 
   const filteredGrns = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return grns.filter((g) => {
+    return (liveGrns.data?.items ?? []).filter((g) => {
       const matchesSearch =
         !q ||
         g.grnNumber.toLowerCase().includes(q) ||
-        g.poNumber.toLowerCase().includes(q) ||
-        g.supplier.toLowerCase().includes(q);
-      const matchesWh =
-        warehouseFilter === "all" || g.warehouseId === warehouseFilter;
+        (g.purchaseOrder?.orderNumber.toLowerCase().includes(q) ?? false) ||
+        g.items.some((item) => item.product?.name.toLowerCase().includes(q) ?? false);
+      const matchesWh = warehouseFilter === "all" || g.warehouse.id === warehouseFilter;
       return matchesSearch && matchesWh;
     });
-  }, [grns, search, warehouseFilter]);
+  }, [liveGrns.data, search, warehouseFilter]);
 
   const openReceiveModal = (po: PendingPurchaseOrder) => {
+    setActivePOOrganizationId(organization.organizationId);
     const q = calculatePOQuantities(po);
-    const whLoc = locations.find((l) => l.warehouseId === po.warehouseId);
     setActivePO(po);
     setPhysicallyReceived(String(q.outstanding));
     setAccepted(String(q.outstanding));
     setDamaged("0");
     setRejected("0");
-    setLocationCode(whLoc?.code ?? "MAIN-BIN");
     setBatchNumber("");
     setExpiryDate("");
     setNotes("");
     setFormError("");
   };
 
-  const handleReceiveSubmit = (e: React.FormEvent) => {
+  const handleReceiveSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activePO || activePO.items.length === 0) return;
 
@@ -169,25 +178,33 @@ export default function WarehouseReceivingPage() {
       );
       return;
     }
-
-    const created = recordReceiving({
-      poId: activePO.id,
-      itemId: item.id,
-      physicallyReceived: phys,
-      accepted: acc,
-      damaged: dmg,
-      rejected: rej,
-      locationCode,
-      batchNumber,
-      expiryDate,
-      notes,
-    });
-
-    setActivePO(null);
-    if (created) {
-      setFeedback(
-        `Mock GRN ${created.grnNumber} created for ${created.poNumber} (${created.acceptedQty} accepted entered eligible stock).`
-      );
+    if (dmg > 0 || rej > 0 || batchNumber.trim() || expiryDate) {
+      setFormError("The current GRN API persists accepted quantities and a note only. Damaged/rejected quantities and batch/expiry tracking are not supported and cannot be saved here.");
+      return;
+    }
+    const requestOrganizationId = activePOOrganizationId;
+    if (!requestOrganizationId || requestOrganizationId !== organization.organizationId) { setFormError("The organization changed. Reopen the purchase order in the current organization before recording receipt."); return; }
+    try {
+      const response = await apiRequest<{ goodsReceivedNote: { grnNumber: string } }>("/api/v1/goods-received-notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId },
+        body: JSON.stringify({
+          purchaseOrderId: activePO.id,
+          warehouseId: activePO.warehouseId,
+          grnNumber: `GRN-${globalThis.crypto.randomUUID()}`,
+          note: notes.trim() || null,
+          idempotencyKey: globalThis.crypto.randomUUID(),
+          items: [{ purchaseOrderItemId: item.id, receivedQuantity: String(acc) }],
+        }),
+      });
+      if (organization.organizationId === requestOrganizationId) {
+        setFeedback(`GRN ${response.goodsReceivedNote.grnNumber} was saved.`);
+        setActivePO(null);
+        liveGrns.refetch();
+        livePurchaseOrders.refetch();
+      }
+    } catch (caught) {
+      if (organization.organizationId === requestOrganizationId) setFormError(caught instanceof Error ? caught.message : "Could not save goods receipt.");
     }
   };
 
@@ -195,7 +212,7 @@ export default function WarehouseReceivingPage() {
     <div className="space-y-6">
       <PageHeader
         title="Goods Receiving & GRNs"
-        description="Verify incoming purchase order deliveries, record accepted/damaged/rejected quantities, and issue mock GRNs."
+        description="Review organization purchase orders and persist accepted receipt quantities as GRNs."
       />
 
       <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
@@ -220,6 +237,8 @@ export default function WarehouseReceivingPage() {
           onRefresh={() => {
             organization.refetch();
             liveGrns.refetch();
+            livePurchaseOrders.refetch();
+            liveWarehouses.refetch();
           }}
           emptyMessage="No live goods received notes found for this organization."
         />
@@ -234,17 +253,17 @@ export default function WarehouseReceivingPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-semibold text-[#1A120B]">{grn.grnNumber}</h3>
                   <span className="text-slate-600">
-                    {grn.status} · Received {grn.receivedDate}
+                    Received {grn.receivedAt}
                   </span>
                 </div>
                 <p className="mt-1 text-slate-600">
-                  Supplier: {grn.supplier.name} ({grn.supplier.code}) · Warehouse: {grn.warehouse.name} ({grn.warehouse.code}) · PO: {grn.purchaseOrder?.poNumber ?? "—"}
+                  Warehouse: {grn.warehouse.name} ({grn.warehouse.code}) · PO: {grn.purchaseOrder?.orderNumber ?? "—"}
                 </p>
-                <p className="mt-2 font-medium text-slate-700">{grn.itemCount} items</p>
+                <p className="mt-2 font-medium text-slate-700">{grn.items.length} items</p>
                 <ul className="mt-1 divide-y divide-[#D5CEA3]/50">
                   {grn.items.map((item) => (
                     <li key={item.id} className="py-1.5 text-slate-600">
-                      {item.productName} ({item.productSku}) · Received {item.receivedQty} · Invoiced {item.invoicedQty} · Estimated cost {item.estimatedUnitCost} {item.currencyCode}
+                      {item.product?.name ?? "Product"} ({item.product?.sku ?? "SKU unavailable"}) · Received {item.receivedQuantity}
                     </li>
                   ))}
                 </ul>
@@ -253,6 +272,8 @@ export default function WarehouseReceivingPage() {
           </div>
         ) : null}
       </section>
+
+      <LiveDataStatusStrip label="purchase orders" loading={organization.loading || livePurchaseOrders.loading} error={organization.error || livePurchaseOrders.error} empty={!organization.loading && !livePurchaseOrders.loading && !organization.error && !livePurchaseOrders.error && pendingPOs.length === 0} organizationName={organization.organization?.name} onRefresh={() => { organization.refetch(); livePurchaseOrders.refetch(); liveWarehouses.refetch(); }} emptyMessage="No purchase orders are awaiting warehouse receipt." />
 
       {feedback ? (
         <div
@@ -328,7 +349,7 @@ export default function WarehouseReceivingPage() {
             className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
           >
             <option value="all">All Warehouses</option>
-            {warehouses.map((w) => (
+            {(liveWarehouses.data?.items ?? []).map((w) => (
               <option key={w.id} value={w.id}>
                 {w.name}
               </option>
@@ -344,7 +365,7 @@ export default function WarehouseReceivingPage() {
               <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
                 <tr>
                   <th className="px-4 py-3.5 font-medium">PO Number</th>
-                  <th className="px-3 py-3.5 font-medium">Supplier</th>
+                  <th className="px-3 py-3.5 font-medium">Products</th>
                   <th className="px-3 py-3.5 font-medium">Product</th>
                   <th className="px-3 py-3.5 font-medium">Warehouse</th>
                   <th className="px-3 py-3.5 font-medium">Ordered / Prev / Outst.</th>
@@ -356,10 +377,8 @@ export default function WarehouseReceivingPage() {
               <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredPOs.map((po) => {
                   const q = calculatePOQuantities(po);
-                  const wh = warehouses.find((w) => w.id === po.warehouseId);
-                  const prod = products.find(
-                    (p) => p.id === po.items[0]?.productId
-                  );
+                  const wh = liveWarehouses.data?.items.find((w) => w.id === po.warehouseId);
+                  const prod = livePurchaseOrders.data?.items.find((item) => item.id === po.id)?.items[0]?.product?.name;
                   return (
                     <tr key={po.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
@@ -367,7 +386,7 @@ export default function WarehouseReceivingPage() {
                       </td>
                       <td className="px-3 py-3 text-slate-700">{po.supplier}</td>
                       <td className="px-3 py-3 font-medium text-[#1A120B]">
-                        {prod?.name}
+                        {prod ?? "Product name unavailable"}
                       </td>
                       <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
                       <td className="px-3 py-3 font-medium text-[#1A120B]">
@@ -426,49 +445,26 @@ export default function WarehouseReceivingPage() {
                   <th className="px-3 py-3.5 font-medium">PO</th>
                   <th className="px-3 py-3.5 font-medium">Supplier</th>
                   <th className="px-3 py-3.5 font-medium">Warehouse</th>
-                  <th className="px-3 py-3.5 font-medium">Phys / Acc / Dmg / Rej</th>
+                  <th className="px-3 py-3.5 font-medium">Accepted quantity</th>
                   <th className="px-3 py-3.5 font-medium">Date</th>
-                  <th className="px-3 py-3.5 font-medium">Status</th>
-                  <th className="px-4 py-3.5 text-right font-medium">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#D5CEA3]/70">
                 {filteredGrns.map((g) => {
-                  const wh = warehouses.find((w) => w.id === g.warehouseId);
+                  const acceptedQuantity = g.items.reduce((sum, item) => sum + Number(item.receivedQuantity), 0);
                   return (
                     <tr key={g.id} className="hover:bg-[#FAF8F2]">
                       <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
                         {g.grnNumber}
                       </td>
                       <td className="px-3 py-3 font-mono text-slate-700">
-                        {g.poNumber}
+                        {g.purchaseOrder?.orderNumber ?? "—"}
                       </td>
-                      <td className="px-3 py-3 text-slate-700">{g.supplier}</td>
-                      <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 font-medium text-[#1A120B]">
-                        {g.physicallyReceivedQty} /{" "}
-                        <span className="text-emerald-700">{g.acceptedQty}</span>{" "}
-                        / <span className="text-amber-700">{g.damagedQty}</span>{" "}
-                        / <span className="text-rose-700">{g.rejectedQty}</span>
-                      </td>
+                      <td className="px-3 py-3 text-slate-700">{g.items.map((item) => item.product?.name ?? "Product").join(", ")}</td>
+                      <td className="px-3 py-3 text-slate-600">{g.warehouse.code}</td>
+                      <td className="px-3 py-3 font-medium text-[#1A120B]">{acceptedQuantity}</td>
                       <td className="px-3 py-3 text-slate-500">
-                        {formatDate(g.receivedDate)}
-                      </td>
-                      <td className="px-3 py-3">
-                        <StatusBadge
-                          status={g.status === "Completed" ? "active" : "warning"}
-                          label={g.status}
-                        />
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setDetailGrn(g)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B]"
-                        >
-                          <Eye className="h-3 w-3" />
-                          View GRN
-                        </button>
+                        {formatDate(g.receivedAt)}
                       </td>
                     </tr>
                   );
@@ -480,7 +476,7 @@ export default function WarehouseReceivingPage() {
       )}
 
       {/* Receive Goods Modal */}
-      {activePO ? (
+      {activePO && activePOOrganizationId === organization.organizationId ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
           role="dialog"
@@ -504,6 +500,7 @@ export default function WarehouseReceivingPage() {
             </div>
 
             <div className="mt-4 space-y-4 text-xs">
+              <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900">Only accepted quantities and notes are supported by the GRN API. Damage, rejection, batch, and expiry fields cannot be persisted.</p>
               {formError ? (
                 <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-rose-700">
                   {formError}
@@ -513,8 +510,7 @@ export default function WarehouseReceivingPage() {
               <div className="rounded-lg bg-[#FAF8F2] p-3">
                 <p className="font-semibold text-[#1A120B]">
                   {
-                    products.find((p) => p.id === activePO.items[0]?.productId)
-                      ?.name
+                    livePurchaseOrders.data?.items.find((item) => item.id === activePO.id)?.items[0]?.product?.name ?? "Product name unavailable"
                   }
                 </p>
                 <p className="mt-0.5 text-slate-600">
@@ -576,25 +572,7 @@ export default function WarehouseReceivingPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div>
-                  <label className="mb-1 block font-medium text-[#1A120B]">
-                    Storage Location
-                  </label>
-                  <select
-                    value={locationCode}
-                    onChange={(e) => setLocationCode(e.target.value)}
-                    className="w-full rounded-lg border border-[#D5CEA3] px-2.5 py-2 text-xs text-[#1A120B]"
-                  >
-                    {locations
-                      .filter((l) => l.warehouseId === activePO.warehouseId)
-                      .map((l) => (
-                        <option key={l.id} value={l.code}>
-                          {l.code}
-                        </option>
-                      ))}
-                  </select>
-                </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block font-medium text-[#1A120B]">
                     Batch # (Optional)
@@ -641,81 +619,12 @@ export default function WarehouseReceivingPage() {
               >
                 Cancel
               </button>
-              <button
-                type="submit"
-                className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
-              >
-                Create Mock GRN
-              </button>
+              <button type="submit" className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]">Save GRN</button>
             </div>
           </form>
         </div>
       ) : null}
 
-      {/* GRN Details Modal */}
-      {detailGrn ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
-              <h2 className="text-base font-semibold text-[#1A120B]">
-                {detailGrn.grnNumber}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setDetailGrn(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <dl className="mt-4 space-y-2 text-xs">
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Purchase Order</dt>
-                <dd className="font-mono font-semibold text-[#1A120B]">
-                  {detailGrn.poNumber}
-                </dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Supplier</dt>
-                <dd className="text-[#1A120B]">{detailGrn.supplier}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Location</dt>
-                <dd className="font-mono text-[#1A120B]">
-                  {detailGrn.locationCode}
-                </dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Physically Received</dt>
-                <dd className="font-semibold text-[#1A120B]">
-                  {detailGrn.physicallyReceivedQty}
-                </dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Accepted / Damaged / Rejected</dt>
-                <dd className="font-semibold text-[#1A120B]">
-                  {detailGrn.acceptedQty} / {detailGrn.damagedQty} /{" "}
-                  {detailGrn.rejectedQty}
-                </dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Recorded By</dt>
-                <dd className="text-[#1A120B]">{detailGrn.recordedBy}</dd>
-              </div>
-              <div className="pt-2">
-                <dt className="text-slate-500">Notes</dt>
-                <dd className="mt-0.5 text-slate-700">
-                  {detailGrn.notes || "—"}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

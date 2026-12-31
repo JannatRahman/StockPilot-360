@@ -6,6 +6,7 @@ export interface CatalogProduct {
   name: string;
   description: string | null;
   categoryId: string | null;
+  reorderLevel: string;
   status: "Active" | "Archived";
   createdAt: string;
   updatedAt: string;
@@ -27,7 +28,8 @@ interface ApiProduct extends Omit<CatalogProduct, "status"> {
 }
 
 export type ProductWrite = Pick<CatalogProduct, "sku" | "name"> &
-  Partial<Pick<CatalogProduct, "description" | "categoryId" | "status">>;
+  Partial<Pick<CatalogProduct, "description" | "categoryId" | "status">> &
+  { reorderLevel?: string | number };
 export type ProductUpdate = Partial<ProductWrite>;
 export type CategoryWrite = Pick<CatalogCategory, "name"> &
   Partial<Pick<CatalogCategory, "description">>;

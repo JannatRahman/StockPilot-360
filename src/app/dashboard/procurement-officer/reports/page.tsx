@@ -24,22 +24,20 @@ const LIVE_PURCHASE_HISTORY_PAGE_SIZE = 7;
 
 interface LivePurchaseOrder {
   id: string;
-  poNumber: string;
+  orderNumber: string;
   status: string;
-  currencyCode: string;
-  orderDate: string;
-  expectedDate: string | null;
+  expectedAt: string | null;
+  createdAt: string;
+  note: string | null;
   supplier: { name: string; code: string };
-  warehouse: { name: string; code: string };
-  itemCount: number;
+  warehouse: { name: string; code: string } | null;
   items: Array<{
     id: string;
-    productName: string;
-    productSku: string;
-    orderedQty: string;
-    receivedQty: string;
-    unitPrice: string;
-    taxRate: string;
+    productId: string;
+    product?: { name: string; sku: string };
+    orderedQuantity: string;
+    receivedQuantity: string;
+    unitCost: string;
   }>;
 }
 
@@ -194,18 +192,18 @@ export default function ProcurementReportsPage() {
             {livePurchaseHistory.data.items.map((po) => (
               <article key={po.id} className="rounded-lg border border-[#D5CEA3]/70 p-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold text-[#1A120B]">{po.poNumber}</h3>
+                  <h3 className="font-semibold text-[#1A120B]">{po.orderNumber}</h3>
                   <span className="text-slate-600">
-                    {po.status} · Ordered {po.orderDate} · Expected {po.expectedDate ?? "—"}
+                    {po.status} · Created {new Date(po.createdAt).toLocaleDateString()} · Expected {po.expectedAt ? new Date(po.expectedAt).toLocaleDateString() : "—"}
                   </span>
                 </div>
                 <p className="mt-1 text-slate-600">
-                  Supplier: {po.supplier.name} ({po.supplier.code}) · Warehouse: {po.warehouse.name} ({po.warehouse.code}) · Currency: {po.currencyCode} · {po.itemCount} items
+                  Supplier: {po.supplier.name} ({po.supplier.code}) · Warehouse: {po.warehouse ? `${po.warehouse.name} (${po.warehouse.code})` : "—"} · {po.items.length} items
                 </p>
                 <ul className="mt-2 divide-y divide-[#D5CEA3]/50">
                   {po.items.map((item) => (
                     <li key={item.id} className="py-1.5 text-slate-600">
-                      {item.productName} ({item.productSku}) · Ordered {item.orderedQty} · Received {item.receivedQty} · Unit price {item.unitPrice} · Tax rate {item.taxRate}
+                      {item.product?.name ?? item.productId} ({item.product?.sku ?? "SKU unavailable"}) · Ordered {item.orderedQuantity} · Received {item.receivedQuantity} · Unit cost {item.unitCost}
                     </li>
                   ))}
                 </ul>
@@ -214,6 +212,10 @@ export default function ProcurementReportsPage() {
           </div>
         ) : null}
       </section>
+
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        The live purchase history above uses organization-scoped backend purchase orders. Summary, supplier performance, return reports and their CSV exports below use demo workspace data; the current APIs do not provide persisted reporting aggregates for those views.
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

@@ -207,7 +207,7 @@ export default function ProblemSolutionSection() {
           >
             Inventory Management{" "}
             <span className="text-[#8A735D] dark:text-[#D5CEA3]">
-              Shouldn't Be
+              Shouldn&apos;t Be
             </span>{" "}
             This Complicated.
           </h2>

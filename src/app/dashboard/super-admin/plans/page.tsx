@@ -55,7 +55,7 @@ export default function PlansManagementPage() {
     <div className="space-y-6">
       <PageHeader
         title="Subscription Plans"
-        description="Configure SaaS pricing tiers, resource limits, and feature entitlements."
+        description="Demo plan catalog and controls. The current plans endpoint serves static plan data and does not persist platform plan administration."
         badge={`${plans.length} Plans`}
         actions={
           <button

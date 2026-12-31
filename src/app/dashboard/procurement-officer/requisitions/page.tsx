@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EmptyState, PageHeader, StatusBadge } from "@/components/dashboards/super-admin/ui";
 import { useOrganization } from "@/hooks/use-organization";
 import { apiRequest } from "@/lib/api-client";
@@ -17,7 +17,10 @@ type DraftLine = { key: string; productId: string; quantity: string };
 export default function RequisitionsPage() {
   const organization = useOrganization();
   const organizationId = organization.organizationId;
+  const currentOrganizationIdRef = useRef(organizationId);
+  const requestSequenceRef = useRef(0);
   const [rows, setRows] = useState<Requisition[]>([]);
+  const [rowsOrganizationId, setRowsOrganizationId] = useState<string | null>(null);
   const [products, setProducts] = useState<ProductOption[]>([]);
   const [warehouses, setWarehouses] = useState<WarehouseOption[]>([]);
   const [suppliers, setSuppliers] = useState<SupplierOption[]>([]);
@@ -36,26 +39,40 @@ export default function RequisitionsPage() {
   const [quotationPrices, setQuotationPrices] = useState<Record<string, Record<string, string>>>({});
   const [decisionReason, setDecisionReason] = useState("");
   const canApprove = organization.organization?.permissions.includes("PURCHASE_REQUISITION_APPROVE") ?? false;
+  const currentRows = rowsOrganizationId === organizationId ? rows : [];
+
+  useEffect(() => {
+    currentOrganizationIdRef.current = organizationId;
+    requestSequenceRef.current += 1;
+  }, [organizationId]);
+
+  useEffect(() => () => {
+    requestSequenceRef.current += 1;
+  }, []);
 
   const reload = useCallback(async () => {
     if (!organizationId) return;
+    const requestSequence = ++requestSequenceRef.current;
     setLoading(true);
     setError("");
     try {
       const [requisitionResponse, productResponse, warehouseResponse, supplierResponse] = await Promise.all([
-        apiRequest<ListResponse<Requisition>>(`/api/v1/purchase-requisitions?organizationId=${encodeURIComponent(organizationId)}`),
-        apiRequest<ListResponse<ProductOption>>(`/api/v1/products?organizationId=${encodeURIComponent(organizationId)}&pageSize=100`),
-        apiRequest<ListResponse<WarehouseOption>>(`/api/v1/warehouses?organizationId=${encodeURIComponent(organizationId)}&pageSize=100`),
-        apiRequest<ListResponse<SupplierOption>>(`/api/v1/suppliers?organizationId=${encodeURIComponent(organizationId)}&status=ACTIVE&pageSize=100`),
+        apiRequest<ListResponse<Requisition>>(`/api/v1/purchase-requisitions?organizationId=${encodeURIComponent(organizationId)}`, { headers: { "x-organization-id": organizationId } }),
+        apiRequest<ListResponse<ProductOption>>(`/api/v1/products?organizationId=${encodeURIComponent(organizationId)}&pageSize=100`, { headers: { "x-organization-id": organizationId } }),
+        apiRequest<ListResponse<WarehouseOption>>(`/api/v1/warehouses?organizationId=${encodeURIComponent(organizationId)}&pageSize=100`, { headers: { "x-organization-id": organizationId } }),
+        apiRequest<ListResponse<SupplierOption>>(`/api/v1/suppliers?organizationId=${encodeURIComponent(organizationId)}&status=ACTIVE&pageSize=100`, { headers: { "x-organization-id": organizationId } }),
       ]);
+      if (currentOrganizationIdRef.current !== organizationId || requestSequenceRef.current !== requestSequence) return;
       setRows(requisitionResponse.items);
+      setRowsOrganizationId(organizationId);
       setProducts(productResponse.items);
       setWarehouses(warehouseResponse.items);
       setSuppliers(supplierResponse.items);
     } catch (caught) {
+      if (currentOrganizationIdRef.current !== organizationId || requestSequenceRef.current !== requestSequence) return;
       setError(caught instanceof Error ? caught.message : "Could not load procurement data.");
     } finally {
-      setLoading(false);
+      if (currentOrganizationIdRef.current === organizationId && requestSequenceRef.current === requestSequence) setLoading(false);
     }
   }, [organizationId]);
 
@@ -72,7 +89,7 @@ export default function RequisitionsPage() {
     try {
       await apiRequest("/api/v1/purchase-requisitions", {
         method: body.action === "SUBMIT" || body.action === "APPROVE" || body.action === "REJECT" ? "PATCH" : "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-organization-id": organizationId },
         body: JSON.stringify({ ...body, organizationId }),
       });
       setNotice("Saved successfully.");
@@ -89,7 +106,7 @@ export default function RequisitionsPage() {
   const selectedSupplier = (requisitionId: string) => suppliers.find((supplier) => supplier.id === supplierIds[requisitionId]);
   const currencyFor = (requisitionId: string) => {
     const supplierCurrency = selectedSupplier(requisitionId)?.defaultCurrency;
-    const savedCurrency = rows.find((row) => row.id === requisitionId)?.quotations[0]?.currencyCode;
+    const savedCurrency = currentRows.find((row) => row.id === requisitionId)?.quotations[0]?.currencyCode;
     return quotationCurrencies[requisitionId] ?? organization.organization?.baseCurrencyCode ?? savedCurrency ?? supplierCurrency ?? "";
   };
   const quoteTotal = (requisition: Requisition, quotation: Quotation) => requisition.items.reduce((sum, item) => {
@@ -123,11 +140,10 @@ export default function RequisitionsPage() {
         <button type="button" disabled={busy || !canCreate} className="mt-3 rounded bg-[#1A120B] px-3 py-2 text-white disabled:opacity-50" onClick={() => void perform({ action: "CREATE", title, notes, warehouseId, requiredDate, items: lines.map(({ productId, quantity }) => ({ productId, quantity, estimatedUnitPrice: "0" })) })}>Save draft</button>
       </section>
 
-      {loading ? <p aria-live="polite">Loading requisitions…</p> : rows.length === 0 ? <EmptyState title="No requisitions" description="Create a draft to start the procurement workflow." /> : (
-        <div className="space-y-3">{rows.map((requisition) => {
+      {organizationId && loading ? <p aria-live="polite">Loading requisitions…</p> : !organizationId ? <EmptyState title="No organization selected" description="Select an organization to view procurement data." /> : currentRows.length === 0 ? <EmptyState title="No requisitions" description="Create a draft to start the procurement workflow." /> : (
+        <div className="space-y-3">{currentRows.map((requisition) => {
           const quoteInputs = quotationPrices[requisition.id] ?? {};
           const quoteReady = Boolean(supplierIds[requisition.id] && quotationNumbers[requisition.id]?.trim() && currencyFor(requisition.id) && requisition.items.every((item) => Number(quoteInputs[item.id]) > 0));
-          const lowestQuote = [...requisition.quotations].sort((a, b) => quoteTotal(requisition, a) - quoteTotal(requisition, b))[0];
           return <article key={requisition.id} className="rounded-xl border border-[#D5CEA3] bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2"><div><strong>{requisition.requisitionNumber} · {requisition.title}</strong><div className="text-xs text-slate-500">{requisition.warehouse.name} · Required {new Date(requisition.requiredDate).toLocaleDateString()}</div></div><StatusBadge status={requisition.status} /></div>
             {requisition.notes && <p className="mt-2 text-sm text-slate-600">{requisition.notes}</p>}
@@ -145,7 +161,7 @@ export default function RequisitionsPage() {
               <button type="button" disabled={busy || !quoteReady} className="rounded border px-3 py-1.5 text-sm disabled:opacity-50" onClick={() => void perform({ action: "QUOTE", requisitionId: requisition.id, supplierId: supplierIds[requisition.id], quotationNumber: quotationNumbers[requisition.id], currencyCode: currencyFor(requisition.id), items: requisition.items.map((item) => ({ requisitionItemId: item.id, quantity: item.quantity, unitPrice: quoteInputs[item.id] })) })}>Record quotation</button>
             </div>}
             {requisition.quotations.length > 0 && <ul className="mt-3 space-y-1 text-xs text-slate-700">{requisition.quotations.map((quotation) => <li key={quotation.id}>{quotation.supplier.name} · {quotation.quotationNumber} · {quotation.currencyCode} {quoteTotal(requisition, quotation).toFixed(2)}</li>)}</ul>}
-            {requisition.status === "APPROVED" && lowestQuote && <button type="button" disabled={busy} className="mt-3 rounded bg-[#1A120B] px-3 py-1.5 text-sm text-white" onClick={() => void perform({ action: "GENERATE_PO", requisitionId: requisition.id, quotationId: lowestQuote.id, poNumber: `PO-${Date.now()}` })}>Generate PO from lowest quotation ({lowestQuote.currencyCode} {quoteTotal(requisition, lowestQuote).toFixed(2)})</button>}
+            {requisition.status === "APPROVED" && requisition.quotations.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{requisition.quotations.map((quotation) => <button key={quotation.id} type="button" disabled={busy} className="rounded bg-[#1A120B] px-3 py-1.5 text-sm text-white disabled:opacity-50" onClick={() => void perform({ action: "GENERATE_PO", requisitionId: requisition.id, quotationId: quotation.id, poNumber: `PO-${Date.now()}` })}>Generate PO from {quotation.supplier.name} quotation ({quotation.currencyCode} {quoteTotal(requisition, quotation).toFixed(2)})</button>)}</div>}
           </article>;
         })}</div>
       )}

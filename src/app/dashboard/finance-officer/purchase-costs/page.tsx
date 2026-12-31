@@ -110,7 +110,7 @@ export default function PurchaseCostsPage() {
     total: number;
     page: number;
     pageSize: number;
-  }>(liveQuery ? `/api/v1/supplier-invoices?${liveQuery}` : null);
+  }>(null);
   const liveLandedCosts = useLiveApiQuery<{
     items: LiveLandedCost[];
     total: number;
@@ -188,19 +188,19 @@ export default function PurchaseCostsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Purchase Cost Analysis"
-        description="Read-only analysis of procurement spend, supplier unit costs, and historical price movements."
-        badge="Read-Only Analysis"
+        description="Live landed costs are shown above. Supplier invoices and the legacy spend analysis are unavailable or demo data."
+        badge="Live landed costs + demo spend"
       />
 
       <div className="grid gap-4 xl:grid-cols-2">
         <LivePurchaseCostSection
-          title="Live Supplier Invoices"
+          title="Supplier Invoices · Unavailable"
           total={liveInvoices.data?.total ?? 0}
           loading={organization.loading || liveInvoices.loading}
           error={organization.error || liveInvoices.error}
           organizationName={organization.organization?.name}
           onRefresh={refreshLivePurchaseCosts}
-          emptyMessage="No supplier invoices were returned for this organization."
+          emptyMessage="Supplier invoice reporting is unavailable in the current backend."
         >
           <div className="mt-3 space-y-2">
             {liveInvoices.data?.items.map((invoice) => (

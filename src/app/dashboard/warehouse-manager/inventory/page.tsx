@@ -5,7 +5,6 @@ import {
   AlertTriangle,
   Boxes,
   CalendarClock,
-  Lock,
   Package,
   RotateCcw,
   Search,
@@ -35,16 +34,14 @@ const PAGE_SIZE = 8;
 const LIVE_BALANCE_PAGE_SIZE = 7;
 
 interface LiveInventoryBalance {
-  organizationId: string;
   productId: string;
-  productSku: string;
-  productName: string;
-  productStatus: string;
   warehouseId: string;
-  warehouseCode: string;
-  warehouseName: string;
   quantity: string;
+  reservedQuantity: string;
+  availableQuantity: string;
   updatedAt: string;
+  product?: { sku: string; name: string; status: string };
+  warehouse?: { id: string; code: string; name: string; isActive: boolean };
 }
 
 interface LiveInventoryResponse {
@@ -53,6 +50,18 @@ interface LiveInventoryResponse {
   page: number;
   pageSize: number;
 }
+
+interface LiveStockMovement {
+  id: string;
+  type: string;
+  direction: string;
+  quantity: string;
+  reference: string | null;
+  occurredAt: string;
+  product?: { name: string; sku: string };
+  warehouse?: { id: string; code: string; name: string };
+}
+interface LiveStockMovementResponse { items: LiveStockMovement[]; total: number; page: number; pageSize: number }
 
 export default function WarehouseInventoryPage() {
   const organization = useOrganization();
@@ -76,6 +85,19 @@ export default function WarehouseInventoryPage() {
       ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_BALANCE_PAGE_SIZE}${warehouseFilter !== "all" ? `&warehouseId=${encodeURIComponent(warehouseFilter)}` : ""}`
       : null,
   );
+  const liveMovements = useLiveApiQuery<LiveStockMovementResponse>(
+    organization.organizationId
+      ? `/api/v1/stock-movements?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100${warehouseFilter !== "all" ? `&warehouseId=${encodeURIComponent(warehouseFilter)}` : ""}`
+      : null,
+  );
+  const filteredLiveMovements = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return (liveMovements.data?.items ?? []).filter((movement) => {
+      const matchesSearch = !q || movement.product?.name.toLowerCase().includes(q) || movement.product?.sku.toLowerCase().includes(q) || movement.reference?.toLowerCase().includes(q);
+      const matchesWarehouse = warehouseFilter === "all" || movement.warehouse?.id === warehouseFilter;
+      return matchesSearch && matchesWarehouse;
+    });
+  }, [liveMovements.data?.items, search, warehouseFilter]);
 
   const productMap = useMemo(
     () => new Map(products.map((p) => [p.id, p])),
@@ -233,14 +255,14 @@ export default function WarehouseInventoryPage() {
               >
                 <div>
                   <h3 className="font-semibold text-[#1A120B]">
-                    {balance.productName} ({balance.productSku})
+                    {balance.product?.name ?? balance.productId} ({balance.product?.sku ?? "SKU unavailable"})
                   </h3>
                   <p className="mt-1 text-slate-600">
-                    {balance.productStatus} · {balance.warehouseName} ({balance.warehouseCode})
+                    {balance.product?.status ?? "Status unavailable"} · {balance.warehouse?.name ?? balance.warehouseId} ({balance.warehouse?.code ?? ""})
                   </p>
                 </div>
                 <div className="text-right text-slate-600">
-                  <p>Quantity: {balance.quantity}</p>
+                  <p>Quantity: {balance.quantity} · Reserved: {balance.reservedQuantity} · Available: {balance.availableQuantity}</p>
                   <p>Updated: {balance.updatedAt}</p>
                 </div>
               </article>
@@ -248,6 +270,8 @@ export default function WarehouseInventoryPage() {
           </div>
         ) : null}
       </section>
+
+      <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">The live balances above and the Stock Movements tab use backend data. The legacy stock-level cards and table below still use dashboard demo fixtures; batch/expiry data is unavailable from the current backend.</p>
 
       {/* 8 Overview Cards */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -460,121 +484,20 @@ export default function WarehouseInventoryPage() {
           />
         </div>
       ) : tab === "movements" ? (
-        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#D5CEA3] px-5 py-3 text-xs">
-            <span className="font-semibold text-[#1A120B]">
-              Warehouse Stock Movements
-            </span>
-            <span className="inline-flex items-center gap-1 text-slate-500">
-              <Lock className="h-3.5 w-3.5 text-[#3C2A21]" />
-              Read-Only
-            </span>
-          </div>
+        <div className="space-y-3">
+        <LiveDataStatusStrip label="stock movements" loading={organization.loading || liveMovements.loading} error={organization.error || liveMovements.error} empty={!organization.loading && !liveMovements.loading && !organization.error && !liveMovements.error && filteredLiveMovements.length === 0} organizationName={organization.organization?.name} onRefresh={() => { organization.refetch(); liveMovements.refetch(); }} emptyMessage="No persistent stock movements match the selected filters." />
+        {!liveMovements.loading && !liveMovements.error && filteredLiveMovements.length > 0 ? <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Movement ID</th>
-                  <th className="px-3 py-3 font-medium">Product</th>
-                  <th className="px-3 py-3 font-medium">Type</th>
-                  <th className="px-3 py-3 font-medium">Qty</th>
-                  <th className="px-3 py-3 font-medium">Warehouse</th>
-                  <th className="px-3 py-3 font-medium">Reference</th>
-                  <th className="px-4 py-3 font-medium">Date</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#D5CEA3]/70">
-                {filteredMovements
-                  .slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
-                  .map((m) => (
-                    <tr key={m.id} className="hover:bg-[#FAF8F2]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
-                        {m.id}
-                      </td>
-                      <td className="px-3 py-3 font-medium text-[#1A120B]">
-                        {productMap.get(m.productId)?.name}
-                      </td>
-                      <td className="px-3 py-3 text-slate-700">{m.movementType}</td>
-                      <td
-                        className={`px-3 py-3 font-semibold ${
-                          m.quantity >= 0 ? "text-emerald-600" : "text-rose-600"
-                        }`}
-                      >
-                        {m.quantity >= 0 ? `+${m.quantity}` : m.quantity}
-                      </td>
-                      <td className="px-3 py-3 text-slate-600">
-                        {warehouses.find((w) => w.id === m.warehouseId)?.code}
-                      </td>
-                      <td className="px-3 py-3 font-mono text-slate-600">
-                        {m.reference}
-                      </td>
-                      <td className="px-4 py-3 text-slate-500">
-                        {formatDate(m.date)}
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
+              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500"><tr><th className="px-4 py-3">Movement ID</th><th className="px-3 py-3">Product</th><th className="px-3 py-3">Type</th><th className="px-3 py-3">Qty</th><th className="px-3 py-3">Warehouse</th><th className="px-3 py-3">Reference</th><th className="px-4 py-3">Date</th></tr></thead>
+              <tbody className="divide-y divide-[#D5CEA3]/70">{filteredLiveMovements.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE).map((movement) => <tr key={movement.id}><td className="px-4 py-3 font-mono">{movement.id}</td><td className="px-3 py-3">{movement.product?.name ?? movement.product?.sku ?? "Product"}</td><td className="px-3 py-3">{movement.type} · {movement.direction}</td><td className="px-3 py-3 font-semibold">{movement.direction === "OUTBOUND" ? "−" : "+"}{movement.quantity}</td><td className="px-3 py-3">{movement.warehouse?.code ?? "—"}</td><td className="px-3 py-3">{movement.reference ?? "—"}</td><td className="px-4 py-3">{formatDate(movement.occurredAt)}</td></tr>)}</tbody>
             </table>
           </div>
-          <PaginationControls
-            currentPage={safePage}
-            totalPages={totalPages}
-            totalItems={filteredMovements.length}
-            pageSize={PAGE_SIZE}
-            onPageChange={setCurrentPage}
-          />
+          <PaginationControls currentPage={Math.min(safePage, Math.max(1, Math.ceil(filteredLiveMovements.length / PAGE_SIZE)))} totalPages={Math.max(1, Math.ceil(filteredLiveMovements.length / PAGE_SIZE))} totalItems={filteredLiveMovements.length} pageSize={PAGE_SIZE} onPageChange={setCurrentPage} />
+        </div> : null}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Batch</th>
-                  <th className="px-3 py-3 font-medium">Product</th>
-                  <th className="px-3 py-3 font-medium">Warehouse</th>
-                  <th className="px-3 py-3 font-medium">Qty</th>
-                  <th className="px-3 py-3 font-medium">Expiry Date</th>
-                  <th className="px-4 py-3 font-medium">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#D5CEA3]/70">
-                {filteredBatches.map(({ batch, product, days, status }) => (
-                  <tr key={batch.id} className="hover:bg-[#FAF8F2]">
-                    <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
-                      {batch.batchNumber}
-                    </td>
-                    <td className="px-3 py-3 font-medium text-[#1A120B]">
-                      {product?.name}
-                    </td>
-                    <td className="px-3 py-3 text-slate-600">
-                      {warehouses.find((w) => w.id === batch.warehouseId)?.code}
-                    </td>
-                    <td className="px-3 py-3 font-semibold text-[#1A120B]">
-                      {batch.quantity}
-                    </td>
-                    <td className="px-3 py-3 text-slate-500">
-                      {formatDate(batch.expiryDate)} (
-                      {days < 0 ? `${Math.abs(days)}d past` : `${days}d left`})
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge
-                        status={
-                          status === "Active"
-                            ? "active"
-                            : status === "Near Expiry"
-                            ? "warning"
-                            : "suspended"
-                        }
-                        label={status}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="status">Batch and expiry visibility is unavailable because this backend has no organization-scoped batch endpoint. No demo batch records are shown.</div>
       )}
     </div>
   );

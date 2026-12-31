@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { BookmarkCheck, Search, Unlock } from "lucide-react";
 import { useSales } from "@/components/dashboards/sales-manager/SalesContext";
@@ -15,9 +15,22 @@ import { computeEligibleAvailableStock } from "@/lib/sales-manager/calculations"
 import type { StockReservation } from "@/types/sales-manager";
 import { apiRequest } from "@/lib/api-client";
 import { useOrganization } from "@/hooks/use-organization";
+import { LiveDataStatusStrip, useLiveApiQuery, invalidateLiveApiQueries } from "@/components/shared/live-data-panel";
+
+interface LiveReservation { id: string; organizationId: string; productId: string; warehouseId: string; quantity: string; status: string; reference: string | null; note: string | null; createdAt: string; product?: { id: string; sku: string; name: string }; warehouse?: { id: string; code: string; name: string } }
+interface LiveReservationResponse { items: LiveReservation[]; total: number }
+interface LiveBalance { productId: string; warehouseId: string; quantity: string; reservedQuantity: string; availableQuantity: string; product?: { sku: string; name: string }; warehouse?: { code: string; name: string } }
+interface LiveBalanceResponse { items: LiveBalance[]; total: number }
 
 export default function StockReservationsPage() {
   const organization = useOrganization();
+  const currentOrgRef = useRef(organization.organizationId);
+  const generationRef = useRef(0);
+  useEffect(() => { currentOrgRef.current = organization.organizationId; generationRef.current += 1; }, [organization.organizationId]);
+  const liveReservations = useLiveApiQuery<LiveReservationResponse>(organization.organizationId ? `/api/v1/reservations?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
+  const liveBalances = useLiveApiQuery<LiveBalanceResponse>(organization.organizationId ? `/api/v1/inventory?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
+  const [liveActionError, setLiveActionError] = useState<string | null>(null);
+  const [liveBusyId, setLiveBusyId] = useState<string | null>(null);
   const {
     reservations,
     stockBalances,
@@ -71,8 +84,16 @@ export default function StockReservationsPage() {
       <PageHeader
         title="Stock Reservations"
         description="Monitor active stock allocations and distinguish physical on-hand stock from eligible available stock."
-        badge={`${reservations.length} Records`}
+        badge={`${liveReservations.data?.total ?? 0} Live Records`}
       />
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs">
+        <h2 className="mb-3 text-sm font-semibold text-[#1A120B]">Live Reservations & Stock Availability</h2>
+        {liveActionError ? <p role="alert" className="mb-2 rounded bg-rose-50 p-2 text-xs text-rose-800">{liveActionError}</p> : null}
+        <LiveDataStatusStrip label="reservations" loading={organization.loading || liveReservations.loading || liveBalances.loading} error={organization.error || liveReservations.error || liveBalances.error} empty={!organization.loading && !liveReservations.loading && !liveBalances.loading && !organization.error && !liveReservations.error && !liveBalances.error && !(liveReservations.data?.total || liveBalances.data?.total)} organizationName={organization.organization?.name} onRefresh={() => { liveReservations.refetch(); liveBalances.refetch(); }} emptyMessage="No live reservations or inventory balances found for this organization." />
+        {liveReservations.data?.items.length ? <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="bg-[#FAF8F2]"><tr><th className="p-2">Product</th><th className="p-2">Warehouse</th><th className="p-2">Reference</th><th className="p-2">Quantity</th><th className="p-2">Status</th><th className="p-2">Action</th></tr></thead><tbody className="divide-y">{liveReservations.data.items.map((item) => <tr key={item.id}><td className="p-2">{item.product?.sku ?? item.productId} · {item.product?.name ?? "Product"}</td><td className="p-2">{item.warehouse?.name ?? item.warehouseId}</td><td className="p-2">{item.reference ?? item.note ?? "—"}</td><td className="p-2">{item.quantity}</td><td className="p-2"><StatusBadge status={item.status} /></td><td className="p-2">{item.status === "ACTIVE" ? <button type="button" disabled={liveBusyId === item.id} onClick={async () => { const orgId = organization.organizationId; if (!orgId) return; const generation = generationRef.current; setLiveBusyId(item.id); setLiveActionError(null); try { await apiRequest(`/api/v1/reservations/${encodeURIComponent(item.id)}/release`, { method: "POST", headers: { "x-organization-id": orgId } }); if (currentOrgRef.current !== orgId || generationRef.current !== generation) return; invalidateLiveApiQueries(orgId); } catch (error) { if (currentOrgRef.current === orgId && generationRef.current === generation) setLiveActionError(error instanceof Error ? error.message : "Unable to release reservation."); } finally { if (currentOrgRef.current === orgId && generationRef.current === generation) setLiveBusyId(null); } }} className="rounded border border-[#D5CEA3] px-2 py-1">Release</button> : "—"}</td></tr>)}</tbody></table></div> : null}
+        {liveBalances.data?.items.length ? <div className="mt-4 overflow-x-auto"><h3 className="mb-2 text-xs font-semibold">Live available balances</h3><table className="w-full text-left text-xs"><thead className="bg-[#FAF8F2]"><tr><th className="p-2">Product</th><th className="p-2">Warehouse</th><th className="p-2">On hand</th><th className="p-2">Reserved</th><th className="p-2">Available</th></tr></thead><tbody className="divide-y">{liveBalances.data.items.map((item) => <tr key={`${item.productId}:${item.warehouseId}`}><td className="p-2">{item.product?.sku ?? item.productId} · {item.product?.name ?? "Product"}</td><td className="p-2">{item.warehouse?.name ?? item.warehouseId}</td><td className="p-2">{item.quantity}</td><td className="p-2">{item.reservedQuantity}</td><td className="p-2 font-semibold">{item.availableQuantity}</td></tr>)}</tbody></table></div> : null}
+      </section>
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">Reservation and inventory tables below use browser-only demo fixtures. The organization-scoped API data above is authoritative.</div>
       {releaseError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">{releaseError}</p> : null}
       {releaseSuccess ? <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">{releaseSuccess}</p> : null}
 
@@ -297,12 +318,7 @@ export default function StockReservationsPage() {
           if (releaseTarget) {
             setReleaseError(null);
             setReleaseSuccess(null);
-            try {
-              await apiRequest(`/api/v1/reservations?orderId=${encodeURIComponent(releaseTarget.orderId)}`, { method: "DELETE", headers: { "x-organization-id": organization.organizationId ?? "" } });
-              setReleaseSuccess(`Reservation released for ${releaseTarget.orderNumber}.`);
-            } catch (error) {
-              setReleaseError(error instanceof Error ? error.message : "Unable to release reservation.");
-            }
+            setReleaseError("This reservation is a demo fixture and was not changed. Release persistent reservations from the live table above.");
             setReleaseTarget(null);
           }
         }}

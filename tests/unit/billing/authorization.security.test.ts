@@ -6,6 +6,15 @@ const mocks = vi.hoisted(() => ({
   findMany: vi.fn(),
   findUnique: vi.fn(),
   getOrgSubscription: vi.fn(),
+  findPersistedSubscription: vi.fn(),
+  organizationStripeCustomerId: "cus-owner" as string | null,
+  stripeClient: {
+    customers: { create: vi.fn() },
+    checkout: { sessions: { create: vi.fn(), retrieve: vi.fn() } },
+    billingPortal: { sessions: { create: vi.fn() } },
+    subscriptions: { update: vi.fn(), retrieve: vi.fn() },
+    webhooks: { constructEvent: vi.fn() },
+  },
 }));
 
 vi.mock("next/headers", () => ({ headers: mocks.requestHeaders }));
@@ -18,6 +27,10 @@ vi.mock("@/server/shared/database/prisma", () => ({
       findMany: mocks.findMany,
       findUnique: mocks.findUnique,
     },
+    organizationSubscription: { findUnique: mocks.findPersistedSubscription },
+    $queryRaw: vi.fn(async () => mocks.organizationStripeCustomerId
+      ? [{ stripeCustomerId: mocks.organizationStripeCustomerId }]
+      : []),
   }),
 }));
 vi.mock("@/lib/billing/store", () => ({
@@ -26,13 +39,8 @@ vi.mock("@/lib/billing/store", () => ({
   upsertOrgSubscription: vi.fn(),
 }));
 vi.mock("@/lib/stripe", () => ({
-  stripe: {
-    customers: { create: vi.fn() },
-    checkout: { sessions: { create: vi.fn(), retrieve: vi.fn() } },
-    billingPortal: { sessions: { create: vi.fn() } },
-    subscriptions: { update: vi.fn(), retrieve: vi.fn() },
-    webhooks: { constructEvent: vi.fn() },
-  },
+  getStripeClient: () => mocks.stripeClient,
+  stripe: mocks.stripeClient,
 }));
 
 import { POST as checkoutPost } from "@/app/api/checkout-sessions/route";
@@ -82,21 +90,21 @@ function setExpectedBillingCustomer(
   persistedSubscriptionId: string | null = null,
   persistedStatus = "active",
 ) {
-  mocks.getOrgSubscription.mockReturnValue({
+  mocks.organizationStripeCustomerId = customerId;
+  mocks.findPersistedSubscription.mockResolvedValue({
     organizationId: "org-owner",
-    organizationName: "Owner Org",
+    planId: "plan-pro",
+    status: persistedStatus.toUpperCase(),
+    billingInterval: "MONTHLY",
     stripeCustomerId: customerId,
     stripeSubscriptionId: persistedSubscriptionId,
     stripePriceId: null,
-    planId: "plan-pro",
-    planName: "Pro",
-    status: persistedStatus,
-    billingCycle: "monthly",
     currentPeriodStart: null,
     currentPeriodEnd: null,
     cancelAtPeriodEnd: false,
     canceledAt: null,
-    updatedAt: "2026-01-01T00:00:00.000Z",
+    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    organization: { name: "Owner Org" },
   });
 }
 
@@ -148,6 +156,21 @@ beforeEach(() => {
   mocks.findMany.mockReset();
   mocks.findUnique.mockReset();
   mocks.getOrgSubscription.mockReset();
+  mocks.findPersistedSubscription.mockResolvedValue({
+    organizationId: "org-owner",
+    planId: "plan-pro",
+    status: "ACTIVE",
+    billingCycle: "MONTHLY",
+    stripeCustomerId: "cus-owner",
+    stripeSubscriptionId: null,
+    stripePriceId: null,
+    currentPeriodStart: null,
+    currentPeriodEnd: null,
+    cancelAtPeriodEnd: false,
+    canceledAt: null,
+    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    organization: { name: "Owner Org" },
+  });
   vi.mocked(stripe.checkout.sessions.retrieve).mockReset();
   vi.mocked(stripe.subscriptions.retrieve).mockReset();
   mocks.requestHeaders.mockResolvedValue(new Headers());

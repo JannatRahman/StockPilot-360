@@ -178,6 +178,10 @@ export default function ProcurementDashboardPage() {
 
       <ProcurementLivePanel />
 
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        The live supplier, purchase-order and goods-received counts above come from the selected organization. The detailed KPIs and charts below use browser-only demo procurement records; requisition and supplier-payables metrics are not available from working backend services.
+      </div>
+
       {/* Filters Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center gap-3">

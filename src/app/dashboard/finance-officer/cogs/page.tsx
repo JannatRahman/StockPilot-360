@@ -126,8 +126,8 @@ export default function CogsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Cost of Goods Sold (COGS)"
-        description="Read-only COGS computed directly from chronological inventory cost layers (FIFO) or moving Weighted Average Cost (WAC)."
-        badge={`Method: ${valuationMethod}`}
+        description="Live FIFO COGS is shown below. The legacy method selector, filters, and charts use demo data."
+        badge="Live FIFO report + demo views"
       />
 
       <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">

@@ -12,7 +12,6 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useAdmin } from "@/components/dashboards/admin/AdminContext";
 import {
   EmptyState,
   KpiCard,
@@ -20,22 +19,36 @@ import {
   PaginationControls,
   StatusBadge,
 } from "@/components/dashboards/admin/AdminUi";
-import type { AdminActivityLog } from "@/types/admin";
+import { useAdminReadQuery } from "@/hooks/use-admin-read-query";
+import { useOrganization } from "@/hooks/use-organization";
+import { listAllAdminAuditLogs } from "@/lib/admin-read-api";
 
 const PAGE_SIZE = 7;
 
 export default function AdminActivityPage() {
-  const { orgName, activities } = useAdmin();
+  const organization = useOrganization();
+  const auditQuery = useAdminReadQuery("audit-logs", listAllAdminAuditLogs);
+  const auditRecords = auditQuery.data;
+  const activities = useMemo(() => (auditRecords ?? []).map((record) => ({
+    id: record.id,
+    activity: record.action,
+    performedBy: record.actor?.name || record.actor?.email || "Unknown actor",
+    category: record.entityType,
+    relatedEntity: record.entityId,
+    timestamp: record.createdAt,
+    details: record.metadata == null ? "No additional metadata was recorded." : JSON.stringify(record.metadata),
+    actorId: record.actorUserId,
+  })), [auditRecords]);
+  const orgName = organization.organization?.name ?? "the selected organization";
 
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [actorFilter, setActorFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedActivity, setSelectedActivity] =
-    useState<AdminActivityLog | null>(null);
+    useState<(typeof activities)[number] | null>(null);
 
   const uniqueActors = useMemo(
     () => Array.from(new Set(activities.map((a) => a.performedBy))),
@@ -45,10 +58,9 @@ export default function AdminActivityPage() {
   const summary = useMemo(
     () => ({
       total: activities.length,
-      members: activities.filter((a) => a.category === "Member Management")
-        .length,
-      roles: activities.filter((a) => a.category === "Role & Access").length,
-      invitations: activities.filter((a) => a.category === "Invitations").length,
+      members: activities.filter((a) => a.category.toLowerCase().includes("membership")).length,
+      roles: activities.filter((a) => a.category.toLowerCase().includes("role")).length,
+      invitations: activities.filter((a) => a.category.toLowerCase().includes("invitation")).length,
     }),
     [activities]
   );
@@ -66,8 +78,6 @@ export default function AdminActivityPage() {
         categoryFilter === "all" || a.category === categoryFilter;
       const matchesActor =
         actorFilter === "all" || a.performedBy === actorFilter;
-      const matchesStatus =
-        statusFilter === "all" || a.status === statusFilter;
       const matchesFrom = !fromDate || datePart >= fromDate;
       const matchesTo = !toDate || datePart <= toDate;
 
@@ -75,7 +85,6 @@ export default function AdminActivityPage() {
         matchesSearch &&
         matchesCat &&
         matchesActor &&
-        matchesStatus &&
         matchesFrom &&
         matchesTo
       );
@@ -85,7 +94,6 @@ export default function AdminActivityPage() {
     search,
     categoryFilter,
     actorFilter,
-    statusFilter,
     fromDate,
     toDate,
   ]);
@@ -101,7 +109,6 @@ export default function AdminActivityPage() {
     setSearch("");
     setCategoryFilter("all");
     setActorFilter("all");
-    setStatusFilter("all");
     setFromDate("");
     setToDate("");
     setCurrentPage(1);
@@ -112,7 +119,7 @@ export default function AdminActivityPage() {
       <PageHeader
         title="Administrative Activity"
         description={`Authorized administrative event history within ${orgName}.`}
-        badge={`${activities.length} Events`}
+        badge={auditQuery.loading ? "Loading events…" : `${activities.length} Events`}
         actions={
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
             <Lock className="h-3.5 w-3.5 text-[#3C2A21]" />
@@ -121,20 +128,22 @@ export default function AdminActivityPage() {
         }
       />
 
+      {auditQuery.loading ? <p className="rounded-xl border bg-white p-4 text-xs text-slate-500">Loading audit history…</p> : auditQuery.error ? <div role="alert" className="flex items-center justify-between rounded-xl border border-rose-200 bg-white p-4 text-xs text-rose-700">{auditQuery.error}<button type="button" onClick={auditQuery.refetch} className="rounded border px-3 py-1">Retry</button></div> : null}
+
       {/* Activity Summary Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard
           title="Total Activities"
-          value={summary.total}
+          value={auditQuery.data ? summary.total : "—"}
           icon={Activity}
         />
         <KpiCard
           title="Member Management"
-          value={summary.members}
+          value={auditQuery.data ? summary.members : "—"}
           icon={Users}
         />
-        <KpiCard title="Role Changes" value={summary.roles} icon={Shield} />
-        <KpiCard title="Invitations" value={summary.invitations} icon={Mail} />
+        <KpiCard title="Role Changes" value={auditQuery.data ? summary.roles : "—"} icon={Shield} />
+        <KpiCard title="Invitations" value={auditQuery.data ? summary.invitations : "—"} icon={Mail} />
       </section>
 
       {/* Filters */}
@@ -163,11 +172,8 @@ export default function AdminActivityPage() {
             }}
             className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
           >
-            <option value="all">All Categories</option>
-            <option value="Member Management">Member Management</option>
-            <option value="Role & Access">Role & Access</option>
-            <option value="Invitations">Invitations</option>
-            <option value="Operational Settings">Operational Settings</option>
+            <option value="all">All Entity Types</option>
+            {Array.from(new Set(activities.map((a) => a.category))).map((category) => <option key={category} value={category}>{category}</option>)}
           </select>
 
           <select
@@ -187,20 +193,6 @@ export default function AdminActivityPage() {
             ))}
           </select>
 
-          <select
-            aria-label="Filter by status"
-            value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
-          >
-            <option value="all">All Statuses</option>
-            <option value="success">Success</option>
-            <option value="info">Info</option>
-            <option value="warning">Warning</option>
-          </select>
 
           <div className="flex items-center gap-2">
             <input
@@ -281,9 +273,7 @@ export default function AdminActivityPage() {
                     <td className="px-4 py-3.5 font-mono text-[11px] text-slate-500">
                       {act.timestamp}
                     </td>
-                    <td className="px-4 py-3.5">
-                      <StatusBadge status={act.status} />
-                    </td>
+                    <td className="px-4 py-3.5"><StatusBadge status="info" label="Recorded" /></td>
                     <td className="px-5 py-3.5 text-right">
                       <button
                         type="button"

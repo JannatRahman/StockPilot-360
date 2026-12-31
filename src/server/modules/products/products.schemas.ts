@@ -18,6 +18,7 @@ export const createProductSchema = v.object({
   description: v.optional(v.nullable(v.string({ maxLength: 1000 }))),
   weightKg: v.optional(v.nullable(v.decimal({ positive: false, maxScale: 4 }))),
   volumeM3: v.optional(v.nullable(v.decimal({ positive: false, maxScale: 4 }))),
+  reorderLevel: v.optional(v.decimal({ positive: false, maxScale: 4 })),
   categoryId: v.optional(v.nullable(v.string({ minLength: 1, maxLength: 64 }))),
   status: v.optional(v.enum(["ACTIVE", "ARCHIVED"])),
 });
@@ -36,6 +37,7 @@ export const updateProductSchema = v.object({
   description: v.optional(v.nullable(v.string({ maxLength: 1000 }))),
   weightKg: v.optional(v.nullable(v.decimal({ positive: false, maxScale: 4 }))),
   volumeM3: v.optional(v.nullable(v.decimal({ positive: false, maxScale: 4 }))),
+  reorderLevel: v.optional(v.decimal({ positive: false, maxScale: 4 })),
   categoryId: v.optional(v.nullable(v.string({ minLength: 1, maxLength: 64 }))),
   status: v.optional(v.enum(["ACTIVE", "ARCHIVED"])),
 });

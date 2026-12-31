@@ -45,8 +45,10 @@ export function useLiveApiQuery<T>(url: string | null) {
       setLoadingUrl(requestUrl);
       setResult({ url: requestUrl, data: null, error: null });
       try {
+        const requestOrganizationId = new URL(requestUrl, window.location.origin).searchParams.get("organizationId");
         const json = await apiRequest<T>(requestUrl, {
           signal: controller.signal,
+          headers: requestOrganizationId ? { "x-organization-id": requestOrganizationId } : undefined,
         });
         if (!controller.signal.aborted) {
           setResult({ url: requestUrl, data: json, error: null });

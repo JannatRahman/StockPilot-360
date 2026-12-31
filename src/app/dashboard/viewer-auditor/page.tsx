@@ -9,6 +9,7 @@ import {
   useLiveApiQuery,
 } from "@/components/shared/live-data-panel";
 import { useOrganization } from "@/hooks/use-organization";
+import { ViewerAuditorLiveSections } from "@/components/dashboards/viewer-auditor/ViewerAuditorLiveSections";
 
 interface ReconciliationResponse {
   asOfDate: string;
@@ -71,6 +72,10 @@ export default function ViewerAuditorPage() {
   return (
     <div className="space-y-6">
       <ViewerAuditorDashboard />
+      <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
+        The legacy dashboard charts and KPI cards above use demonstration fixtures. Live organization records are shown below.
+      </p>
+      <ViewerAuditorLiveSections />
       <main className="space-y-6">
       <PageHeader
         title="Viewer Auditor"

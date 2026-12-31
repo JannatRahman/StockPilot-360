@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 
 interface AuditLog {
   id: string;
@@ -11,58 +13,21 @@ interface AuditLog {
   actor: { name: string | null; email: string } | null;
 }
 
-interface AuditResponse {
-  ok: boolean;
-  data?: AuditLog[];
-  meta?: { page: number; totalPages: number; total: number };
-  error?: { message?: string };
-}
-
 const PAGE_SIZE = 25;
 
 export default function AuditLogsPage() {
-  const [logs, setLogs] = useState<AuditLog[]>([]);
   const [action, setAction] = useState("");
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    async function loadLogs() {
-      setLoading(true);
-      setError(null);
-      const params = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
-      if (action) params.set("action", action);
-      try {
-        const response = await fetch(`/api/v1/audit-logs?${params}`, { cache: "no-store" });
-        const result = (await response.json()) as AuditResponse;
-        if (!response.ok || !result.ok || !result.data || !result.meta) {
-          throw new Error(
-            response.status === 401 || response.status === 403
-              ? "You do not have permission to view audit logs."
-              : result.error?.message ?? "Audit logs could not be loaded.",
-          );
-        }
-        if (active) {
-          setLogs(result.data);
-          setTotal(result.meta.total);
-          setTotalPages(result.meta.totalPages);
-        }
-      } catch (cause) {
-        if (active) setError(cause instanceof Error ? cause.message : "Audit logs could not be loaded.");
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-
-    void loadLogs();
-    return () => {
-      active = false;
-    };
-  }, [action, page]);
+  const org = useOrganization();
+  const params = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (action) params.set("action", action);
+  const url = org.organizationId ? `/api/v1/audit-logs?organizationId=${encodeURIComponent(org.organizationId)}&${params}` : null;
+  const query = useLiveApiQuery<{ items: AuditLog[]; total: number; totalPages: number }>(url);
+  const logs = query.data?.items ?? [];
+  const total = query.data?.total ?? 0;
+  const totalPages = query.data?.totalPages ?? 0;
+  const loading = org.loading || query.loading;
+  const error = org.error || query.error;
 
   return (
     <main className="h-full overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
@@ -88,7 +53,7 @@ export default function AuditLogsPage() {
           {loading ? (
             <p className="p-5 text-sm text-default-500">Loading audit logs…</p>
           ) : error ? (
-            <p className="p-5 text-sm text-danger">{error}</p>
+            <div className="flex items-center justify-between gap-3 p-5 text-sm text-danger"><p>{error}</p><button type="button" className="rounded-lg border border-default-200 px-3 py-2" onClick={() => query.refetch()}>Retry</button></div>
           ) : logs.length === 0 ? (
             <p className="p-5 text-sm text-default-500">No audit records match this filter.</p>
           ) : (

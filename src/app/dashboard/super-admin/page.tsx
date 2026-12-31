@@ -164,7 +164,7 @@ export default function SuperAdminDashboardPage() {
     <div className="space-y-6">
       <PageHeader
         title="Dashboard"
-        description="Welcome back. Here is the live platform overview across all StockPilot 360 tenants."
+        description="Demo overview of platform organizations, users, subscriptions, and activity. No platform-wide live data API is available."
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">

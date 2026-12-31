@@ -24,47 +24,30 @@ import {
   ChartCard,
 } from "@/components/dashboards/admin/AdminUi";
 import { RoleDistributionChart } from "@/components/dashboards/admin/AdminCharts";
-import { OWNER_ROLE_DEFINITIONS } from "@/data/owner/workspace";
-import {
-  LiveDataStatusStrip,
-  useLiveApiQuery,
-} from "@/components/shared/live-data-panel";
 import { useOrganization } from "@/hooks/use-organization";
-
-interface LiveRolesCountResponse {
-  items: Array<{ id: string }>;
-  total: number;
-}
+import { useAdminReadQuery } from "@/hooks/use-admin-read-query";
+import { getAdminAnalytics, listAdminNotifications, listAllAdminAuditLogs } from "@/lib/admin-read-api";
 
 export default function AdminDashboardPage() {
   const organization = useOrganization();
-  const liveRoles = useLiveApiQuery<LiveRolesCountResponse>(
-    organization.organizationId
-      ? `/api/v1/roles?organizationId=${encodeURIComponent(organization.organizationId)}`
-      : null,
-  );
-  const {
-    orgName,
-    planLimits,
-    members,
-    invitations,
-    activities,
-    notifications,
-    unreadCount,
-  } = useAdmin();
+  const analyticsQuery = useAdminReadQuery("dashboard-analytics", getAdminAnalytics);
+  const auditQuery = useAdminReadQuery("dashboard-audit", listAllAdminAuditLogs);
+  const notificationQuery = useAdminReadQuery("dashboard-notifications", listAdminNotifications);
+  const { apiMembers: members, apiInvitations: invitations, apiRoles, apiLoading, apiError, reloadApiData } = useAdmin();
+  const membershipReady = !apiLoading && !apiError;
+  const orgName = organization.organization?.name ?? "the selected organization";
+  const activities = auditQuery.data ?? [];
+  const notifications = notificationQuery.data?.items ?? [];
 
-  const activeMembers = members.filter((m) => m.status === "active").length;
+  const activeMembers = members.filter((m) => m.apiStatus === "ACTIVE").length;
   const pendingInvites = useMemo(
-    () => invitations.filter((i) => i.status === "pending"),
+    () => invitations.filter((i) => i.apiStatus === "PENDING"),
     [invitations]
   );
 
   const roleDistribution = useMemo(() => {
-    return OWNER_ROLE_DEFINITIONS.map((def) => ({
-      role: def.name,
-      count: members.filter((m) => m.role === def.name).length,
-    })).filter((r) => r.count > 0);
-  }, [members]);
+    return apiRoles.map((role) => ({ role: role.name, count: members.filter((member) => member.roles.some((assigned) => assigned.id === role.id)).length })).filter((role) => role.count > 0);
+  }, [apiRoles, members]);
 
   return (
     <div className="space-y-6">
@@ -80,79 +63,65 @@ export default function AdminDashboardPage() {
             Live Organization Snapshot
           </h2>
           <span className="text-xs text-slate-500 dark:text-[#BDB5AA]">
-            {liveRoles.data?.total ?? 0} live roles
+            {apiRoles.length} live roles
           </span>
         </div>
-        <LiveDataStatusStrip
-          label="organization roles"
-          loading={organization.loading || liveRoles.loading}
-          error={organization.error || liveRoles.error}
-          empty={
-            !organization.loading &&
-            !liveRoles.loading &&
-            !organization.error &&
-            !liveRoles.error &&
-            (liveRoles.data?.total ?? 0) === 0
-          }
-          organizationName={organization.organization?.name}
-          onRefresh={() => {
-            organization.refetch();
-            liveRoles.refetch();
-          }}
-          emptyMessage="No live roles were returned for this organization."
-        />
+        <div className="flex items-center justify-between gap-3 text-xs"><span className="text-slate-500">Organization-scoped API data</span><button type="button" onClick={() => { organization.refetch(); reloadApiData(); analyticsQuery.refetch(); auditQuery.refetch(); notificationQuery.refetch(); }} className="rounded border px-3 py-1">Refresh overview</button></div>
+        {(organization.error || apiError || analyticsQuery.error || auditQuery.error || notificationQuery.error) && <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{organization.error || apiError || analyticsQuery.error || auditQuery.error || notificationQuery.error}</p>}
+        {(organization.loading || apiLoading || analyticsQuery.loading || auditQuery.loading || notificationQuery.loading) && <p className="mt-3 text-xs text-slate-500">Loading organization overview…</p>}
       </section>
 
       {/* 8 KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           title="Total Members"
-          value={members.length}
+          value={membershipReady ? members.length : "—"}
           icon={Users}
-          subtitle={`of ${planLimits.maxUsers} workspace seats`}
+          subtitle="organization memberships"
         />
         <KpiCard
           title="Active Members"
-          value={activeMembers}
+          value={membershipReady ? activeMembers : "—"}
           icon={UserCheck}
-          subtitle={`${members.length - activeMembers} inactive`}
+          subtitle={`${members.filter((member) => member.apiStatus === "SUSPENDED").length} suspended`}
         />
         <KpiCard
           title="Pending Invitations"
-          value={pendingInvites.length}
+          value={membershipReady ? pendingInvites.length : "—"}
           icon={Mail}
           subtitle="awaiting acceptance"
         />
         <KpiCard
           title="Total Roles"
-          value={OWNER_ROLE_DEFINITIONS.length}
+          value={membershipReady ? apiRoles.length : "—"}
           icon={Shield}
-          subtitle="predefined organization roles"
+          subtitle="organization roles"
         />
         <KpiCard
-          title="Pending Approvals"
-          value={planLimits.pendingApprovalsCount}
+          title="Products"
+          value={analyticsQuery.data?.counts.products ?? "—"}
           icon={CheckSquare}
-          subtitle="awaiting Owner review"
+          subtitle="organization product records"
         />
         <KpiCard
-          title="Low Stock Alerts"
-          value={planLimits.lowStockAlertsCount}
+          title="Warehouses"
+          value={analyticsQuery.data?.counts.warehouses ?? "—"}
           icon={AlertTriangle}
-          subtitle="operational awareness"
+          subtitle="organization warehouse records"
         />
         <KpiCard
-          title="Recent Activities"
-          value={activities.length}
+          title="Open Purchase Orders"
+          value={analyticsQuery.data?.counts.openPurchaseOrders ?? "—"}
           icon={Activity}
-          subtitle="logged admin events"
+          subtitle="backend-reported count"
         />
         <KpiCard
-          title="System Notifications"
-          value={unreadCount}
+          title="Suppliers"
+          value={analyticsQuery.data?.counts.suppliers ?? "—"}
           icon={Bell}
-          subtitle={`${notifications.length} total alerts`}
+          subtitle="organization supplier records"
         />
+        <KpiCard title="Open Sales Orders" value={analyticsQuery.data?.counts.openSalesOrders ?? "—"} icon={Mail} subtitle="backend-reported count" />
       </section>
 
       {/* Quick Actions */}
@@ -218,7 +187,7 @@ export default function AdminDashboardPage() {
             title="User Role Distribution"
             subtitle="Current organization members grouped by assigned role"
           >
-            <RoleDistributionChart data={roleDistribution} />
+            {roleDistribution.length ? <RoleDistributionChart data={roleDistribution} /> : <p className="p-8 text-center text-xs text-slate-500">{membershipReady ? "No role assignments were returned." : "Role distribution is unavailable until organization data loads."}</p>}
           </ChartCard>
         </div>
 
@@ -239,7 +208,7 @@ export default function AdminDashboardPage() {
           </div>
           {pendingInvites.length === 0 ? (
             <p className="text-xs text-slate-500">
-              No pending workspace invitations.
+              {membershipReady ? "No pending organization invitations." : "Invitation data is unavailable."}
             </p>
           ) : (
             <div className="space-y-2.5">
@@ -255,7 +224,7 @@ export default function AdminDashboardPage() {
                     <StatusBadge status="trial" label="Pending" />
                   </div>
                   <p className="mt-1 text-[11px] text-slate-500">
-                    {inv.role} • Sent {formatDate(inv.sentAt)}
+                    {inv.role?.name ?? "Role unavailable"} · Created {formatDate(inv.createdAt)}
                   </p>
                 </div>
               ))}
@@ -270,10 +239,10 @@ export default function AdminDashboardPage() {
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-[#1A120B]">
-                Recent Member Activities
+                Recent Audit Events
               </h2>
               <p className="text-xs text-slate-500">
-                Latest administrative and membership events
+                Latest organization audit records
               </p>
             </div>
             <Link
@@ -284,16 +253,16 @@ export default function AdminDashboardPage() {
             </Link>
           </div>
           <div className="space-y-3">
-            {activities.slice(0, 4).map((act) => (
+            {activities.length === 0 ? <p className="text-xs text-slate-500">{auditQuery.loading ? "Loading audit history…" : auditQuery.error ? "Audit history is unavailable." : "No audit events were returned."}</p> : activities.slice(0, 4).map((act) => (
               <div
                 key={act.id}
                 className="flex items-start gap-3 rounded-lg border border-[#D5CEA3]/70 bg-[#FAF8F2] p-3 text-xs"
               >
                 <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3C2A21]" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-[#1A120B]">{act.activity}</p>
+                  <p className="font-semibold text-[#1A120B]">{act.action}</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
-                    {act.performedBy} • {act.timestamp.slice(0, 10)}
+                    {act.actor?.name || act.actor?.email || "Unknown actor"} · {act.createdAt.slice(0, 10)}
                   </p>
                 </div>
               </div>
@@ -319,29 +288,21 @@ export default function AdminDashboardPage() {
             </Link>
           </div>
           <div className="space-y-2.5">
-            {notifications.slice(0, 4).map((not) => (
-              <Link
-                key={not.id}
-                href={not.href}
-                className={`block rounded-lg border p-3 text-xs transition-colors hover:bg-[#FAF8F2] ${
-                  not.read
-                    ? "border-[#D5CEA3]/70 bg-white"
-                    : "border-[#D5CEA3] bg-[#D5CEA3]/25"
-                }`}
-              >
+            {notifications.length === 0 ? <p className="text-xs text-slate-500">{notificationQuery.loading ? "Loading notification summaries…" : notificationQuery.error ? "Notification summaries are unavailable." : "No notification summaries were returned."}</p> : notifications.slice(0, 4).map((not) => (
+              <div key={not.id} className="block rounded-lg border border-[#D5CEA3]/70 bg-white p-3 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-[#1A120B]">
                     {not.title}
                   </span>
                   <StatusBadge
-                    status={not.priority === "important" ? "warning" : "info"}
+                    status={not.severity === "WARNING" ? "warning" : "info"}
                     label={not.category}
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-slate-600">
-                  {not.description}
+                  {not.message}
                 </p>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

@@ -115,8 +115,8 @@ export default function ProfitabilityPage() {
     <div className="space-y-6">
       <PageHeader
         title="Gross Profitability Analysis"
-        description="Gross Profit = Revenue − COGS. Operating expenses and net profit are excluded without supporting accounting ledgers."
-        badge={`Costing: ${valuationMethod}`}
+        description="Demo profitability view. No verified live gross profit report endpoint is available; operating expenses and net profit are not reported."
+        badge="Demo data"
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

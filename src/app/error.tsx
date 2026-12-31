@@ -81,7 +81,7 @@ export default function ErrorPage({
 
         <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-[#77746C] dark:text-[#BDB5AA] sm:text-base">
           We encountered an unexpected problem while processing your request.
-          Don't worry, your workspace is still here. Please try again.
+          Don&apos;t worry, your workspace is still here. Please try again.
         </p>
 
         {/* Actions */}

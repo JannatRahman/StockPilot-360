@@ -29,11 +29,13 @@ export type AggregateProduct = {
 export type ProductAvgAggregateOutputType = {
   weightKg: runtime.Decimal | null
   volumeM3: runtime.Decimal | null
+  reorderLevel: runtime.Decimal | null
 }
 
 export type ProductSumAggregateOutputType = {
   weightKg: runtime.Decimal | null
   volumeM3: runtime.Decimal | null
+  reorderLevel: runtime.Decimal | null
 }
 
 export type ProductMinAggregateOutputType = {
@@ -48,6 +50,7 @@ export type ProductMinAggregateOutputType = {
   updatedAt: Date | null
   weightKg: runtime.Decimal | null
   volumeM3: runtime.Decimal | null
+  reorderLevel: runtime.Decimal | null
 }
 
 export type ProductMaxAggregateOutputType = {
@@ -62,6 +65,7 @@ export type ProductMaxAggregateOutputType = {
   updatedAt: Date | null
   weightKg: runtime.Decimal | null
   volumeM3: runtime.Decimal | null
+  reorderLevel: runtime.Decimal | null
 }
 
 export type ProductCountAggregateOutputType = {
@@ -76,6 +80,7 @@ export type ProductCountAggregateOutputType = {
   updatedAt: number
   weightKg: number
   volumeM3: number
+  reorderLevel: number
   _all: number
 }
 
@@ -83,11 +88,13 @@ export type ProductCountAggregateOutputType = {
 export type ProductAvgAggregateInputType = {
   weightKg?: true
   volumeM3?: true
+  reorderLevel?: true
 }
 
 export type ProductSumAggregateInputType = {
   weightKg?: true
   volumeM3?: true
+  reorderLevel?: true
 }
 
 export type ProductMinAggregateInputType = {
@@ -102,6 +109,7 @@ export type ProductMinAggregateInputType = {
   updatedAt?: true
   weightKg?: true
   volumeM3?: true
+  reorderLevel?: true
 }
 
 export type ProductMaxAggregateInputType = {
@@ -116,6 +124,7 @@ export type ProductMaxAggregateInputType = {
   updatedAt?: true
   weightKg?: true
   volumeM3?: true
+  reorderLevel?: true
 }
 
 export type ProductCountAggregateInputType = {
@@ -130,6 +139,7 @@ export type ProductCountAggregateInputType = {
   updatedAt?: true
   weightKg?: true
   volumeM3?: true
+  reorderLevel?: true
   _all?: true
 }
 
@@ -231,6 +241,7 @@ export type ProductGroupByOutputType = {
   updatedAt: Date
   weightKg: runtime.Decimal | null
   volumeM3: runtime.Decimal | null
+  reorderLevel: runtime.Decimal
   _count: ProductCountAggregateOutputType | null
   _avg: ProductAvgAggregateOutputType | null
   _sum: ProductSumAggregateOutputType | null
@@ -268,6 +279,7 @@ export type ProductWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   balances?: Prisma.InventoryBalanceListRelationFilter
@@ -300,6 +312,7 @@ export type ProductOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   weightKg?: Prisma.SortOrderInput | Prisma.SortOrder
   volumeM3?: Prisma.SortOrderInput | Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
   balances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
@@ -337,6 +350,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   balances?: Prisma.InventoryBalanceListRelationFilter
@@ -369,6 +383,7 @@ export type ProductOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   weightKg?: Prisma.SortOrderInput | Prisma.SortOrder
   volumeM3?: Prisma.SortOrderInput | Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
   _avg?: Prisma.ProductAvgOrderByAggregateInput
   _max?: Prisma.ProductMaxOrderByAggregateInput
@@ -391,6 +406,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   weightKg?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductCreateInput = {
@@ -403,6 +419,7 @@ export type ProductCreateInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -435,6 +452,7 @@ export type ProductUncheckedCreateInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -463,6 +481,7 @@ export type ProductUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -495,6 +514,7 @@ export type ProductUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -525,6 +545,7 @@ export type ProductCreateManyInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductUpdateManyMutationInput = {
@@ -537,6 +558,7 @@ export type ProductUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductUncheckedUpdateManyInput = {
@@ -551,6 +573,7 @@ export type ProductUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductListRelationFilter = {
@@ -585,11 +608,13 @@ export type ProductCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   weightKg?: Prisma.SortOrder
   volumeM3?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
 }
 
 export type ProductAvgOrderByAggregateInput = {
   weightKg?: Prisma.SortOrder
   volumeM3?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
 }
 
 export type ProductMaxOrderByAggregateInput = {
@@ -604,6 +629,7 @@ export type ProductMaxOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   weightKg?: Prisma.SortOrder
   volumeM3?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
 }
 
 export type ProductMinOrderByAggregateInput = {
@@ -618,11 +644,13 @@ export type ProductMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   weightKg?: Prisma.SortOrder
   volumeM3?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
 }
 
 export type ProductSumOrderByAggregateInput = {
   weightKg?: Prisma.SortOrder
   volumeM3?: Prisma.SortOrder
+  reorderLevel?: Prisma.SortOrder
 }
 
 export type ProductScalarRelationFilter = {
@@ -967,6 +995,7 @@ export type ProductCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
@@ -997,6 +1026,7 @@ export type ProductUncheckedCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -1056,6 +1086,7 @@ export type ProductScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   weightKg?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductCreateWithoutCategoryInput = {
@@ -1068,6 +1099,7 @@ export type ProductCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
@@ -1097,6 +1129,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -1151,6 +1184,7 @@ export type ProductCreateWithoutBalancesInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
@@ -1182,6 +1216,7 @@ export type ProductUncheckedCreateWithoutBalancesInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -1225,6 +1260,7 @@ export type ProductUpdateWithoutBalancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
@@ -1256,6 +1292,7 @@ export type ProductUncheckedUpdateWithoutBalancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1283,6 +1320,7 @@ export type ProductCreateWithoutMovementsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -1314,6 +1352,7 @@ export type ProductUncheckedCreateWithoutMovementsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -1357,6 +1396,7 @@ export type ProductUpdateWithoutMovementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -1388,6 +1428,7 @@ export type ProductUncheckedUpdateWithoutMovementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1415,6 +1456,7 @@ export type ProductCreateWithoutReservationsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -1446,6 +1488,7 @@ export type ProductUncheckedCreateWithoutReservationsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -1489,6 +1532,7 @@ export type ProductUpdateWithoutReservationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -1520,6 +1564,7 @@ export type ProductUncheckedUpdateWithoutReservationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1547,6 +1592,7 @@ export type ProductCreateWithoutSalesOrderItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -1578,6 +1624,7 @@ export type ProductUncheckedCreateWithoutSalesOrderItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -1621,6 +1668,7 @@ export type ProductUpdateWithoutSalesOrderItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -1652,6 +1700,7 @@ export type ProductUncheckedUpdateWithoutSalesOrderItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -1679,6 +1728,7 @@ export type ProductCreateWithoutPurchaseOrderItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -1710,6 +1760,7 @@ export type ProductUncheckedCreateWithoutPurchaseOrderItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -1753,6 +1804,7 @@ export type ProductUpdateWithoutPurchaseOrderItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -1784,6 +1836,7 @@ export type ProductUncheckedUpdateWithoutPurchaseOrderItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -1811,6 +1864,7 @@ export type ProductCreateWithoutGoodsReceivedNoteItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -1842,6 +1896,7 @@ export type ProductUncheckedCreateWithoutGoodsReceivedNoteItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -1885,6 +1940,7 @@ export type ProductUpdateWithoutGoodsReceivedNoteItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -1916,6 +1972,7 @@ export type ProductUncheckedUpdateWithoutGoodsReceivedNoteItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -1943,6 +2000,7 @@ export type ProductCreateWithoutPurchaseRequisitionItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -1974,6 +2032,7 @@ export type ProductUncheckedCreateWithoutPurchaseRequisitionItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2017,6 +2076,7 @@ export type ProductUpdateWithoutPurchaseRequisitionItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2048,6 +2108,7 @@ export type ProductUncheckedUpdateWithoutPurchaseRequisitionItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2075,6 +2136,7 @@ export type ProductCreateWithoutPurchaseReturnItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -2106,6 +2168,7 @@ export type ProductUncheckedCreateWithoutPurchaseReturnItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2149,6 +2212,7 @@ export type ProductUpdateWithoutPurchaseReturnItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2180,6 +2244,7 @@ export type ProductUncheckedUpdateWithoutPurchaseReturnItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2207,6 +2272,7 @@ export type ProductCreateWithoutFulfillmentItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -2238,6 +2304,7 @@ export type ProductUncheckedCreateWithoutFulfillmentItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2281,6 +2348,7 @@ export type ProductUpdateWithoutFulfillmentItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2312,6 +2380,7 @@ export type ProductUncheckedUpdateWithoutFulfillmentItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2339,6 +2408,7 @@ export type ProductCreateWithoutStockTransferItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -2370,6 +2440,7 @@ export type ProductUncheckedCreateWithoutStockTransferItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2413,6 +2484,7 @@ export type ProductUpdateWithoutStockTransferItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2444,6 +2516,7 @@ export type ProductUncheckedUpdateWithoutStockTransferItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2471,6 +2544,7 @@ export type ProductCreateWithoutStockCountItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -2502,6 +2576,7 @@ export type ProductUncheckedCreateWithoutStockCountItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2545,6 +2620,7 @@ export type ProductUpdateWithoutStockCountItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2576,6 +2652,7 @@ export type ProductUncheckedUpdateWithoutStockCountItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2603,6 +2680,7 @@ export type ProductCreateWithoutStockAdjustmentsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -2634,6 +2712,7 @@ export type ProductUncheckedCreateWithoutStockAdjustmentsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2677,6 +2756,7 @@ export type ProductUpdateWithoutStockAdjustmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2708,6 +2788,7 @@ export type ProductUncheckedUpdateWithoutStockAdjustmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2735,6 +2816,7 @@ export type ProductCreateWithoutInvoiceItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -2766,6 +2848,7 @@ export type ProductUncheckedCreateWithoutInvoiceItemsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2809,6 +2892,7 @@ export type ProductUpdateWithoutInvoiceItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2840,6 +2924,7 @@ export type ProductUncheckedUpdateWithoutInvoiceItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2867,6 +2952,7 @@ export type ProductCreateWithoutCostLayersInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -2898,6 +2984,7 @@ export type ProductUncheckedCreateWithoutCostLayersInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -2941,6 +3028,7 @@ export type ProductUpdateWithoutCostLayersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -2972,6 +3060,7 @@ export type ProductUncheckedUpdateWithoutCostLayersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -2999,6 +3088,7 @@ export type ProductCreateWithoutCostEventsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -3030,6 +3120,7 @@ export type ProductUncheckedCreateWithoutCostEventsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -3073,6 +3164,7 @@ export type ProductUpdateWithoutCostEventsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -3104,6 +3196,7 @@ export type ProductUncheckedUpdateWithoutCostEventsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -3131,6 +3224,7 @@ export type ProductCreateWithoutFifoConsumptionsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
@@ -3162,6 +3256,7 @@ export type ProductUncheckedCreateWithoutFifoConsumptionsInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutProductInput
@@ -3205,6 +3300,7 @@ export type ProductUpdateWithoutFifoConsumptionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
@@ -3236,6 +3332,7 @@ export type ProductUncheckedUpdateWithoutFifoConsumptionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -3264,6 +3361,7 @@ export type ProductCreateManyOrganizationInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductUpdateWithoutOrganizationInput = {
@@ -3276,6 +3374,7 @@ export type ProductUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
@@ -3306,6 +3405,7 @@ export type ProductUncheckedUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -3335,6 +3435,7 @@ export type ProductUncheckedUpdateManyWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductCreateManyCategoryInput = {
@@ -3347,6 +3448,7 @@ export type ProductCreateManyCategoryInput = {
   updatedAt?: Date | string
   weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ProductUpdateWithoutCategoryInput = {
@@ -3359,6 +3461,7 @@ export type ProductUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
   balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
@@ -3388,6 +3491,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutProductNestedInput
@@ -3416,6 +3520,7 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   volumeM3?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 
@@ -3596,6 +3701,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   weightKg?: boolean
   volumeM3?: boolean
+  reorderLevel?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
   balances?: boolean | Prisma.Product$balancesArgs<ExtArgs>
@@ -3629,6 +3735,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   weightKg?: boolean
   volumeM3?: boolean
+  reorderLevel?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
@@ -3645,6 +3752,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   weightKg?: boolean
   volumeM3?: boolean
+  reorderLevel?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
@@ -3661,9 +3769,10 @@ export type ProductSelectScalar = {
   updatedAt?: boolean
   weightKg?: boolean
   volumeM3?: boolean
+  reorderLevel?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "categoryId" | "sku" | "name" | "description" | "status" | "createdAt" | "updatedAt" | "weightKg" | "volumeM3", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "categoryId" | "sku" | "name" | "description" | "status" | "createdAt" | "updatedAt" | "weightKg" | "volumeM3" | "reorderLevel", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
@@ -3728,6 +3837,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     updatedAt: Date
     weightKg: runtime.Decimal | null
     volumeM3: runtime.Decimal | null
+    reorderLevel: runtime.Decimal
   }, ExtArgs["result"]["product"]>
   composites: {}
 }
@@ -4180,6 +4290,7 @@ export interface ProductFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly weightKg: Prisma.FieldRef<"Product", 'Decimal'>
   readonly volumeM3: Prisma.FieldRef<"Product", 'Decimal'>
+  readonly reorderLevel: Prisma.FieldRef<"Product", 'Decimal'>
 }
     
 

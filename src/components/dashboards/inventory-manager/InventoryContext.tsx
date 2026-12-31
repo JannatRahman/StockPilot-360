@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, startTransition, useContext, useEffect, useState } from "react";
 import { INITIAL_STOCK_ADJUSTMENTS } from "@/data/inventory-manager/adjustments";
 import { INITIAL_INVENTORY_CATEGORIES } from "@/data/inventory-manager/categories";
 import { INITIAL_INVENTORY_PRODUCTS } from "@/data/inventory-manager/products";
@@ -123,7 +123,7 @@ export function InventoryProvider({
       setCatalogLoading(false);
     }
   };
-  useEffect(() => { void refreshCatalog(); }, []);
+  useEffect(() => { startTransition(() => { void refreshCatalog(); }); }, []);
 
   const addProduct = async (
     data: Omit<Product, "id" | "createdAt" | "updatedAt">
@@ -133,6 +133,7 @@ export function InventoryProvider({
       name: data.name,
       description: data.description || null,
       categoryId: data.categoryId || null,
+      reorderLevel: String(data.reorderLevel ?? 0),
       status: data.status === "Archived" ? "Archived" : "Active",
     });
     setCatalogProducts((prev) => [created, ...prev]);
@@ -148,6 +149,7 @@ export function InventoryProvider({
         ...(updates.name !== undefined ? { name: updates.name } : {}),
         ...(updates.description !== undefined ? { description: updates.description || null } : {}),
         ...(updates.categoryId !== undefined ? { categoryId: updates.categoryId || null } : {}),
+        ...(updates.reorderLevel !== undefined ? { reorderLevel: String(updates.reorderLevel) } : {}),
         ...(updates.status !== undefined ? { status: updates.status === "Archived" ? "Archived" : "Active" } : {}),
     });
     setCatalogProducts((prev) => prev.map((p) => p.id === productId ? updated : p));

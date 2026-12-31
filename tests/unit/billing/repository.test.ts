@@ -1200,7 +1200,7 @@ describe("Prisma billing repository", () => {
 
   it("ships database lifecycle checks for session and terminal lease invariants", () => {
     const migration = readFileSync(new URL(
-      "../../../prisma/migrations/20261227000400_checkout_attempts/migration.sql",
+      "../../../prisma/migrations-archive/20261227000400_checkout_attempts/migration.sql",
       import.meta.url,
     ), "utf8");
     expect(migration).toContain('"status" NOT IN (\'SESSION_CREATED\', \'COMPLETED\', \'EXPIRED\') OR "stripeCheckoutSessionId" IS NOT NULL');

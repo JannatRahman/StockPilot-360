@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Eye, Plus, Search, ShoppingBag } from "lucide-react";
 import { useSales } from "@/components/dashboards/sales-manager/SalesContext";
@@ -16,10 +16,39 @@ import {
   computeOrderTotalsCents,
   formatCents,
 } from "@/lib/sales-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery, invalidateLiveApiQueries } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
 
 const PAGE_SIZE = 6;
 
+interface LiveSalesOrder { id: string; organizationId: string; orderNumber: string; status: string; customerId: string; customer?: { id: string; name: string; email: string | null }; warehouseId: string; warehouse?: { id: string; code: string; name: string }; createdAt: string; confirmedAt: string | null; fulfilledAt: string | null; note: string | null; items: Array<{ id: string; productId: string; quantity: string; unitPrice: string; product?: { id: string; sku: string; name: string }; reservation?: { id: string; status: string; quantity: string } | null }> }
+interface LiveSalesOrdersResponse { items: LiveSalesOrder[]; total: number; page: number; pageSize: number }
+
 export default function SalesOrdersPage() {
+  const organization = useOrganization();
+  const currentOrgRef = useRef(organization.organizationId);
+  const generationRef = useRef(0);
+  useEffect(() => { currentOrgRef.current = organization.organizationId; generationRef.current += 1; }, [organization.organizationId]);
+  const liveOrders = useLiveApiQuery<LiveSalesOrdersResponse>(organization.organizationId ? `/api/v1/sales-orders?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
+  const [liveBusyId, setLiveBusyId] = useState<string | null>(null);
+  const [liveActionError, setLiveActionError] = useState<string | null>(null);
+  const [liveActionNotice, setLiveActionNotice] = useState<string | null>(null);
+  const transitionLiveOrder = async (order: LiveSalesOrder, action: "confirm" | "cancel") => {
+    const orgId = organization.organizationId;
+    if (!orgId) return;
+    const generation = generationRef.current;
+    setLiveBusyId(order.id); setLiveActionError(null); setLiveActionNotice(null);
+    try {
+      const updated = await apiRequest<LiveSalesOrder>(`/api/v1/sales-orders/${encodeURIComponent(order.id)}/${action}`, { method: "POST", headers: { "x-organization-id": orgId } });
+      if (currentOrgRef.current !== orgId || generationRef.current !== generation) return;
+      setLiveActionNotice(`${updated.orderNumber} is now ${updated.status}.`); invalidateLiveApiQueries(orgId);
+    } catch (error) {
+      if (currentOrgRef.current === orgId && generationRef.current === generation) setLiveActionError(error instanceof Error ? error.message : `Unable to ${action} sales order.`);
+    } finally {
+      if (currentOrgRef.current === orgId && generationRef.current === generation) setLiveBusyId(null);
+    }
+  };
   const { orders, getCustomerName, getWarehouseName } = useSales();
 
   const [search, setSearch] = useState("");
@@ -62,7 +91,7 @@ export default function SalesOrdersPage() {
       <PageHeader
         title="Sales Orders"
         description="Create customer orders, verify stock availability, and track reservation & fulfillment statuses."
-        badge={`${orders.length} Orders`}
+        badge={`${liveOrders.data?.total ?? 0} Live Orders`}
         actions={
           <Link
             href="/dashboard/sales-manager/orders/create"
@@ -73,6 +102,15 @@ export default function SalesOrdersPage() {
           </Link>
         }
       />
+
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+        <div className="mb-3 flex items-center justify-between gap-2"><h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">Live Organization Sales Orders</h2><span className="text-xs text-slate-500">{liveOrders.data?.total ?? 0} orders</span></div>
+        {liveActionError ? <p role="alert" className="mb-2 rounded bg-rose-50 p-2 text-xs text-rose-800">{liveActionError}</p> : null}{liveActionNotice ? <p role="status" className="mb-2 rounded bg-emerald-50 p-2 text-xs text-emerald-800">{liveActionNotice}</p> : null}
+        <LiveDataStatusStrip label="sales orders" loading={organization.loading || liveOrders.loading} error={organization.error || liveOrders.error} empty={!organization.loading && !liveOrders.loading && !organization.error && !liveOrders.error && (liveOrders.data?.total ?? 0) === 0} organizationName={organization.organization?.name} onRefresh={() => { organization.refetch(); liveOrders.refetch(); }} emptyMessage="No persistent sales orders found for this organization." />
+        {liveOrders.data?.items.length ? <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[700px] text-left text-xs"><thead className="bg-[#FAF8F2]"><tr><th className="p-2">Order</th><th className="p-2">Customer</th><th className="p-2">Warehouse</th><th className="p-2">Items</th><th className="p-2">Status</th><th className="p-2">Actions</th></tr></thead><tbody className="divide-y">{liveOrders.data.items.map((order) => <tr key={order.id}><td className="p-2"><Link href={`/dashboard/sales-manager/orders/${order.id}`} className="font-semibold text-[#174d3b] hover:underline">{order.orderNumber}</Link><span className="block text-slate-500">{new Date(order.createdAt).toLocaleDateString()}</span></td><td className="p-2">{order.customer?.name ?? order.customerId}</td><td className="p-2">{order.warehouse?.name ?? order.warehouseId}</td><td className="p-2">{order.items.length}</td><td className="p-2"><StatusBadge status={order.status} /></td><td className="p-2"><div className="flex gap-1">{order.status === "DRAFT" ? <button type="button" disabled={liveBusyId === order.id} onClick={() => void transitionLiveOrder(order, "confirm")} className="rounded bg-[#174d3b] px-2 py-1 text-white">Confirm & reserve</button> : null}{order.status !== "CANCELLED" && order.status !== "FULFILLED" ? <button type="button" disabled={liveBusyId === order.id} onClick={() => void transitionLiveOrder(order, "cancel")} className="rounded border border-rose-200 px-2 py-1 text-rose-700">Cancel</button> : null}</div></td></tr>)}</tbody></table></div> : null}
+      </section>
+
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">The order ledger and metrics below are browser-only demo data. Use the live organization orders above for persisted status, confirmation/reservation and cancellation.</div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

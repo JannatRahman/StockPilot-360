@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useOrganization } from "@/hooks/use-organization";
+import { useLiveApiQuery } from "@/components/shared/live-data-panel";
 
 interface InventoryBalance {
   productId: string;
@@ -15,58 +17,20 @@ interface InventoryBalance {
   updatedAt: string;
 }
 
-interface InventoryResponse {
-  ok: boolean;
-  data?: InventoryBalance[];
-  meta?: { page: number; totalPages: number; total: number };
-  error?: { message?: string };
-}
-
 const PAGE_SIZE = 25;
 
 export default function AuditorInventoryPage() {
-  const [rows, setRows] = useState<InventoryBalance[]>([]);
+  const organization = useOrganization();
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    async function loadBalances() {
-      setLoading(true);
-      setError(null);
-      try {
-        const response = await fetch(
-          `/api/v1/reports/inventory/balances?page=${page}&pageSize=${PAGE_SIZE}`,
-          { cache: "no-store" },
-        );
-        const result = (await response.json()) as InventoryResponse;
-        if (!response.ok || !result.ok || !result.data || !result.meta) {
-          throw new Error(
-            response.status === 401 || response.status === 403
-              ? "You do not have permission to view inventory balances."
-              : result.error?.message ?? "Inventory balances could not be loaded.",
-          );
-        }
-        if (active) {
-          setRows(result.data);
-          setTotal(result.meta.total);
-          setTotalPages(result.meta.totalPages);
-        }
-      } catch (cause) {
-        if (active) setError(cause instanceof Error ? cause.message : "Inventory balances could not be loaded.");
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-
-    void loadBalances();
-    return () => {
-      active = false;
-    };
-  }, [page]);
+  const url = organization.organizationId
+    ? `/api/v1/reports/inventory/balances?organizationId=${encodeURIComponent(organization.organizationId)}&page=${page}&pageSize=${PAGE_SIZE}`
+    : null;
+  const query = useLiveApiQuery<{ items: InventoryBalance[]; total: number; totalPages: number }>(url);
+  const rows = query.data?.items ?? [];
+  const total = query.data?.total ?? 0;
+  const totalPages = query.data?.totalPages ?? 0;
+  const loading = organization.loading || query.loading;
+  const error = organization.error || query.error;
 
   return (
     <main className="h-full overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
@@ -79,7 +43,7 @@ export default function AuditorInventoryPage() {
           {loading ? (
             <p className="p-5 text-sm text-default-500">Loading inventory balances…</p>
           ) : error ? (
-            <p className="p-5 text-sm text-danger">{error}</p>
+            <div className="flex items-center justify-between gap-3 p-5 text-sm text-danger"><p>{error}</p><button type="button" className="rounded-lg border border-default-200 px-3 py-2" onClick={() => query.refetch()}>Retry</button></div>
           ) : rows.length === 0 ? (
             <p className="p-5 text-sm text-default-500">No inventory balances are available.</p>
           ) : (

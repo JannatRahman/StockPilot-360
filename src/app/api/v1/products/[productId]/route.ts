@@ -40,7 +40,8 @@ export const PATCH = withErrorHandler(
       body.name === undefined &&
       body.description === undefined &&
       body.categoryId === undefined &&
-      body.status === undefined
+      body.status === undefined &&
+      body.reorderLevel === undefined
     ) {
       throw new BadRequestError("At least one field must be provided to update.");
     }

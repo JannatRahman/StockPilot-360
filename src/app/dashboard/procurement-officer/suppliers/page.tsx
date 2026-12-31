@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Archive, Building2, Edit3, Eye, Plus, RotateCcw, Search } from "lucide-react";
 import { useProcurement } from "@/components/dashboards/procurement-officer/ProcurementContext";
 import {
@@ -13,8 +13,9 @@ import {
 } from "@/components/dashboards/super-admin/ui";
 import { computeSupplierPerformance, formatCents } from "@/lib/procurement-officer/calculations";
 import type { Supplier, SupplierStatus } from "@/types/procurement-officer";
-import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { invalidateLiveApiQueries, LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
 import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
 
 const PAGE_SIZE = 6;
 const LIVE_SUPPLIER_PAGE_SIZE = 7;
@@ -25,7 +26,8 @@ interface LiveSupplier {
   name: string;
   email: string | null;
   phone: string | null;
-  status: string;
+  address: string | null;
+  isActive: boolean;
   createdAt: string;
 }
 
@@ -70,9 +72,17 @@ const EMPTY_FORM: SupplierFormState = {
 
 export default function SuppliersPage() {
   const organization = useOrganization();
+  const [livePageState, setLivePageState] = useState<{ organizationId: string | null; page: number }>({ organizationId: null, page: 1 });
+  const currentLivePage = livePageState.organizationId === organization.organizationId ? livePageState.page : 1;
+  const currentOrganizationIdRef = useRef(organization.organizationId);
+  const organizationGenerationRef = useRef(0);
+  useEffect(() => {
+    currentOrganizationIdRef.current = organization.organizationId;
+    organizationGenerationRef.current += 1;
+  }, [organization.organizationId]);
   const liveSuppliers = useLiveApiQuery<LiveSuppliersResponse>(
     organization.organizationId
-      ? `/api/v1/suppliers?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_SUPPLIER_PAGE_SIZE}`
+      ? `/api/v1/suppliers?organizationId=${encodeURIComponent(organization.organizationId)}&page=${currentLivePage}&pageSize=${LIVE_SUPPLIER_PAGE_SIZE}`
       : null,
   );
   const {
@@ -89,6 +99,59 @@ export default function SuppliersPage() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"name" | "leadTime" | "spend">("name");
   const [page, setPage] = useState(1);
+  const [liveDraft, setLiveDraft] = useState({ code: "", name: "", email: "", phone: "", address: "" });
+  const [editingLiveSupplierId, setEditingLiveSupplierId] = useState<string | null>(null);
+  const [liveMutationScope, setLiveMutationScope] = useState<{ organizationId: string; generation: number } | null>(null);
+  const liveMutationBusy = liveMutationScope?.organizationId === organization.organizationId;
+  const [liveMutationError, setLiveMutationError] = useState<string | null>(null);
+
+  const saveLiveSupplier = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const requestOrganizationId = organization.organizationId;
+    const requestGeneration = organizationGenerationRef.current;
+    if (!requestOrganizationId || !liveDraft.code.trim() || !liveDraft.name.trim()) {
+      setLiveMutationError("Select an organization and enter a supplier code and name.");
+      return;
+    }
+    setLiveMutationScope({ organizationId: requestOrganizationId, generation: requestGeneration });
+    setLiveMutationError(null);
+    try {
+      await apiRequest(editingLiveSupplierId ? `/api/v1/suppliers/${encodeURIComponent(editingLiveSupplierId)}` : "/api/v1/suppliers", {
+        method: editingLiveSupplierId ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId },
+        body: JSON.stringify({ organizationId: requestOrganizationId, code: liveDraft.code.trim(), name: liveDraft.name.trim(), email: liveDraft.email.trim() || null, phone: liveDraft.phone.trim() || null, address: liveDraft.address.trim() || null, isActive: editingLiveSupplierId ? liveSuppliers.data?.items.find((item) => item.id === editingLiveSupplierId)?.isActive ?? true : true }),
+      });
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) {
+        setLiveDraft({ code: "", name: "", email: "", phone: "", address: "" });
+        setEditingLiveSupplierId(null);
+        invalidateLiveApiQueries(requestOrganizationId);
+      }
+    } catch (error) {
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setLiveMutationError(error instanceof Error ? error.message : "Unable to create supplier.");
+    } finally {
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setLiveMutationScope(null);
+    }
+  };
+
+  const setLiveSupplierActive = async (supplier: LiveSupplier, isActive: boolean) => {
+    const requestOrganizationId = organization.organizationId;
+    const requestGeneration = organizationGenerationRef.current;
+    if (!requestOrganizationId) return;
+    setLiveMutationScope({ organizationId: requestOrganizationId, generation: requestGeneration });
+    setLiveMutationError(null);
+    try {
+      await apiRequest(`/api/v1/suppliers/${encodeURIComponent(supplier.id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "x-organization-id": requestOrganizationId },
+        body: JSON.stringify({ organizationId: requestOrganizationId, isActive }),
+      });
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) invalidateLiveApiQueries(requestOrganizationId);
+    } catch (error) {
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setLiveMutationError(error instanceof Error ? error.message : "Unable to update supplier.");
+    } finally {
+      if (currentOrganizationIdRef.current === requestOrganizationId && organizationGenerationRef.current === requestGeneration) setLiveMutationScope(null);
+    }
+  };
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingSupplier, setEditingSupplier] = useState<Supplier | null>(null);
@@ -223,8 +286,8 @@ export default function SuppliersPage() {
     <div className="space-y-6">
       <PageHeader
         title="Suppliers"
-        description="Manage vendor profiles, payment terms, lead times, and delivery quality performance."
-        badge={`${suppliers.length} Vendors`}
+        description="Manage organization-scoped supplier records and review the separate supplier performance demo."
+        badge={`${liveSuppliers.data?.total ?? 0} Live Suppliers`}
         actions={
           <button
             type="button"
@@ -232,15 +295,22 @@ export default function SuppliersPage() {
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3C2A21]"
           >
             <Plus className="h-3.5 w-3.5" />
-            Add Supplier
+            Add Demo Supplier
           </button>
         }
       />
 
       <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
-        <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-sm font-semibold text-[#1A120B]">Live Suppliers</h2>
-          <span className="text-xs text-slate-500">{liveSuppliers.data?.total ?? 0} total suppliers</span>
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <span>{liveSuppliers.data?.total ?? 0} total suppliers</span>
+            {(liveSuppliers.data?.total ?? 0) > LIVE_SUPPLIER_PAGE_SIZE ? <>
+              <button type="button" disabled={currentLivePage <= 1 || liveSuppliers.loading} onClick={() => setLivePageState({ organizationId: organization.organizationId, page: Math.max(1, currentLivePage - 1) })} className="rounded border border-[#D5CEA3] px-2 py-1 text-[#3C2A21] disabled:opacity-50">Prev</button>
+              <span>{currentLivePage} / {Math.ceil((liveSuppliers.data?.total ?? 0) / LIVE_SUPPLIER_PAGE_SIZE)}</span>
+              <button type="button" disabled={currentLivePage >= Math.ceil((liveSuppliers.data?.total ?? 0) / LIVE_SUPPLIER_PAGE_SIZE) || liveSuppliers.loading} onClick={() => setLivePageState({ organizationId: organization.organizationId, page: currentLivePage + 1 })} className="rounded border border-[#D5CEA3] px-2 py-1 text-[#3C2A21] disabled:opacity-50">Next</button>
+            </> : null}
+          </div>
         </div>
         <LiveDataStatusStrip
           label="Suppliers"
@@ -251,20 +321,31 @@ export default function SuppliersPage() {
           onRefresh={() => { organization.refetch(); liveSuppliers.refetch(); }}
           emptyMessage="No live suppliers found for this organization."
         />
+        {liveMutationError ? <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">{liveMutationError}</p> : null}
+        <form onSubmit={(event) => void saveLiveSupplier(event)} className="mt-3 grid gap-2 rounded-lg bg-[#FAF8F2] p-3 sm:grid-cols-2 lg:grid-cols-6">
+          <input aria-label="Supplier code" required value={liveDraft.code} onChange={(event) => setLiveDraft((current) => ({ ...current, code: event.target.value }))} placeholder="Supplier code" className="rounded border border-[#D5CEA3] px-2 py-1.5 text-xs" />
+          <input aria-label="Supplier name" required value={liveDraft.name} onChange={(event) => setLiveDraft((current) => ({ ...current, name: event.target.value }))} placeholder="Supplier name" className="rounded border border-[#D5CEA3] px-2 py-1.5 text-xs" />
+          <input aria-label="Supplier email" type="email" value={liveDraft.email} onChange={(event) => setLiveDraft((current) => ({ ...current, email: event.target.value }))} placeholder="Email" className="rounded border border-[#D5CEA3] px-2 py-1.5 text-xs" />
+          <input aria-label="Supplier phone" value={liveDraft.phone} onChange={(event) => setLiveDraft((current) => ({ ...current, phone: event.target.value }))} placeholder="Phone" className="rounded border border-[#D5CEA3] px-2 py-1.5 text-xs" />
+          <input aria-label="Supplier address" value={liveDraft.address} onChange={(event) => setLiveDraft((current) => ({ ...current, address: event.target.value }))} placeholder="Address" className="rounded border border-[#D5CEA3] px-2 py-1.5 text-xs" />
+          <button type="submit" disabled={liveMutationBusy || organization.loading || !organization.organizationId} className="rounded bg-[#1A120B] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">{liveMutationBusy ? "Saving…" : editingLiveSupplierId ? "Save live supplier" : "Add live supplier"}</button>
+          {editingLiveSupplierId ? <button type="button" onClick={() => { setEditingLiveSupplierId(null); setLiveDraft({ code: "", name: "", email: "", phone: "", address: "" }); }} className="rounded border border-[#D5CEA3] px-3 py-1.5 text-xs">Cancel edit</button> : null}
+        </form>
         {!organization.loading && !liveSuppliers.loading && !organization.error && !liveSuppliers.error && liveSuppliers.data?.items.length ? (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-                <tr><th className="px-3 py-2">Supplier</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Phone</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Created</th></tr>
+                <tr><th className="px-3 py-2">Supplier</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Phone / address</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Created</th><th className="px-3 py-2">Action</th></tr>
               </thead>
               <tbody className="divide-y divide-[#D5CEA3]/70">
                 {liveSuppliers.data.items.map((supplier) => (
                   <tr key={supplier.id}>
                     <td className="px-3 py-2"><span className="font-medium">{supplier.name}</span><span className="ml-2 font-mono text-slate-500">{supplier.code}</span></td>
                     <td className="px-3 py-2">{supplier.email ?? "—"}</td>
-                    <td className="px-3 py-2">{supplier.phone ?? "—"}</td>
-                    <td className="px-3 py-2">{supplier.status}</td>
+                    <td className="px-3 py-2">{supplier.phone ?? "—"}{supplier.address ? <span className="block text-slate-500">{supplier.address}</span> : null}</td>
+                    <td className="px-3 py-2">{supplier.isActive ? "Active" : "Archived"}</td>
                     <td className="px-3 py-2">{new Date(supplier.createdAt).toLocaleDateString()}</td>
+                    <td className="px-3 py-2"><div className="flex gap-1"><button type="button" disabled={liveMutationBusy} onClick={() => { setEditingLiveSupplierId(supplier.id); setLiveDraft({ code: supplier.code, name: supplier.name, email: supplier.email ?? "", phone: supplier.phone ?? "", address: supplier.address ?? "" }); }} className="rounded border border-[#D5CEA3] px-2 py-1 text-xs">Edit</button><button type="button" disabled={liveMutationBusy} onClick={() => void setLiveSupplierActive(supplier, !supplier.isActive)} className="rounded border border-[#D5CEA3] px-2 py-1 text-xs">{supplier.isActive ? "Archive" : "Reactivate"}</button></div></td>
                   </tr>
                 ))}
               </tbody>
@@ -272,6 +353,10 @@ export default function SuppliersPage() {
           </div>
         ) : null}
       </section>
+
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        The supplier profile, spend, lead-time and quality workspace below uses browser-only demo records. Live supplier API fields and archive/reactivate operations are available in the table above; payment terms, lead time, categories and performance are not supported by the backend supplier contract.
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

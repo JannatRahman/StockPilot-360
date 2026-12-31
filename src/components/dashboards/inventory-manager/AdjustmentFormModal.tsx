@@ -3,12 +3,10 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { calculateAdjustmentDifference } from "@/lib/inventory-manager/calculations";
-import type {
-  AdjustmentReason,
-  InventoryWarehouse,
-  Product,
-  StockBalance,
-} from "@/types/inventory-manager";
+import type { AdjustmentReason } from "@/types/inventory-manager";
+import type { InventoryBalanceRecord, InventoryWarehouseRecord } from "@/lib/inventory-live-api";
+
+interface AdjustmentProduct { id: string; sku: string; name: string; status: string }
 
 const REASONS: AdjustmentReason[] = [
   "Physical Count Discrepancy",
@@ -28,9 +26,9 @@ export function AdjustmentFormModal({
   onSubmit,
 }: {
   open: boolean;
-  products: Product[];
-  warehouses: InventoryWarehouse[];
-  balances: StockBalance[];
+  products: AdjustmentProduct[];
+  warehouses: InventoryWarehouseRecord[];
+  balances: InventoryBalanceRecord[];
   onClose: () => void;
   onSubmit: (input: {
     productId: string;
@@ -38,49 +36,59 @@ export function AdjustmentFormModal({
     physicalQty: number;
     reason: AdjustmentReason;
     notes: string;
-  }) => void;
+  }) => Promise<void>;
 }) {
-  const activeProducts = products.filter((p) => p.status !== "Archived");
+  const activeProducts = products.filter((p) => p.status !== "ARCHIVED" && p.status !== "Archived");
   const [productId, setProductId] = useState(activeProducts[0]?.id ?? "");
   const [warehouseId, setWarehouseId] = useState(warehouses[0]?.id ?? "");
-  const [physicalQty, setPhysicalQty] = useState("0");
+  const [physicalQty, setPhysicalQty] = useState("");
   const [reason, setReason] = useState<AdjustmentReason>(
     "Physical Count Discrepancy"
   );
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   if (!open) return null;
 
+  const selectedProductId = activeProducts.some((product) => product.id === productId) ? productId : activeProducts[0]?.id ?? "";
+  const selectedWarehouseId = warehouses.some((warehouse) => warehouse.id === warehouseId) ? warehouseId : warehouses.find((warehouse) => warehouse.isActive)?.id ?? warehouses[0]?.id ?? "";
+
   const currentBalance = balances.find(
-    (b) => b.productId === productId && b.warehouseId === warehouseId
+    (b) => b.productId === selectedProductId && b.warehouseId === selectedWarehouseId
   );
-  const systemQty = currentBalance?.onHandQty ?? 0;
-  const parsedPhysical = Number(physicalQty);
-  const difference = Number.isNaN(parsedPhysical)
-    ? 0
+  const systemQty = currentBalance ? Number(currentBalance.quantity) : null;
+  const availableQty = currentBalance ? currentBalance.availableQuantity : null;
+  const parsedPhysical = physicalQty.trim() ? Number(physicalQty) : Number.NaN;
+  const difference = Number.isNaN(parsedPhysical) || systemQty === null
+    ? null
     : calculateAdjustmentDifference(parsedPhysical, systemQty);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (Number.isNaN(parsedPhysical) || parsedPhysical < 0) {
+    if (!physicalQty.trim() || Number.isNaN(parsedPhysical) || parsedPhysical < 0) {
       setError("Physical quantity must be a valid non-negative number.");
+      return;
+    }
+    if (!currentBalance) {
+      setError("A backend balance is required to compare the physical count.");
+      return;
+    }
+    if (difference === null || difference === 0) {
+      setError("The physical count matches the backend on-hand quantity; no adjustment is needed.");
       return;
     }
     if (!notes.trim()) {
       setError("Please provide adjustment notes explaining the discrepancy.");
       return;
     }
-    onSubmit({
-      productId,
-      warehouseId,
-      physicalQty: parsedPhysical,
-      reason,
-      notes: notes.trim(),
-    });
-    setNotes("");
-    setError("");
-    onClose();
+    setBusy(true);
+    try {
+      await onSubmit({ productId: selectedProductId, warehouseId: selectedWarehouseId, physicalQty: parsedPhysical, reason, notes: notes.trim() });
+      setNotes(""); setError(""); onClose();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Unable to create stock adjustment.");
+    } finally { setBusy(false); }
   };
 
   return (
@@ -95,11 +103,12 @@ export function AdjustmentFormModal({
       >
         <div className="flex items-center justify-between border-b border-[#D5CEA3] pb-3">
           <h2 className="text-base font-semibold text-[#1A120B]">
-            Request Stock Adjustment
+            Post Stock Adjustment
           </h2>
           <button
             type="button"
             onClick={onClose}
+            disabled={busy}
             className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
           >
             <X className="h-4 w-4" />
@@ -115,8 +124,8 @@ export function AdjustmentFormModal({
                 Product
               </label>
               <select
-                value={productId}
-                onChange={(e) => setProductId(e.target.value)}
+                value={selectedProductId}
+                onChange={(e) => { setProductId(e.target.value); setPhysicalQty(""); }}
                 className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               >
                 {activeProducts.map((p) => (
@@ -131,8 +140,8 @@ export function AdjustmentFormModal({
                 Warehouse
               </label>
               <select
-                value={warehouseId}
-                onChange={(e) => setWarehouseId(e.target.value)}
+                value={selectedWarehouseId}
+                onChange={(e) => { setWarehouseId(e.target.value); setPhysicalQty(""); }}
                 className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               >
                 {warehouses.map((w) => (
@@ -148,8 +157,9 @@ export function AdjustmentFormModal({
             <div>
               <p className="text-slate-500">System Qty</p>
               <p className="mt-1 text-base font-bold text-[#1A120B]">
-                {systemQty}
+                {systemQty ?? "Unavailable"}
               </p>
+              <p className="text-[10px] text-slate-500">Available: {availableQty ?? "Unavailable"}</p>
             </div>
             <div>
               <label className="block text-slate-500">Physical Qty *</label>
@@ -165,14 +175,14 @@ export function AdjustmentFormModal({
               <p className="text-slate-500">Difference</p>
               <p
                 className={`mt-1 text-base font-bold ${
-                  difference > 0
-                    ? "text-emerald-600"
-                    : difference < 0
+                  difference !== null && difference > 0
+                  ? "text-emerald-600"
+                    : difference !== null && difference < 0
                     ? "text-rose-600"
                     : "text-slate-600"
                 }`}
               >
-                {difference > 0 ? `+${difference}` : difference}
+                {difference === null ? "—" : difference > 0 ? `+${difference}` : difference}
               </p>
             </div>
           </div>
@@ -208,8 +218,7 @@ export function AdjustmentFormModal({
           </div>
 
           <p className="text-[11px] text-slate-500">
-            Submitting creates a local Pending adjustment request and does not
-            directly alter warehouse stock balances.
+            Submission posts a stock adjustment to the backend and updates the inventory balance immediately.
           </p>
         </div>
 
@@ -217,15 +226,17 @@ export function AdjustmentFormModal({
           <button
             type="button"
             onClick={onClose}
+            disabled={busy}
             className="rounded-lg border border-[#D5CEA3] bg-white px-4 py-2 text-xs font-medium text-[#1A120B]"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
+            disabled={busy || !currentBalance || !productId || !warehouseId}
+            className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21] disabled:opacity-50"
           >
-            Submit Mock Request
+            {busy ? "Posting…" : "Post Adjustment"}
           </button>
         </div>
       </form>

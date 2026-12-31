@@ -116,7 +116,7 @@ export default function PlatformAnalyticsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Platform Analytics"
-        description="Track tenant expansion, user adoption, subscription mix, and conversion trends."
+        description="Demo platform analytics. The implemented analytics endpoint returns limited counts for one authorized organization, not global platform metrics."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <select

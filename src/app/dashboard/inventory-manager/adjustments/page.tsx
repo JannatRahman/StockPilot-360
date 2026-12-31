@@ -1,420 +1,65 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import {
-  CheckCircle2,
-  ClipboardCheck,
-  Clock,
-  Eye,
-  Plus,
-  RotateCcw,
-  Search,
-  X,
-  XCircle,
-} from "lucide-react";
-import { useInventory } from "@/components/dashboards/inventory-manager/InventoryContext";
+import { CheckCircle2, ClipboardCheck, Clock, Eye, Plus, RotateCcw, Search, X } from "lucide-react";
 import { AdjustmentFormModal } from "@/components/dashboards/inventory-manager/AdjustmentFormModal";
-import { AdjustmentDetailsModal } from "@/components/dashboards/inventory-manager/AdjustmentDetailsModal";
-import {
-  EmptyState,
-  KpiCard,
-  PageHeader,
-  PaginationControls,
-  StatusBadge,
-  formatDate,
-} from "@/components/dashboards/super-admin/ui";
-import type { StockAdjustmentRequest } from "@/types/inventory-manager";
-import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useInventoryLive } from "@/components/dashboards/inventory-manager/InventoryLiveContext";
 import { useOrganization } from "@/hooks/use-organization";
 import { PersistentStockCounts } from "@/app/dashboard/warehouse-manager/stock-counts/PersistentStockCounts";
+import { EmptyState, KpiCard, PageHeader, PaginationControls, formatDate } from "@/components/dashboards/super-admin/ui";
+import type { InventoryMovementRecord } from "@/lib/inventory-live-api";
 
 const PAGE_SIZE = 7;
 
-interface LiveStockAdjustment {
-  id: string;
-  adjustmentNumber: string;
-  type: string;
-  quantityDelta: string;
-  reason: string;
-  adjustmentDate: string;
-  status: string;
-  product: { name: string; sku: string };
-  warehouse: { name: string; code: string };
-}
-
-interface LiveStockAdjustmentsResponse {
-  items: LiveStockAdjustment[];
-  total: number;
-  page: number;
-  pageSize: number;
-}
-
-function LiveStockAdjustments() {
-  const org = useOrganization();
-  const response = useLiveApiQuery<LiveStockAdjustmentsResponse>(
-    org.organizationId
-      ? `/api/v1/stock-adjustments?organizationId=${encodeURIComponent(org.organizationId)}&page=1&pageSize=7`
-      : null,
-  );
-  const loading = org.loading || response.loading;
-  const error = org.error || response.error;
-
-  return (
-    <section className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold text-[#1A120B]">Live Stock Adjustments</h2>
-        <span className="text-xs text-slate-500">{response.data?.total ?? 0} total adjustments</span>
-      </div>
-      <LiveDataStatusStrip
-        label="Stock adjustments"
-        loading={loading}
-        error={error}
-        empty={!loading && !error && (response.data?.total ?? 0) === 0}
-        organizationName={org.organization?.name}
-        onRefresh={() => { org.refetch(); response.refetch(); }}
-        emptyMessage="No live stock adjustments found for this organization."
-      />
-      {!loading && !error && response.data?.items.length ? (
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-              <tr><th className="px-3 py-2">Adjustment</th><th className="px-3 py-2">Product</th><th className="px-3 py-2">Warehouse</th><th className="px-3 py-2">Quantity Delta</th><th className="px-3 py-2">Reason</th><th className="px-3 py-2">Date</th><th className="px-3 py-2">Status</th></tr>
-            </thead>
-            <tbody className="divide-y divide-[#D5CEA3]/70">
-              {response.data.items.map((item) => (
-                <tr key={item.id}>
-                  <td className="px-3 py-2"><span className="font-medium">{item.adjustmentNumber}</span><span className="ml-1 text-slate-500">{item.type}</span></td>
-                  <td className="px-3 py-2">{item.product.name} <span className="font-mono text-slate-500">{item.product.sku}</span></td>
-                  <td className="px-3 py-2">{item.warehouse.name} ({item.warehouse.code})</td>
-                  <td className="px-3 py-2">{item.quantityDelta}</td>
-                  <td className="px-3 py-2">{item.reason}</td>
-                  <td className="px-3 py-2">{item.adjustmentDate}</td>
-                  <td className="px-3 py-2">{item.status}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
 export default function InventoryAdjustmentsPage() {
-  const {
-    warehouses,
-    products,
-    balances,
-    adjustments,
-    createAdjustmentRequest,
-    simulateAdjustmentStatus,
-  } = useInventory();
+  const { organizationId } = useOrganization();
+  return <InventoryAdjustmentsContent key={organizationId ?? "no-organization"} />;
+}
 
+function InventoryAdjustmentsContent() {
+  const live = useInventoryLive();
+  const organization = useOrganization();
   const [search, setSearch] = useState("");
-  const [warehouseFilter, setWarehouseFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [warehouseId, setWarehouseId] = useState("all");
+  const [direction, setDirection] = useState("all");
   const [fromDate, setFromDate] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-
+  const [page, setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
-  const [detailAdj, setDetailAdj] = useState<StockAdjustmentRequest | null>(
-    null
-  );
-  const [feedback, setFeedback] = useState<string | null>(null);
-
-  const summary = useMemo(
-    () => ({
-      total: adjustments.length,
-      pending: adjustments.filter((a) => a.status === "Pending").length,
-      approved: adjustments.filter((a) => a.status === "Approved").length,
-      rejected: adjustments.filter((a) => a.status === "Rejected").length,
-      completed: adjustments.filter((a) => a.status === "Completed").length,
-    }),
-    [adjustments]
-  );
-
-  const filtered = useMemo(() => {
+  const [selected, setSelected] = useState<InventoryMovementRecord | null>(null);
+  const [feedback, setFeedback] = useState<{ error: boolean; text: string } | null>(null);
+  const productMap = useMemo(() => new Map(live.balances.flatMap((balance) => balance.product ? [[balance.product.id, balance.product] as const] : [])), [live.balances]);
+  const filtered = live.adjustments.filter((movement) => {
+    const product = movement.product ?? productMap.get(movement.productId);
     const q = search.trim().toLowerCase();
-    return adjustments.filter((a) => {
-      const prod = products.find((p) => p.id === a.productId);
-      const matchesSearch =
-        !q ||
-        a.id.toLowerCase().includes(q) ||
-        (prod?.name.toLowerCase().includes(q) ?? false) ||
-        (prod?.sku.toLowerCase().includes(q) ?? false) ||
-        a.requestedBy.toLowerCase().includes(q);
-      const matchesWh =
-        warehouseFilter === "all" || a.warehouseId === warehouseFilter;
-      const matchesStatus = statusFilter === "all" || a.status === statusFilter;
-      const matchesDate = !fromDate || a.requestedDate >= fromDate;
-      return matchesSearch && matchesWh && matchesStatus && matchesDate;
-    });
-  }, [adjustments, products, search, warehouseFilter, statusFilter, fromDate]);
-
+    return (!q || `${movement.id} ${product?.name ?? ""} ${product?.sku ?? ""} ${movement.reference ?? ""} ${movement.note ?? ""}`.toLowerCase().includes(q)) &&
+      (warehouseId === "all" || movement.warehouseId === warehouseId) &&
+      (direction === "all" || movement.direction === direction) &&
+      (!fromDate || movement.occurredAt.slice(0, 10) >= fromDate);
+  });
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginated = filtered.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE
-  );
-
-  const resetFilters = () => {
-    setSearch("");
-    setWarehouseFilter("all");
-    setStatusFilter("all");
-    setFromDate("");
-    setCurrentPage(1);
+  const currentPage = Math.min(page, totalPages);
+  const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const reset = () => { setSearch(""); setWarehouseId("all"); setDirection("all"); setFromDate(""); setPage(1); };
+  const submitAdjustment = async (input: { productId: string; warehouseId: string; physicalQty: number; reason: string; notes: string }) => {
+    const startedOrganizationId = organization.organizationId;
+    if (!startedOrganizationId) throw new Error("Select an organization before adjusting stock.");
+    const balance = live.balances.find((row) => row.productId === input.productId && row.warehouseId === input.warehouseId);
+    if (!balance) throw new Error("The selected product and warehouse have no backend balance to reconcile.");
+    const delta = input.physicalQty - Number(balance.quantity);
+    if (delta === 0) throw new Error("No adjustment is needed because physical and backend quantities match.");
+    await live.createAdjustment({ productId: input.productId, warehouseId: input.warehouseId, direction: delta > 0 ? "IN" : "OUT", quantity: Math.abs(delta), reference: "PHYSICAL_COUNT", note: `${input.reason}: ${input.notes}` });
+    if (organization.organizationId === startedOrganizationId) setFeedback({ error: false, text: "Stock adjustment posted. Balances and movement history refreshed from the backend." });
   };
 
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Stock Adjustments"
-        description="Submit and monitor inventory discrepancy requests across warehouses."
-        actions={
-          <button
-            type="button"
-            onClick={() => setFormOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
-          >
-            <Plus className="h-4 w-4" />
-            Request Adjustment
-          </button>
-        }
-      />
-
-      <LiveStockAdjustments />
-      <PersistentStockCounts />
-
-      {feedback ? (
-        <div
-          role="status"
-          className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800"
-        >
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {feedback}
-          </span>
-          <button type="button" onClick={() => setFeedback(null)}>
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      ) : null}
-
-      {/* 5 Summary Cards */}
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        <KpiCard title="Total" value={summary.total} icon={ClipboardCheck} />
-        <KpiCard title="Pending" value={summary.pending} icon={Clock} />
-        <KpiCard
-          title="Approved"
-          value={summary.approved}
-          icon={CheckCircle2}
-        />
-        <KpiCard title="Rejected" value={summary.rejected} icon={XCircle} />
-        <KpiCard
-          title="Completed"
-          value={summary.completed}
-          icon={CheckCircle2}
-        />
-      </section>
-
-      {/* Filters */}
-      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setCurrentPage(1);
-              }}
-              placeholder="Search by ID, product, SKU, or requester..."
-              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B]"
-            />
-          </div>
-
-          <select
-            aria-label="Filter by warehouse"
-            value={warehouseFilter}
-            onChange={(e) => {
-              setWarehouseFilter(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
-          >
-            <option value="all">All Warehouses</option>
-            {warehouses.map((w) => (
-              <option key={w.id} value={w.id}>
-                {w.name}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Filter by status"
-            value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B]"
-          >
-            <option value="all">All Statuses</option>
-            <option value="Pending">Pending</option>
-            <option value="Approved">Approved</option>
-            <option value="Rejected">Rejected</option>
-            <option value="Completed">Completed</option>
-          </select>
-
-          <div className="flex items-center gap-2">
-            <input
-              type="date"
-              aria-label="Requested after date"
-              value={fromDate}
-              onChange={(e) => {
-                setFromDate(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-2.5 py-2 text-xs text-[#1A120B]"
-            />
-            <button
-              type="button"
-              onClick={resetFilters}
-              title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs text-[#1A120B] hover:bg-[#FAF8F2]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Table */}
-      {paginated.length === 0 ? (
-        <EmptyState
-          title="No adjustments match your filters"
-          description="Try clearing your search or status filter."
-        />
-      ) : (
-        <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white shadow-xs">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#D5CEA3] bg-[#FAF8F2] text-slate-500">
-                <tr>
-                  <th className="px-4 py-3.5 font-medium">ID</th>
-                  <th className="px-3 py-3.5 font-medium">Product</th>
-                  <th className="px-3 py-3.5 font-medium">Warehouse</th>
-                  <th className="px-3 py-3.5 font-medium">Sys / Phys</th>
-                  <th className="px-3 py-3.5 font-medium">Diff</th>
-                  <th className="px-3 py-3.5 font-medium">Reason</th>
-                  <th className="px-3 py-3.5 font-medium">Requested By</th>
-                  <th className="px-3 py-3.5 font-medium">Status</th>
-                  <th className="px-4 py-3.5 text-right font-medium">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#D5CEA3]/70">
-                {paginated.map((adj) => {
-                  const prod = products.find((p) => p.id === adj.productId);
-                  const wh = warehouses.find((w) => w.id === adj.warehouseId);
-                  return (
-                    <tr key={adj.id} className="hover:bg-[#FAF8F2]">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#1A120B]">
-                        {adj.id}
-                      </td>
-                      <td className="px-3 py-3">
-                        <p className="font-semibold text-[#1A120B]">
-                          {prod?.name}
-                        </p>
-                        <p className="font-mono text-[10px] text-slate-500">
-                          {prod?.sku}
-                        </p>
-                      </td>
-                      <td className="px-3 py-3 text-slate-600">{wh?.code}</td>
-                      <td className="px-3 py-3 text-slate-600">
-                        {adj.systemQty} → {adj.physicalQty}
-                      </td>
-                      <td
-                        className={`px-3 py-3 font-bold ${
-                          adj.difference >= 0
-                            ? "text-emerald-600"
-                            : "text-rose-600"
-                        }`}
-                      >
-                        {adj.difference > 0
-                          ? `+${adj.difference}`
-                          : adj.difference}
-                      </td>
-                      <td className="px-3 py-3 text-slate-700">{adj.reason}</td>
-                      <td className="px-3 py-3 text-slate-500">
-                        {adj.requestedBy} • {formatDate(adj.requestedDate)}
-                      </td>
-                      <td className="px-3 py-3">
-                        <StatusBadge
-                          status={
-                            adj.status === "Pending"
-                              ? "trial"
-                              : adj.status === "Approved" ||
-                                adj.status === "Completed"
-                              ? "active"
-                              : "suspended"
-                          }
-                          label={adj.status}
-                        />
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setDetailAdj(adj)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#D5CEA3] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
-                        >
-                          <Eye className="h-3 w-3" />
-                          Details
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <PaginationControls
-            currentPage={safePage}
-            totalPages={totalPages}
-            totalItems={filtered.length}
-            pageSize={PAGE_SIZE}
-            onPageChange={setCurrentPage}
-          />
-        </div>
-      )}
-
-      <AdjustmentFormModal
-        open={formOpen}
-        products={products}
-        warehouses={warehouses}
-        balances={balances}
-        onClose={() => setFormOpen(false)}
-        onSubmit={(input) => {
-          const created = createAdjustmentRequest(input);
-          setFeedback(
-            `Mock adjustment ${created.id} created as Pending (stock balances remain unchanged).`
-          );
-        }}
-      />
-
-      <AdjustmentDetailsModal
-        adjustment={detailAdj}
-        products={products}
-        warehouses={warehouses}
-        onClose={() => setDetailAdj(null)}
-        onSimulateStatus={(id, status) => {
-          simulateAdjustmentStatus(id, status);
-          setFeedback(
-            `Simulated status transition: ${id} marked as ${status} in local demo state.`
-          );
-        }}
-      />
-    </div>
-  );
+  return <div className="space-y-6">
+    <PageHeader title="Stock Adjustments" description="Post physical-count corrections and review the resulting backend adjustment movements." actions={<button type="button" disabled={live.loading || live.error !== null} onClick={() => setFormOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white disabled:opacity-50"><Plus className="h-4 w-4" /> Post Adjustment</button>} />
+    {live.loading ? <p className="rounded-xl border bg-white p-4 text-xs text-slate-500">Loading stock adjustments…</p> : live.error ? <div role="alert" className="flex items-center justify-between rounded-xl border border-rose-200 bg-white p-4 text-xs text-rose-700">{live.error}<button type="button" onClick={() => void live.reload()} className="rounded border px-3 py-1">Retry</button></div> : null}
+    {feedback && <div role="status" className={`rounded-xl border p-3 text-xs ${feedback.error ? "border-rose-200 bg-rose-50 text-rose-700" : "border-emerald-200 bg-emerald-50 text-emerald-800"}`}><CheckCircle2 className="mr-2 inline h-4 w-4" />{feedback.text}</div>}
+    <PersistentStockCounts />
+    <section className="grid grid-cols-1 gap-4 sm:grid-cols-3"><KpiCard title="Adjustment Movements" value={live.loading || live.error ? "—" : live.adjustments.length} icon={ClipboardCheck} /><KpiCard title="Inbound Adjustments" value={live.loading || live.error ? "—" : live.adjustments.filter((row) => row.direction === "IN").length} icon={CheckCircle2} /><KpiCard title="Outbound Adjustments" value={live.loading || live.error ? "—" : live.adjustments.filter((row) => row.direction === "OUT").length} icon={Clock} /></section>
+    <div className="rounded-xl border border-[#D5CEA3] bg-white p-4"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"><div className="relative lg:col-span-2"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input aria-label="Search adjustments" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search ID, product, SKU, reference, or note…" className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs" /></div><select aria-label="Filter by warehouse" value={warehouseId} onChange={(event) => { setWarehouseId(event.target.value); setPage(1); }} className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs"><option value="all">All Warehouses</option>{live.warehouses.map((warehouse) => <option key={warehouse.id} value={warehouse.id}>{warehouse.name}</option>)}</select><select aria-label="Filter by direction" value={direction} onChange={(event) => { setDirection(event.target.value); setPage(1); }} className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs"><option value="all">Both directions</option><option value="IN">Stock added</option><option value="OUT">Stock removed</option></select><div className="flex gap-2"><input type="date" aria-label="From date" value={fromDate} onChange={(event) => { setFromDate(event.target.value); setPage(1); }} className="w-full rounded-lg border border-[#D5CEA3] px-2 py-2 text-xs" /><button type="button" onClick={reset} title="Reset filters" className="rounded-lg border border-[#D5CEA3] p-2"><RotateCcw className="h-3.5 w-3.5" /></button></div></div></div>
+    {live.loading || live.error ? null : visible.length === 0 ? <EmptyState title="No adjustment movements found" description="Try clearing filters or post a stock adjustment." /> : <div className="overflow-hidden rounded-xl border border-[#D5CEA3] bg-white"><div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="bg-[#FAF8F2] text-slate-500"><tr><th className="p-3">Movement</th><th className="p-3">Product</th><th className="p-3">Warehouse</th><th className="p-3">Direction</th><th className="p-3">Quantity</th><th className="p-3">Occurred</th><th className="p-3 text-right">Details</th></tr></thead><tbody className="divide-y">{visible.map((row) => <tr key={row.id}><td className="p-3 font-mono">{row.id}</td><td className="p-3">{row.product?.name ?? productMap.get(row.productId)?.name ?? "Product unavailable"} <span className="text-slate-500">{row.product?.sku ?? productMap.get(row.productId)?.sku ?? ""}</span></td><td className="p-3">{row.warehouse?.name ?? live.warehouses.find((warehouse) => warehouse.id === row.warehouseId)?.name ?? "Warehouse unavailable"}</td><td className="p-3">{row.direction}</td><td className="p-3">{row.quantity}</td><td className="p-3">{formatDate(row.occurredAt)}</td><td className="p-3 text-right"><button type="button" onClick={() => setSelected(row)} className="rounded border px-2 py-1"><Eye className="h-3 w-3" /></button></td></tr>)}</tbody></table></div><PaginationControls currentPage={currentPage} totalPages={totalPages} totalItems={filtered.length} pageSize={PAGE_SIZE} onPageChange={setPage} /></div>}
+    <AdjustmentFormModal open={formOpen} products={[...productMap.values()]} warehouses={live.warehouses} balances={live.balances} onClose={() => setFormOpen(false)} onSubmit={submitAdjustment} />
+    {selected && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" role="dialog" aria-modal="true"><div className="w-full max-w-md rounded-xl border border-[#D5CEA3] bg-white p-6"><div className="flex justify-between"><h2 className="font-semibold">Adjustment Movement</h2><button type="button" onClick={() => setSelected(null)} aria-label="Close"><X className="h-4 w-4" /></button></div><dl className="mt-4 space-y-2 text-xs"><div>Movement ID: {selected.id}</div><div>Type: {selected.type} ({selected.direction})</div><div>Quantity: {selected.quantity}</div><div>Balance after: {selected.balanceAfter}</div><div>Reference: {selected.reference ?? "Not provided"}</div><div>Note: {selected.note ?? "Not provided"}</div><div>Recorded: {formatDate(selected.occurredAt)}</div></dl></div></div>}
+  </div>;
 }

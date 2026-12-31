@@ -71,7 +71,7 @@ const Unauthorized = () => {
         </h1>
 
         <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-[#77746C] sm:text-base">
-          You don't have permission to access this page. Your account may not
+          You don&apos;t have permission to access this page. Your account may not
           have the required role or access privileges. Please contact your
           administrator if you believe this is a mistake.
         </p>

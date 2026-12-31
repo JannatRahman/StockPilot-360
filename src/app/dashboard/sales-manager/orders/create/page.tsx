@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Plus, Trash2 } from "lucide-react";
 import { useSales } from "@/components/dashboards/sales-manager/SalesContext";
@@ -40,6 +40,7 @@ interface LiveInventoryRecord {
   warehouseCode: string;
   warehouseName: string;
   quantity: string;
+  availableQuantity: string;
   updatedAt: string;
 }
 
@@ -50,6 +51,9 @@ interface LiveInventoryResponse {
   pageSize: number;
 }
 interface LiveWarehousesResponse { items: Array<{ id: string; code: string; name: string; isActive: boolean }>; total: number }
+interface LiveCustomer { id: string; name: string; email: string | null; phone: string | null; address: string | null; isActive: boolean }
+interface LiveCustomersResponse { items: LiveCustomer[]; total: number }
+interface LiveSalesOrder { id: string; organizationId: string; orderNumber: string; status: string }
 
 interface OrderLineDraft {
   id: string;
@@ -62,6 +66,10 @@ interface OrderLineDraft {
 export default function CreateSalesOrderPage() {
   const router = useRouter();
   const organization = useOrganization();
+  const currentOrgRef = useRef(organization.organizationId);
+  const generationRef = useRef(0);
+  useEffect(() => { currentOrgRef.current = organization.organizationId; generationRef.current += 1; }, [organization.organizationId]);
+  const liveCustomers = useLiveApiQuery<LiveCustomersResponse>(organization.organizationId ? `/api/v1/customers?organizationId=${encodeURIComponent(organization.organizationId)}&isActive=true&page=1&pageSize=100` : null);
   const liveProducts = useLiveApiQuery<LiveProductsResponse>(
     organization.organizationId
       ? `/api/v1/products?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=${LIVE_CATALOG_PAGE_SIZE}`
@@ -78,14 +86,15 @@ export default function CreateSalesOrderPage() {
       : null,
   );
   const {
-    customers,
     permissions,
   } = useSales();
 
-  const activeCustomers = customers.filter((c) => c.status === "Active");
+  const activeCustomers = liveCustomers.data?.items ?? [];
   const activeProducts = (liveProducts.data?.items ?? []).filter((p) => p.status === "ACTIVE").map((p) => ({ ...p, sellingPriceCents: 0 }));
   const warehouses = (liveWarehouses.data?.items ?? []).filter((w) => w.isActive);
   const [customerId, setCustomerId] = useState(activeCustomers[0]?.id ?? "");
+  const activeCustomerId = activeCustomers.some((customer) => customer.id === customerId) ? customerId : activeCustomers[0]?.id ?? "";
+  const [orderNumber, setOrderNumber] = useState("");
   const [warehouseId, setWarehouseId] = useState("");
   const activeWarehouseId = warehouseId || warehouses[0]?.id || "";
   const [expectedDispatchDate, setExpectedDispatchDate] = useState("2026-12-29");
@@ -104,11 +113,11 @@ export default function CreateSalesOrderPage() {
     },
   ]);
 
-  const selectedCustomer = customers.find((c) => c.id === customerId);
+  const selectedCustomer = activeCustomers.find((c) => c.id === activeCustomerId);
 
   const lineAvailability = lines.map((line) => {
         const productId = activeProducts.some((product) => product.id === line.productId) ? line.productId : activeProducts[0]?.id ?? "";
-        const available = Number(liveInventory.data?.items.find((record) => record.productId === productId && record.warehouseId === activeWarehouseId)?.quantity ?? 0);
+        const available = Number(liveInventory.data?.items.find((record) => record.productId === productId && record.warehouseId === activeWarehouseId)?.availableQuantity ?? 0);
         return {
           lineId: line.id,
           available,
@@ -125,7 +134,7 @@ export default function CreateSalesOrderPage() {
     return computeOrderTotalsCents({
       items: lines,
       orderDiscountCents: extraDisc,
-      taxRateBps: 825,
+      taxRateBps: 0,
     });
   }, [lines, orderDiscountDollars, permissions.canApplyDiscounts]);
 
@@ -145,29 +154,46 @@ export default function CreateSalesOrderPage() {
 
   const handleSubmit = async (confirmAndReserve: boolean) => {
     setErrorMsg(null);
-    if (!selectedCustomer || !activeWarehouseId || !organization.organizationId || submitting) {
-      setErrorMsg("Select a customer and warehouse before saving.");
+    if (!selectedCustomer || !activeWarehouseId || !organization.organizationId || !orderNumber.trim() || submitting) {
+      setErrorMsg("Select a live customer and warehouse, and enter an order number before saving.");
       return;
     }
+    if (Number(orderDiscountDollars) > 0 || lines.some((line) => line.discountCents > 0)) {
+      setErrorMsg("The persistent sales order API does not accept line or order discounts. Set discounts to zero before saving.");
+      return;
+    }
+    const orgId = organization.organizationId;
+    const generation = generationRef.current;
     setSubmitting(true);
     try {
-      const response = await apiRequest<{ data: { id: string } }>("/api/v1/sales-orders", {
+      const created = await apiRequest<LiveSalesOrder>("/api/v1/sales-orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-organization-id": organization.organizationId ?? "" },
+        headers: { "Content-Type": "application/json", "x-organization-id": orgId, "Idempotency-Key": crypto.randomUUID() },
         body: JSON.stringify({
-          customerName: selectedCustomer.name,
-          customerEmail: selectedCustomer.email,
+          customerId: selectedCustomer.id,
           warehouseId: activeWarehouseId,
-          notes: `${notes}${expectedDispatchDate ? `\nExpected dispatch: ${expectedDispatchDate}` : ""}`.trim(),
-          reserve: confirmAndReserve,
-          items: lines.map((line) => ({ productId: activeProducts.some((product) => product.id === line.productId) ? line.productId : activeProducts[0]?.id ?? "", quantity: line.quantity, unitPrice: (line.unitPriceCents / 100).toFixed(2) })),
+          orderNumber: orderNumber.trim(),
+          note: `${notes}${expectedDispatchDate ? `\nExpected dispatch: ${expectedDispatchDate}` : ""}`.trim() || null,
+          items: lines.map((line) => ({ productId: activeProducts.some((product) => product.id === line.productId) ? line.productId : activeProducts[0]?.id ?? "", quantity: Number(line.quantity).toFixed(4), unitPrice: (line.unitPriceCents / 100).toFixed(4) })),
         }),
       });
-      router.push(`/dashboard/sales-manager/orders/${response.data.id}`);
+      if (currentOrgRef.current !== orgId || generationRef.current !== generation) return;
+      if (created.organizationId !== orgId) throw new Error("The backend returned an order outside the selected organization.");
+      if (confirmAndReserve) {
+        try {
+          const confirmed = await apiRequest<LiveSalesOrder>(`/api/v1/sales-orders/${encodeURIComponent(created.id)}/confirm`, { method: "POST", headers: { "x-organization-id": orgId } });
+          if (currentOrgRef.current !== orgId || generationRef.current !== generation) return;
+          if (confirmed.status !== "CONFIRMED") throw new Error("The backend did not confirm the order reservation.");
+        } catch (error) {
+          if (currentOrgRef.current === orgId && generationRef.current === generation) setErrorMsg(`Order ${created.orderNumber} was saved as a draft, but confirmation/reservation failed: ${error instanceof Error ? error.message : "request failed"}`);
+          return;
+        }
+      }
+      router.push(`/dashboard/sales-manager/orders/${created.id}`);
     } catch (error) {
-      setErrorMsg(error instanceof Error ? error.message : "Unable to save sales order.");
+      if (currentOrgRef.current === orgId && generationRef.current === generation) setErrorMsg(error instanceof Error ? error.message : "Unable to save sales order.");
     } finally {
-      setSubmitting(false);
+      if (currentOrgRef.current === orgId && generationRef.current === generation) setSubmitting(false);
     }
   };
 
@@ -299,15 +325,20 @@ export default function CreateSalesOrderPage() {
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               <div>
+                <label className="mb-1 block font-semibold">Sales Order Number</label>
+                <input value={orderNumber} onChange={(event) => setOrderNumber(event.target.value)} maxLength={64} placeholder="SO-1001" className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-[#1A120B]" />
+              </div>
+              <div>
                 <label className="mb-1 block font-semibold">Customer</label>
+                <LiveDataStatusStrip label="customers" loading={organization.loading || liveCustomers.loading} error={organization.error || liveCustomers.error} empty={!organization.loading && !liveCustomers.loading && !organization.error && !liveCustomers.error && activeCustomers.length === 0} organizationName={organization.organization?.name} onRefresh={() => liveCustomers.refetch()} emptyMessage="No active live customers are available for this organization." />
                 <select
-                  value={customerId}
+                  value={activeCustomerId}
                   onChange={(e) => setCustomerId(e.target.value)}
                   className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-[#1A120B]"
                 >
                   {activeCustomers.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.name} ({c.company})
+                      {c.name}
                     </option>
                   ))}
                 </select>
@@ -339,8 +370,7 @@ export default function CreateSalesOrderPage() {
 
             {selectedCustomer && (
               <div className="mt-3 rounded-xl border border-[#D5CEA3]/60 bg-[#FAF8F2] px-3.5 py-2.5 text-[11px] text-[#6E5D53] dark:border-[#4A382C] dark:bg-[#2B2019] dark:text-[#BDB5AA]">
-                <strong>{selectedCustomer.company}</strong> · {selectedCustomer.email} ·{" "}
-                {selectedCustomer.address}, {selectedCustomer.city}
+                <strong>{selectedCustomer.name}</strong> · {selectedCustomer.email ?? "No email"} · {selectedCustomer.address ?? "No address"}
               </div>
             )}
           </div>
@@ -549,12 +579,7 @@ export default function CreateSalesOrderPage() {
                 -{formatCents(totals.discountCents)}
               </dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-[#6E5D53]">Estimated Tax (8.25%)</dt>
-              <dd className="font-medium text-[#1A120B] dark:text-[#F8F5ED]">
-                {formatCents(totals.taxCents)}
-              </dd>
-            </div>
+            <div className="flex justify-between"><dt className="text-[#6E5D53]">Tax (not provided by sales order API)</dt><dd className="font-medium text-[#1A120B] dark:text-[#F8F5ED]">N/A</dd></div>
             <div className="flex justify-between border-t border-[#D5CEA3]/60 pt-2 text-sm font-bold text-[#1A120B] dark:text-[#F8F5ED]">
               <dt>Grand Total</dt>
               <dd>{formatCents(totals.grandTotalCents)}</dd>

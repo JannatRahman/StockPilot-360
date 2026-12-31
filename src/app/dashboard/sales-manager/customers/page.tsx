@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Edit3, Eye, Plus, Search, Users } from "lucide-react";
 import { useSales } from "@/components/dashboards/sales-manager/SalesContext";
@@ -16,10 +16,63 @@ import {
   formatCents,
 } from "@/lib/sales-manager/calculations";
 import type { CustomerStatus, SalesCustomer } from "@/types/sales-manager";
+import { LiveDataStatusStrip, useLiveApiQuery, invalidateLiveApiQueries } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+import { apiRequest } from "@/lib/api-client";
 
 const PAGE_SIZE = 5;
 
+interface LiveCustomer { id: string; organizationId: string; name: string; email: string | null; phone: string | null; address: string | null; isActive: boolean; createdAt: string; _count?: { salesOrders: number } }
+interface LiveCustomersResponse { items: LiveCustomer[]; total: number; page: number; pageSize: number }
+
 export default function CustomersPage() {
+  const organization = useOrganization();
+  const currentOrganizationIdRef = useRef(organization.organizationId);
+  const generationRef = useRef(0);
+  useEffect(() => { currentOrganizationIdRef.current = organization.organizationId; generationRef.current += 1; }, [organization.organizationId]);
+  const liveCustomers = useLiveApiQuery<LiveCustomersResponse>(organization.organizationId ? `/api/v1/customers?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
+  const [liveDraft, setLiveDraft] = useState({ name: "", email: "", phone: "", address: "" });
+  const [liveEditing, setLiveEditing] = useState<LiveCustomer | null>(null);
+  const [liveBusy, setLiveBusy] = useState(false);
+  const [liveError, setLiveError] = useState<string | null>(null);
+  const [liveNotice, setLiveNotice] = useState<string | null>(null);
+  const saveLiveCustomer = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const orgId = organization.organizationId;
+    if (!orgId || !liveDraft.name.trim()) { setLiveError("Select an organization and enter a customer name."); return; }
+    const generation = generationRef.current;
+    setLiveBusy(true); setLiveError(null); setLiveNotice(null);
+    try {
+      const saved = await apiRequest<LiveCustomer>(liveEditing ? `/api/v1/customers/${encodeURIComponent(liveEditing.id)}` : "/api/v1/customers", {
+        method: liveEditing ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json", "x-organization-id": orgId },
+        body: JSON.stringify({ name: liveDraft.name.trim(), email: liveDraft.email.trim() || null, phone: liveDraft.phone.trim() || null, address: liveDraft.address.trim() || null, isActive: liveEditing?.isActive ?? true }),
+      });
+      if (currentOrganizationIdRef.current !== orgId || generationRef.current !== generation) return;
+      setLiveNotice(`${saved.name} saved to the organization customer directory.`);
+      setLiveDraft({ name: "", email: "", phone: "", address: "" }); setLiveEditing(null);
+      invalidateLiveApiQueries(orgId);
+    } catch (error) {
+      if (currentOrganizationIdRef.current === orgId && generationRef.current === generation) setLiveError(error instanceof Error ? error.message : "Unable to save customer.");
+    } finally {
+      if (currentOrganizationIdRef.current === orgId && generationRef.current === generation) setLiveBusy(false);
+    }
+  };
+  const setLiveCustomerActive = async (customer: LiveCustomer) => {
+    const orgId = organization.organizationId;
+    if (!orgId) return;
+    const generation = generationRef.current;
+    setLiveBusy(true); setLiveError(null); setLiveNotice(null);
+    try {
+      await apiRequest(`/api/v1/customers/${encodeURIComponent(customer.id)}`, { method: "PATCH", headers: { "Content-Type": "application/json", "x-organization-id": orgId }, body: JSON.stringify({ isActive: !customer.isActive }) });
+      if (currentOrganizationIdRef.current !== orgId || generationRef.current !== generation) return;
+      setLiveNotice(`${customer.name} ${customer.isActive ? "archived" : "reactivated"}.`); invalidateLiveApiQueries(orgId);
+    } catch (error) {
+      if (currentOrganizationIdRef.current === orgId && generationRef.current === generation) setLiveError(error instanceof Error ? error.message : "Unable to update customer.");
+    } finally {
+      if (currentOrganizationIdRef.current === orgId && generationRef.current === generation) setLiveBusy(false);
+    }
+  };
   const { customers, orders, addCustomer, updateCustomer } = useSales();
 
   const [search, setSearch] = useState("");
@@ -171,7 +224,7 @@ export default function CustomersPage() {
       <PageHeader
         title="Customers"
         description="Manage B2B customer contacts, view order histories, and track account activity."
-        badge={`${customers.length} Accounts`}
+        badge={`${liveCustomers.data?.total ?? 0} Live Accounts`}
         actions={
           <button
             type="button"
@@ -179,10 +232,27 @@ export default function CustomersPage() {
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#3C2A21] px-3.5 py-2 text-xs font-semibold text-[#E5E5CB] hover:bg-[#1A120B] dark:bg-[#D5CEA3] dark:text-[#1A120B]"
           >
             <Plus className="h-3.5 w-3.5" />
-            Add Customer
+            Add Demo Customer
           </button>
         }
       />
+
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
+        <div className="mb-3 flex items-center justify-between gap-2"><h2 className="text-sm font-semibold text-[#1A120B] dark:text-[#F8F5ED]">Live Organization Customers</h2><span className="text-xs text-slate-500">{liveCustomers.data?.total ?? 0} records</span></div>
+        <LiveDataStatusStrip label="customers" loading={organization.loading || liveCustomers.loading} error={organization.error || liveCustomers.error} empty={!organization.loading && !liveCustomers.loading && !organization.error && !liveCustomers.error && (liveCustomers.data?.total ?? 0) === 0} organizationName={organization.organization?.name} onRefresh={() => { organization.refetch(); liveCustomers.refetch(); }} emptyMessage="No persistent customers found for this organization." />
+        {liveError ? <p role="alert" className="mt-3 rounded-lg bg-rose-50 p-2 text-xs text-rose-800">{liveError}</p> : null}{liveNotice ? <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-2 text-xs text-emerald-800">{liveNotice}</p> : null}
+        <form onSubmit={(event) => void saveLiveCustomer(event)} className="mt-3 grid gap-2 rounded-lg bg-[#FAF8F2] p-3 sm:grid-cols-2 lg:grid-cols-5">
+          <input aria-label="Live customer name" required value={liveDraft.name} onChange={(event) => setLiveDraft((v) => ({ ...v, name: event.target.value }))} placeholder="Customer name" className="rounded border px-2 py-1.5 text-xs" />
+          <input aria-label="Live customer email" type="email" value={liveDraft.email} onChange={(event) => setLiveDraft((v) => ({ ...v, email: event.target.value }))} placeholder="Email" className="rounded border px-2 py-1.5 text-xs" />
+          <input aria-label="Live customer phone" value={liveDraft.phone} onChange={(event) => setLiveDraft((v) => ({ ...v, phone: event.target.value }))} placeholder="Phone" className="rounded border px-2 py-1.5 text-xs" />
+          <input aria-label="Live customer address" value={liveDraft.address} onChange={(event) => setLiveDraft((v) => ({ ...v, address: event.target.value }))} placeholder="Address" className="rounded border px-2 py-1.5 text-xs" />
+          <button type="submit" disabled={liveBusy || !organization.organizationId} className="rounded bg-[#174d3b] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">{liveBusy ? "Saving…" : liveEditing ? "Save live customer" : "Add live customer"}</button>
+        </form>
+        {liveEditing ? <button type="button" onClick={() => { setLiveEditing(null); setLiveDraft({ name: "", email: "", phone: "", address: "" }); }} className="mt-2 rounded border px-2 py-1 text-xs">Cancel edit</button> : null}
+        {liveCustomers.data?.items.length ? <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="bg-[#FAF8F2]"><tr><th className="p-2">Customer</th><th className="p-2">Contact</th><th className="p-2">Address</th><th className="p-2">Orders</th><th className="p-2">Status</th><th className="p-2">Actions</th></tr></thead><tbody className="divide-y">{liveCustomers.data.items.map((customer) => <tr key={customer.id}><td className="p-2 font-medium">{customer.name}</td><td className="p-2">{customer.email ?? "—"}<span className="block text-slate-500">{customer.phone ?? "—"}</span></td><td className="p-2">{customer.address ?? "—"}</td><td className="p-2">{customer._count?.salesOrders ?? "—"}</td><td className="p-2">{customer.isActive ? "Active" : "Inactive"}</td><td className="p-2"><div className="flex gap-1"><button type="button" disabled={liveBusy} onClick={() => { setLiveEditing(customer); setLiveDraft({ name: customer.name, email: customer.email ?? "", phone: customer.phone ?? "", address: customer.address ?? "" }); }} className="rounded border px-2 py-1">Edit</button><button type="button" disabled={liveBusy} onClick={() => void setLiveCustomerActive(customer)} className="rounded border px-2 py-1">{customer.isActive ? "Archive" : "Reactivate"}</button></div></td></tr>)}</tbody></table></div> : null}
+      </section>
+
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">The customer directory and order-spend summary below are browser-only demo records. Use the live organization customer section above for persisted customer data.</div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

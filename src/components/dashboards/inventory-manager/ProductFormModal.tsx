@@ -34,6 +34,7 @@ interface Errors {
   sellingPrice?: string;
   minStock?: string;
   maxStock?: string;
+  reorderLevel?: string;
 }
 
 function ProductFormBody({
@@ -131,6 +132,9 @@ function ProductFormBody({
       nextErrors.minStock = "Minimum stock must be 0 or greater.";
     if (maxStockLevel && (Number.isNaN(maxS) || maxS < minS))
       nextErrors.maxStock = "Maximum stock must be >= minimum stock.";
+    const reorder = reorderLevel.trim() === "" ? minS : Number(reorderLevel);
+    if (!Number.isFinite(reorder) || reorder < 0 || (reorderLevel.trim() !== "" && !/^\d{1,14}(?:\.\d{1,4})?$/.test(reorderLevel.trim())))
+      nextErrors.reorderLevel = "Reorder level must be a non-negative quantity with up to 4 decimal places.";
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -150,7 +154,7 @@ function ProductFormBody({
       sellingPriceCents: Math.round(sp * 100),
       minStockLevel: minS,
       maxStockLevel: maxS,
-      reorderLevel: Number(reorderLevel) || minS,
+      reorderLevel: reorder,
       status,
       variants: variants.filter((v) => v.name.trim()),
     });
@@ -390,10 +394,14 @@ function ProductFormBody({
               <input
                 type="number"
                 min={0}
+                step="0.0001"
                 value={reorderLevel}
                 onChange={(e) => setReorderLevel(e.target.value)}
                 className="w-full rounded-lg border border-[#D5CEA3] px-3 py-2 text-sm text-[#1A120B]"
               />
+              {errors.reorderLevel ? (
+                <p className="mt-1 text-rose-600">{errors.reorderLevel}</p>
+              ) : null}
             </div>
           </div>
 

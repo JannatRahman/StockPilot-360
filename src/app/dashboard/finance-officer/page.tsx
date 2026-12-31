@@ -211,6 +211,9 @@ export default function FinanceOfficerDashboardPage() {
       />
 
       <FinanceLiveOverview mode="summary" />
+      <p className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
+        The finance summary above uses live backend values. The overview charts, transaction lists, and profitability figures below are demo data.
+      </p>
 
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">

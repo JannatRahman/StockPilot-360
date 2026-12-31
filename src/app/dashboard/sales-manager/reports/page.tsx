@@ -16,8 +16,15 @@ import {
   exportToCsv,
   formatCents,
 } from "@/lib/sales-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveSalesOrder { id: string; orderNumber: string; status: string; createdAt: string; customerId: string; customer?: { name: string }; warehouseId: string; warehouse?: { name: string }; items: Array<{ quantity: string; unitPrice: string; productId: string; product?: { name: string; sku: string } }> }
+interface LiveSalesOrdersResponse { items: LiveSalesOrder[]; total: number }
 
 export default function SalesReportsPage() {
+  const organization = useOrganization();
+  const liveOrders = useLiveApiQuery<LiveSalesOrdersResponse>(organization.organizationId ? `/api/v1/sales-orders?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
   const {
     orders,
     customers,
@@ -132,6 +139,13 @@ export default function SalesReportsPage() {
           </button>
         }
       />
+
+      <section className="rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs">
+        <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-semibold text-[#1A120B]">Live Sales Order History</h2><span className="text-xs text-slate-500">{liveOrders.data?.total ?? 0} total orders</span></div>
+        <LiveDataStatusStrip label="sales order history" loading={organization.loading || liveOrders.loading} error={organization.error || liveOrders.error} empty={!organization.loading && !liveOrders.loading && !organization.error && !liveOrders.error && (liveOrders.data?.total ?? 0) === 0} organizationName={organization.organization?.name} onRefresh={() => { organization.refetch(); liveOrders.refetch(); }} emptyMessage="No persistent sales order history found." />
+        {liveOrders.data?.items.length ? <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[650px] text-left text-xs"><thead className="bg-[#FAF8F2]"><tr><th className="p-2">Order</th><th className="p-2">Date</th><th className="p-2">Customer</th><th className="p-2">Warehouse</th><th className="p-2">Lines</th><th className="p-2">Status</th></tr></thead><tbody className="divide-y">{liveOrders.data.items.map((order) => <tr key={order.id}><td className="p-2 font-semibold">{order.orderNumber}</td><td className="p-2">{new Date(order.createdAt).toLocaleDateString()}</td><td className="p-2">{order.customer?.name ?? order.customerId}</td><td className="p-2">{order.warehouse?.name ?? order.warehouseId}</td><td className="p-2">{order.items.length}</td><td className="p-2"><StatusBadge status={order.status} /></td></tr>)}</tbody></table></div> : null}
+      </section>
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">The charts, supplier/warehouse aggregates, returns and CSV export below use browser-only demo fixtures. No live sales reporting aggregate endpoint is available in the current API.</div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

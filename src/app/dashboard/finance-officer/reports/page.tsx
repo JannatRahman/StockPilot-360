@@ -46,6 +46,52 @@ interface LiveApAgingRow {
   openInvoiceCount: number;
 }
 
+interface LiveValuationResponse {
+  asOfDate: string;
+  mode: "AS_OF_LEDGER" | "LIVE_OPEN_LAYERS";
+  items: Array<{
+    warehouseName: string;
+    warehouseCode: string;
+    productName: string;
+    productSku: string;
+    currencyCode: string;
+    quantityOnHand: string;
+    totalValuation: string;
+    weightedAvgUnitCost: string;
+    openLayerCount: number;
+  }>;
+  total: number;
+  currencySummaries: Array<{ currencyCode: string; totalQuantity: string; totalValuation: string; poolCount: number }>;
+}
+
+interface LiveCogsResponse {
+  items: Array<{
+    dispatchDate: string;
+    fulfillmentNo: string | null;
+    salesOrderNumber: string | null;
+    warehouseCode: string;
+    productSku: string;
+    productName: string;
+    currencyCode: string;
+    quantityConsumed: string;
+    unitCost: string;
+    totalCost: string;
+  }>;
+  total: number;
+  currencySummaries: Array<{ currencyCode: string; totalQuantitySold: string; totalCogs: string; consumptionLines: number }>;
+}
+
+interface LiveSummaryResponse {
+  asOfDate: string;
+  organization: { id: string; name: string | null; baseCurrencyCode: string | null; defaultLandedCostMethod: string };
+  accountsPayableByCurrency: Array<{ currencyCode: string; outstandingTotal: string; overdueTotal: string; invoiceCount: number }>;
+  inventoryValuationByCurrency: Array<{ currencyCode: string; totalQuantity: string; totalValuation: string; poolCount: number }>;
+  cogsByCurrency: Array<{ currencyCode: string; totalQuantitySold: string; totalCogs: string; consumptionLines: number }>;
+  realizedFxSummaryBase: { netRealizedFxBase: string };
+  unrealizedFxSummaryBase: { netUnrealizedFxBase: string };
+  landedCostSummaryBase: { totalBaseAmount: string };
+}
+
 interface LiveSupplierBalance {
   supplierCode: string;
   supplierName: string;
@@ -200,15 +246,26 @@ export default function FinancialReportsPage() {
   const liveApAging = useLiveApiQuery<{ rows: LiveApAgingRow[]; total: number }>(
     liveBase ? `/api/v1/finance/reports/ap-aging?${liveBase}` : null,
   );
+  const liveValuation = useLiveApiQuery<LiveValuationResponse>(
+    liveBase ? `/api/v1/finance/reports/inventory-valuation?${liveBase}` : null,
+  );
+  const liveCogs = useLiveApiQuery<LiveCogsResponse>(
+    liveBase ? `/api/v1/finance/reports/cogs?${liveBase}` : null,
+  );
+  const liveSummary = useLiveApiQuery<LiveSummaryResponse>(
+    organization.organizationId
+      ? `/api/v1/finance/reports/summary?organizationId=${encodeURIComponent(organization.organizationId)}`
+      : null,
+  );
   const liveSupplierBalances = useLiveApiQuery<{
     balances: LiveSupplierBalance[];
     total: number;
   }>(liveBase ? `/api/v1/finance/reports/supplier-balances?${liveBase}` : null);
   const liveInvoices = useLiveApiQuery<PagedReport<LiveSupplierInvoice>>(
-    liveBase ? `/api/v1/finance/reports/supplier-invoices?${liveBase}` : null,
+    null,
   );
   const livePayments = useLiveApiQuery<PagedReport<LiveSupplierPayment>>(
-    liveBase ? `/api/v1/finance/reports/supplier-payments?${liveBase}` : null,
+    null,
   );
   const liveFifo = useLiveApiQuery<
     PagedReport<LiveFifoEvent> & {
@@ -235,6 +292,9 @@ export default function FinancialReportsPage() {
   const refreshLiveReports = () => {
     organization.refetch();
     liveApAging.refetch();
+    liveValuation.refetch();
+    liveCogs.refetch();
+    liveSummary.refetch();
     liveSupplierBalances.refetch();
     liveInvoices.refetch();
     livePayments.refetch();
@@ -374,8 +434,8 @@ export default function FinancialReportsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Financial Reports"
-        description="Unified financial reporting across Inventory Valuation, Purchase Costs, COGS, Gross Profit, and Supplier Payables."
-        badge={`Costing: ${valuationMethod}`}
+        description="Live inventory valuation, COGS, AP aging, and finance summary reports. Legacy profitability and purchase views are demo data."
+        badge="Verified live reports + demo legacy views"
         actions={
           <button
             type="button"
@@ -383,7 +443,7 @@ export default function FinancialReportsPage() {
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#3C2A21] px-3.5 py-2 text-xs font-semibold text-[#E5E5CB] hover:bg-[#1A120B] dark:bg-[#D5CEA3] dark:text-[#1A120B]"
           >
             <Download className="h-3.5 w-3.5" />
-            Export CSV
+            Export Demo CSV
           </button>
         }
       />
@@ -392,7 +452,64 @@ export default function FinancialReportsPage() {
         <h2 className="text-base font-semibold text-[#1A120B] dark:text-[#F8F5ED]">
           Live Finance Reports
         </h2>
+        <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
+          Supplier invoice and payment report services are unavailable. The legacy profitability, purchase and export views below remain demo data and are not persisted financial reports.
+        </p>
         <div className="grid gap-4 xl:grid-cols-2">
+          <LiveReportSection
+            title="Live Finance Summary"
+            label="finance summary"
+            total={liveSummary.data ? 1 : 0}
+            loading={organization.loading || liveSummary.loading}
+            error={organization.error || liveSummary.error}
+            organizationName={organization.organization?.name}
+            onRefresh={refreshLiveReports}
+            emptyMessage="No finance summary was returned for this organization."
+          >
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs">
+              <p>As of {liveSummary.data?.asOfDate}</p>
+              <p>Base currency: {liveSummary.data?.organization.baseCurrencyCode ?? "Unavailable"}</p>
+              <p>Live valuation currencies: {liveSummary.data?.inventoryValuationByCurrency.length ?? 0}</p>
+              <p>Live COGS currencies: {liveSummary.data?.cogsByCurrency.length ?? 0}</p>
+              <p>Realized FX (base): {liveSummary.data?.realizedFxSummaryBase.netRealizedFxBase}</p>
+              <p>Unrealized FX (base): {liveSummary.data?.unrealizedFxSummaryBase.netUnrealizedFxBase}</p>
+            </div>
+          </LiveReportSection>
+
+          <LiveReportSection
+            title="Live Inventory Valuation"
+            label="inventory valuation pools"
+            total={liveValuation.data?.total ?? 0}
+            loading={organization.loading || liveValuation.loading}
+            error={organization.error || liveValuation.error}
+            organizationName={organization.organization?.name}
+            onRefresh={refreshLiveReports}
+            emptyMessage="No live inventory cost pools were returned for this organization."
+          >
+            <div className="mt-3 space-y-2">
+              {liveValuation.data?.currencySummaries.map((row) => (
+                <p key={row.currencyCode} className="text-xs">{row.currencyCode}: {row.totalValuation} valuation · {row.totalQuantity} units · {row.poolCount} pools</p>
+              ))}
+            </div>
+          </LiveReportSection>
+
+          <LiveReportSection
+            title="Live COGS"
+            label="COGS consumption records"
+            total={liveCogs.data?.total ?? 0}
+            loading={organization.loading || liveCogs.loading}
+            error={organization.error || liveCogs.error}
+            organizationName={organization.organization?.name}
+            onRefresh={refreshLiveReports}
+            emptyMessage="No FIFO COGS consumption records were returned for this organization."
+          >
+            <div className="mt-3 space-y-2">
+              {liveCogs.data?.currencySummaries.map((row) => (
+                <p key={row.currencyCode} className="text-xs">{row.currencyCode}: {row.totalCogs} COGS · {row.totalQuantitySold} units · {row.consumptionLines} lines</p>
+              ))}
+            </div>
+          </LiveReportSection>
+
           <LiveReportSection
             title="Live AP Aging"
             label="AP aging rows"
@@ -436,14 +553,14 @@ export default function FinancialReportsPage() {
           </LiveReportSection>
 
           <LiveReportSection
-            title="Live Supplier Invoices"
+            title="Supplier Invoices · Unavailable"
             label="Supplier invoices"
             total={liveInvoices.data?.total ?? 0}
             loading={organization.loading || liveInvoices.loading}
             error={organization.error || liveInvoices.error}
             organizationName={organization.organization?.name}
             onRefresh={refreshLiveReports}
-            emptyMessage="No supplier invoices were returned for this organization."
+            emptyMessage="Supplier invoice reporting is unavailable in the current backend."
           >
             <div className="mt-3 space-y-2">
               {liveInvoices.data?.items.map((row) => (
@@ -457,14 +574,14 @@ export default function FinancialReportsPage() {
           </LiveReportSection>
 
           <LiveReportSection
-            title="Live Supplier Payments"
+            title="Supplier Payments · Unavailable"
             label="Supplier payments"
             total={livePayments.data?.total ?? 0}
             loading={organization.loading || livePayments.loading}
             error={organization.error || livePayments.error}
             organizationName={organization.organization?.name}
             onRefresh={refreshLiveReports}
-            emptyMessage="No supplier payment records were returned for this organization."
+            emptyMessage="Supplier payment reporting is unavailable in the current backend."
           >
             <div className="mt-3 space-y-2">
               {livePayments.data?.items.map((row) => (

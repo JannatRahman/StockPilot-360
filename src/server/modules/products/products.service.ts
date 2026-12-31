@@ -14,6 +14,7 @@ export interface ProductRecord {
   description: string | null;
   weightKg?: unknown;
   volumeM3?: unknown;
+  reorderLevel?: unknown;
   status: ProductStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -40,6 +41,7 @@ export interface CreateProductInput {
   status?: ProductStatus;
   weightKg?: string | null;
   volumeM3?: string | null;
+  reorderLevel?: string;
 }
 
 export interface UpdateProductInput {
@@ -50,6 +52,7 @@ export interface UpdateProductInput {
   status?: ProductStatus;
   weightKg?: string | null;
   volumeM3?: string | null;
+  reorderLevel?: string;
 }
 
 export interface ProductTx extends AuditLogWriter {
@@ -77,6 +80,7 @@ export interface ProductTx extends AuditLogWriter {
         status: ProductStatus;
         weightKg: string | null;
         volumeM3: string | null;
+        reorderLevel: string;
       };
     }): Promise<ProductRecord>;
     update(args: {
@@ -89,6 +93,7 @@ export interface ProductTx extends AuditLogWriter {
         status?: ProductStatus;
         weightKg?: string | null;
         volumeM3?: string | null;
+        reorderLevel?: string;
       };
     }): Promise<ProductRecord>;
     delete(args: { where: { id: string } }): Promise<unknown>;
@@ -152,6 +157,7 @@ export async function createProductWithTx(
       status: input.status ?? "ACTIVE",
       weightKg: input.weightKg ?? null,
       volumeM3: input.volumeM3 ?? null,
+      reorderLevel: input.reorderLevel ?? "0",
     },
   });
 
@@ -166,6 +172,7 @@ export async function createProductWithTx(
       name: created.name,
       categoryId: created.categoryId,
       status: created.status,
+      reorderLevel: String(created.reorderLevel),
     },
   });
 
@@ -194,6 +201,7 @@ export async function updateProductWithTx(
     status?: ProductStatus;
     weightKg?: string | null;
     volumeM3?: string | null;
+    reorderLevel?: string;
   } = {};
 
   if (input.sku !== undefined) {
@@ -236,6 +244,7 @@ export async function updateProductWithTx(
   }
   if (input.weightKg !== undefined) updateData.weightKg = input.weightKg;
   if (input.volumeM3 !== undefined) updateData.volumeM3 = input.volumeM3;
+  if (input.reorderLevel !== undefined) updateData.reorderLevel = input.reorderLevel;
 
   const updated = await tx.product.update({
     where: { id: productId },
@@ -252,6 +261,7 @@ export async function updateProductWithTx(
       changedFields: Object.keys(updateData),
       sku: updated.sku,
       status: updated.status,
+      reorderLevel: String(updated.reorderLevel),
     },
   });
 

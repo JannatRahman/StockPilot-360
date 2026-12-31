@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Building2, ClipboardList, FileText, PackageCheck } from "lucide-react";
+import { Building2, ClipboardList, PackageCheck } from "lucide-react";
 import { KpiCard } from "@/components/dashboards/super-admin/ui";
 import {
   LiveDataStatusStrip,
@@ -28,23 +28,16 @@ export function ProcurementLivePanel() {
   const grns = useLiveApiQuery<PaginatedCountResponse>(
     q ? `/api/v1/goods-received-notes?${q}` : null,
   );
-  const invoices = useLiveApiQuery<PaginatedCountResponse>(
-    q ? `/api/v1/supplier-invoices?${q}` : null,
-  );
-
   const loading =
     org.loading ||
     suppliers.loading ||
     pos.loading ||
-    grns.loading ||
-    invoices.loading;
-  const error =
-    org.error || suppliers.error || pos.error || grns.error || invoices.error;
+    grns.loading;
+  const error = org.error || suppliers.error || pos.error || grns.error;
   const totalRecords =
     (suppliers.data?.total ?? 0) +
     (pos.data?.total ?? 0) +
-    (grns.data?.total ?? 0) +
-    (invoices.data?.total ?? 0);
+    (grns.data?.total ?? 0);
 
   return (
     <section className="space-y-3">
@@ -59,12 +52,11 @@ export function ProcurementLivePanel() {
           suppliers.refetch();
           pos.refetch();
           grns.refetch();
-          invoices.refetch();
         }}
         emptyMessage="Live PostgreSQL connected — add suppliers, purchase orders, or GRNs to see live procurement metrics."
       />
       {!loading && !error && totalRecords > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <KpiCard
             title="Live Suppliers"
             value={String(suppliers.data?.total ?? 0)}
@@ -83,14 +75,11 @@ export function ProcurementLivePanel() {
             icon={PackageCheck}
             subtitle="Receipt records"
           />
-          <KpiCard
-            title="Supplier Invoices"
-            value={String(invoices.data?.total ?? 0)}
-            icon={FileText}
-            subtitle="Matched & billed"
-          />
         </div>
       )}
+      <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        Supplier invoice and payment records are unavailable: the backend finance services return HTTP 503.
+      </p>
     </section>
   );
 }

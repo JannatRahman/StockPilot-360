@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { AuthUserNameError } from "../../../lib/auth-user-name.ts";
 import type {
   ApiErrorDetail,
@@ -220,6 +221,7 @@ export function withErrorHandler<Args extends unknown[]>(
     try {
       return await handler(...args);
     } catch (error) {
+      unstable_rethrow(error);
       return apiError(error);
     }
   };

@@ -248,6 +248,10 @@ export default function SalesManagerDashboardPage() {
         ) : null}
       </section>
 
+      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        The live snapshot above reads the organization’s current open sales-order count. Revenue, customer, fulfillment and chart metrics below still use browser-only demo records; no verified sales analytics endpoint supplies those aggregates.
+      </div>
+
       {/* Date Range Filter */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D5CEA3]/75 bg-white p-4 shadow-xs dark:border-[#4A382C] dark:bg-[#241A14]">
         <div className="flex flex-wrap items-center gap-1.5">

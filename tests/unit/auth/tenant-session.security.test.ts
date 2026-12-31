@@ -8,9 +8,9 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/auth", () => ({
   auth: { api: { getSession: mocks.getSession } },
 }));
-
 vi.mock("@/server/shared/database/prisma", () => ({
-  getPrisma: () => ({ membership: { findUnique: mocks.findUnique } }),
+  getPrisma: () => ({ membership: { findUnique: mocks.findUnique }, auditLog: { create: vi.fn() } }),
+  prisma: { membership: { findUnique: mocks.findUnique }, auditLog: { create: vi.fn() } },
 }));
 
 import { GET as auditLogsGet, POST as auditLogsPost } from "@/app/api/v1/audit-logs/route";
@@ -24,7 +24,15 @@ import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 
 function session(userId = "session-user") {
-  return { user: { id: userId, email: "verified@example.test", name: "Verified User" } };
+  return {
+    user: { id: userId, email: "verified@example.test", name: "Verified User" },
+    session: {
+      id: `session-${userId}`,
+      token: `token-${userId}`,
+      userId,
+      expiresAt: new Date(Date.now() + 60_000),
+    },
+  };
 }
 
 function membership(organizationId: string, roleKeys: string[] = ["VIEWER"]) {
@@ -33,8 +41,12 @@ function membership(organizationId: string, roleKeys: string[] = ["VIEWER"]) {
     organizationId,
     userId: "session-user",
     status: "ACTIVE",
+    organization: { status: "ACTIVE" },
     roles: roleKeys.map((key) => ({
-      role: { key, permissions: [] },
+      role: {
+        key,
+        permissions: key === "VIEWER" ? [{ permission: { key: "audit:read" } }] : [],
+      },
     })),
   };
 }
@@ -44,7 +56,7 @@ function request(
   headers: Record<string, string> = {},
   body?: unknown,
 ) {
-  return new Request(url ?? "https://stockpilot.test/api/v1/sales-orders", {
+  return new NextRequest(url ?? "https://stockpilot.test/api/v1/sales-orders", {
     method: body === undefined ? "GET" : "POST",
     headers: {
       "x-organization-id": "org-a",

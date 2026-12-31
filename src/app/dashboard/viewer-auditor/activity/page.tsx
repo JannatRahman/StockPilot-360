@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
 
 interface AuditEvent {
   id: string;
@@ -11,48 +12,16 @@ interface AuditEvent {
   actor: { name: string | null; email: string } | null;
 }
 
-interface AuditResponse {
-  ok: boolean;
-  data?: AuditEvent[];
-  error?: { message?: string };
-}
-
 export default function AuditorActivityPage() {
-  const [events, setEvents] = useState<AuditEvent[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadActivity() {
-      try {
-        const response = await fetch("/api/v1/audit-logs?page=1&pageSize=25", {
-          cache: "no-store",
-        });
-        const result = (await response.json()) as AuditResponse;
-        if (!response.ok || !result.ok || !result.data) {
-          throw new Error(
-            response.status === 401 || response.status === 403
-              ? "You do not have permission to view organizational activity."
-              : result.error?.message ?? "Activity could not be loaded.",
-          );
-        }
-        if (active) setEvents(result.data);
-      } catch (cause) {
-        if (active) {
-          setError(cause instanceof Error ? cause.message : "Activity could not be loaded.");
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-
-    void loadActivity();
-    return () => {
-      active = false;
-    };
-  }, []);
+  const org = useOrganization();
+  const query = useLiveApiQuery<{ items: AuditEvent[]; total: number }>(
+    org.organizationId
+      ? `/api/v1/audit-logs?organizationId=${encodeURIComponent(org.organizationId)}&page=1&pageSize=25`
+      : null,
+  );
+  const events = query.data?.items ?? [];
+  const loading = org.loading || query.loading;
+  const error = org.error || query.error;
 
   return (
     <main className="h-full overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
@@ -67,7 +36,7 @@ export default function AuditorActivityPage() {
           {loading ? (
             <p className="p-5 text-sm text-default-500">Loading activity…</p>
           ) : error ? (
-            <p className="p-5 text-sm text-danger">{error}</p>
+            <div className="flex items-center justify-between gap-3 p-5 text-sm text-danger"><p>{error}</p><button type="button" className="rounded-lg border border-default-200 px-3 py-2" onClick={() => query.refetch()}>Retry</button></div>
           ) : events.length === 0 ? (
             <p className="p-5 text-sm text-default-500">No activity records are available.</p>
           ) : (

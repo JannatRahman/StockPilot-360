@@ -1,224 +1,29 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowRight,
-  Bell,
-  CheckCheck,
-  MailOpen,
-  RotateCcw,
-  Search,
-} from "lucide-react";
-import { useAdmin } from "@/components/dashboards/admin/AdminContext";
-import {
-  EmptyState,
-  KpiCard,
-  PageHeader,
-  StatusBadge,
-} from "@/components/dashboards/admin/AdminUi";
+import { AlertTriangle, Bell, Info, RotateCcw, Search } from "lucide-react";
+import { EmptyState, KpiCard, PageHeader, StatusBadge } from "@/components/dashboards/admin/AdminUi";
+import { useAdminReadQuery } from "@/hooks/use-admin-read-query";
+import { listAdminNotifications } from "@/lib/admin-read-api";
 
 export default function AdminNotificationsPage() {
-  const {
-    notifications,
-    unreadCount,
-    toggleNotificationRead,
-    markAllNotificationsRead,
-  } = useAdmin();
-
+  const query = useAdminReadQuery("notifications", listAdminNotifications);
+  const items = query.data?.items;
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
-  const [readFilter, setReadFilter] = useState("all");
+  const categories = useMemo(() => [...new Set((items ?? []).map((item) => item.category))], [items]);
+  const filtered = (items ?? []).filter((item) => {
+    const text = `${item.title} ${item.message} ${item.category}`.toLowerCase();
+    return (!search || text.includes(search.trim().toLowerCase())) && (categoryFilter === "all" || item.category === categoryFilter);
+  });
+  const reset = () => { setSearch(""); setCategoryFilter("all"); };
 
-  const summary = useMemo(
-    () => ({
-      total: notifications.length,
-      unread: unreadCount,
-      read: notifications.length - unreadCount,
-      important: notifications.filter((n) => n.priority === "important").length,
-    }),
-    [notifications, unreadCount]
-  );
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return notifications.filter((n) => {
-      const matchesSearch =
-        !q ||
-        n.title.toLowerCase().includes(q) ||
-        n.description.toLowerCase().includes(q);
-      const matchesCategory =
-        categoryFilter === "all" || n.category === categoryFilter;
-      const matchesRead =
-        readFilter === "all" ||
-        (readFilter === "unread" && !n.read) ||
-        (readFilter === "read" && n.read);
-      return matchesSearch && matchesCategory && matchesRead;
-    });
-  }, [notifications, search, categoryFilter, readFilter]);
-
-  const resetFilters = () => {
-    setSearch("");
-    setCategoryFilter("all");
-    setReadFilter("all");
-  };
-
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Administrative Notifications"
-        description="Stay informed on member invitations, role changes, usage warnings, and approval alerts."
-        badge={`${unreadCount} Unread`}
-        actions={
-          <button
-            type="button"
-            disabled={unreadCount === 0}
-            onClick={markAllNotificationsRead}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3C2A21] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <CheckCheck className="h-4 w-4" />
-            Mark All as Read
-          </button>
-        }
-      />
-
-      {/* Summary Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
-          title="Total Notifications"
-          value={summary.total}
-          icon={Bell}
-        />
-        <KpiCard title="Unread" value={summary.unread} icon={Bell} />
-        <KpiCard title="Read" value={summary.read} icon={MailOpen} />
-        <KpiCard
-          title="Important Alerts"
-          value={summary.important}
-          icon={AlertTriangle}
-        />
-      </section>
-
-      {/* Filters */}
-      <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search notifications..."
-              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs text-[#1A120B] placeholder:text-slate-400 focus:border-[#3C2A21] focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <select
-            aria-label="Filter by category"
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
-          >
-            <option value="all">All Categories</option>
-            <option value="Member">Member</option>
-            <option value="Invitation">Invitation</option>
-            <option value="Role">Role</option>
-            <option value="Usage">Usage</option>
-            <option value="Approval">Approval</option>
-            <option value="System">System</option>
-          </select>
-
-          <div className="flex items-center gap-2">
-            <select
-              aria-label="Filter by read status"
-              value={readFilter}
-              onChange={(e) => setReadFilter(e.target.value)}
-              className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs text-[#1A120B] focus:border-[#3C2A21] focus:outline-none"
-            >
-              <option value="all">All Statuses</option>
-              <option value="unread">Unread</option>
-              <option value="read">Read</option>
-            </select>
-            <button
-              type="button"
-              onClick={resetFilters}
-              title="Reset filters"
-              className="inline-flex shrink-0 items-center rounded-lg border border-[#D5CEA3] bg-white p-2 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Notification List */}
-      {filtered.length === 0 ? (
-        <EmptyState
-          title="No notifications match your filters"
-          description="Try clearing your search or status filter."
-          action={
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="rounded-lg bg-[#1A120B] px-4 py-2 text-xs font-medium text-white hover:bg-[#3C2A21]"
-            >
-              Reset Filters
-            </button>
-          }
-        />
-      ) : (
-        <div className="space-y-3">
-          {filtered.map((item) => (
-            <div
-              key={item.id}
-              className={`flex flex-col justify-between gap-4 rounded-xl border p-4 shadow-xs sm:flex-row sm:items-center ${
-                item.read
-                  ? "border-[#D5CEA3] bg-white"
-                  : "border-[#D5CEA3] bg-[#D5CEA3]/25"
-              }`}
-            >
-              <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  {!item.read ? (
-                    <span className="h-2 w-2 rounded-full bg-[#3C2A21]" />
-                  ) : null}
-                  <h3 className="text-sm font-semibold text-[#1A120B]">
-                    {item.title}
-                  </h3>
-                  <StatusBadge
-                    status={item.priority === "important" ? "warning" : "info"}
-                    label={item.category}
-                  />
-                  {item.priority === "important" ? (
-                    <StatusBadge status="suspended" label="Important" />
-                  ) : null}
-                </div>
-                <p className="text-xs text-slate-600">{item.description}</p>
-                <p className="text-[11px] font-mono text-slate-400">
-                  {item.timestamp}
-                </p>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => toggleNotificationRead(item.id)}
-                  className="rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-[#1A120B] hover:bg-[#FAF8F2]"
-                >
-                  {item.read ? "Mark Unread" : "Mark Read"}
-                </button>
-                <Link
-                  href={item.href}
-                  onClick={() => toggleNotificationRead(item.id, true)}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#1A120B] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#3C2A21]"
-                >
-                  Open <ArrowRight className="h-3 w-3" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+  return <div className="space-y-6">
+    <PageHeader title="Administrative Notifications" description="Organization-level operational summaries returned by the backend." badge={query.loading ? "Loading…" : `${query.data?.total ?? 0} Alerts`} />
+    {query.loading ? <p className="rounded-xl border bg-white p-4 text-xs text-slate-500">Loading notification summary…</p> : query.error ? <div role="alert" className="flex items-center justify-between rounded-xl border border-rose-200 bg-white p-4 text-xs text-rose-700">{query.error}<button type="button" onClick={query.refetch} className="rounded border px-3 py-1">Retry</button></div> : null}
+    <section className="grid grid-cols-1 gap-4 sm:grid-cols-3"><KpiCard title="Total Alerts" value={query.data?.total ?? "—"} icon={Bell} /><KpiCard title="Warnings" value={query.data ? (items ?? []).filter((item) => item.severity === "WARNING").length : "—"} icon={AlertTriangle} /><KpiCard title="Information" value={query.data ? (items ?? []).filter((item) => item.severity === "INFO").length : "—"} icon={Info} /></section>
+    <div className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs"><div className="grid gap-3 sm:grid-cols-2"><div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search notifications" placeholder="Search notification summaries…" className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] py-2 pl-9 pr-3 text-xs" /></div><div className="flex gap-2"><select aria-label="Filter by category" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="w-full rounded-lg border border-[#D5CEA3] bg-[#FAF8F2] px-3 py-2 text-xs"><option value="all">All Categories</option>{categories.map((category) => <option key={category} value={category}>{category}</option>)}</select><button type="button" onClick={reset} title="Reset filters" className="rounded-lg border border-[#D5CEA3] bg-white p-2"><RotateCcw className="h-3.5 w-3.5" /></button></div></div></div>
+    {query.loading || query.error ? null : filtered.length === 0 ? <EmptyState title="No notifications match your filters" description="Try clearing your search or category filter." /> : <div className="space-y-3">{filtered.map((item) => <article key={item.id} className="rounded-xl border border-[#D5CEA3] bg-white p-4 shadow-xs"><div className="flex flex-wrap items-center gap-2"><h2 className="text-sm font-semibold text-[#1A120B]">{item.title}</h2><StatusBadge status={item.severity === "WARNING" ? "warning" : "info"} label={item.severity} /><span className="rounded bg-[#FAF8F2] px-2 py-1 text-[11px] text-slate-600">{item.category}</span></div><p className="mt-2 text-xs text-slate-600">{item.message}</p></article>)}</div>}
+    <p className="text-[11px] text-slate-500">These summaries have no per-user read status or dismiss operation in the current API.</p>
+  </div>;
 }

@@ -23,6 +23,13 @@ import {
 } from "@/components/dashboards/super-admin/ui";
 import { exportToCsv } from "@/lib/inventory-manager/calculations";
 import { calculateCountDiscrepancies } from "@/lib/warehouse-manager/calculations";
+import { LiveDataStatusStrip, useLiveApiQuery } from "@/components/shared/live-data-panel";
+import { useOrganization } from "@/hooks/use-organization";
+
+interface LiveWarehouseReport { id: string; code: string; name: string; quantity: string; reservedQuantity: string; availableQuantity: string }
+interface LiveReportPage { items: LiveWarehouseReport[]; total: number }
+interface LiveMovementReport { id: string; type: string; direction: string; quantity: string; productName: string; warehouseName: string; occurredAt: string }
+interface LiveMovementPage { items: LiveMovementReport[]; total: number }
 
 type WarehouseReportTab =
   | "summary"
@@ -32,6 +39,10 @@ type WarehouseReportTab =
   | "counts";
 
 export default function WarehouseReportsPage() {
+  const organization = useOrganization();
+  const liveWarehouses = useLiveApiQuery<LiveReportPage>(organization.organizationId ? `/api/v1/reports/inventory/warehouses?organizationId=${encodeURIComponent(organization.organizationId)}&includeZero=true&page=1&pageSize=100` : null);
+  const liveBalances = useLiveApiQuery<LiveReportPage>(organization.organizationId ? `/api/v1/reports/inventory/balances?organizationId=${encodeURIComponent(organization.organizationId)}&includeZero=true&page=1&pageSize=100` : null);
+  const liveMovements = useLiveApiQuery<LiveMovementPage>(organization.organizationId ? `/api/v1/reports/inventory/movements?organizationId=${encodeURIComponent(organization.organizationId)}&page=1&pageSize=100` : null);
   const {
     warehouses,
     products,
@@ -130,6 +141,14 @@ export default function WarehouseReportsPage() {
 
   return (
     <div className="space-y-6">
+      <section className="space-y-3 rounded-xl border border-emerald-200 bg-white p-4 shadow-xs">
+        <div><h2 className="text-sm font-semibold text-[#1A120B]">Live inventory report data</h2><p className="text-xs text-slate-600">Values below come from organization-scoped inventory report endpoints.</p></div>
+        <LiveDataStatusStrip label="warehouse report" loading={organization.loading || liveWarehouses.loading} error={organization.error || liveWarehouses.error} empty={!organization.loading && !liveWarehouses.loading && !organization.error && !liveWarehouses.error && (liveWarehouses.data?.total ?? 0) === 0} organizationName={organization.organization?.name} onRefresh={() => { organization.refetch(); liveWarehouses.refetch(); liveBalances.refetch(); liveMovements.refetch(); }} emptyMessage="No warehouse report records are available." />
+        {!liveWarehouses.loading && !liveWarehouses.error && liveWarehouses.data ? <div className="grid gap-3 sm:grid-cols-3"><KpiCard title="Reported Warehouses" value={liveWarehouses.data.total} icon={Warehouse} /><KpiCard title="Balance Rows" value={liveBalances.data?.total ?? "—"} icon={Boxes} /><KpiCard title="Movement Rows" value={liveMovements.data?.total ?? "—"} icon={ArrowLeftRight} /></div> : null}
+        {!liveWarehouses.loading && !liveWarehouses.error && liveWarehouses.data?.items.length ? <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="border-b bg-[#FAF8F2] text-slate-500"><tr><th className="p-2">Warehouse</th><th className="p-2">Quantity</th><th className="p-2">Reserved</th><th className="p-2">Available</th></tr></thead><tbody>{liveWarehouses.data.items.map((item) => <tr key={item.id} className="border-b"><td className="p-2">{item.name} ({item.code})</td><td className="p-2">{item.quantity}</td><td className="p-2">{item.reservedQuantity}</td><td className="p-2">{item.availableQuantity}</td></tr>)}</tbody></table></div> : null}
+        {liveMovements.data?.items.length ? <p className="text-xs text-slate-600">Recent movement records: {liveMovements.data.items.slice(0, 3).map((item) => `${item.productName} ${item.direction.toLowerCase()} ${item.quantity} at ${item.warehouseName}`).join("; ")}</p> : null}
+      </section>
+      <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">The legacy operational panels below use dashboard demo fixtures. They are shown separately and are not live organization reports.</p>
       <PageHeader
         title="Warehouse Operational Reports"
         description="Operational reporting for receiving, transfers, order dispatch, and physical stock counts."

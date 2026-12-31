@@ -86,7 +86,7 @@ export default function PlatformUsersPage() {
     <div className="space-y-6">
       <PageHeader
         title="Platform Users"
-        description="Directory of user accounts across all StockPilot 360 organizations."
+        description="Demo user directory. Available user and membership APIs are organization-scoped and cannot supply a platform-wide account list."
         badge={`${users.length} Listed`}
       />
 

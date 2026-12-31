@@ -342,6 +342,7 @@ model Product {
   // Additive development relations and fields
   weightKg                 Decimal?                  @db.Decimal(14, 4)
   volumeM3                 Decimal?                  @db.Decimal(14, 4)
+  reorderLevel             Decimal                   @default(0) @db.Decimal(18, 4)
   purchaseRequisitionItems PurchaseRequisitionItem[]
   purchaseReturnItems      PurchaseReturnItem[]
   fulfillmentItems         FulfillmentItem[]

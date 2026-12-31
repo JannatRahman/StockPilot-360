@@ -94,7 +94,7 @@ export default function AuditLogsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Audit Logs"
-        description="Immutable, read-only record of platform-wide administrative and tenant actions."
+        description="Demo audit history. The audit API is scoped to an authorized organization and does not provide a platform-wide administrative log."
         badge={`${auditLogs.length} Events`}
         actions={
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CEA3] bg-white px-3 py-1.5 text-xs font-medium text-slate-600">

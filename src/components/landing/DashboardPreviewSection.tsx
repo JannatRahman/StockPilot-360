@@ -210,7 +210,7 @@ function Topbar() {
             Dashboard Overview
           </p>
           <p className="hidden text-[9px] text-[#8A8177] dark:text-[#BDB5AA] sm:block">
-            Welcome back, John. Here's your business overview.
+            Welcome back, John. Here&apos;s your business overview.
           </p>
         </div>
       </div>
